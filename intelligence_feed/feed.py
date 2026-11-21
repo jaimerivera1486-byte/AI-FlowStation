@@ -35,8 +35,28 @@ def _sha256(text: str) -> str:
 
 
 @dataclass
+class FeedCapability:
+    """A capability with classification labeling."""
+
+    name: str
+    classification: str  # tested | historical | proposed | unverified
+    source: str = ""
+    detail: str = ""
+
+
+@dataclass
+class FeedCapability:
+    """A capability with classification labeling."""
+
+    name: str
+    classification: str  # tested | historical | proposed | unverified
+    source: str = ""
+    detail: str = ""
+
+
+@dataclass
 class FeedCommit:
-    """A verified commit reference."""
+    """A commit reference with verification status."""
 
     sha: str
     subject: str
@@ -44,6 +64,7 @@ class FeedCommit:
     branch: str
     date: str
     verified: bool = False
+    classification: str = "unverified"  # tested | historical | proposed | unverified
 
 
 @dataclass
@@ -110,7 +131,7 @@ class IntelligenceFeed:
     source_repository: str = ""
     source_branch: str = ""
     source_commit: str = ""
-    capabilities: List[str] = field(default_factory=list)
+    capabilities: List[FeedCapability] = field(default_factory=list)
     commits: List[FeedCommit] = field(default_factory=list)
     test_results: List[FeedTestResult] = field(default_factory=list)
     architecture_decisions: List[FeedArchitectureDecision] = field(default_factory=list)
@@ -143,7 +164,7 @@ class IntelligenceFeedBuilder:
             source_commit=source_commit,
         )
 
-    def add_capability(self, capability: str) -> "IntelligenceFeedBuilder":
+    def add_capability(self, capability: FeedCapability) -> "IntelligenceFeedBuilder":
         self._feed.capabilities.append(capability)
         return self
 

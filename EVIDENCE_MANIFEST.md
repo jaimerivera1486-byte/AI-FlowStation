@@ -33,14 +33,14 @@
 | `intelligence_feed/tests/__init__.py` | Intelligence Feed | Test package init |
 | `intelligence_feed/tests/test_feed.py` | Intelligence Feed | 14 unit tests — all pass |
 | `EVIDENCE_MANIFEST.md` | Governance | This file |
-| `intelligence_feed/exports/mission_001_feed_v1.0.json` | Intelligence Feed | First validated intelligence package for Division 6 |
+| `intelligence_feed/exports/mission_001_feed_v1.0.json` | Intelligence Feed | First validated intelligence package for Division 6 with classification labeling (tested/historical/proposed/unverified). Content hash: a9ef6a31543da903d2ea98c2fcaa7cda629914741864dffdd62fa3078d077b17 |
 
 ---
 
 ## 2. Test Results
 
-**Total tests:** 52  
-**Passed:** 52  
+**Total tests:** 53  
+**Passed:** 53  
 **Failed:** 0  
 **Errors:** 0  
 **Command:** `python3 -m unittest discover -s . -p "test_*.py" -v`  
