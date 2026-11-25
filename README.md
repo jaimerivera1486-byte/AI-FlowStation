@@ -16,6 +16,156 @@ The objective is to create an ecosystem that people can use, extend, develop for
 
 ---
 
+# MexiFLOW Industrial — Local Development & Demo
+
+MexiFLOW Industrial is the industrial deployment profile of AI-FlowStation, providing a working local development and demonstration environment for industrial automation, process control, and sovereign security operations.
+
+## Quick Start
+
+```bash
+# Clone and enter the repository
+cd /root/FlowStation-CommandCenter/repos/AI-FlowStation
+
+# Start MexiFLOW Industrial (runs pipeline demo + dashboard)
+./start_mexiflow.sh
+
+# Access the dashboard at http://localhost:8080
+# Or on your phone via Termux: http://<device-ip>:8080
+
+# Stop when done
+./stop_mexiflow.sh
+```
+
+### Startup Options
+
+```bash
+# Run in foreground (blocks terminal, useful for debugging)
+./start_mexiflow.sh --foreground
+
+# Skip pipeline demo, start dashboard only
+./start_mexiflow.sh --no-demo
+
+# Custom port (default: 8080)
+MEXIFLOW_PORT=3000 ./start_mexiflow.sh
+
+# Custom host binding (default: 0.0.0.0 for LAN access)
+MEXIFLOW_HOST=127.0.0.1 ./start_mexiflow.sh
+```
+
+### Dashboard Features
+
+The web dashboard at `http://localhost:8080` provides real-time visibility into:
+
+- **Identity** — MexiFLOW Industrial version, platform, security model
+- **Pipeline Status** — All 4 phases (Forge, Split, Sort, Integrate) with file counts
+- **Mesh Rooms** — 6 sovereign rooms + demo room with lock status, module counts, versions
+- **8-Core Engine** — Visual core status (active/idle)
+- **Security** — PEU status, workstation lock state, session expiry, audit log count
+- **Resources** — Disk usage, CPU load, memory, platform info
+- **Recent Audit** — Last 10 security/audit events with timestamps
+
+The dashboard auto-refreshes every 3 seconds and works on mobile browsers.
+
+### Pipeline Demo
+
+The startup script runs a complete 4-phase pipeline on the `mexiflow-demo` room:
+
+1. **LOCK** — Cryptographic logic lock with SHA-256 signature
+2. **SPLIT** — AST-based decomposition into 6 modules (functions, classes, constants)
+3. **SORT** — Sovereign categorization into core/config/utils directories
+4. **INTEGRATE** — Merge, seal, surface generation, mesh wiring
+
+This demonstrates the full FC_FLOW MESH workflow with Sovereign PEU authorization.
+
+### Architecture
+
+```
+MexiFLOW Industrial
+├── AI-FlowStation (Workstation & Modules)
+├── Sovereign PEU (Privacy Enforcement Unit)
+│   ├── Undisputed — Sovereign Authority
+│   └── FLEX — Subordinate Verification Divisions
+├── FC_FLOW MESH (Fuel Command Flow Own-Stack Withholding)
+│   ├── CrossBolt — Dual-Witness Integrity
+│   ├── Reflex — Sub-5ms Halt Enforcement
+│   └── Triage — S0/S3/S5 Witness Paths
+└── FlowZtation — AI Orchestration Engine
+```
+
+### Development Workflow
+
+```bash
+# Run tests
+cd /root/FlowStation-CommandCenter/repos/AI-FlowStation
+# Python pipeline tests
+.venv/bin/python -m pytest src/pipeline/tests/ -v
+# C++ tests
+cd build && ctest --output-on-failure
+
+# Manual pipeline commands
+.venv/bin/python src/pipeline/flow_lock.py lock my-room v1
+.venv/bin/python src/pipeline/flow_split.py split my-room
+.venv/bin/python src/pipeline/flow_sort.py sort my-room
+.venv/bin/python src/pipeline/flow_integrate.py unlock  # Enter PIN: 123456
+.venv/bin/python src/pipeline/flow_integrate.py merge my-room
+.venv/bin/python src/pipeline/flow_integrate.py seal my-room
+.venv/bin/python src/pipeline/flow_integrate.py surface my-room
+.venv/bin/python src/pipeline/flow_integrate.py wire my-room
+
+# Check status
+.venv/bin/python src/pipeline/lab_status.py
+```
+
+### Mobile/Termux Usage
+
+On Android with Termux + Debian PRoot:
+
+1. Install dependencies: `pkg install python git cmake build-essential libssl-dev`
+2. Clone repo to `~/FlowStation-CommandCenter/repos/AI-FlowStation`
+3. Run `./start_mexiflow.sh`
+4. Access dashboard at `http://localhost:8080` (on device) or `http://<phone-ip>:8080` (from network)
+
+The dashboard is responsive and works on phone screens.
+
+### Security Notes
+
+- Workstation requires 6-digit PIN (default demo: `123456`)
+- Session expires after 4 hours of inactivity
+- All operations audit-logged to `shared/audit.log`
+- Sovereign PEU protects LOCK and INTEGRATE phases
+- No cloud dependencies — fully local operation
+- No credentials or secrets exposed in dashboard
+
+### File Structure
+
+```
+AI-FlowStation/
+├── start_mexiflow.sh          # Main startup script
+├── stop_mexiflow.sh           # Shutdown script
+├── src/
+│   ├── pipeline/
+│   │   ├── mexiflow_dashboard.py   # Web dashboard server
+│   │   ├── flow_lock.py            # Phase 1: Logic lock
+│   │   ├── flow_split.py           # Phase 2: Module split
+│   │   ├── flow_sort.py            # Phase 3: Sovereign sort
+│   │   ├── flow_integrate.py       # Phase 4: Integrate + PIN auth
+│   │   ├── lab_status.py           # Terminal status display
+│   │   └── tests/                  # pytest test suite
+│   ├── operator/shell.cpp      # Real PTY terminal with IPC
+│   ├── execution/console.cpp   # Pipeline execution console
+│   ├── native_ai/              # Native AI desk & providers
+│   ├── security/               # Security modules
+│   └── ...                     # PEU, FC_FLOW, Triage adapters
+├── build/                      # CMake build output
+├── forge/                      # Phase 1 workspace
+├── splitter/                   # Phase 2 output
+├── sorter/                     # Phase 3 output
+├── integration/                # Phase 4 output (mesh)
+└── shared/                     # Session, PIN, audit logs
+```
+
+---
+
 1. The FlowStation Vision
 
 FlowStation is intended to be more than an AI assistant or a conventional IDE.
