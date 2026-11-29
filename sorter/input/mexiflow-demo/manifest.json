@@ -1,0 +1,63 @@
+{
+  "room": "mexiflow-demo",
+  "source_file": "splitter/input/mexiflow-demo/main.py",
+  "split_at": "2026-11-25T19:59:48.356722+00:00",
+  "total_lines": 66,
+  "modules": [
+    {
+      "name": "SensorReading",
+      "kind": "class",
+      "file": "SensorReading.py",
+      "lines": "12\u219218",
+      "depends_on": [],
+      "docstring": "Industrial sensor data point."
+    },
+    {
+      "name": "ProcessStatus",
+      "kind": "class",
+      "file": "ProcessStatus.py",
+      "lines": "22\u219228",
+      "depends_on": [],
+      "docstring": "Process control status."
+    },
+    {
+      "name": "read_sensor",
+      "kind": "function",
+      "file": "read_sensor.py",
+      "lines": "31\u219239",
+      "depends_on": [
+        "SensorReading"
+      ],
+      "docstring": "Read a sensor value (simulated)."
+    },
+    {
+      "name": "control_loop",
+      "kind": "function",
+      "file": "control_loop.py",
+      "lines": "42\u219248",
+      "depends_on": [
+        "ProcessStatus"
+      ],
+      "docstring": "Basic PID-like control loop (simulated)."
+    },
+    {
+      "name": "get_system_health",
+      "kind": "function",
+      "file": "get_system_health.py",
+      "lines": "51\u219259",
+      "depends_on": [],
+      "docstring": "Return overall system health status."
+    },
+    {
+      "name": "emergency_stop",
+      "kind": "function",
+      "file": "emergency_stop.py",
+      "lines": "62\u219266",
+      "depends_on": [],
+      "docstring": "Emergency stop a process (requires authorization)."
+    }
+  ],
+  "imports_file": "_imports.py",
+  "constants_file": null,
+  "file_count": 7
+}

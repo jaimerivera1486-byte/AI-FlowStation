@@ -1,0 +1,60 @@
+{
+  "room": "mexiflow-demo",
+  "sort_at": "2026-11-25T19:59:48.566649+00:00",
+  "total_files": 8,
+  "categories": {
+    "core": 3,
+    "data": 4,
+    "config": 1
+  },
+  "files": [
+    {
+      "name": "ProcessStatus.py",
+      "category": "core",
+      "reason": "name matches /(algorithm|logic|compute|calculate|process|execute|run)/",
+      "dest": "mexiflow-demo/core/ProcessStatus.py"
+    },
+    {
+      "name": "SensorReading.py",
+      "category": "data",
+      "reason": "content matches /(model|schema|struct|dataclass|data_class|record)/",
+      "dest": "mexiflow-demo/data/SensorReading.py"
+    },
+    {
+      "name": "_imports.py",
+      "category": "data",
+      "reason": "content matches /(model|schema|struct|dataclass|data_class|record)/",
+      "dest": "mexiflow-demo/data/_imports.py"
+    },
+    {
+      "name": "control_loop.py",
+      "category": "core",
+      "reason": "content matches /(algorithm|logic|compute|calculate|process|execute|run)/",
+      "dest": "mexiflow-demo/core/control_loop.py"
+    },
+    {
+      "name": "emergency_stop.py",
+      "category": "core",
+      "reason": "content matches /(algorithm|logic|compute|calculate|process|execute|run)/",
+      "dest": "mexiflow-demo/core/emergency_stop.py"
+    },
+    {
+      "name": "get_system_health.py",
+      "category": "data",
+      "reason": "content matches /(model|schema|struct|dataclass|data_class|record)/",
+      "dest": "mexiflow-demo/data/get_system_health.py"
+    },
+    {
+      "name": "manifest.json",
+      "category": "config",
+      "reason": "manifest file",
+      "dest": "mexiflow-demo/config/manifest.json"
+    },
+    {
+      "name": "read_sensor.py",
+      "category": "data",
+      "reason": "content matches /(model|schema|struct|dataclass|data_class|record)/",
+      "dest": "mexiflow-demo/data/read_sensor.py"
+    }
+  ]
+}

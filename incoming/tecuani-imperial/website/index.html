@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="TECUANI IMPERIAL — ALAS 2027 · GENERACIÓN FUNDADORA. La primera generación fundadora de un ecosistema cooperativo de creadores.">
+    <meta name="theme-color" content="#0a0a0a">
+    <meta property="og:title" content="TECUANI IMPERIAL — ALAS 2027 · GENERACIÓN FUNDADORA">
+    <meta property="og:description" content="La primera generación fundadora de un ecosistema cooperativo de creadores conectado a AI-FlowStation y MexiFLOW Industrial.">
+    <meta property="og:type" content="website">
+    <title>TECUANI IMPERIAL — ALAS 2027 · GENERACIÓN FUNDADORA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+    <div class="cursor-glow" aria-hidden="true"></div>
+    <div class="ambient-particles" aria-hidden="true"></div>
+
+    <!-- Persistent Navigation Spine -->
+    <nav class="nav-spine" role="navigation" aria-label="Navegación principal">
+        <div class="nav-brand">
+            <span class="nav-logo" aria-hidden="true">
+                <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M16 2 L28 14 L16 26 L4 14 Z" stroke="currentColor" stroke-width="1.5" fill="none"/>
+                    <path d="M16 8 L16 20 M8 17 L24 17" stroke="currentColor" stroke-width="1" fill="none"/>
+                </svg>
+            </span>
+            <span class="nav-title">TECUANI IMPERIAL</span>
+        </div>
+        <div class="nav-links" role="menubar">
+            <a href="#gate" class="nav-link" role="menuitem" data-section="gate">
+                <span class="nav-key">[1]</span>
+                <span class="nav-label">PUERTA IMPERIAL</span>
+            </a>
+            <a href="#manifesto" class="nav-link" role="menuitem" data-section="manifesto">
+                <span class="nav-key">[2]</span>
+                <span class="nav-label">MANIFIESTO</span>
+            </a>
+            <a href="#crown-archive" class="nav-link" role="menuitem" data-section="crown-archive">
+                <span class="nav-key">[3]</span>
+                <span class="nav-label">ARCHIVO DE CORONAS</span>
+            </a>
+            <a href="#creator-economy" class="nav-link" role="menuitem" data-section="creator-economy">
+                <span class="nav-key">[4]</span>
+                <span class="nav-label">ECONOMÍA CREADORA</span>
+            </a>
+            <a href="#alas-network" class="nav-link" role="menuitem" data-section="alas-network">
+                <span class="nav-key">[5]</span>
+                <span class="nav-label">RED ALAS</span>
+            </a>
+            <a href="#mexiflow" class="nav-link" role="menuitem" data-section="mexiflow">
+                <span class="nav-key">[6]</span>
+                <span class="nav-label">MEXIFLOW</span>
+            </a>
+            <a href="#press-chamber" class="nav-link" role="menuitem" data-section="press-chamber">
+                <span class="nav-key">[7]</span>
+                <span class="nav-label">CÁMARA DE PRENSA</span>
+            </a>
+            <a href="#join" class="nav-link nav-cta" role="menuitem" data-section="join">
+                <span class="nav-key">[8]</span>
+                <span class="nav-label">UNIRSE AL MOVIMIENTO</span>
+            </a>
+        </div>
+        <div class="nav-status" aria-live="polite">
+            <span class="status-indicator" aria-hidden="true"></span>
+            <span class="status-text">SISTEMA OPERATIVO</span>
+        </div>
+    </nav>
+
+    <!-- Mobile Navigation Toggle -->
+    <button class="nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-links">
+        <span class="toggle-bar" aria-hidden="true"></span>
+        <span class="toggle-bar" aria-hidden="true"></span>
+        <span class="toggle-bar" aria-hidden="true"></span>
+    </button>
+
+    <main class="main-content" role="main">
+        <!-- SECTION 1: IMPERIAL GATE -->
+        <section id="gate" class="section gate-section" data-section="gate" aria-labelledby="gate-title">
+            <div class="gate-background" aria-hidden="true">
+                <div class="gate-grid"></div>
+                <div class="gate-scanline"></div>
+                <div class="gate-aurora"></div>
+            </div>
+
+            <div class="gate-content">
+                <header class="gate-header">
+                    <div class="gate-badge" aria-hidden="true">
+                        <span class="badge-ring"></span>
+                        <span class="badge-core">TI-001</span>
+                    </div>
+                    <h1 id="gate-title" class="gate-title">
+                        <span class="title-line">TECUANI IMPERIAL</span>
+                        <span class="title-line subtitle">ALAS 2027 · GENERACIÓN FUNDADORA</span>
+                    </h1>
+                    <p class="gate-motto">NO ESPERAMOS EL FUTURO. LO COMANDAMOS.</p>
+                </header>
+
+                <div class="gate-reveal" id="crown-reveal">
+                    <div class="reveal-intro">
+                        <p class="reveal-text">La primera generación fundadora de un ecosistema cooperativo de creadores.</                        <p class="reveal-text">Cincuenta asientos. Diez revelados hoy. El resto, en reserva.</p>
+                    </div>
+
+                    <div class="crown-preview" id="crown-preview" role="list" aria-label="Primeros diez asientos de corona">
+                        <!-- Crown seats 1-10 will be rendered here -->
+                    </div>
+
+                    <div class="reveal-footer">
+                        <p class="reveal-note">Los asientos 11-50 permanecen en reserva. Serán revelados en fases posteriores.</p>
+                    </div>
+                </div>
+
+                <div class="gate-actions">
+                    <a href="#join" class="btn btn-primary" data-section="join">
+                        <span class="btn-text">SOLICITAR ACCESO</span>
+                        <span class="btn-arrow" aria-hidden="true">→</span>
+                    </a>
+                    <a href="#manifesto" class="btn btn-secondary" data-section="manifesto">
+                        <span class="btn-text">LEER EL MANIFIESTO</span>
+                    </a>
+                </div>
+
+                <div class="gate-footer">
+                    <div class="gate-meta">
+                        <span class="meta-item">
+                            <span class="meta-label">MISIÓN</span>
+                            <span class="meta-value">TI-001</span>
+                        </span>
+                        <span class="meta-divider" aria-hidden="true"></span>
+                        <span class="meta-item">
+                            <span class="meta-label">ESTADO</span>
+                            <span class="meta-value">ACTIVO</span>
+                        </span>
+                        <span class="meta-divider" aria-hidden="true"></span>
+                        <span class="meta-item">
+                            <span class="meta-label">ALAS</span>
+                            <span class="meta-value">2027</span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="gate-scroll-indicator" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M12 5v14M19 12l-7 7-7-7"/>
+                </svg>
+            </div>
+        </section>
+
+        <!-- SECTION 2: MANIFESTO -->
+        <section id="manifesto" class="section manifesto-section" data-section="manifesto" aria-labelledby="manifesto-title">
+            <div class="section-background" aria-hidden="true">
+                <div class="manifesto-grid"></div>
+                <div class="manifesto-glow"></div>
+            </div>
+
+            <div class="section-container">
+                <header class="section-header">
+                    <span class="section-number">02</span>
+                    <h2 id="manifesto-title" class="section-title">MANIFIESTO</h2>
+                    <p class="section-subtitle">Por qué existe este ecosistema</p>
+                </header>
+
+                <div class="manifesto-content">
+                    <article class="manifesto-block">
+                        <h3 class="manifesto-heading">EL PROBLEMA</h3>
+                        <div class="manifesto-text">
+                            <p>La tecnología actual está diseñada para ser consumida. Las plataformas deciden qué ves, qué creas, qué vale. Los creadores entregan su trabajo a algoritmos que no controlan, en plataformas que no poseen, bajo términos que no negociaron.</p>
+                            <p>La inteligencia artificial acelera esta concentración. Los modelos se entrenan con el trabajo colectivo y se cierran detrás de APIs de pago. El valor fluye hacia el centro. Los bordes se vacían.</p>
+                        </div>
+                    </article>
+
+                    <article class="manifesto-block">
+                        <h3 class="manifesto-heading">LA PROPUESTA</h3>
+                        <div class="manifesto-text">
+                            <p>Un ecosistema donde los creadores no solo usan herramientas — las moldean. Donde la infraestructura es programable por quien la usa. Donde la IA es un recurso compartido, no un servicio de suscripción. Donde el valor vuelve a quien lo crea.</p>
+                            <p>TECUANI IMPERIAL es la primera generación fundadora de este ecosistema. Cincuenta asientos. Una red ALAS. Una estación de comando: FlowStation. Una aplicación industrial: MexiFLOW.</p>
+                        </div>
+                    </article>
+
+                    <article class="manifesto-block">
+                        <h3 class="manifesto-heading">LOS PRINCIPIOS</h3>
+                        <ul class="principles-list">
+                            <li>
+                                <span class="principle-number">01</span>
+                                <div class="principle-content">
+                                    <h4>SOBERANÍA TÉCNICA</h4>
+                                    <p>Tu estación, tus reglas. El código que ejecutas, los modelos que cargas, los datos que procesas — bajo tu control.</p>
+                                </div>
+                            </li>
+                            <li>
+                                <span class="principle-number">02</span>
+                                <div class="principle-content">
+                                    <h4>PARTICIPACIÓN REAL</h4>
+                                    <p>No promesas de ingresos futuros. Trabajo real, revisado, compensado bajo términos acordados. Contribución verificable.</p>
+                                </div>
+                            </li>
+                            <li>
+                                <span class="principle-number">03</span>
+                                <div class="principle-content">
+                                    <h4>INDEPENDENCIA CREADORA</h4>
+                                    <p>Desarrolla tus propios módulos, herramientas, flujos. Comercialízalos bajo tus términos. El ecosistema no reclama propiedad sobre tu IP.</p>
+                                </div>
+                            </li>
+                            <li>
+                                <span class="principle-number">04</span>
+                                <div class="principle-content">
+                                    <h4>ACCESO GOBERNADO</h4>
+                                    <p>MexiFLOW Industrial requiere autorización PEU. Room 2 emite Green Light. FLEX verifica. La ejecución es soberana.</p>
+                                </div>
+                            </li>
+                            <li>
+                                <span class="principle-number">05</span>
+                                <div class="principle-content">
+                                    <h4>MEMORIA PERMANENTE</h4>
+                                    <p>Cada decisión, análisis, corrección queda registrado. Nada se pierde. La memoria institucional es tuya.</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </article>
+
+                    <article class="manifesto-block manifesto-closing">
+                        <div class="closing-quote">
+                            <p class="quote-text">LA IA ASISTE. EL OPERADOR COMANDA.</p>
+                            <p class="quote-attribution">— Principio rector de AI-FlowStation</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+
+            <div class="section-nav" aria-label="Navegación de secciones">
+                <a href="#gate" class="nav-btn prev" data-section="gate">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+                    <span>PUERTA IMPERIAL</span>
+                </a>
+                <a href="#crown-archive" class="nav-btn next" data-section="crown-archive">
+                    <span>ARCHIVO DE CORONAS</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </a>
+            </div>
+        </section>
+
+        <!-- SECTION 3: CROWN ARCHIVE -->
+        <section id="crown-archive" class="section crown-section" data-section="crown-archive" aria-labelledby="crown-title">
+            <div class="section-background" aria-hidden="true">
+                <div class="crown-atmosphere"></div>
+            </div>
+
+            <div class="section-container">
+                <header class="section-header">
+                    <span class="section-number">03</span>
+                    <h2 id="crown-title" class="section-title">ARCHIVO DE CORONAS</h2>
+                    <p class="section-subtitle">Los cincuenta asientos fundadores</p>
+                </header>
+
+                <div class="crown-intro">
+                    <p class="intro-text">Cincuenta asientos. Cada uno con su número, su nombre, su identidad conmemorativa. Los primeros diez se revelan aquí. Los cuarenta restantes permanecen en reserva, por revelar en fases posteriores.</p>
+                    <div class="crown-stats" aria-label="Estadísticas de asientos">
+                        <div class="stat-item">
+                            <span class="stat-value" id="stat-revealed">10</span>
+                            <span class="stat-label">REVELADOS</span>
+                        </div>
+                        <div class="stat-divider" aria-hidden="true"></div>
+                        <div class="stat-item">
+                            <span class="stat-value" id="stat-reserved">40</span>
+                            <span class="stat-label">EN RESERVA</span>
+                        </div>
+                        <div class="stat-divider" aria-hidden="true"></div>
+                        <div class="stat-item">
+                            <span class="stat-value">50</span>
+                            <span class="stat-label">TOTAL</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="crown-grid" id="crown-grid" role="list" aria-label="Asientos de corona">
+                    <!-- All 50 crown seats rendered here -->
+                </div>
+
+                <div class="crown-legend">
+                    <h4>LEYENDA</h4>
+                    <ul class="legend-list">
+                        <li><span class="legend-swatch revealed" aria-hidden="true"></span> Revelado — Identidad completa visible</li>
+                        <li><span class="legend-swatch reserved" aria-hidden="true"></span> En reserva — Identidad por revelar</li>
+                        <li><span class="legend-swatch locked" aria-hidden="true"></span> Bloqueado — Requiere autorización</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: CREATOR ECONOMY -->
+        <section id="creator-economy" class="section economy-section" data-section="creator-economy" aria-labelledby="economy-title">
+            <div class="section-background" aria-hidden="true">
+                <div class="economy-flow-bg"></div>
+            </div>
+
+            <div class="section-container">
+                <header class="section-header">
+                    <span class="section-number">04</span>
+                    <h2 id="economy-title" class="section-title">ECONOMÍA CREADORA</h2>
+                    <p class="section-subtitle">Cómo funciona la participación y el valor</p>
+                </header>
+
+                <div class="economy-cycle" id="economy-cycle" role="graphics-document" aria-label="Ciclo de la economía creadora: Crear → Personalizar → Contribuir → Validar → Entregar → Participar en el valor">
+                    <div class="cycle-center">
+                        <div class="cycle-core" aria-hidden="true">
+                            <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="32" cy="32" r="28" stroke="currentColor" stroke-width="1" fill="none"/>
+                                <circle cx="32" cy="32" r="16" stroke="currentColor" stroke-width="1" fill="none" stroke-dasharray="4 4"/>
+                            </svg>
+                        </div>
+                        <span class="cycle-label">CICLO CREADOR</span>
+                    </div>
+
+                    <ol class="cycle-steps" role="list">
+                        <li class="cycle-step" data-step="1">
+                            <button class="step-trigger" aria-expanded="false" aria-controls="step-detail-1">
+                                <span class="step-number">01</span>
+                                <span class="step-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                                </span>
+                                <span class="step-label">CREAR</span>
+                            </button>
+                            <div class="step-detail" id="step-detail-1" hidden>
+                                <h4>Personaliza tu estación</h4>
+                                <p>Configura tu FlowStation: módulos, modelos, flujos de trabajo, interfaz. Tu entorno, tus reglas.</p>
+                            </div>
+                        </li>
+                        <li class="cycle-step" data-step="2">
+                            <button class="step-trigger" aria-expanded="false" aria-controls="step-detail-2">
+                                <span class="step-number">02</span>
+                                <span class="step-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                                </span>
+                                <span class="step-label">PERSONALIZAR</span>
+                            </button>
+                            <div class="step-detail" id="step-detail-2" hidden>
+                                <h4>Adapta el entorno</h4>
+                                <p>Módulos, modelos, flujos, interfaz. Configura tu FlowStation para tu forma de trabajar.</p>
+                            </div>
+                        </li>
+                        <li class="cycle-step" data-step="3">
+                            <button class="step-trigger" aria-expanded="false" aria-controls="step-detail-3">
+                                <span class="step-number">03</span>
+                                <span class="step-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                                </span>
+                                <span class="step-label">CONTRIBUIR</span>
+                            </button>
+                            <div class="step-detail" id="step-detail-3" hidden>
+                                <h4>Solicita participar</h4>
+                                <p>Cuando surja una oportunidad industrial autorizada, solicita contribuir bajo alcance definido.</p>
+                            </div>
+                        </li>
+                        <li class="cycle-step" data-step="4">
+                            <button class="step-trigger" aria-expanded="false" aria-controls="step-detail-4">
+                                <span class="step-number">04</span>
+                                <span class="step-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                                </span>
+                                <span class="step-label">VALIDAR</span>
+                            </button>
+                            <div class="step-detail" id="step-detail-4" hidden>
+                                <h4>Revisión y aceptación</h4>
+                                <p>Los entregables se revisan bajo criterios acordados. La aceptación desencadena la compensación.</p>
+                            </div>
+                        </li>
+                        <li class="cycle-step" data-step="5">
+                            <button class="step-trigger" aria-expanded="false" aria-controls="step-detail-5">
+                                <span class="step-number">05</span>
+                                <span class="step-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15V5a2 2 0 0 0-2-2H9a2 2 0 0 0-2 2v10"/><polyline points="7 10 12 15 17 10"/></svg>
+                                </span>
+                                <span class="step-label">ENTREGAR</span>
+                            </button>
+                            <div class="step-detail" id="step-detail-5" hidden>
+                                <h4>Entrega y compensación</h4>
+                                <p>La entrega completada bajo términos acordados activa la compensación acordada.</p>
+                            </div>
+                        </li>
+                        <li class="cycle-step" data-step="6">
+                            <button class="step-trigger" aria-expanded="false" aria-controls="step-detail-6">
+                                <span class="step-number">06</span>
+                                <span class="step-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                                </span>
+                                <span class="step-label">PARTICIPAR EN EL VALOR</span>
+                            </button>
+                            <div class="step-detail" id="step-detail-6" hidden>
+                                <h4>Participa en el valor creado</h4>
+                                <p>Compensación por trabajo aceptado. Desarrollos independientes bajo tus términos. Valor que regresa a quien lo crea.</p>
+                            </div>
+                        </li>
+                    </ol>
+                </div>
+
+                <div class="economy-details">
+                    <article class="detail-card">
+                        <header class="detail-header">
+                            <span class="detail-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                            </span>
+                            <h3>TRABAJO REAL, NO PROMESAS</h3>
+                        </header>
+                        <p>La participación requiere trabajo real: entregables definidos, revisión técnica, aceptación bajo criterios acordados. La compensación se activa tras la aceptación, no antes. No hay ingresos garantizados, rendimientos prometidos, ni apreciación de valor asegurada.</p>
+                    </article>
+
+                    <article class="detail-card">
+                        <header class="detail-header">
+                            <span class="detail-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v-8"/></svg>
+                            </span>
+                            <h3>INDEPENDENCIA CREADORA</h3>
+                        </header>
+                        <p>Desarrolla tus propios módulos, herramientas, flujos. Comercialízalos bajo tus términos. El ecosistema no reclama propiedad sobre tu propiedad intelectual. Tu estación, tus reglas.</p>
+                    </article>
+
+                    <article class="detail-card">
+                        <header class="detail-header">
+                            <span class="detail-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                            </span>
+                            <h3>ACCESO INDUSTRIAL GOBERNADO</h3>
+                        </header>
+                        <p>MexiFLOW Industrial requiere autorización PEU. Room 2 emite Green Light. FLEX verifica. La ejecución es soberana. El acceso no se concede por membresía — se concede por autorización verificada, por operación.</p>
+                    </article>
+                </div>
+
+                <div class="economy-headline">
+                    <h3 class="headline-main">NO SOLO MIEMBROS. COLABORADORES FUNDADORES.</h3>
+                    <p class="headline-support">Construye tu estación. Crea tu trabajo. Contribuye cuando la oportunidad llama. Participa en el valor que ayudas a crear.</p>
+                </div>
+            </div>
+
+            <div class="section-nav" aria-label="Navegación de secciones">
+                <a href="#manifesto" class="nav-btn prev" data-section="manifesto">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+                    <span>MANIFIESTO</span>
+                </a>
+                <a href="#alas-network" class="nav-btn next" data-section="alas-network">
+                    <span>RED ALAS</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </a>
+            </div>
+        </section>
+
+        <!-- SECTION 5: ALAS NETWORK -->
+        <section id="alas-network" class="section alas-section" data-section="alas-network" aria-labelledby="alas-title">
+            <div class="section-background" aria-hidden="true">
+                <div class="alas-constellation"></div>
+            </div>
+
+            <div class="section-container">
+                <header class="section-header">
+                    <span class="section-number">05</span>
+                    <h2 id="alas-title" class="section-title">RED ALAS</h2>
+                    <p class="section-subtitle">La red de la generación fundadora</p>
+                </header>
+
+                <div class="alas-content">
+                    <div class="alas-concept">
+                        <h3 class="concept-title">ALAS 2027</h3>
+                        <p class="concept-text">ALAS (Alianza Libre de Arquitectos y Creadores) es la red que une a la generación fundadora. No es una comunidad pasiva — es una red operativa de arquitectos, ingenieros, creadores y operadores que comparten infraestructura, conocimiento y oportunidades.</p>
+                    </div>
+
+                    <div class="alas-structure">
+                        <h4>ESTRUCTURA DE LA RED</h4>
+                        <div class="structure-grid">
+                            <article class="structure-card">
+                                <span class="structure-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                                </span>
+                                <h4>CROWN SEATS</h4>
+                                <p>50 asientos fundadores. Identidad conmemorativa. Desarrollo de estación personalizado. Acceso a oportunidades industriales gobernadas.</p>
+                            </article>
+                            <article class="structure-card">
+                                <span class="structure-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+                                </span>
+                                <h4>CREADORES ALAS</h4>
+                                <p>Participación en economía creadora. Mismos principios, mismo ciclo. Sin acceso a MexiFLOW Operations.</p>
+                            </article>
+                            <article class="structure-card">
+                                <span class="structure-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                                </span>
+                                <h4>MEXIFLOW OPERATIONS</h4>
+                                <p>Acceso gobernado. Autorización PEU requerida. Room 2 emite Green Light. FLEX verifica. Ejecución soberana.</p>
+                            </article>
+                        </div>
+                    </div>
+
+                    <div class="alas-phases">
+                        <h4>FASES DE REVELACIÓN</h4>
+                        <div class="phases-timeline">
+                            <article class="phase active">
+                                <span class="phase-marker" aria-hidden="true"></span>
+                                <div class="phase-content">
+                                    <h5>FASE 1 — ACTIVA</h5>
+                                    <p>Primeros 10 asientos revelados. Identidades conmemorativas completas.</p>
+                                </div>
+                            </article>
+                            <article class="phase">
+                                <span class="phase-marker" aria-hidden="true"></span>
+                                <div class="phase-content">
+                                    <h5>FASE 2 — PROGRAMADA</h5>
+                                    <p>Asientos 11-25. Revelación Q2 2027.</p>
+                                </div>
+                            </article>
+                            <article class="phase">
+                                <span class="phase-marker" aria-hidden="true"></span>
+                                <div class="phase-content">
+                                    <h5>FASE 3 — PROGRAMADA</h5>
+                                    <p>Asientos 26-40. Revelación Q3 2027.</p>
+                                </div>
+                            </article>
+                            <article class="phase">
+                                <span class="phase-marker" aria-hidden="true"></span>
+                                <div class="phase-content">
+                                    <h5>FASE 4 — PROGRAMADA</h5>
+                                    <p>Asientos 41-50. Revelación Q4 2027. Generación fundadora completa.</p>
+                                </div>
+                            </article>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 6: MEXIFLOW -->
+        <section id="mexiflow" class="section mexiflow-section" data-section="mexiflow" aria-labelledby="mexiflow-title">
+            <div class="section-background" aria-hidden="true">
+                <div class="mexiflow-grid"></div>
+                <div class="mexiflow-scan"></div>
+            </div>
+
+            <div class="section-container">
+                <header class="section-header">
+                    <span class="section-number">06</span>
+                    <h2 id="mexiflow-title" class="section-title">MEXIFLOW INDUSTRIAL</h2>
+                    <p class="section-subtitle">La aplicación industrial — Acceso gobernado, ejecución soberana</p>
+                </header>
+
+                <div class="mexiflow-content">
+                    <div class="mexiflow-overview">
+                        <h3 class="overview-title">MEXIFLOW INDUSTRIAL</h3>
+                        <p class="overview-text">MexiFLOW Industrial es la aplicación industrial separada del ecosistema. Inteligencia industrial, orquestación, monitoreo y automatización. No es un dashboard — es una plataforma de inteligencia operativa con ejecución gobernada.</p>
+                    </div>
+
+                    <div class="mexiflow-distinction">
+                        <h4>DISTINCIÓN CRÍTICA</h4>
+                        <div class="distinction-grid">
+                            <article class="distinction-card">
+                                <header class="distinction-header">
+                                    <span class="distinction-badge crown" aria-hidden="true">CORONA</span>
+                                    <h4>ASIENTOS DE CORONA</h4>
+                                </header>
+                                <ul class="distinction-list">
+                                    <li>Acceso a MexiFLOW Operations <strong>sujeto a autorización PEU</strong></li>
+                                    <li>Room 2 emite Green Light por operación</li>
+                                    <li>FLEX verifica autorización</li>
+                                    <li>Ejecución soberana, no delegada</li>
+                                </ul>
+                            </article>
+                            <article class="distinction-card">
+                                <header class="distinction-header">
+                                    <span class="distinction-badge creator" aria-hidden="true">CREADOR</span>
+                                    <h4>FLOWSTATION CREATOR</h4>
+                                </header>
+                                <ul class="distinction-list">
+                                    <li>Misma economía creadora y participación</li>
+                                    <li>Mismas oportunidades de contribución</li>
+                                    <li><strong>SIN acceso a MexiFLOW Operations</strong></li>
+                                    <li>Sin autorización PEU requerida</li>
+                                </ul>
+                            </article>
+                        </div>
+                    </div>
+
+                    <div class="mexiflow-architecture">
+                        <h4>ARQUITECTURA DE ACCESO</h4>
+                        <div class="arch-flow">
+                            <div class="arch-step">
+                                <span class="step-num">1</span>
+                                <span class="step-label">SOLICITUD</span>
+                            </div>
+                            <span class="arch-arrow" aria-hidden="true">→</span>
+                            <div class="arch-step">
+                                <span class="step-num">2</span>
+                                <span class="step-label">AUTORIZACIÓN PEU</span>
+                            </div>
+                            <span class="arch-arrow" aria-hidden="true">→</span>
+                            <div class="arch-step">
+                                <span class="step-num">3</span>
+                                <span class="step-label">GREEN LIGHT ROOM 2</span>
+                            </div>
+                            <span class="arch-arrow" aria-hidden="true">→</span>
+                            <div class="arch-step">
+                                <span class="step-num">4</span>
+                                <span class="step-label">VERIFICACIÓN FLEX</span>
+                            </div>
+                            <span class="arch-arrow" aria-hidden="true">→</span>
+                            <div class="arch-step">
+                                <span class="step-num">5</span>
+                                <span class="step-label">EJECUCIÓN SOBERANA</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mexiflow-warning">
+                        <span class="warning-icon" aria-hidden="true">⚠</span>
+                        <div class="warning-content">
+                            <h4>IMPORTANTE: HONESTIDAD COMERCIAL</h4>
+                            <ul>
+                                <li>No se garantizan contratos industriales, asignaciones, ingresos, ganancias, rendimientos de inversión o apreciación de valor.</li>
+                                <li>La participación en un proyecto industrial depende de una oportunidad real, autorización, selección, entregables aceptados y acuerdo de compensación.</li>
+                                <li>Comprar una membresía NO concede acceso automático a sistemas de clientes, infraestructura industrial o información confidencial de proyectos.</li>
+                                <li>No se implementa procesamiento de pagos, registros de propiedad de asientos, contratos, sistemas de registro o disponibilidad en vivo en esta vista previa.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 7: PRESS CHAMBER -->
+        <section id="press-chamber" class="section press-section" data-section="press-chamber" aria-labelledby="press-title">
+            <div class="section-background" aria-hidden="true">
+                <div class="press-watermark" aria-hidden="true">PRESS</div>
+            </div>
+
+            <div class="section-container">
+                <header class="section-header">
+                    <span class="section-number">07</span>
+                    <h2 id="press-title" class="section-title">CÁMARA DE PRENSA</h2>
+                    <p class="section-subtitle">Materiales oficiales para medios</p>
+                </header>
+
+                <div class="press-content">
+                    <article class="press-article">
+                        <header class="press-header">
+                            <span class="press-badge">COMUNICADO OFICIAL</span>
+                            <h3 class="press-title">TECUANI IMPERIAL ANUNCIA LA GENERACIÓN FUNDADORA ALAS 2027</h3>
+                            <p class="press-dateline">CIUDAD DE MÉXICO — 2027</p>
+                        </header>
+
+                        <div class="press-body">
+                            <p>TECUANI IMPERIAL anuncia hoy el lanzamiento de ALAS 2027 · GENERACIÓN FUNDADORA, la primera generación fundadora de un ecosistema cooperativo de creadores diseñado para cambiar la relación entre las personas y la tecnología que usan.</p>
+
+                            <p>Cincuenta asientos de corona. Una red ALAS. Una estación de comando programable por el usuario: FlowStation. Una aplicación industrial con ejecución gobernada: MexiFLOW Industrial.</p>
+
+                            <blockquote class="founder-quote">
+                                <p>"No construimos para que la gente consuma tecnología. Construimos para que la gente tenga la oportunidad de crear con ella, personalizar su entorno de trabajo, contribuir a proyectos reales y participar en el valor que ayudan a producir."</p>
+                                <cite>— Fundador, TECUANI IMPERIAL</cite>
+                            </blockquote>
+
+                            <h4>LOS DOS CAMINOS DE PARTICIPACIÓN</h4>
+                            <p><strong>Los Primeros Cincuenta — Asientos de Corona:</strong> 50 posiciones fundadoras limitadas. Identidad conmemorativa. Desarrollo de estación personalizado. Acceso a oportunidades industriales gobernadas mediante autorización PEU.</p>
+                            <p><strong>FlowStation Creator — Pre-Lanzamiento:</strong> MXN $500 por un año. Oferta de pre-lanzamiento por tiempo limitado. Mismas oportunidades de creación y participación en valor. Sin acceso a MexiFLOW Operations.</p>
+
+                            <h4>ECOSISTEMA TECUANI IMPERIAL</h4>
+                            <ul>
+                                <li><strong>AI-FlowStation:</strong> Entorno de desarrollo y orquestación de IA</li>
+                                <li><strong>MexiFLOW Industrial:</strong> Aplicación industrial separada — inteligencia, orquestación, monitoreo, automatización</li>
+                                <li><strong>FC_FLOW MESH:</strong> Columna vertebral de gobernanza orquestada</li>
+                                <li><strong>Soberano PEU:</strong> Autoridad de seguridad de raíz común protegida</li>
+                            </ul>
+
+                            <h4>PRINCIPIO RECTOR</h4>
+                            <p class="principle-quote">LA IA ASISTE. EL OPERADOR COMANDA.</p>
+                        </div>
+
+                        <footer class="press-footer">
+                            <p class="press-contact">Contacto de prensa: <a href="mailto:press@tecuani.imperial">press@tecuani.imperial</a></p>
+                            <p class="press-note">Los activos de marca, logotipos en alta resolución y kit de prensa completo están disponibles bajo solicitud.</p>
+                        </footer>
+                    </article>
+
+                    <aside class="press-assets" aria-label="Activos de prensa">
+                        <h4>ACTIVOS DISPONIBLES</h4>
+                        <ul class="assets-list">
+                            <li><span class="asset-status available" aria-hidden="true"></span> Logotipo principal (SVG, PNG, WebP)</li>
+                            <li><span class="asset-status available" aria-hidden="true"></span> Logotipo ALAS 2027 (SVG, PNG, WebP)</li>
+                            <li><span class="asset-status available" aria-hidden="true"></span> Paleta de colores oficial (ASE, CSS, JSON)</li>
+                            <li><span class="asset-status available" aria-hidden="true"></span> Tipografía: Space Grotesk, JetBrains Mono, Cormorant Garamond</li>
+                            <li><span class="asset-status prototype" aria-hidden="true"></span> Kit de prensa completo (PDF) — <em>Próximamente</em></li>
+                            <li><span class="asset-status prototype" aria-hidden="true"></span> Guía de estilo visual — <em>Próximamente</em></li>
+                        </ul>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 8: JOIN / ENTER THE MOVEMENT -->
+        <section id="join" class="section join-section" data-section="join" aria-labelledby="join-title">
+            <div class="section-background" aria-hidden="true">
+                <div class="join-radial"></div>
+            </div>
+
+            <div class="section-container">
+                <header class="section-header">
+                    <span class="section-number">08</span>
+                    <h2 id="join-title" class="section-title">UNIRSE AL MOVIMIENTO</h2>
+                    <p class="section-subtitle">Cómo participar en la generación fundadora</p>
+                </header>
+
+                <div class="join-paths">
+                    <article class="path-card crown-path" data-path="crown">
+                        <header class="path-header">
+                            <span class="path-badge crown" aria-hidden="true">CORONA</span>
+                            <h3>LOS PRIMEROS CINCUENTA</h3>
+                            <p class="path-subtitle">Asientos de Corona — Generación Fundadora</p>
+                        </header>
+
+                        <div class="path-highlights">
+                            <ul class="highlights-list">
+                                <li><span class="highlight-check" aria-hidden="true"></span> 50 asientos fundadores — limitados permanentemente</li>
+                                <li><span class="highlight-check" aria-hidden="true"></span> Identidad conmemorativa única por asiento</li>
+                                <li><span class="highlight-check" aria-hidden="true"></span> Desarrollo de FlowStation personalizado</li>
+                                <li><span class="highlight-check" aria-hidden="true"></span> Acceso a oportunidades industriales gobernadas (sujeto a autorización PEU)</li>
+                                <li><span class="highlight-check" aria-hidden="true"></span> Economía creadora completa + participación en valor</li>
+                                <li><span class="highlight-check" aria-hidden="true"></span> Identidad conmemorativa única</li>
+                            </ul>
+                        </div>
+
+                        <div class="path-price">
+                            <span class="price-label">Precio propuesto*</span>
+                            <span class="price-value">$1,000 USD</span>
+                            <p class="price-disclaimer">*Precio propuesto. Sujeto a confirmación. No se procesan pagos en esta vista previa.</p>
+                        </div>
+
+                        <button class="btn btn-primary path-cta" disabled aria-disabled="true">
+                            <span class="btn-text">REGISTRAR INTERÉS</span>
+                            <span class="btn-note">Próximamente</span>
+                        </button>
+
+                        <p class="path-disclaimer">*Precio propuesto. Sujeto a confirmación final. No se procesan pagos en esta vista previa. El registro de interés no garantiza un asiento.</p>
+                    </article>
+
+                    <article class="path-card creator-path" data-path="creator">
+                        <header class="path-header">
+                            <span class="path-badge creator" aria-hidden="true">CREADOR</span>
+                            <h3>FLOWSTATION CREATOR</h3>
+                            <p class="path-subtitle">Pre-Lanzamiento — Oferta por tiempo limitado</p>
+                        </header>
+
+                        <div class="path-highlights">
+                            <ul class="highlights-list">
+                                <li><span class="highlight-check" aria-hidden="true"></span> Economía creadora completa + participación en valor</li>
+                                <li><span class="highlight-check" aria-hidden="true"></span> Personaliza tu FlowStation: módulos, modelos, flujos</li>
+                                <li><span class="highlight-check" aria-hidden="true"></span> Solicita contribuir a proyectos autorizados</li>
+                                <li><span class="highlight-check" aria-hidden="true"></span> Desarrolla creaciones independientes bajo tus términos</li>
+                                <li><span class="highlight-check" aria-hidden="true"></span> Un año de acceso</li>
+                            </ul>
+                        </div>
+
+                        <div class="path-difference">
+                            <h4>DIFERENCIA CLAVE</h4>
+                            <p><strong>Sin acceso a MexiFLOW Operations.</strong> Sin autorización PEU requerida. Misma economía creadora, sin acceso industrial gobernado.</p>
+                        </div>
+
+                        <div class="path-price">
+                            <span class="price-label">Oferta de pre-lanzamiento</span>
+                            <span class="price-value">MXN $500</span>
+                            <p class="price-disclaimer">Por un año. Oferta por tiempo limitado.</p>
+                        </div>
+
+                        <button class="btn btn-primary path-cta" disabled aria-disabled="true">
+                            <span class="btn-text">REGISTRAR INTERÉS</span>
+                            <span class="btn-note">Próximamente</span>
+                        </button>
+
+                        <p class="path-disclaimer">Oferta por tiempo limitado. No se procesan pagos en esta vista previa. El registro de interés no garantiza acceso.</p>
+                    </article>
+                </div>
+
+                <div class="join-comparison">
+                    <h3>COMPARACIÓN RÁPIDA</h3>
+                    <table class="comparison-table" role="table">
+                        <thead>
+                            <tr>
+                                <th scope="col">CARACTERÍSTICA</th>
+                                <th scope="col">ASIENTO CORONA</th>
+                                <th scope="col">FLOWSTATION CREATOR</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Límite</td>
+                                <td>50 asientos</td>
+                                <td>Sin límite fijo (oferta limitada)</td>
+                            </tr>
+                            <tr>
+                                <td>Identidad conmemorativa</td>
+                                <td>Sí, única por asiento</td>
+                                <td>No</td>
+                            </tr>
+                            <tr>
+                                <td>FlowStation personalizada</td>
+                                <td>Sí</td>
+                                <td>Sí</td>
+                            </tr>
+                            <tr>
+                                <td>Economía creadora</td>
+                                <td>Sí</td>
+                                <td>Sí</td>
+                            </tr>
+                            <tr>
+                                <tr>
+                                <td>Participación en valor</td>
+                                <td>Sí</td>
+                                <td>Sí</td>
+                            </tr>
+                            <tr>
+                                <td>MexiFLOW Operations</td>
+                                <td>Sujeto a autorización PEU</td>
+                                <td>No</td>
+                            </tr>
+                            <tr>
+                                <td>Autorización PEU</td>
+                                <td>Requerida para operaciones</td>
+                                <td>No requerida</td>
+                            </tr>
+                            <tr>
+                                <td>Precio</td>
+                                <td>$1,000 USD (propuesto)</td>
+                                <td>MXN $500 / año</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="join-cta">
+                    <p class="cta-text">¿Listo para la generación fundadora?</p>
+                    <button class="btn btn-primary btn-large" disabled aria-disabled="true">
+                        <span class="btn-text">REGISTRAR INTERÉS EN AMBOS CAMINOS</span>
+                        <span class="btn-note">Formulario próximamente</span>
+                    </button>
+                    <p class="cta-note">Los formularios de registro de interés estarán disponibles próximamente. Esta vista previa no procesa registros ni pagos.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer" role="contentinfo">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <span class="footer-logo" aria-hidden="true">
+                    <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M16 2 L28 14 L16 26 L4 14 Z" stroke="currentColor" stroke-width="1.5" fill="none"/>
+                        <path d="M16 8 L16 20 M8 17 L24 17" stroke="currentColor" stroke-width="1" fill="none"/>
+                    </svg>
+                </span>
+                <p class="footer-name">TECUANI IMPERIAL</p>
+                <p class="footer-tagline">ALAS 2027 · GENERACIÓN FUNDADORA</p>
+            </div>
+
+            <nav class="footer-nav" aria-label="Navegación del pie de página">
+                <div class="footer-section">
+                    <h4>ECOSISTEMA</h4>
+                    <ul>
+                        <li><a href="#gate">Puerta Imperial</a></li>
+                        <li><a href="#manifesto">Manifiesto</a></li>
+                        <li><a href="#crown-archive">Archivo de Coronas</a></li>
+                        <li><a href="#creator-economy">Economía Creadora</a></li>
+                        <li><a href="#alas-network">Red ALAS</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>PLATAFORMAS</h4>
+                    <ul>
+                        <li><a href="#mexiflow">MexiFLOW Industrial</a></li>
+                        <li><a href="https://ai-flowstation.example" target="_blank" rel="noopener">AI-FlowStation</a></li>
+                        <li><a href="#">FC_FLOW MESH</a></li>
+                        <li><a href="#">Soberano PEU</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>PRENSA</h4>
+                    <ul>
+                        <li><a href="#press-chamber">Cámara de Prensa</a></li>
+                        <li><a href="mailto:press@tecuani.imperial">Contacto Prensa</a></li>
+                        <li><a href="#">Kit de Prensa</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>PARTICIPACIÓN</h4>
+                    <ul>
+                        <li><a href="#join">Unirse al Movimiento</a></li>
+                        <li><a href="#creator-economy">Economía Creadora</a></li>
+                        <li><a href="#crown-archive">Asientos Corona</a></li>
+                    </ul>
+                </div>
+            </nav>
+
+            <div class="footer-bottom">
+                <div class="footer-legal">
+                    <p>&copy; 2027 TECUANI IMPERIAL. Todos los derechos reservados.</                    <p>AI-FlowStation · MexiFLOW Industrial · FC_FLOW MESH · Soberano PEU</p>
+                </div>
+                <div class="footer-principles">
+                    <p class="principle-motto">LA IA ASISTE. EL OPERADOR COMANDA.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="js/main.js" type="module"></script>
+</body>
+</html>

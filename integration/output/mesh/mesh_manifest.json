@@ -1,0 +1,18 @@
+{
+  "mesh_version": "1.0",
+  "wired_at": "2026-11-25T19:59:50.178338+00:00",
+  "rooms": [
+    "mexiflow_demo"
+  ],
+  "dependency_order": [
+    "read_sensor",
+    "control_loop",
+    "get_system_health",
+    "emergency_stop",
+    "SensorReading",
+    "ProcessStatus"
+  ],
+  "cycle_detected": false,
+  "cycles": [],
+  "status": "wired"
+}

@@ -1,0 +1,18 @@
+{
+  "room": "mexiflow-demo",
+  "merged_at": "2026-11-25T19:59:48.941103+00:00",
+  "versions": [
+    "v1"
+  ],
+  "files": 1,
+  "merge_log": [
+    {
+      "file": "main.py",
+      "chosen": "v1",
+      "score": 140,
+      "options": [
+        "v1"
+      ]
+    }
+  ]
+}

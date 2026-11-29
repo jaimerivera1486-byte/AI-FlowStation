@@ -1,0 +1,57 @@
+{
+  "room": "mexiflow-demo",
+  "sealed_at": "2026-11-25T19:59:49.229723+00:00",
+  "signature": "4aac5ae909807f5238d4a02bc39e63ad583ab4a87138761bba38b2dce3fa7cd4",
+  "surface": {
+    "main.py": [
+      {
+        "name": "SensorReading",
+        "kind": "class",
+        "doc": "Industrial sensor data point.",
+        "line": 12
+      },
+      {
+        "name": "ProcessStatus",
+        "kind": "class",
+        "doc": "Process control status.",
+        "line": 22
+      },
+      {
+        "name": "read_sensor",
+        "args": [
+          "sensor_id"
+        ],
+        "returns": "Optional[SensorReading]",
+        "doc": "Read a sensor value (simulated).",
+        "line": 31
+      },
+      {
+        "name": "control_loop",
+        "args": [
+          "process"
+        ],
+        "returns": "ProcessStatus",
+        "doc": "Basic PID-like control loop (simulated).",
+        "line": 42
+      },
+      {
+        "name": "get_system_health",
+        "args": [],
+        "returns": "Dict[str, str]",
+        "doc": "Return overall system health status.",
+        "line": 51
+      },
+      {
+        "name": "emergency_stop",
+        "args": [
+          "process_id"
+        ],
+        "returns": "bool",
+        "doc": "Emergency stop a process (requires authorization).",
+        "line": 62
+      }
+    ]
+  },
+  "status": "SEALED",
+  "version": "1.0"
+}
