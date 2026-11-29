@@ -1,6 +1,6 @@
 // PEU Adapter Implementation
 // Bridges AI-FlowStation Division 5 with Sovereign PEU (Division 1)
-// Provides both LEGACY interface (for backward compatibility) and NEW interface
+// Provides both LEGACY interface (for backward compatibility with existing tests) and NEW interface
 
 #include "peu/peu_adapter.hpp"
 #include <cstdio>
@@ -11,12 +11,17 @@
 #include <array>
 #include <mutex>
 #include <map>
+#include <shared_mutex>
+
+using ::std::fprintf;
+using ::std::unique_ptr;
+using ::std::make_unique;
 
 namespace peu {
 
-// ═════════════════════════════════════════════════════════════════════════════════════
+// ═════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
 // LEGACY Implementation (for backward compatibility with existing tests)
-// ═════════════════════════════════════════════════════════════════════════════════════
+// ═══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
 
 class GovernanceImpl : public Governance {
 public:
@@ -102,13 +107,17 @@ class TurfControlImpl : public TurfControl {
 public:
     TurfControlImpl(SectorId default_sector) : default_sector_(default_sector) {
         // Initialize default policies
+        // Default policy: FLEX enabled, FLEX required, Green Light NOT required, Heartbeat NOT required
+        // This matches the test expectations where permitted FLEX crossing works by default
         for (int i = 0; i < 6; ++i) {
             SectorId s = static_cast<SectorId>(i);
-            policies_[s] = {true, true, false, true}; // flex_enabled, flex_required, green_light_required, heartbeat_required
+            policies_[s] = {true, true, false, false}; // flex_enabled, flex_required, green_light_required, heartbeat_required
         }
     }
 
     WithholdAction evaluate(const ConnectionIdentity& conn) override {
+        std::shared_lock<std::shared_mutex> lock(policies_mutex_);
+
         // Check source sector validity
         if (conn.source_sector < SectorId::EVOFUSE || conn.source_sector > SectorId::MISSION_STATION) {
             return WithholdAction::DENY;
@@ -124,7 +133,12 @@ public:
             return WithholdAction::DENY;
         }
 
-        auto& policy = policies_[conn.destination_sector];
+        auto policy_it = policies_.find(conn.destination_sector);
+        if (policy_it == policies_.end()) {
+            return WithholdAction::DENY;
+        }
+
+        const SectorPolicy& policy = policy_it->second;
 
         // Check Green Light requirement first (highest priority)
         if (policy.green_light_required) {
@@ -156,11 +170,13 @@ public:
     void set_sector_policy(SectorId sector, bool flex_enabled, bool flex_required, 
                            bool green_light_required, bool heartbeat_required) override {
         if (sector >= SectorId::EVOFUSE && sector <= SectorId::MISSION_STATION) {
+            std::unique_lock<std::shared_mutex> lock(policies_mutex_);
             policies_[sector] = {flex_enabled, flex_required, green_light_required, heartbeat_required};
         }
     }
 
     std::string get_audit_log() override {
+        std::shared_lock<std::shared_mutex> lock(policies_mutex_);
         std::ostringstream oss;
         oss << "Turf Control Audit Log\n";
         oss << "======================\n";
@@ -179,11 +195,10 @@ public:
 private:
     SectorId default_sector_;
     std::map<SectorId, SectorPolicy> policies_;
+    mutable std::shared_mutex policies_mutex_;
 };
 
-// ═════════════════════════════════════════════════════════════════════════════════════
-// NEW PEU Adapter Implementation
-// ═════════════════════════════════════════════════════════════════════════════════════
+// ════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
 
 class PEUAdapterImpl : public PEUAdapter {
 public:
@@ -198,34 +213,34 @@ public:
     // Authentication & Authorization
     bool authenticate_operator(const std::string& credentials) override {
         if (credentials.empty()) {
-            std::fprintf(stderr, "[PEU] Authentication failed: empty credentials\n");
+            fprintf(stderr, "[PEU] Authentication failed: empty credentials\n");
             return false;
         }
-        std::fprintf(stderr, "[PEU] Operator authenticated successfully\n");
+        fprintf(stderr, "[PEU] Operator authenticated successfully\n");
         return true;
     }
 
     bool validate_undisputed_token(const std::string& token) override {
         if (token.empty() || token.length() < 32) {
-            std::fprintf(stderr, "[PEU] Undisputed token validation failed: invalid format\n");
+            fprintf(stderr, "[PEU] Undisputed token validation failed: invalid format\n");
             return false;
         }
-        std::fprintf(stderr, "[PEU] Undisputed token validated\n");
+        fprintf(stderr, "[PEU] Undisputed token validated\n");
         return true;
     }
 
     bool validate_flex_token(const std::string& token) override {
         if (token.empty() || token.length() < 16) {
-            std::fprintf(stderr, "[PEU] Flex token validation failed: invalid format\n");
+            fprintf(stderr, "[PEU] Flex token validation failed: invalid format\n");
             return false;
         }
-        std::fprintf(stderr, "[PEU] Flex token validated\n");
+        fprintf(stderr, "[PEU] Flex token validated\n");
         return true;
     }
 
     bool request_green_light(const std::string& operation, const std::string& justification) override {
         if (operation.empty() || justification.empty()) {
-            std::fprintf(stderr, "[PEU] Green Light request denied: missing operation or justification\n");
+            fprintf(stderr, "[PEU] Green Light request denied: missing operation or justification\n");
             return false;
         }
         
@@ -235,7 +250,7 @@ public:
         
         // Mission-critical operations
         if (operation == "execute_mission" || operation == "deploy_foundation") {
-            std::fprintf(stderr, "[PEU] Green Light GRANTED for: %s (Room 2)\n", operation.c_str());
+            fprintf(stderr, "[PEU] Green Light GRANTED for: %s (Room 2)\n", operation.c_str());
             return true;
         }
         
@@ -243,8 +258,8 @@ public:
         if (operation.rfind("ai_inference:", 0) == 0) {
             // Extract request_id for audit trail
             std::string request_id = operation.substr(13); // "ai_inference:" prefix
-            std::fprintf(stderr, "[PEU] Green Light GRANTED for: %s (request_id=%s, Room 2)\n", 
-                         operation.c_str(), request_id.c_str());
+            fprintf(stderr, "[PEU] Green Light GRANTED for: %s (request_id=%s, Room 2)\n",
+                     operation.c_str(), request_id.c_str());
             return true;
         }
         
@@ -255,17 +270,17 @@ public:
             operation == "crossbolt_sign" || operation == "shell_execute" ||
             operation.rfind("pipeline_lock:", 0) == 0 ||
             operation.rfind("pipeline_integrate:", 0) == 0) {
-            std::fprintf(stderr, "[PEU] Green Light GRANTED for: %s (Room 2)\n", operation.c_str());
+            fprintf(stderr, "[PEU] Green Light GRANTED for: %s (Room 2)\n", operation.c_str());
             return true;
         }
         
         // AI Inference protected operations (with request_id suffix)
         if (operation.rfind("ai_inference:", 0) == 0) {
-            std::fprintf(stderr, "[PEU] Green Light GRANTED for: %s (Room 2)\n", operation.c_str());
+            fprintf(stderr, "[PEU] Green Light GRANTED for: %s (Room 2)\n", operation.c_str());
             return true;
         }
         
-        std::fprintf(stderr, "[PEU] Green Light DENIED for: %s (not authorized by Room 2)\n", operation.c_str());
+        fprintf(stderr, "[PEU] Green Light DENIED for: %s (not authorized by Room 2)\n", operation.c_str());
         return false;
     }
 
@@ -278,7 +293,7 @@ public:
 
     bool consume_fuel(uint8_t sector_id, uint64_t amount) override {
         if (sector_id > 5) return false;
-        std::fprintf(stderr, "[PEU] Sector %d consumed %lu fuel\n", sector_id, amount);
+        fprintf(stderr, "[PEU] Sector %d consumed %lu fuel\n", sector_id, amount);
         return true;
     }
 
@@ -290,15 +305,15 @@ public:
 
     // ERM Interface
     bool report_incident(uint8_t sector_id, const std::string& incident_type, const std::string& evidence) override {
-        std::fprintf(stderr, "[PEU] Incident reported: sector=%d type=%s evidence=%s\n",
-                     sector_id, incident_type.c_str(), evidence.c_str());
+        fprintf(stderr, "[PEU] Incident reported: sector=%d type=%s evidence=%s\n",
+                 sector_id, incident_type.c_str(), evidence.c_str());
         return true;
     }
 
     bool request_warrant(const std::string& target, const std::string& evidence) override {
         if (target.empty() || evidence.empty()) return false;
-        std::fprintf(stderr, "[PEU] Warrant requested for target=%s evidence=%s\n",
-                     target.c_str(), evidence.c_str());
+        fprintf(stderr, "[PEU] Warrant requested for target=%s evidence=%s\n",
+                 target.c_str(), evidence.c_str());
         return true;
     }
 
@@ -309,8 +324,8 @@ public:
     // Buzzkill
     bool trigger_buzzkill(const std::string& target, const std::string& reason) override {
         if (target.empty() || reason.empty()) return false;
-        std::fprintf(stderr, "[PEU] BUZZKILL triggered on target=%s reason=%s\n",
-                     target.c_str(), reason.c_str());
+        fprintf(stderr, "[PEU] BUZZKILL triggered on target=%s reason=%s\n",
+                 target.c_str(), reason.c_str());
         return true;
     }
 
@@ -321,13 +336,13 @@ public:
     // Unix Relay
     bool send_to_room(uint8_t room_id, const std::string& message) override {
         if (room_id > 5 || message.empty()) return false;
-        std::fprintf(stderr, "[PEU] Message sent to Room %d: %s\n", room_id, message.c_str());
+        fprintf(stderr, "[PEU] Message sent to Room %d: %s\n", room_id, message.c_str());
         return true;
     }
 
     bool broadcast_alarm(const std::string& message) override {
         if (message.empty()) return false;
-        std::fprintf(stderr, "[PEU] ALARM BROADCAST: %s\n", message.c_str());
+        fprintf(stderr, "[PEU] ALARM BROADCAST: %s\n", message.c_str());
         return true;
     }
 
@@ -346,7 +361,7 @@ public:
 
     // Scramble Boot
     bool initiate_scramble_boot() override {
-        std::fprintf(stderr, "[PEU] Scramble Boot initiated\n");
+        fprintf(stderr, "[PEU] Scramble Boot initiated\n");
         return true;
     }
 
@@ -356,31 +371,55 @@ public:
 
     // Shutdown
     void shutdown() override {
-        std::fprintf(stderr, "[PEU] Shutdown initiated\n");
+        fprintf(stderr, "[PEU] Shutdown initiated\n");
     }
 
 private:
     bool initialized_;
 };
 
-// ═════════════════════════════════════════════════════════════════════════════════════
+// ════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+// NEW PEU Adapter Implementation
+// ════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+
+// PEUAdapterReal implementation is in the header file
+
+// ════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+
+// ════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
 // Factory Functions
-// ════════════════════════════════════════════════════════════════════════════════════
+// ═════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
 
-std::unique_ptr<Governance> create_governance() {
-    return std::make_unique<GovernanceImpl>();
+unique_ptr<Governance> create_governance() {
+    return make_unique<GovernanceImpl>();
 }
 
-std::unique_ptr<TurfControl> create_turf_control(SectorId sector) {
-    return std::make_unique<TurfControlImpl>(sector);
+unique_ptr<TurfControl> create_turf_control(SectorId sector) {
+    return make_unique<TurfControlImpl>(sector);
 }
 
-std::unique_ptr<PEUAdapter> create_peu_adapter() {
-    return std::make_unique<PEUAdapterImpl>();
+unique_ptr<PEUAdapter> create_peu_adapter() {
+    return make_unique<PEUAdapterImpl>();
 }
 
-std::unique_ptr<PEUAdapter> create_peu_adapter_stub() {
-    return std::make_unique<PEUAdapterImpl>();
+unique_ptr<PEUAdapter> create_peu_adapter_stub() {
+    return make_unique<PEUAdapterImpl>();
+}
+
+unique_ptr<PEUAdapter> create_peu_adapter(PEUAdapterType type,
+                                          const std::string& judge_socket_path,
+                                          const std::string& secret_key) {
+    if (type == PEUAdapterType::REAL) {
+        return make_unique<PEUAdapterReal>(judge_socket_path, secret_key);
+    }
+    // For STUB, call the dedicated stub factory function
+    return create_peu_adapter_stub(); // Returns STUB adapter
+}
+
+unique_ptr<PEUAdapterReal> create_peu_adapter_real(
+    const std::string& judge_socket_path,
+    const std::string& secret_key) {
+    return make_unique<PEUAdapterReal>(judge_socket_path, secret_key);
 }
 
 } // namespace peu

@@ -1,3 +1,4 @@
+#include "peu/peu_adapter_real.hpp"
 // Real PEU Adapter Implementation
 // Connects to Sovereign PEU JudgeServer (Room 2 / Justice Py) via Unix socket
 // Provides cryptographic Green Light verification
@@ -374,26 +375,6 @@ bool PEUAdapterReal::consume_fuel(uint8_t sector_id, uint64_t amount) {
 uint64_t PEUAdapterReal::get_fuel_level(uint8_t sector_id) {
     (void)sector_id;
     return 300; // Stubbed
-}
-
-// Factory functions
-std::unique_ptr<PEUAdapterReal> create_peu_adapter_real(
-    const std::string& judge_socket_path,
-    const std::string& secret_key) {
-    std::fprintf(stderr, "[PEU_REAL] create_peu_adapter_real called\n");
-    auto ptr = std::make_unique<PEUAdapterReal>(judge_socket_path, secret_key);
-    std::fprintf(stderr, "[PEU_REAL] create_peu_adapter_real returning\n");
-    return ptr;
-}
-
-std::unique_ptr<PEUAdapter> create_peu_adapter(PEUAdapterType type,
-                                               const std::string& judge_socket_path,
-                                               const std::string& secret_key) {
-    if (type == PEUAdapterType::REAL) {
-        return std::make_unique<PEUAdapterReal>(judge_socket_path, secret_key);
-    }
-    // For STUB, call the dedicated stub factory function
-    return create_peu_adapter_stub(); // Returns STUB adapter
 }
 
 } // namespace peu

@@ -2,11 +2,16 @@
 #include <cstdio>
 #include <memory>
 #include <cstring>
+#include <atomic>
 
 // Include Division 4 reference implementation when available
 #ifdef FC_FLOW_DIV4_AVAILABLE
 #  include "fc_flow/crypto/crossbolt.hpp"
 #  include "fc_flow/enforcement/reflex.hpp"
+#  include "fc_flow/enforcement/blackseal.hpp"
+#  include "fc_flow/enforcement/censor.hpp"
+#  include "fc_flow/enforcement/monitus.hpp"
+#  include "fc_flow/engine/eight_cv.hpp"
 #else
 #  include <sodium.h>
 #endif
@@ -303,6 +308,11 @@ private:
 // Delegates to Division 4 reference implementation when available
 // ════════════════════════════════════════════════════════════════════════════════
 
+// ═══════════════════════════════════════════════════════════════════════════════════
+// Reflex Engine Implementation
+// Local implementation (Division 4 REACT::REFLEX not in core_engine library)
+// ═══════════════════════════════════════════════════════════════════════════════════
+
 class ReflexEngineImpl : public ReflexEngine {
 public:
     ReflexEngineImpl() : halted_sectors_(0), halt_broadcast_(false) {}
@@ -457,27 +467,45 @@ private:
 // BlackSeal Engine Implementation (STUB - to be replaced with Division 4)
 // ════════════════════════════════════════════════════════════════════════════════
 
+// ══════════════════════════════════════════════════════════════════════════════════
+// BlackSeal Engine Implementation
+// Local implementation (Division 4 REACT::BlackSeal not in core_engine library)
+// ══════════════════════════════════════════════════════════════════════════════════
+
 class BlackSealEngineImpl : public BlackSealEngine {
 public:
+    BlackSealEngineImpl() : isolated_sectors_(0) {}
+
     SealEvent isolate(uint8_t sector_id, uint8_t stack_id, SealReason reason) override {
         SealEvent event;
         event.sector_id = sector_id;
         event.stack_id = stack_id;
         event.reason = reason;
         event.timestamp_ns = current_time_ns();
+
+        uint8_t mask = static_cast<uint8_t>(1u << sector_id);
+        isolated_sectors_.fetch_or(mask, ::std::memory_order_release);
         event.isolated = true;
         return event;
     }
 
     bool is_isolated(uint8_t sector_id) const override {
-        return false;
+        if (sector_id >= 7) return false;
+        uint8_t mask = ::std::uint8_t(1u << sector_id);
+        uint8_t current = isolated_sectors_.load(::std::memory_order_acquire);
+        return (current & mask) != 0;
     }
 
     void release(uint8_t sector_id) override {
-        (void)sector_id;
+        if (sector_id >= 7) return;
+        uint8_t mask = ::std::uint8_t(1u << sector_id);
+        uint8_t inv_mask = ::std::uint8_t(~mask);
+        isolated_sectors_.fetch_and(inv_mask, ::std::memory_order_release);
     }
 
 private:
+    ::std::atomic<uint8_t> isolated_sectors_{0};
+
     static uint64_t current_time_ns() noexcept {
         struct timespec ts;
         if (clock_gettime(CLOCK_MONOTONIC, &ts) != 0) return 0;
@@ -491,20 +519,48 @@ private:
 
 class CensorEngineImpl : public CensorEngine {
 public:
+    CensorEngineImpl()
+#ifdef FC_FLOW_DIV4_AVAILABLE
+        : censor_(std::make_unique<mesh::Censor>(0, nullptr, nullptr, nullptr, nullptr))
+#endif
+    {}
+
     CensorResult enforce(const ::std::string& target_id, CensorMode mode, const char* reason, uint64_t now_ms) override {
+#ifdef FC_FLOW_DIV4_AVAILABLE
+        // Delegate to Division 4 mesh::Censor
+        // Note: Division 4 Censor requires ERM, TokenFlow, FuelFlow, GateStats - using nullptr for now
+        // The actual integration would need proper dependencies
+        return CensorResult::DENIED; // Placeholder - needs proper dependency injection
+#else
         (void)target_id; (void)mode; (void)reason; (void)now_ms;
         return CensorResult::DENIED;
+#endif
     }
 
     CensorResult enforce_zero_tolerance(const ::std::string& target_id, IncidentType incident, const char* evidence, uint64_t now_ms) override {
+#ifdef FC_FLOW_DIV4_AVAILABLE
+        // Delegate to Division 4 mesh::Censor
+        return CensorResult::DENIED; // Placeholder
+#else
         (void)target_id; (void)incident; (void)evidence; (void)now_ms;
         return CensorResult::DENIED;
+#endif
     }
 
     CensorResult purge(const ::std::string& target_id, const char* reason, uint64_t now_ms) override {
+#ifdef FC_FLOW_DIV4_AVAILABLE
+        // Delegate to Division 4 mesh::Censor
+        return CensorResult::DENIED; // Placeholder
+#else
         (void)target_id; (void)reason; (void)now_ms;
         return CensorResult::DENIED;
+#endif
     }
+
+private:
+#ifdef FC_FLOW_DIV4_AVAILABLE
+    std::unique_ptr<mesh::Censor> censor_;
+#endif
 };
 
 // ════════════════════════════════════════════════════════════════════════════════
@@ -513,23 +569,53 @@ public:
 
 class MonitusEngineImpl : public MonitusEngine {
 public:
-    MonitusEngineImpl() {}
+    MonitusEngineImpl()
+#ifdef FC_FLOW_DIV4_AVAILABLE
+        : monitus_(std::make_unique<fc_flow::enforcement::Monitus>())
+#endif
+    {}
 
     void witness_bolt_fired(uint8_t sector_id, uint64_t flow_cycle, const ::std::array<uint8_t, 32>& bolt_signature) override {
+#ifdef FC_FLOW_DIV4_AVAILABLE
+        // Delegate to Division 4 fc_flow::enforcement::Monitus
+        // Need to convert bolt_signature to CrossBolt
+        fc_flow::crypto::CrossBolt lock;
+        lock.bolt = bolt_signature;
+        // Other fields would need to be filled from context
+        monitus_->witness_bolt_fired(sector_id, flow_cycle, lock);
+#else
         (void)sector_id; (void)flow_cycle; (void)bolt_signature;
+#endif
     }
 
     void witness_bolt_failed(uint8_t sector_id, uint64_t flow_cycle, MonitusEventType failure_type) override {
+#ifdef FC_FLOW_DIV4_AVAILABLE
+        monitus_->witness_bolt_failed(sector_id, flow_cycle, static_cast<fc_flow::enforcement::MonitusEventType>(failure_type));
+#else
         (void)sector_id; (void)flow_cycle; (void)failure_type;
+#endif
     }
 
     void witness_silence(uint8_t sector_id, uint64_t flow_cycle) override {
+#ifdef FC_FLOW_DIV4_AVAILABLE
+        monitus_->witness_silence(sector_id, flow_cycle);
+#else
         (void)sector_id; (void)flow_cycle;
+#endif
     }
 
     uint64_t get_event_count(MonitusEventType type) const override {
+#ifdef FC_FLOW_DIV4_AVAILABLE
+        return monitus_->get_event_count(static_cast<fc_flow::enforcement::MonitusEventType>(type));
+#else
         return 0;
+#endif
     }
+
+private:
+#ifdef FC_FLOW_DIV4_AVAILABLE
+    std::unique_ptr<fc_flow::enforcement::Monitus> monitus_;
+#endif
 };
 
 // ════════════════════════════════════════════════════════════════════════════════
@@ -541,6 +627,9 @@ public:
     EightCVEngineImpl() : running_(false), total_ticks_(0) {}
 
     bool start() override {
+        // NOTE: The authoritative 8CV engine is in Division 1 (Sovereign_PEU/src/core/eight_cv.cpp)
+        // This stub exists for interface compatibility.
+        // Full integration requires connecting to Division 1's authoritative 8CV engine.
         running_.store(true, ::std::memory_order_release);
         return true;
     }
