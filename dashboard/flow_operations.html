@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>AI-FlowStation — Flow Operations</title>
+
+  <!-- Design System -->
+  <link rel="stylesheet" href="assets/flowstation-design.css">
+
+  <!-- Core Module -->
+  <script src="assets/flowstation-core.js"></script>
+
+  <!-- Components (inline for single-file deployment) -->
+  <script src="assets/components/command-rail.js"></script>
+  <script src="assets/components/mission-workspace.js"></script>
+  <script src="assets/components/ai-operations.js"></script>
+  <script src="assets/components/live-execution.js"></script>
+  <script src="assets/components/authority-strip.js"></script>
+  <script src="assets/components/pipeline-visualizer.js"></script>
+  <script src="assets/components/synthetic-demo.js"></script>
+  <script src="assets/components/file-explorer.js"></script>
+  <script src="assets/components/memory-depot.js"></script>
+  <script src="assets/components/governance-display.js"></script>
+  <script src="assets/components/product-overview.js"></script>
+
+  <style>
+    /* ─── Flow Operations Layout ─── */
+    .fs-app {
+      display: grid;
+      grid-template-rows: var(--fs-header-height) 1fr var(--fs-status-height);
+      grid-template-columns: var(--fs-zone1-width) 1fr var(--fs-zone3-width);
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    /* Zone 1: Command Rail */
+    .fs-zone-1 {
+      grid-row: 1 / -1;
+      background: var(--fs-surface-1);
+      border-right: 1px solid var(--fs-border-default);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transition: width var(--fs-transition-base);
+      z-index: var(--fs-z-raised);
+    }
+
+    .fs-zone-1.collapsed {
+      width: var(--fs-rail-width);
+    }
+
+    .fs-zone-1.expanded {
+      width: var(--fs-rail-width-expanded);
+    }
+
+    /* Zone 2: Mission Workspace (Main) */
+    .fs-zone-2 {
+      grid-row: 2;
+      grid-column: 2;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      min-width: 0;
+    }
+
+    /* Zone 3: AI Operations */
+    .fs-zone-3 {
+      grid-row: 1 / -1;
+      grid-column: 3;
+      background: var(--fs-surface-1);
+      border-left: 1px solid var(--fs-border-default);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      width: var(--fs-zone3-width);
+      min-width: 280px;
+    }
+
+    /* Zone 4: Live Execution */
+    .fs-zone-4 {
+      grid-row: 3;
+      grid-column: 2;
+      height: var(--fs-zone4-height);
+      background: var(--fs-surface-1);
+      border-top: 1px solid var(--fs-border-default);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      min-height: 200px;
+    }
+
+    /* Zone 5: Authority Strip */
+    .fs-zone-5 {
+      grid-row: 3;
+      grid-column: 1 / -1;
+      height: var(--fs-zone5-height);
+      background: var(--fs-surface-0);
+      border-top: 1px solid var(--fs-border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 var(--fs-space-4);
+      z-index: var(--fs-z-raised);
+    }
+
+    /* Header */
+    .fs-header {
+      grid-row: 1;
+      grid-column: 1 / -1;
+      background: var(--fs-surface-1);
+      border-bottom: 1px solid var(--fs-border-default);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 var(--fs-space-4);
+      z-index: var(--fs-z-raised);
+    }
+
+    /* Layout-specific adjustments */
+    [data-fs-layout="cockpit"] .fs-zone-2 {
+      grid-column: 2 / 3;
+    }
+
+    [data-fs-layout="cockpit"] .fs-zone-3 {
+      grid-column: 3;
+      width: 360px;
+    }
+
+    [data-fs-layout="modular"] .fs-zone-1 {
+      width: var(--fs-rail-width-expanded);
+    }
+
+    /* Mobile: Stack zones */
+    @media (max-width: 768px) {
+      .fs-app {
+        grid-template-rows: var(--fs-header-height) auto auto auto var(--fs-status-height);
+        grid-template-columns: 1fr;
+      }
+      .fs-zone-1 { grid-row: 2; grid-column: 1; width: 100%; height: auto; max-height: 60px; border-right: none; border-bottom: 1px solid var(--fs-border-default); flex-direction: row; }
+      .fs-zone-1.collapsed { width: 100%; }
+      .fs-zone-2 { grid-row: 3; grid-column: 1; min-height: 400px; }
+      .fs-zone-3 { grid-row: 4; grid-column: 1; width: 100%; border-left: none; border-top: 1px solid var(--fs-border-default); min-height: 300px; }
+      .fs-zone-4 { grid-row: 5; grid-column: 1; height: 250px; border-top: 1px solid var(--fs-border-default); }
+      .fs-zone-5 { grid-row: 6; grid-column: 1; flex-wrap: wrap; gap: var(--fs-space-2); padding: var(--fs-space-2); }
+    }
+
+    /* Demo banner */
+    .fs-demo-banner {
+      background: var(--fs-amber-dim);
+      border: 1px solid var(--fs-amber-glow);
+      color: var(--fs-amber);
+      padding: var(--fs-space-2) var(--fs-space-3);
+      font-size: var(--fs-text-sm);
+      display: flex;
+      align-items: center;
+      gap: var(--fs-space-2);
+      font-family: var(--fs-font-mono);
+    }
+    .fs-demo-banner::before { content: "⚠"; font-size: var(--fs-text-lg); }
+
+    /* Panel base */
+    .fs-panel {
+      background: var(--fs-surface-2);
+      border: 1px solid var(--fs-border-default);
+      border-radius: var(--fs-radius-md);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .fs-panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--fs-space-2) var(--fs-space-3);
+      border-bottom: 1px solid var(--fs-border-subtle);
+      background: var(--fs-surface-3);
+    }
+    .fs-panel-title {
+      font-family: var(--fs-font-heading);
+      font-size: var(--fs-text-sm);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--fs-cyan);
+    }
+    .fs-panel-source {
+      font-family: var(--fs-font-mono);
+      font-size: var(--fs-text-xs);
+      padding: 2px 6px;
+      border-radius: var(--fs-radius-sm);
+    }
+    .fs-panel-source.real { background: var(--fs-green-dim); color: var(--fs-green); }
+    .fs-panel-source.demo { background: var(--fs-amber-dim); color: var(--fs-amber); }
+    .fs-panel-source.stub { background: var(--fs-red-dim); color: var(--fs-red); }
+    .fs-panel-content { flex: 1; overflow: auto; padding: var(--fs-space-3); }
+    .fs-panel-footer { padding: var(--fs-space-2) var(--fs-space-3); border-top: 1px solid var(--fs-border-subtle); background: var(--fs-surface-3); }
+
+    /* Metric rows */
+    .fs-metric { display: flex; justify-content: space-between; padding: var(--fs-space-1) 0; border-bottom: 1px solid var(--fs-border-subtle); }
+    .fs-metric:last-child { border-bottom: none; }
+    .fs-metric-label { color: var(--fs-text-dim); font-size: var(--fs-text-sm); }
+    .fs-metric-value { font-family: var(--fs-font-mono); font-size: var(--fs-text-sm); font-weight: 500; }
+    .fs-metric-value.warn { color: var(--fs-amber); }
+    .fs-metric-value.error { color: var(--fs-red); }
+    .fs-metric-value.ok { color: var(--fs-green); }
+    .fs-metric-value.stub { color: var(--fs-red); }
+    .fs-metric-value.demo { color: var(--fs-amber); }
+
+    /* Status indicator */
+    .fs-status-dot {
+      display: inline-block;
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      margin-right: var(--fs-space-2);
+    }
+    .fs-status-dot.idle { background: var(--fs-text-dim); }
+    .fs-status-dot.queued { background: var(--fs-cyan); box-shadow: 0 0 6px var(--fs-cyan); }
+    .fs-status-dot.active { background: var(--fs-cyan); box-shadow: 0 0 6px var(--fs-cyan); animation: fs-pulse 2s infinite; }
+    .fs-status-dot.completed { background: var(--fs-green); }
+    .fs-status-dot.blocked { background: var(--fs-amber); }
+    .fs-status-dot.failed { background: var(--fs-red); }
+    .fs-status-dot.stub { background: var(--fs-red); }
+    .fs-status-dot.demo { background: var(--fs-amber); }
+
+    @keyframes fs-pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.5; } }
+
+    /* Buttons */
+    .fs-btn {
+      background: transparent;
+      border: 1px solid var(--fs-border-default);
+      color: var(--fs-text-primary);
+      padding: var(--fs-space-1) var(--fs-space-3);
+      border-radius: var(--fs-radius-sm);
+      cursor: pointer;
+      font-family: inherit;
+      font-size: var(--fs-text-sm);
+      transition: all var(--fs-transition-fast);
+    }
+    .fs-btn:hover { border-color: var(--fs-cyan); color: var(--fs-cyan); background: var(--fs-cyan-dim); }
+    .fs-btn:active { background: var(--fs-cyan); color: var(--fs-text-inverse); }
+    .fs-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .fs-btn-primary { border-color: var(--fs-cyan); color: var(--fs-cyan); }
+    .fs-btn-primary:hover { background: var(--fs-cyan); color: var(--fs-text-inverse); }
+    .fs-btn-danger { border-color: var(--fs-red); color: var(--fs-red); }
+    .fs-btn-danger:hover { background: var(--fs-red); color: var(--fs-text-inverse); }
+    .fs-btn-sm { padding: 4px 10px; font-size: var(--fs-text-xs); }
+
+    /* Badge */
+    .fs-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 10px;
+      font-size: var(--fs-text-xs);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+    .fs-badge::before { content: ""; width: 5px; height: 5px; border-radius: 50%; }
+    .fs-badge.ok { background: var(--fs-green-dim); color: var(--fs-green); } .fs-badge.ok::before { background: var(--fs-green); }
+    .fs-badge.warn { background: var(--fs-amber-dim); color: var(--fs-amber); } .fs-badge.warn::before { background: var(--fs-amber); }
+    .fs-badge.danger { background: var(--fs-red-dim); color: var(--fs-red); } .fs-badge.danger::before { background: var(--fs-red); }
+    .fs-badge.stub { background: var(--fs-red-dim); color: var(--fs-red); } .fs-badge.stub::before { background: var(--fs-red); }
+    .fs-badge.demo { background: var(--fs-amber-dim); color: var(--fs-amber); } .fs-badge.demo::before { background: var(--fs-amber); }
+    .fs-badge.info { background: var(--fs-cyan-dim); color: var(--fs-cyan); } .fs-badge.info::before { background: var(--fs-cyan); }
+    .fs-badge.purple { background: var(--fs-purple-dim); color: var(--fs-purple); } .fs-badge.purple::before { background: var(--fs-purple); }
+
+    /* Collapsible */
+    .fs-collapsible { cursor: pointer; user-select: none; }
+    .fs-collapsible .fs-chevron { transition: transform var(--fs-transition-fast); display: inline-block; margin-right: var(--fs-space-1); }
+    .fs-collapsible.collapsed .fs-chevron { transform: rotate(-90deg); }
+    .fs-collapsible-content { overflow: hidden; transition: max-height var(--fs-transition-base); }
+    .fs-collapsible.collapsed + .fs-collapsible-content { max-height: 0; }
+
+    /* Pipeline stage */
+    .fs-pipeline-stage {
+      display: flex;
+      flex-direction: column;
+      gap: var(--fs-space-2);
+      padding: var(--fs-space-3);
+      background: var(--fs-surface-2);
+      border: 1px solid var(--fs-border-default);
+      border-radius: var(--fs-radius-md);
+      transition: all var(--fs-transition-base);
+    }
+    .fs-pipeline-stage.active { border-color: var(--fs-cyan); box-shadow: var(--fs-shadow-glow-cyan); }
+    .fs-pipeline-stage.completed { border-color: var(--fs-green); }
+    .fs-pipeline-stage.blocked { border-color: var(--fs-amber); }
+    .fs-pipeline-stage.failed { border-color: var(--fs-red); }
+    .fs-pipeline-stage-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--fs-space-2);
+    }
+    .fs-pipeline-stage-name { font-family: var(--fs-font-heading); font-weight: 600; font-size: var(--fs-text-sm); text-transform: uppercase; letter-spacing: 0.5px; }
+    .fs-pipeline-stage-purpose { font-size: var(--fs-text-xs); color: var(--fs-text-dim); margin-top: 2px; }
+    .fs-pipeline-stage-meta { display: flex; gap: var(--fs-space-2); flex-wrap: wrap; font-family: var(--fs-font-mono); font-size: var(--fs-text-xs); color: var(--fs-text-secondary); }
+    .fs-pipeline-stage-actions { display: flex; gap: var(--fs-space-1); margin-top: var(--fs-space-2); }
+
+    /* Timeline event */
+    .fs-timeline-event {
+      display: flex;
+      gap: var(--fs-space-3);
+      padding: var(--fs-space-2) 0;
+      border-left: 2px solid var(--fs-border-subtle);
+      padding-left: var(--fs-space-3);
+      position: relative;
+    }
+    .fs-timeline-event::before {
+      content: ""; position: absolute; left: -6px; top: 8px;
+      width: 10px; height: 10px; border-radius: 50%;
+      background: var(--fs-surface-2); border: 2px solid var(--fs-border-default);
+    }
+    .fs-timeline-event.active::before { background: var(--fs-cyan); border-color: var(--fs-cyan); box-shadow: 0 0 8px var(--fs-cyan); }
+    .fs-timeline-event.completed::before { background: var(--fs-green); border-color: var(--fs-green); }
+    .fs-timeline-event.failed::before { background: var(--fs-red); border-color: var(--fs-red); }
+    .fs-timeline-time { font-family: var(--fs-font-mono); font-size: var(--fs-text-xs); color: var(--fs-text-dim); min-width: 70px; }
+    .fs-timeline-content { flex: 1; }
+    .fs-timeline-label { font-weight: 500; font-size: var(--fs-text-sm); }
+    .fs-timeline-detail { font-size: var(--fs-text-xs); color: var(--fs-text-dim); margin-top: 2px; }
+
+    /* Terminal */
+    .fs-terminal {
+      flex: 1;
+      background: var(--fs-surface-0);
+      font-family: var(--fs-font-mono);
+      font-size: var(--fs-text-sm);
+      line-height: 1.4;
+      overflow: auto;
+      padding: var(--fs-space-3);
+      color: var(--fs-text-primary);
+    }
+    .fs-terminal-line { margin-bottom: 2px; white-space: pre-wrap; word-break: break-word; }
+    .fs-terminal-prompt { color: var(--fs-cyan); }
+    .fs-terminal-output { color: var(--fs-text-secondary); }
+    .fs-terminal-error { color: var(--fs-red); }
+    .fs-terminal-input { display: flex; gap: var(--fs-space-2); padding: var(--fs-space-2); border-top: 1px solid var(--fs-border-default); background: var(--fs-surface-1); }
+    .fs-terminal-input-field { flex: 1; background: transparent; border: none; color: var(--fs-text-primary); font-family: inherit; font-size: inherit; outline: none; }
+
+    /* File tree */
+    .fs-file-tree { flex: 1; overflow: auto; font-family: var(--fs-font-mono); font-size: var(--fs-text-sm); }
+    .fs-file-node { padding: 4px 8px; cursor: pointer; border-radius: var(--fs-radius-sm); transition: background var(--fs-transition-fast); }
+    .fs-file-node:hover { background: var(--fs-surface-3); }
+    .fs-file-node.selected { background: var(--fs-cyan-dim); color: var(--fs-cyan); }
+    .fs-file-node .fs-icon { display: inline-block; width: 16px; text-align: center; margin-right: 6px; }
+    .fs-file-children { margin-left: 16px; border-left: 1px solid var(--fs-border-subtle); padding-left: 8px; }
+    .fs-file-children.collapsed { display: none; }
+
+    /* Inspector panel */
+    .fs-inspector {
+      position: fixed;
+      top: var(--fs-header-height);
+      right: 0;
+      bottom: var(--fs-status-height);
+      width: 400px;
+      background: var(--fs-surface-2);
+      border-left: 1px solid var(--fs-border-strong);
+      box-shadow: var(--fs-shadow-lg);
+      z-index: var(--fs-z-modal);
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform var(--fs-transition-base);
+    }
+    .fs-inspector.open { transform: translateX(0); }
+    .fs-inspector-header { display: flex; justify-content: space-between; align-items: center; padding: var(--fs-space-3); border-bottom: 1px solid var(--fs-border-default); background: var(--fs-surface-3); }
+    .fs-inspector-content { flex: 1; overflow: auto; padding: var(--fs-space-3); }
+
+    /* Responsive inspector */
+    @media (max-width: 768px) {
+      .fs-inspector { width: 100%; right: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="fs-app" id="app">
+    <!-- Header -->
+    <header class="fs-header" role="banner">
+      <div class="fs-flex fs-items-center fs-gap-3">
+        <div class="fs-flex fs-items-center fs-gap-2">
+          <div class="fs-flex fs-items-center fs-justify-center" style="width:32px;height:32px;background:linear-gradient(135deg,var(--fs-cyan),var(--fs-purple));border-radius:var(--fs-radius-sm);font-weight:700;color:var(--fs-text-inverse);font-size:14px;">FS</div>
+          <span class="fs-heading" style="font-size:var(--fs-text-xl);background:linear-gradient(90deg,var(--fs-cyan),var(--fs-purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;">AI-FlowStation</span>
+        </div>
+        <span class="fs-badge info fs-mobile-hide">Flow Operations</span>
+      </div>
+      <div class="fs-flex fs-items-center fs-gap-2 fs-mobile-hide">
+        <span id="uptimeDisplay" class="fs-mono" style="font-size:var(--fs-text-sm);">00:00:00</span>
+        <span id="modeIndicator" class="fs-badge info"></span>
+        <span id="layoutIndicator" class="fs-badge purple"></span>
+      </div>
+      <div class="fs-flex fs-items-center fs-gap-2">
+        <button class="fs-btn fs-btn-sm" id="modeToggle" title="Cycle Mode (M)" aria-label="Cycle operating mode">Mode</button>
+        <button class="fs-btn fs-btn-sm" id="layoutToggle" title="Cycle Layout (L)" aria-label="Cycle workspace layout">Layout</button>
+        <button class="fs-btn fs-btn-sm" id="railToggle" title="Toggle Command Rail" aria-label="Toggle command rail">☰</button>
+        <button class="fs-btn fs-btn-sm fs-btn-primary" id="refreshBtn" title="Refresh (R)" aria-label="Refresh all data">⟳</button>
+      </div>
+    </header>
+
+    <!-- Demo Banner -->
+    <div class="fs-demo-banner" id="demoBanner" style="display:none;">
+      <strong>SYNTHETIC DEMONSTRATION ACTIVE</strong> — All telemetry, transformations, and responses are simulated. No real equipment is controlled.
+    </div>
+
+    <!-- Zone 1: Command Rail -->
+    <nav class="fs-zone-1" id="zone1" role="navigation" aria-label="Command rail">
+      <!-- Command Rail Component mounts here -->
+    </nav>
+
+    <!-- Zone 2: Mission Workspace -->
+    <main class="fs-zone-2" id="zone2" role="main">
+      <!-- Mission Workspace Component mounts here -->
+    </main>
+
+    <!-- Zone 3: AI Operations -->
+    <aside class="fs-zone-3" id="zone3" role="complementary" aria-label="AI operations">
+      <!-- AI Operations Component mounts here -->
+    </aside>
+
+    <!-- Zone 4: Live Execution -->
+    <section class="fs-zone-4" id="zone4" role="region" aria-label="Live execution">
+      <!-- Live Execution Component mounts here -->
+    </section>
+
+    <!-- Zone 5: Authority Strip -->
+    <footer class="fs-zone-5" id="zone5" role="contentinfo">
+      <!-- Authority Strip Component mounts here -->
+    </footer>
+
+    <!-- Inspector Panel (overlay) -->
+    <div class="fs-inspector" id="inspector" role="dialog" aria-modal="true" aria-labelledby="inspectorTitle">
+      <div class="fs-inspector-header">
+        <h3 id="inspectorTitle" class="fs-heading" style="font-size:var(--fs-text-lg);">Stage Inspector</h3>
+        <button class="fs-btn fs-btn-sm" id="inspectorClose" aria-label="Close inspector">✕</button>
+      </div>
+      <div class="fs-inspector-content" id="inspectorContent"></div>
+    </div>
+  </div>
+
+  <script>
+    // ─── Application Bootstrap ───
+    (function() {
+      'use strict';
+
+      // Wait for FlowStation core
+      function waitForFS() {
+        return new Promise(resolve => {
+          if (window.FlowStation && window.FlowStation.version) {
+            resolve(window.FlowStation);
+          } else {
+            const check = setInterval(() => {
+              if (window.FlowStation && window.FlowStation.version) {
+                clearInterval(check);
+                resolve(window.FlowStation);
+              }
+            }, 50);
+          }
+        });
+      }
+
+      waitForFS().then(FS => {
+        console.log('[App] FlowStation core ready, initializing components...');
+
+        // Initialize all zone components
+        const components = [
+          { name: 'CommandRail', el: 'zone1', init: window.CommandRail?.init },
+          { name: 'MissionWorkspace', el: 'zone2', init: window.MissionWorkspace?.init },
+          { name: 'AIOperations', el: 'zone3', init: window.AIOperations?.init },
+          { name: 'LiveExecution', el: 'zone4', init: window.LiveExecution?.init },
+          { name: 'AuthorityStrip', el: 'zone5', init: window.AuthorityStrip?.init },
+          { name: 'PipelineVisualizer', init: window.PipelineVisualizer?.init },
+          { name: 'SyntheticDemo', init: window.SyntheticDemo?.init },
+          { name: 'FileExplorer', init: window.FileExplorer?.init },
+          { name: 'MemoryDepot', init: window.MemoryDepot?.init },
+          { name: 'GovernanceDisplay', init: window.GovernanceDisplay?.init },
+          { name: 'ProductOverview', init: window.ProductOverview?.init }
+        ];
+
+        components.forEach(c => {
+          if (c.init) {
+            try {
+              c.init(c.el ? document.getElementById(c.el) : null);
+              console.log(`[App] ${c.name} initialized`);
+            } catch(e) {
+              console.error(`[App] ${c.name} init failed:`, e);
+            }
+          } else {
+            console.warn(`[App] ${c.name} not found (component not loaded)`);
+          }
+        });
+
+        // Header controls
+        const modeToggle = document.getElementById('modeToggle');
+        const layoutToggle = document.getElementById('layoutToggle');
+        const railToggle = document.getElementById('railToggle');
+        const refreshBtn = document.getElementById('refreshBtn');
+        const modeIndicator = document.getElementById('modeIndicator');
+        const layoutIndicator = document.getElementById('layoutIndicator');
+        const uptimeDisplay = document.getElementById('uptimeDisplay');
+        const demoBanner = document.getElementById('demoBanner');
+        const inspector = document.getElementById('inspector');
+        const inspectorClose = document.getElementById('inspectorClose');
+
+        modeToggle?.addEventListener('click', () => FS.cycleMode());
+        layoutToggle?.addEventListener('click', () => FS.cycleLayout());
+        railToggle?.addEventListener('click', () => {
+          const zone1 = document.getElementById('zone1');
+          zone1.classList.toggle('collapsed');
+          zone1.classList.toggle('expanded');
+          FS.state.ui.railExpanded = !zone1.classList.contains('collapsed');
+        });
+        refreshBtn?.addEventListener('click', () => FS.refresh.refreshState());
+
+        inspectorClose?.addEventListener('click', () => {
+          inspector.classList.remove('open');
+          FS.state.ui.inspectorOpen = false;
+        });
+
+        // Update indicators from state
+        FS.subscribe('ui.mode', mode => {
+          modeIndicator.textContent = mode.toUpperCase();
+          modeIndicator.className = 'fs-badge ' + (mode === 'live' ? 'info' : mode === 'elegant' ? 'purple' : 'warn');
+        });
+
+        FS.subscribe('ui.layout', layout => {
+          layoutIndicator.textContent = layout.toUpperCase();
+          layoutIndicator.className = 'fs-badge purple';
+        });
+
+        FS.subscribe('config.demoMode', enabled => {
+          demoBanner.style.display = enabled ? 'flex' : 'none';
+        });
+
+        FS.subscribe('runtime.uptime', uptime => {
+          uptimeDisplay.textContent = FS.utils.formatUptime(uptime);
+        });
+
+        // Initial sync
+        modeIndicator.textContent = FS.state.ui.mode.toUpperCase();
+        modeIndicator.className = 'fs-badge ' + (FS.state.ui.mode === 'live' ? 'info' : FS.state.ui.mode === 'elegant' ? 'purple' : 'warn');
+        layoutIndicator.textContent = FS.state.ui.layout.toUpperCase();
+        demoBanner.style.display = FS.config.demoMode ? 'flex' : 'none';
+
+        // Uptime ticker
+        setInterval(() => {
+          const rt = FS.state.runtime;
+          if (rt.uptime !== undefined) {
+            uptimeDisplay.textContent = FS.utils.formatUptime(rt.uptime + (Date.now() - (FS.state._uptimeBase || Date.now())) / 1000);
+          }
+        }, 1000);
+        FS.state._uptimeBase = Date.now();
+
+        // Inspector events
+        FS.on('inspector:open', (data) => {
+          inspector.classList.add('open');
+          FS.state.ui.inspectorOpen = true;
+          document.getElementById('inspectorTitle').textContent = data.title || 'Inspector';
+          document.getElementById('inspectorContent').innerHTML = data.content || '';
+        });
+
+        FS.on('inspector:close', () => {
+          inspector.classList.remove('open');
+          FS.state.ui.inspectorOpen = false;
+        });
+
+        console.log('[App] All components initialized');
+        FS.emit('app:ready');
+      });
+    })();
+  </script>
+</body>
+</html>

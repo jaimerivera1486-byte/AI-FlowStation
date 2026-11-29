@@ -1,0 +1,1480 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0a0a">
+  <meta name="description" content="TECUANI IMPERIAL — Founding 50 Crown Seats. ALAS 2027 · Generación Fundadora. 50 founding recognitions for the next stage of sovereign technology development.">
+  <title>TECUANI IMPERIAL — Founding 50 Crown Seats | ALAS 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --obsidian: #0a0a0a;
+      --obsidian-elevated: #111111;
+      --obsidian-card: #161616;
+      --border: #2a2a2a;
+      --border-bright: #3a3a3a;
+      --text: #f5f5f5;
+      --text-dim: #a0a0a0;
+      --text-muted: #707070;
+      --imperial-gold: #C9A34A;
+      --imperial-gold-bright: #f0c85a;
+      --imperial-gold-dim: #b8923a;
+      --imperial-gold-faint: #d4a84333;
+      --imperial-gold-faint-strong: #d4a84355;
+      --neon-magenta: #FF2D9B;
+      --neon-magenta-dim: #ff2d9b22;
+      --neon-magenta-glow: #ff2d9b66;
+      --turquoise: #28C7C0;
+      --turquoise-dim: #28c7c022;
+      --turquoise-glow: #28c7c066;
+      --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+      --font-display: 'Cinzel', serif;
+      --font-ui: 'Inter', system-ui, sans-serif;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 16px;
+      --transition: 0.2s ease;
+      --glow-gold: 0 0 20px #d4a84344, 0 0 40px #d4a84322;
+      --glow-gold-strong: 0 0 30px #f0c85a66, 0 0 60px #d4a84344;
+      --glow-magenta: 0 0 20px #ff2d9b44, 0 0 40px #ff2d9b22;
+    }
+
+    @media (prefers-color-scheme: light) {
+      :root {
+        --obsidian: #fafafa;
+        --obsidian-elevated: #ffffff;
+        --obsidian-card: #f5f5f5;
+        --border: #e0e0e0;
+        --border-bright: #d0d0d0;
+        --text: #1a1a1a;
+        --text-dim: #555555;
+        --text-muted: #888888;
+        --gold: #b8860b;
+        --gold-bright: #daa520;
+        --gold-dim: #9a7009;
+      }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--obsidian);
+      color: var(--text);
+      font: 16px/1.6 var(--font-ui);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    ::selection { background: var(--imperial-gold-faint-strong); color: var(--text); }
+
+    /* Background atmosphere */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 20% 0%, #1a1508 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 100%, #0d1a0f 0%, transparent 50%),
+        linear-gradient(180deg, var(--obsidian) 0%, #0d0d0d 100%);
+      z-index: -2;
+      pointer-events: none;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        radial-gradient(1px 1px at 20% 30%, var(--imperial-gold-faint) 50%, transparent),
+        radial-gradient(1px 1px at 80% 70%, var(--neon-magenta-dim) 50%, transparent),
+        radial-gradient(1.5px 1.5px at 40% 50%, var(--turquoise-dim) 50%, transparent);
+      background-size: 200px 200px, 300px 300px, 250px 250px;
+      animation: drift 60s linear infinite;
+      opacity: 0.15;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    @keyframes drift {
+      0% { transform: translate(0, 0); }
+      100% { transform: translate(-50px, -50px); }
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--imperial-gold-bright);
+      outline-offset: 2px;
+    }
+
+    .skip-link {
+      position: absolute;
+      top: -100%;
+      left: 16px;
+      padding: 12px 16px;
+      background: var(--imperial-gold);
+      color: var(--obsidian);
+      font-weight: 700;
+      border-radius: var(--radius-md);
+      z-index: 1000;
+      text-decoration: none;
+    }
+    .skip-link:focus { top: 16px; }
+
+    .wrap { width: min(1200px, calc(100% - 32px)); margin: 0 auto; }
+
+    header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: linear-gradient(180deg, rgba(10,10,10,0.95) 0%, rgba(10,10,10,0.7) 100%);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 0; gap: 16px; flex-wrap: wrap;
+    }
+    .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text); }
+    .logo-mark {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--imperial-gold) 0%, var(--imperial-gold-bright) 100%);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-display); font-weight: 700; font-size: 16px;
+      color: var(--obsidian); letter-spacing: -0.02em;
+      box-shadow: var(--glow-gold);
+    }
+    .logo-text { display: flex; flex-direction: column; line-height: 1.1; }
+    .logo-text strong { font-family: var(--font-display); font-size: 14px; font-weight: 700; letter-spacing: 0.02em; }
+    .logo-text span { font-size: 10px; color: var(--imperial-gold); text-transform: uppercase; letter-spacing: 0.15em; font-weight: 600; font-family: var(--font-ui); }
+    nav { display: flex; gap: 8px; flex-wrap: wrap; }
+    nav a {
+      color: var(--text-dim); text-decoration: none; font-size: 12px; font-weight: 600;
+      padding: 8px 14px; border-radius: var(--radius-sm);
+      border: 1px solid transparent; transition: var(--transition);
+      text-transform: uppercase; letter-spacing: 0.05em; font-family: var(--font-ui);
+    }
+    nav a:hover, nav a:focus { color: var(--imperial-gold-bright); border-color: var(--imperial-gold-faint); background: var(--imperial-gold-faint); }
+    nav a.active { color: var(--imperial-gold-bright); border-color: var(--imperial-gold); background: var(--imperial-gold-faint); }
+
+    .menu-toggle { display: none; background: none; border: 1px solid var(--border); color: var(--text); padding: 8px 12px; border-radius: var(--radius-sm); cursor: pointer; font-family: var(--font-ui); }
+    .menu-toggle:hover { border-color: var(--imperial-gold); color: var(--imperial-gold); }
+
+    section { padding: 100px 0 80px; position: relative; }
+    section:first-of-type { padding-top: 160px; }
+    .section-header { text-align: center; margin-bottom: 60px; }
+    .eyebrow {
+      display: inline-block; font-size: 11px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.2em; color: var(--imperial-gold); margin-bottom: 16px;
+      font-family: var(--font-display);
+    }
+    .section-header h2 {
+      font-family: var(--font-display); font-size: clamp(2.2rem, 5vw, 3.5rem);
+      font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; margin: 0 0 16px;
+      background: linear-gradient(135deg, var(--text) 0%, var(--imperial-gold-bright) 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .section-header p { color: var(--text-dim); font-size: clamp(1rem, 2vw, 1.15rem); max-width: 640px; margin: 0 auto; }
+
+    .divider {
+      height: 1px; background: linear-gradient(90deg, transparent, var(--border), var(--imperial-gold-faint), var(--border), transparent);
+      margin: 40px 0; border: none;
+    }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      padding: 14px 28px; border-radius: var(--radius-md); font-family: var(--font-display);
+      font-size: 14px; font-weight: 700; text-decoration: none; letter-spacing: 0.02em;
+      transition: var(--transition); cursor: pointer; border: none; white-space: nowrap;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--imperial-gold) 0%, var(--imperial-gold-bright) 100%);
+      color: var(--obsidian); border: 1px solid var(--imperial-gold-dim);
+      box-shadow: var(--glow-gold);
+    }
+    .btn-primary:hover, .btn-primary:focus {
+      background: linear-gradient(135deg, var(--imperial-gold-bright) 0%, var(--imperial-gold) 100%);
+      box-shadow: var(--glow-gold-strong); transform: translateY(-2px);
+    }
+    .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; transform: none; box-shadow: var(--glow-gold); }
+    .btn-secondary {
+      background: transparent; color: var(--text); border: 1px solid var(--border-bright);
+    }
+    .btn-secondary:hover, .btn-secondary:focus { border-color: var(--imperial-gold); color: var(--imperial-gold-bright); background: var(--imperial-gold-faint); }
+    .btn-ghost { background: transparent; color: var(--text-dim); border: 1px solid transparent; padding: 10px 16px; }
+    .btn-ghost:hover, .btn-ghost:focus { color: var(--imperial-gold-bright); background: var(--imperial-gold-faint); }
+    .btn-magenta {
+      background: linear-gradient(135deg, var(--neon-magenta) 0%, #ff5db3 100%);
+      color: var(--obsidian); border: 1px solid #cc0070;
+      box-shadow: var(--glow-magenta);
+    }
+    .btn-magenta:hover, .btn-magenta:focus {
+      background: linear-gradient(135deg, #ff5db3 0%, var(--neon-magenta) 100%);
+      box-shadow: 0 0 30px #ff2d9b66, 0 0 60px #ff2d9b44; transform: translateY(-2px);
+    }
+    .btn-group { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin-top: 24px; }
+
+    .card {
+      background: linear-gradient(145deg, var(--obsidian-card) 0%, var(--obsidian-elevated) 100%);
+      border: 1px solid var(--border); border-radius: var(--radius-lg);
+      padding: 28px; transition: var(--transition);
+    }
+    .card:hover { border-color: var(--imperial-gold-faint); box-shadow: 0 8px 32px rgba(0,0,0,0.3), 0 0 0 1px var(--imperial-gold-faint); }
+    .card-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; flex-wrap: wrap; gap: 8px; }
+    .card-title { font-family: var(--font-display); font-size: 14px; font-weight: 600; color: var(--imperial-gold); text-transform: uppercase; letter-spacing: 0.1em; }
+    .card-badge {
+      font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;
+      padding: 4px 10px; border-radius: 999px; border: 1px solid;
+    }
+    .badge-available { color: var(--success); border-color: var(--success); background: rgba(74,222,128,0.1); }
+    .badge-planned { color: var(--imperial-gold); border-color: var(--imperial-gold); background: var(--imperial-gold-faint); }
+    .badge-notice { color: var(--text-dim); border-color: var(--border); background: transparent; }
+
+    .grid { display: grid; gap: 20px; }
+    .grid-2 { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+
+    .metric { display: flex; flex-direction: column; gap: 4px; }
+    .metric-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--imperial-gold); font-family: var(--font-display); }
+    .metric-value { font-family: var(--font-display); font-size: clamp(1.5rem, 3vw, 2.5rem); font-weight: 700; color: var(--imperial-gold-bright); }
+
+    .status-badge { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; font-family: var(--font-ui); }
+    .status-implemented { color: var(--turquoise); background: var(--turquoise-dim); border: 1px solid var(--turquoise); }
+    .status-in-development { color: var(--imperial-gold); background: var(--imperial-gold-faint); border: 1px solid var(--imperial-gold); }
+    .status-planned { color: var(--imperial-gold); background: var(--imperial-gold-faint); border: 1px solid var(--imperial-gold); }
+    .status-experimental { color: var(--neon-magenta); background: var(--neon-magenta-dim); border: 1px solid var(--neon-magenta); }
+
+    .footer {
+      padding: 48px 0 32px; border-top: 1px solid var(--border);
+      background: linear-gradient(180deg, #0d0d0f 0%, var(--obsidian) 100%);
+    }
+    .footer-grid { display: grid; grid-template-columns: 2fr repeat(3, 1fr); gap: 40px; margin-bottom: 40px; }
+    @media (max-width: 768px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 480px) { .footer-grid { grid-template-columns: 1fr; } }
+    .footer-brand .logo { margin-bottom: 16px; }
+    .footer-brand p { color: var(--text-dim); font-size: 13px; line-height: 1.7; max-width: 280px; }
+    .footer-brand .tagline { color: var(--neon-magenta); font-weight: 600; font-size: 11px; text-transform: uppercase; letter-spacing: 0.15em; margin-top: 16px; font-family: var(--font-display); }
+    .footer-col h4 { font-family: var(--font-display); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--imperial-gold); margin: 0 0 16px; }
+    .footer-col ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+    .footer-col a { color: var(--text-dim); text-decoration: none; font-size: 13px; transition: var(--transition); font-family: var(--font-ui); }
+    .footer-col a:hover { color: var(--imperial-gold-bright); }
+    .footer-bottom { text-align: center; padding-top: 24px; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 12px; font-family: var(--font-ui); }
+    .footer-bottom a { color: var(--text-muted); text-decoration: none; }
+    .footer-bottom a:hover { color: var(--imperial-gold); }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+      html { scroll-behavior: auto; }
+    }
+
+    @media (max-width: 768px) {
+      nav { display: none; position: absolute; top: 100%; left: 0; right: 0; background: var(--obsidian-elevated); border-bottom: 1px solid var(--border); padding: 16px; flex-direction: column; gap: 8px; }
+      nav.open { display: flex; }
+      .menu-toggle { display: block; }
+      .header-inner { position: relative; }
+      section { padding: 80px 0 60px; }
+      section:first-of-type { padding-top: 140px; }
+    }
+
+    @media (max-width: 480px) {
+      .wrap { width: min(100% - 24px, 1200px); }
+      .btn { padding: 12px 20px; font-size: 13px; }
+      .card { padding: 20px; }
+      .cta-card { padding: 32px 20px; }
+    }
+  </style>
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to main content</a>
+
+<header role="banner">
+  <div class="wrap header-inner">
+    <a href="../index.html" class="logo" aria-label="AI-FlowStation Home">
+      <div class="logo-mark">TC</div>
+      <div class="logo-text">
+        <strong>AI-FLOWSTATION</strong>
+        <span>TECUANI IMPERIAL · Founding 50</span>
+      </div>
+    </a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Toggle navigation menu">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+    </button>
+    <nav id="main-nav" role="navigation" aria-label="Main navigation">
+      <a href="../index.html">Research HQ</a>
+      <a href="#" class="active">Founding 50</a>
+      <a href="../funding/index.html">Funding</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" role="main">
+  <!-- ===== HERO ===== -->
+  <section id="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-content">
+      <div class="hero-badge" aria-label="Founding event status">
+        <span></span> ALAS 2027 · GENERACIÓN FUNDADORA
+      </div>
+
+      <div class="tecuani-emblem" aria-hidden="true" role="img" aria-label="TECUANI IMPERIAL jaguar emblem — geometric predator silhouette with concentric imperial rings">
+        <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="imperialGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#C9A34A"/>
+              <stop offset="50%" stop-color="#E8C56D"/>
+              <stop offset="100%" stop-color="#C9A34A"/>
+            </linearGradient>
+            <linearGradient id="magentaAccent" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#FF2D9B"/>
+              <stop offset="100%" stop-color="#FF5DB3"/>
+            </linearGradient>
+            <linearGradient id="turquoiseAccent" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#28C7C0"/>
+              <stop offset="100%" stop-color="#4DF0EB"/>
+            </linearGradient>
+            <filter id="emblemGlow" x="-50%" y="-50%" width="200%" height="200%">
+              <feGaussianBlur stdDeviation="3" result="blur"/>
+              <feMerge>
+                <feMergeNode in="blur"/>
+                <feMergeNode in="SourceGraphic"/>
+              </feMerge>
+            </filter>
+            <filter id="ringGlow" x="-50%" y="-50%" width="200%" height="200%">
+              <feGaussianBlur stdDeviation="2" result="blur"/>
+              <feMerge>
+                <feMergeNode in="blur"/>
+                <feMergeNode in="SourceGraphic"/>
+              </feMerge>
+            </filter>
+          </defs>
+
+          <!-- Outer imperial ring -->
+          <circle class="tecuani-ring" cx="150" cy="150" r="135" fill="none" stroke="url(#imperialGoldGrad)" stroke-width="1" opacity="0.3" filter="url(#ringGlow)"/>
+
+          <!-- Middle ring -->
+          <circle class="tecuani-ring" cx="150" cy="150" r="105" fill="none" stroke="url(#imperialGoldGrad)" stroke-width="0.5" opacity="0.2" style="animation-delay: -1.33s;" filter="url(#ringGlow)"/>
+
+          <!-- Inner ring -->
+          <circle class="tecuani-ring" cx="150" cy="150" r="75" fill="none" stroke="url(#imperialGoldGrad)" stroke-width="0.5" opacity="0.15" style="animation-delay: -2.66s;" filter="url(#ringGlow)"/>
+
+          <!-- Core emblem group -->
+          <g class="tecuani-core" filter="url(#emblemGlow)">
+            <!-- Jaguar silhouette - geometric predator form -->
+            <path fill="url(#imperialGoldGrad)" d="
+              M150 45
+              C165 45 178 52 188 65
+              C195 73 198 85 195 95
+              C192 102 185 108 175 110
+              C168 112 160 110 155 105
+              C150 100 145 95 142 88
+              C138 80 138 70 142 62
+              C146 54 152 45 150 45 Z
+            "/>
+
+            <!-- Jaw / lower face -->
+            <path fill="url(#imperialGoldGrad)" d="
+              M150 95
+              C140 95 132 102 128 112
+              C124 122 125 135 130 145
+              C135 155 142 162 150 165
+              C158 162 165 155 170 145
+              C175 135 176 122 172 112
+              C168 102 160 95 150 95 Z
+            "/>
+
+            <!-- Eyes - piercing gaze -->
+            <ellipse cx="138" cy="82" rx="6" ry="9" fill="#0a0a0a"/>
+            <ellipse cx="162" cy="82" rx="6" ry="9" fill="#0a0a0a"/>
+            <ellipse cx="136" cy="80" rx="2" ry="3" fill="url(#magentaAccent)"/>
+            <ellipse cx="164" cy="80" rx="2" ry="3" fill="url(#magentaAccent)"/>
+
+            <!-- Forehead marking -->
+            <path fill="url(#imperialGoldGrad)" d="
+              M150 55
+              C145 55 142 58 142 63
+              C142 68 145 71 150 71
+              C155 71 158 68 158 63
+              C158 58 155 55 150 55 Z
+            "/>
+
+            <!-- Side whisker marks -->
+            <g stroke="url(#imperialGoldGrad)" stroke-width="1.5" stroke-linecap="round" opacity="0.6">
+              <line x1="115" y1="95" x2="95" y2="105"/>
+              <line x1="115" y1="105" x2="92" y2="118"/>
+              <line x1="115" y1="115" x2="95" y2="130"/>
+              <line x1="185" y1="95" x2="205" y2="105"/>
+              <line x1="185" y1="105" x2="208" y2="118"/>
+              <line x1="185" y1="115" x2="205" y2="130"/>
+            </g>
+
+            <!-- Crown / headdress geometric elements -->
+            <g fill="url(#imperialGoldGrad)">
+              <polygon points="150,35 145,45 155,45"/>
+              <polygon points="130,50 125,58 135,55"/>
+              <polygon points="170,50 175,58 165,55"/>
+              <polygon points="115,65 110,72 120,70"/>
+              <polygon points="185,65 190,72 180,70"/>
+            </g>
+
+            <!-- Turquoise accent marks - cyberpunk circuitry -->
+            <g stroke="url(#turquoiseAccent)" stroke-width="1.5" stroke-linecap="round" opacity="0.8">
+              <line x1="150" y1="238" x2="150" y2="260"/>
+              <line x1="130" y1="245" x2="110" y2="245"/>
+              <line x1="170" y1="245" x2="190" y2="245"/>
+              <circle cx="150" cy="270" r="8" fill="none"/>
+              <line x1="130" y1="280" x2="110" y2="290"/>
+              <line x1="170" y1="280" x2="190" y2="290"/>
+            </g>
+          </g>
+
+          <!-- Center point -->
+          <circle cx="150" cy="150" r="3" fill="#E8C56D" opacity="0.8"/>
+        </svg>
+      </div>
+
+      <h1 id="hero-title" class="hero-title">
+        TECUANI <span class="gold">IMPERIAL</span><br>
+        <span class="magenta">FOUNDING 50</span>
+      </h1>
+
+      <p class="hero-statement">50 CROWN SEATS · ALAS 2027 · GENERACIÓN FUNDADORA</p>
+      <p class="hero-tagline">NO ESPERAMOS EL FUTURO. LO COMANDAMOS.</p>
+      <p class="hero-tagline secondary">SECTOR ZERO · SOVEREIGN FUEL SOC</p>
+      <p class="hero-tagline" style="color: var(--turquoise); font-size: clamp(0.9rem, 1.8vw, 1.1rem); margin-top: 16px;">Founding Seats 001–040: US$1,000 · Seats 041–050: Bidding Event · Public Membership: MXN $500/year</p>
+
+      <div class="hero-actions">
+        <a href="#seats" class="btn btn-primary">Select Your Seat</a>
+        <a href="#cta" class="btn btn-secondary">Register Interest</a>
+      </div>
+
+      <div class="hero-stats" role="list" aria-label="Founding event key metrics">
+        <div class="stat" role="listitem">
+          <div class="stat-value">50</div>
+          <div class="stat-label">Crown Seats</div>
+        </div>
+        <div class="stat" role="listitem">
+          <div class="stat-value">001/050</div>
+          <div class="stat-label">First Recognition</div>
+        </div>
+        <div class="stat" role="listitem">
+          <div class="stat-value">050/050</div>
+          <div class="stat-label">Final Recognition</div>
+        </div>
+        <div class="stat" role="listitem">
+          <div class="stat-value">∞</div>
+          <div class="stat-label">Legacy</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" aria-hidden="true">
+
+  <!-- ===== CROWN SEATS ===== -->
+  <section id="seats" aria-labelledby="seats-title">
+    <div class="wrap">
+      <div class="section-header">
+        <span class="eyebrow">Crown Seat Selection</span>
+        <h2 id="seats-title">The 50 Founding Recognitions</h2>
+        <p>Each Crown Seat carries a unique number from 001/050 to 050/050. This is a one-time post-launch foundational fundraiser supporting the next stage of independent technology development. No financial returns, equity, or investment instruments are offered.</p>
+      </div>
+
+      <p class="seats-intro">Click a seat to select it. <strong>Founding Seats 001–040: US$1,000 each (PROPOSED).</strong> <strong>Seats 041–050: Reserved for future bidding event — details pending.</strong> No seats are sold or reserved in this prototype.</p>
+
+      <!-- Seat Grid -->
+      <div class="seat-grid" role="listbox" aria-label="Available Crown Seats" id="seatGrid"></div>
+
+      <!-- Legend -->
+      <div class="seat-legend" aria-label="Seat status legend">
+        <div class="legend-item"><span class="legend-swatch available" aria-hidden="true"></span> Founding Seats 001–040 (US$1,000 PROPOSED)</div>
+        <div class="legend-item"><span class="legend-swatch selected" aria-hidden="true"></span> Selected</div>
+        <div class="legend-item"><span class="legend-swatch reserved" aria-hidden="true"></span> Seats 041–050: Reserved for Bidding Event</div>
+      </div>
+
+      <!-- Seat Detail Panel -->
+      <div class="seat-detail" id="seatDetail" aria-live="polite" aria-hidden="true" role="region" aria-label="Selected seat details">
+        <div class="seat-detail-header">
+          <h3 class="seat-detail-title">CROWN SEAT <span id="detailNumber">001</span>/050</h3>
+          <span class="seat-detail-status available" id="detailStatus">AVAILABLE</span>
+        </div>
+
+        <div class="price-breakdown" id="priceBreakdown">
+          <div class="price-row total"><span class="label">Base Price (Seat <span id="bpSeat">001</span>)</span><span class="value" id="basePrice">$1,000 USD</span></div>
+        </div>
+
+        <p class="price-note"><strong>Note:</strong> Applicable taxes will be confirmed separately before checkout based on your jurisdiction. This is a pre-launch prototype — no payment processing or seat reservation is active.</p>
+
+        <div class="seat-actions">
+          <button class="btn btn-secondary" id="clearSelectionBtn">Clear Selection</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" aria-hidden="true">
+
+  <!-- ===== MASTER TOKEN ===== -->
+  <section id="master-token" aria-labelledby="master-token-title">
+    <div class="wrap">
+      <div class="section-header">
+        <span class="eyebrow">Master Token</span>
+        <h2 id="master-token-title">THE MASTER TOKEN</h2>
+        <p>Each Crown Seat includes a Master Token — a physical and digital artifact representing your founding recognition. The token carries your seat number, codename, and cryptographic attestation.</p>
+      </div>
+
+      <div class="token-display" role="img" aria-label="Master Token physical design">
+        <div class="token-canvas" role="img" aria-label="Master Token physical design">
+          <svg viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="tokenGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#C9A34A"/>
+                <stop offset="50%" stop-color="#E8C56D"/>
+                <stop offset="100%" stop-color="#C9A34A"/>
+              </linearGradient>
+              <filter id="tokenGlow" x="-50%" y="-50%" width="200%" height="200%">
+                <feGaussianBlur stdDeviation="4" result="blur"/>
+                <feMerge>
+                  <feMergeNode in="blur"/>
+                  <feMergeNode in="SourceGraphic"/>
+                </feMerge>
+              </filter>
+            </defs>
+
+            <!-- Outer ring -->
+            <circle class="token-ring" cx="250" cy="250" r="240" fill="none" stroke="url(#tokenGoldGrad)" stroke-width="2" opacity="0.3" filter="url(#tokenGlow)"/>
+
+            <!-- Middle ring -->
+            <circle class="token-ring" cx="250" cy="250" r="210" fill="none" stroke="url(#tokenGoldGrad)" stroke-width="1" opacity="0.2" style="animation-delay: -1.33s;" filter="url(#tokenGlow)"/>
+
+            <!-- Inner ring -->
+            <circle class="token-ring" cx="250" cy="250" r="180" fill="none" stroke="url(#tokenGoldGrad)" stroke-width="0.5" opacity="0.15" style="animation-delay: -2.66s;" filter="url(#tokenGlow)"/>
+
+            <!-- Core token face -->
+            <g class="token-core" filter="url(#tokenGlow)">
+              <!-- Face -->
+              <circle cx="250" cy="250" r="170" fill="url(#tokenGoldGrad)" stroke="url(#tokenGoldGrad)" stroke-width="2"/>
+              <!-- Central medallion -->
+              <circle cx="250" cy="250" r="80" fill="url(#tokenGoldGrad)"/>
+              <!-- Center emblem -->
+              <text x="250" y="265" font-family="Cinzel, serif" font-size="32" font-weight="700" fill="#0A0A0C" text-anchor="middle" dominant-baseline="middle">TC</text>
+              <!-- Seat number -->
+              <text x="250" y="320" font-family="Cinzel, serif" font-size="24" font-weight="600" fill="#0A0A0C" text-anchor="middle" dominant-baseline="middle" id="tokenSeatNumber">SEAT 001</text>
+              <!-- Serial -->
+              <text x="250" y="360" font-family="Inter, system-ui" font-size="14" font-weight="600" fill="#C9A34A" text-anchor="middle" dominant-baseline="middle" id="tokenSerial">SERIAL TC-001/050</text>
+            </g>
+
+            <!-- Inscription ring -->
+            <text x="250" y="380" font-family="Cinzel, serif" font-size="14" font-weight="600" fill="url(#tokenGoldGrad)" text-anchor="middle" dominant-baseline="middle" style="letter-spacing: 0.2em;">COMMANDER'S CHOICE · ALAS 2027 · GENERACIÓN FUNDADORA</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" aria-hidden="true">
+
+  <!-- ===== CROWN SEATS GRID ===== -->
+  <section id="seats" aria-labelledby="seats-title">
+    <div class="wrap">
+      <div class="section-header">
+        <span class="eyebrow">Crown Seat Selection</span>
+        <h2 id="seats-title">The 50 Founding Recognitions</h2>
+        <p>Each Crown Seat carries a unique number from 001/050 to 050/050. This is a one-time post-launch foundational fundraiser supporting the next stage of independent technology development. No financial returns, equity, or investment instruments are offered.</p>
+      </div>
+
+      <p class="seats-intro">Click a seat to select it. <strong>Founding Seats 001–040: US$1,000 each (PROPOSED).</strong> <strong>Seats 041–050: Reserved for future bidding event — details pending.</strong> No seats are sold or reserved in this prototype.</p>
+
+      <!-- Seat Grid -->
+      <div class="seat-grid" role="listbox" aria-label="Available Crown Seats" id="seatGrid"></div>
+
+      <!-- Legend -->
+      <div class="seat-legend" aria-label="Seat status legend">
+        <div class="legend-item"><span class="legend-swatch available" aria-hidden="true"></span> Founding Seats 001–040 (US$1,000 PROPOSED)</div>
+        <div class="legend-item"><span class="legend-swatch selected" aria-hidden="true"></span> Selected</div>
+        <div class="legend-item"><span class="legend-swatch reserved" aria-hidden="true"></span> Seats 041–050: Reserved for Bidding Event</div>
+      </div>
+
+      <!-- Seat Detail Panel -->
+      <div class="seat-detail" id="seatDetail" aria-live="polite" aria-hidden="true" role="region" aria-label="Selected seat details">
+        <div class="seat-detail-header">
+          <h3 class="seat-detail-title">CROWN SEAT <span id="detailNumber">001</span>/050</h3>
+          <span class="seat-detail-status available" id="detailStatus">AVAILABLE</span>
+        </div>
+
+        <div class="price-breakdown" id="priceBreakdown">
+          <div class="price-row total"><span class="label">Base Price (Seat <span id="bpSeat">001</span>)</span><span class="value" id="basePrice">$1,000 USD</span></div>
+        </div>
+
+        <p class="price-note"><strong>Note:</strong> Applicable taxes will be confirmed separately before checkout based on your jurisdiction. This is a pre-launch prototype — no payment processing or seat reservation is active.</p>
+
+        <div class="seat-actions">
+          <button class="btn btn-secondary" id="clearSelectionBtn">Clear Selection</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" aria-hidden="true">
+
+  <!-- ===== MASTER TOKEN ===== -->
+  <section id="master-token" aria-labelledby="master-token-title">
+    <div class="wrap">
+      <div class="section-header">
+        <span class="eyebrow">Master Token</span>
+        <h2 id="master-token-title">THE MASTER TOKEN</h2>
+        <p>Each Crown Seat includes a Master Token — a physical and digital artifact representing your founding recognition. The token carries your seat number, codename, and cryptographic attestation.</p>
+      </div>
+
+      <div class="token-display" role="img" aria-label="Master Token physical design">
+        <div class="token-canvas" role="img" aria-label="Master Token physical design">
+          <svg viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="tokenGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#C9A34A"/>
+                <stop offset="50%" stop-color="#E8C56D"/>
+                <stop offset="100%" stop-color="#C9A34A"/>
+              </linearGradient>
+              <filter id="tokenGlow" x="-50%" y="-50%" width="200%" height="200%">
+                <feGaussianBlur stdDeviation="4" result="blur"/>
+                <feMerge>
+                  <feMergeNode in="blur"/>
+                  <feMergeNode in="SourceGraphic"/>
+                </feMerge>
+              </filter>
+            </defs>
+
+            <!-- Outer ring -->
+            <circle class="token-ring" cx="250" cy="250" r="240" fill="none" stroke="url(#tokenGoldGrad)" stroke-width="2" opacity="0.3" filter="url(#tokenGlow)"/>
+
+            <!-- Middle ring -->
+            <circle class="token-ring" cx="250" cy="250" r="210" fill="none" stroke="url(#tokenGoldGrad)" stroke-width="1" opacity="0.2" style="animation-delay: -1.33s;" filter="url(#tokenGlow)"/>
+
+            <!-- Inner ring -->
+            <circle class="token-ring" cx="250" cy="250" r="180" fill="none" stroke="url(#tokenGoldGrad)" stroke-width="0.5" opacity="0.15" style="animation-delay: -2.66s;" filter="url(#tokenGlow)"/>
+
+            <!-- Core token face -->
+            <g class="token-core" filter="url(#tokenGlow)">
+              <!-- Face -->
+              <circle cx="250" cy="250" r="170" fill="url(#tokenGoldGrad)" stroke="url(#tokenGoldGrad)" stroke-width="2"/>
+              <!-- Central medallion -->
+              <circle cx="250" cy="250" r="80" fill="url(#tokenGoldGrad)"/>
+              <!-- Center emblem -->
+              <text x="250" y="265" font-family="Cinzel, serif" font-size="32" font-weight="700" fill="#0A0A0C" text-anchor="middle" dominant-baseline="middle">TC</text>
+              <!-- Seat number -->
+              <text x="250" y="320" font-family="Cinzel, serif" font-size="24" font-weight="600" fill="#0A0A0C" text-anchor="middle" dominant-baseline="middle" id="tokenSeatNumber">SEAT 001</text>
+              <!-- Serial -->
+              <text x="250" y="360" font-family="Inter, system-ui" font-size="14" font-weight="600" fill="#C9A34A" text-anchor="middle" dominant-baseline="middle" id="tokenSerial">SERIAL TC-001/050</text>
+            </g>
+
+            <!-- Inscription ring -->
+            <text x="250" y="380" font-family="Cinzel, serif" font-size="14" font-weight="600" fill="url(#tokenGoldGrad)" text-anchor="middle" dominant-baseline="middle" style="letter-spacing: 0.2em;">COMMANDER'S CHOICE · ALAS 2027 · GENERACIÓN FUNDADORA</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" aria-hidden="true">
+
+  <!-- ===== CROWN SEATS GRID ===== -->
+  <section id="seats" aria-labelledby="seats-title">
+    <div class="wrap">
+      <div class="section-header">
+        <span class="eyebrow">Crown Seat Selection</span>
+        <h2 id="seats-title">Choose Your Position in the Foundation</h2>
+        <p>Each Crown Seat carries a unique number from 001/050 to 050/050. This is a one-time post-launch foundational fundraiser supporting the next stage of independent technology development. No financial returns, equity, or investment instruments are offered.</p>
+      </div>
+
+      <p class="seats-intro">Click a seat to select it. <strong>Founding Seats 001–040: US$1,000 each (PROPOSED).</strong> <strong>Seats 041–050: Reserved for future bidding event — details pending.</strong> No seats are sold or reserved in this prototype.</p>
+
+      <!-- Seat Grid -->
+      <div class="seat-grid" role="listbox" aria-label="Available Crown Seats" id="seatGrid"></div>
+
+      <!-- Legend -->
+      <div class="seat-legend" aria-label="Seat status legend">
+        <div class="legend-item"><span class="legend-swatch available" aria-hidden="true"></span> Founding Seats 001–040 (US$1,000 PROPOSED)</div>
+        <div class="legend-item"><span class="legend-swatch selected" aria-hidden="true"></span> Selected</div>
+        <div class="legend-item"><span class="legend-swatch reserved" aria-hidden="true"></span> Seats 041–050: Reserved for Bidding Event</div>
+      </div>
+
+      <!-- Seat Detail Panel -->
+      <div class="seat-detail" id="seatDetail" aria-live="polite" aria-hidden="true" role="region" aria-label="Selected seat details">
+        <div class="seat-detail-header">
+          <h3 class="seat-detail-title">CROWN SEAT <span id="detailNumber">001</span>/050</h3>
+          <span class="seat-detail-status available" id="detailStatus">AVAILABLE</span>
+        </div>
+
+        <div class="price-breakdown" id="priceBreakdown">
+          <div class="price-row total"><span class="label">Base Price (Seat <span id="bpSeat">001</span>)</span><span class="value" id="basePrice">$1,000 USD</span></div>
+        </div>
+
+        <p class="price-note"><strong>Note:</strong> Applicable taxes will be confirmed separately before checkout based on your jurisdiction. This is a pre-launch prototype — no payment processing or seat reservation is active.</p>
+
+        <div class="seat-actions">
+          <button class="btn btn-secondary" id="clearSelectionBtn">Clear Selection</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" aria-hidden="true">
+
+  <!-- ===== MASTER TOKEN ===== -->
+  <section id="master-token" aria-labelledby="master-token-title">
+    <div class="wrap">
+      <div class="section-header">
+        <span class="eyebrow">Master Token</span>
+        <h2 id="master-token-title">THE MASTER TOKEN</h2>
+        <p>Each Crown Seat includes a Master Token — a physical and digital artifact representing your founding recognition. The token carries your seat number, codename, and cryptographic attestation.</p>
+      </div>
+
+      <div class="token-display" role="img" aria-label="Master Token physical design">
+        <div class="token-canvas" role="img" aria-label="Master Token physical design">
+          <svg viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="tokenGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#C9A34A"/>
+                <stop offset="50%" stop-color="#E8C56D"/>
+                <stop offset="100%" stop-color="#C9A34A"/>
+              </linearGradient>
+              <filter id="tokenGlow" x="-50%" y="-50%" width="200%" height="200%">
+                <feGaussianBlur stdDeviation="4" result="blur"/>
+                <feMerge>
+                  <feMergeNode in="blur"/>
+                  <feMergeNode in="SourceGraphic"/>
+                </feMerge>
+              </filter>
+            </defs>
+
+            <!-- Outer ring -->
+            <circle class="token-ring" cx="250" cy="250" r="240" fill="none" stroke="url(#tokenGoldGrad)" stroke-width="2" opacity="0.3" filter="url(#tokenGlow)"/>
+
+            <!-- Middle ring -->
+            <circle class="token-ring" cx="250" cy="250" r="210" fill="none" stroke="url(#tokenGoldGrad)" stroke-width="1" opacity="0.2" style="animation-delay: -1.33s;" filter="url(#tokenGlow)"/>
+
+            <!-- Inner ring -->
+            <circle class="token-ring" cx="250" cy="250" r="180" fill="none" stroke="url(#tokenGoldGrad)" stroke-width="0.5" opacity="0.15" style="animation-delay: -2.66s;" filter="url(#tokenGlow)"/>
+
+            <!-- Core token face -->
+            <g class="token-core" filter="url(#tokenGlow)">
+              <!-- Face -->
+              <circle cx="250" cy="250" r="170" fill="url(#tokenGoldGrad)" stroke="url(#tokenGoldGrad)" stroke-width="2"/>
+              <!-- Central medallion -->
+              <circle cx="250" cy="250" r="80" fill="url(#tokenGoldGrad)"/>
+              <!-- Center emblem -->
+              <text x="250" y="265" font-family="Cinzel, serif" font-size="32" font-weight="700" fill="#0A0A0C" text-anchor="middle" dominant-baseline="middle">TC</text>
+              <!-- Seat number -->
+              <text x="250" y="320" font-family="Cinzel, serif" font-size="24" font-weight="600" fill="#0A0A0C" text-anchor="middle" dominant-baseline="middle" id="tokenSeatNumber">SEAT 001</text>
+              <!-- Serial -->
+              <text x="250" y="360" font-family="Inter, system-ui" font-size="14" font-weight="600" fill="#C9A34A" text-anchor="middle" dominant-baseline="middle" id="tokenSerial">SERIAL TC-001/050</text>
+            </g>
+
+            <!-- Inscription ring -->
+            <text x="250" y="380" font-family="Cinzel, serif" font-size="14" font-weight="600" fill="url(#tokenGoldGrad)" text-anchor="middle" dominant-baseline="middle" style="letter-spacing: 0.2em;">COMMANDER'S CHOICE · ALAS 2027 · GENERACIÓN FUNDADORA</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" aria-hidden="true">
+
+  <!-- ===== CROWN SEATS GRID ===== -->
+  <section id="seats" aria-labelledby="seats-title">
+    <div class="wrap">
+      <div class="section-header">
+        <span class="eyebrow">Crown Seat Selection</span>
+        <h2 id="seats-title">Choose Your Position in the Foundation</h2>
+        <p>Each Crown Seat carries a unique number from 001/050 to 050/050. This is a one-time post-launch foundational fundraiser supporting the next stage of independent technology development. No financial returns, equity, or investment instruments are offered.</p>
+      </div>
+
+      <p class="seats-intro">Click a seat to select it. <strong>Founding Seats 001–040: US$1,000 each (PROPOSED).</strong> <strong>Seats 041–050: Reserved for future bidding event — details pending.</strong> No seats are sold or reserved in this prototype.</p>
+
+      <!-- Seat Grid -->
+      <div class="seat-grid" role="listbox" aria-label="Available Crown Seats" id="seatGrid"></div>
+
+      <!-- Legend -->
+      <div class="seat-legend" aria-label="Seat status legend">
+        <div class="legend-item"><span class="legend-swatch available" aria-hidden="true"></span> Session</div>
+        <div class="legend-item"><span class="legend-swatch selected" aria-hidden="true"></span> Selected</div>
+        <div class="legend-item"><span class="legend-swatch reserved" aria-hidden="true"></span> Reserved (041–050)</div>
+      </div>
+
+      <!-- Seat Detail Panel -->
+      <div class="seat-detail" id="seatDetail" aria-live="polite" aria-hidden="true" role="region" aria-label="Selected seat details">
+        <div class="seat-detail-header">
+          <h3 class="seat-detail-title">CROWN SEAT <span id="detailNumber">001</span>/050</h3>
+          <span class="seat-detail-status available" id="detailStatus">AVAILABLE</span>
+        </div>
+
+        <div class="price-breakdown" id="priceBreakdown">
+          <div class="price-row total"><span class="label">Base Price (Seat <span id="bpSeat">001</span>)</span><span class="value" id="basePrice">$1,000 USD</span></div>
+        </div>
+
+        <p class="price-note"><strong>Note:</strong> Applicable taxes will be confirmed separately before checkout based on your jurisdiction. This is a pre-launch prototype — no payment processing or seat reservation is active.</p>
+
+        <div class="seat-actions">
+          <button class="btn btn-secondary" id="clearSelectionBtn">Clear Selection</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" aria-hidden="true">
+
+  <!-- ===== CROWN SEATS CHAPTERS ===== -->
+  <section id="chapters" aria-labelledby="chapters-title">
+    <div class="wrap">
+      <div class="section-header">
+        <span class="eyebrow">Chapter Registry</span>
+        <h2 id="chapters-title">The Five Chapters of the Founding 50</h2>
+        <p>Each chapter represents a lineage of the founding generation, with ten seats per chapter carrying unique codenames, subtitles, and lineages.</p>
+      </div>
+
+      <div class="grid grid-2">
+        <article class="card">
+          <div class="card-header">
+            <h3 class="card-title">Capítulo I: Los Primeros (The First)</h3>
+            <span class="card-badge badge-available">Seats 001–010</span>
+          </div>
+          <p>Lineage: Línea Fundacional Alpha</p>
+          <ul style="margin: 16px 0; padding-left: 20px; color: var(--text-dim); font-size: 13px; line-height: 2; font-family: var(--font-ui);">
+            <li>001 — EL PRIMERO — The First — The inaugural recognition</li>
+            <li>002 — LA SEMILLA — The Seed — Origin point of all growth</li>
+            <li>003 — EL ALBA — The Dawn — First light over the founding horizon</li>
+            <li>004 — LA RAÍZ — The Root — Deep anchoring in sovereign ground</li>
+            <li>005 — EL FARO — The Beacon — Guiding signal for all who follow</li>
+            <li>006 — LA CHISPA — The Spark — Ignition of the founding fire</li>
+            <li>007 — EL CAMINO — The Path — The way forward, forged by walking</li>
+            <li>008 — LA PIEDRA — The Cornerstone — Tested stone upon which structure rests</li>
+            <li>009 — EL JURAMENTO — The Oath — The binding word that creates the covenant</li>
+            <li>010 — LA LLAMA — The Flame — Sustained fire that does not consume</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <h3 class="card-title">Capítulo II: Los Guardianes (The Guardians)</h3>
+            <span class="card-badge badge-available">Seats 011–020</span>
+          </div>
+          <p>Lineage: Línea Protectora Beta</p>
+          <ul style="margin: 16px 0; padding-left: 20px; color: var(--text-dim); font-size: 13px; line-height: 2; font-family: var(--font-ui);">
+            <li>011 — EL CENTINELA — The Sentinel — Unblinking watch over the perimeter</li>
+            <li>012 — LA MURALLA — The Bulwark — The wall that holds the line</li>
+            <li>013 — EL ESCUDO — The Shield — Active defense, not passive barrier</li>
+            <li>014 — LA ATALAYA — The Watchtower — Elevated vision, early warning</li>
+            <li>015 — EL GUARDIÁN — The Guardian — Personal stewardship of the trust</li>
+            <li>016 — LA FORTALEZA — The Fortress — Depth of defense, layers of protection</li>
+            <li>017 — EL VIGÍA — The Watchman — The one who stays awake while others sleep</li>
+            <li>017 — LA BARRERA — The Barrier — The threshold that filters intent</li>
+            <li>019 — EL CUSTODIO — The Custodian — Keeper of the keys, guardian of the vault</li>
+            <li>020 — LA SOMBRA — The Shadow — The unseen presence that deters</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <h3 class="card-title">Capítulo III: Los Arquitectos (The Architects)</h3>
+            <span class="card-badge badge-available">Seats 021–030</span>
+          </div>
+          <p>Lineage: Línea Constructora Gamma</p>
+          <ul style="margin: 16px 0; padding-left: 20px; color: var(--text-dim); font-size: 13px; line-height: 2; font-family: var(--font-ui);">
+            <li>021 — EL MAESTRO — The Master Builder — The one who knows the craft in full</li>
+            <li>022 — LA PLANTA — The Blueprint — The plan that precedes the structure</li>
+            <li>023 — EL INGENIO — The Engine — The mechanism that converts will into motion</li>
+            <li>024 — LA FORJA — The Forge — Where raw material becomes instrument</li>
+            <li>025 — EL ARQUITECTO — The Architect — Designer of the sovereign structure</li>
+            <li>026 — LA ESTRUCTURA — The Structure — The standing form that bears load</li>
+            <li>027 — EL DISEÑO — The Design — Intent made visible, function made elegant</li>
+            <li>028 — LA CIMIENTO — The Foundation — The unseen mass that makes height possible</li>
+            <li>029 — EL PILLAR — The Pillar — Vertical integrity, uncompressed</li>
+            <li>030 — LA CÚPULA — The Dome — The crowning enclosure, the completed whole</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <h3 class="card-title">Capítulo IV: Los Vigilantes (The Watchers)</h3>
+            <span class="card-badge badge-available">Seats 031–040</span>
+          </div>
+          <p>Lineage: Línea Vigilante Delta</p>
+          <ul style="margin: 16px 0; padding-left: 20px; color: var(--text-dim); font-size: 13px; line-height: 2; font-family: var(--font-ui);">
+            <li>031 — EL OBSERVADOR — The Observer — Pure perception, unclouded by desire</li>
+            <li>032 — LA MIRA — The Scope — Precision sight, calibrated intent</li>
+            <li>033 — EL RASTREADOR — The Tracker — Follows the trace across time and terrain</li>
+            <li>034 — LA SEÑAL — The Signal — Information transmitted, noise rejected</li>
+            <li>035 — EL ESCÁNER — The Scanner — Systematic sweep, nothing hidden</li>
+            <li>036 — LA RED — The Network — Interconnected watch, distributed sense</li>
+            <li>037 — EL ANALISTA — The Analyst — Pattern from chaos, meaning from noise</li>
+            <li>038 — LA MEMORIA — The Memory — The record that survives the moment</li>
+            <li>039 — EL TESTIGO — The Witness — Presence that testifies: this happened</li>
+            <li>040 — LA VERDAD — The Truth — The invariant that remains when illusions fall</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <h3 class="card-title">Capítulo V: Los Legados (The Legacies)</h3>
+            <span class="card-badge badge-available">Seats 041–050</span>
+          </div>
+          <p>Lineage: Línea Eterna Omega</p>
+          <ul style="margin: 16px 0; padding-left: 20px; color: var(--text-dim); font-size: 13px; line-height: 2; font-family: var(--font-ui);">
+            <li>041 — EL HEREDERO — The Heir — The one who receives and continues</li>
+            <li>042 — LA CORONA — The Crown — The symbol of sovereign founding authority</li>
+            <li>043 — EL TRONO — The Throne — The seat from which command is exercised</li>
+            <li>044 — LA DINASTÍA — The Dynasty — The line that endures beyond the founder</li>
+            <li>045 — EL LEGADO — The Legacy — What remains when the builder is gone</li>
+            <li>046 — LA ETERNIDAD — Eternity — The timeline that has no end</li>
+            <li>047 — EL INFINITO — The Infinite — The boundless scope of the founding act</li>
+            <li>047 — LA LEYENDA — The Legend — The story that outlives the witness</li>
+            <li>049 — EL MITO — The Myth — The archetype that shapes future belief</li>
+            <li>050 — EL TEMPO — Time Itself — The master that measures all legacies</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" aria-hidden="true">
+
+  <!-- ===== TECUANI IMPERIAL GALLERY ===== -->
+  <section id="tecuani-gallery" aria-labelledby="gallery-title">
+    <div class="wrap">
+      <div class="section-header">
+        <span class="eyebrow">Visual Identity</span>
+        <h2 id="gallery-title">TECUANI IMPERIAL Gallery</h2>
+        <p>The commemorative emblem and visual identity for the 50 Crown Seats.</      </div>
+
+      <div class="gallery-toolbar">
+        <button class="gallery-filter active" data-filter="all">All</button>
+        <button class="gallery-filter" data-filter="emblem">Emblem</button>
+        <button class="gallery-filter" data-filter="token">Master Token</button>
+        <button class="gallery-filter" data-filter="seats">Crown Seats</button>
+      </div>
+
+      <div class="gallery-grid" id="galleryGrid"></div>
+    </div>
+  </section>
+
+  <hr class="divider" aria-hidden="true">
+
+  <!-- ===== FOUNDING ARCHIVE ===== -->
+  <section id="founding-archive" aria-labelledby="archive-title">
+    <div class="wrap">
+      <div class="section-header">
+        <span class="eyebrow">Historical Record</span>
+        <h2 id="archive-title">Founding Archive — Provenance Classification</h2>
+        <p>Every element in this ceremony is classified by its provenance. VERIFIED = supported by repository evidence. FOUNDER-ORIGINATED = identity declared by the founder. PROPOSED = commemorative concept for this ceremony.</div>
+      </div>
+
+      <div class="archive-grid">
+        <article class="archive-card">
+          <div class="archive-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h3>COMMANDER'S CHOICE</h3>
+          <span class="archive-tag tag-founder">FOUNDER-ORIGINATED</span>
+          <p>Ceremonial name for ALAS 2027 foundational fundraiser. Sovereign act of selecting 50 founding recognitions.</p>
+        </article>
+
+        <article class="archive-card">
+          <div class="archive-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+          </div>
+          <h3>TECUANI IMPERIAL</h3>
+          <span class="archive-tag tag-founder">FOUNDER-ORIGINATED</span>
+          <p>Commemorative emblem and identity. Tecuani (Nahuatl): predator, jaguar. Imperial: sovereign founding.</p>
+        </article>
+
+        <article class="archive-card">
+          <div class="archive-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+          </div>
+          <h3>ALAS 2027</h3>
+          <span class="archive-tag tag-founder">FOUNDER-ORIGINATED</span>
+          <p>Initiative name for the founding generation fundraiser.</        </article>
+
+        <article class="archive-card">
+          <div class="archive-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          </div>
+          <h3>GENERACIÓN FUNDADORA</h3>
+          <span class="archive-tag tag-founder">FOUNDER-ORIGINATED</span>
+          <p>The founding generation identity — those who command the future.</        </article>
+
+        <article class="archive-card">
+          <div class="archive-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"></rect><path d="M8 21h8M12 17v4"/></svg>
+          </div>
+          <h3>Sector Zero & Sovereign Fuel SOC</h3>
+          <span class="archive-tag tag-verified">VERIFIED + FOUNDER-ORIGINATED</span>
+          <p>Architectural foundation and operational security expression. Verified in repository code.</p>
+        </article>
+
+        <article class="archive-card">
+          <div class="archive-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 16V8a2 2 0 0 0-1-1.73l-5-3.46a2 2 0 0 0-2 0L6 14.54A2 2 0 0 0 4 16v6a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6a2 2 0 0 0-1-1.73l5-3.46a2 2 0 0 0 0-2z"/></svg>
+          </div>
+          <h3>MexiFLOW Industrial</h3>
+          <span class="archive-tag tag-founder">FOUNDER-ORIGINATED</span>
+          <p>Separate industrial application vision (GitLab Project B). Founder-originated vision.</p>
+        </article>
+
+        <article class="archive-card">
+          <div class="archive-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h3>50 Crown Seats Structure</h3>
+          <span class="archive-tag tag-founder">FOUNDER-ORIGINATED</span>
+          <p>One-time post-launch foundational fundraiser. 50 numbered recognitions.</p>
+        </article>
+
+        <article class="archive-card">
+          <div class="archive-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+          </div>
+          <h3>Fundraising Purpose</h3>
+          <span class="archive-tag tag-founder">FOUNDER-ORIGINATED</span>
+          <p>Proceeds support independent technology development: AI compute, hardware, engineering, infrastructure, research, operations.</        </article>
+
+        <article class="archive-card">
+          <div class="archive-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          </div>
+          <h3>All 50 Codenames & Lineages</h3>
+          <span class="archive-tag tag-proposed">PROPOSED</span>
+          <p>Ceremonial design for the founding ceremony. No historical repository evidence.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" aria-hidden="true">
+
+  <!-- ===== CTA ===== -->
+  <section id="cta" aria-labelledby="cta-title">
+    <div class="wrap">
+      <div class="cta-card">
+        <div class="cta-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+        </div>
+        <h2 id="cta-title">Join the Founding Generation</h2>
+        <p>This is a one-time post-launch foundational fundraiser supporting the next stage of independent technology development. No financial returns, equity, or investment instruments are offered.</p>
+        <div class="cta-notice">
+          <strong>Transparency:</strong> This is a pre-launch prototype. No payment processing or seat reservation is active. No financial returns, equity, or investment instruments are offered.
+        </div>
+        <div class="btn-group">
+          <a href="#seats" class="btn btn-primary">Explore Crown Seats</a>
+          <a href="../funding/index.html" class="btn btn-secondary">Funding & Collaboration</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" aria-hidden="true">
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer" role="contentinfo">
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <a href="../index.html" class="logo" aria-label="AI-FlowStation Home">
+          <div class="logo-mark">FS</div>
+          <div class="logo-text">
+            <strong>AI-FLOWSTATION</strong>
+            <span>TECUANI IMPERIAL · Founding 50</span>
+          </div>
+        </a>
+        <p>50 Crown Seats · ALAS 2027 · Generación Fundadora</p>
+        <p class="tagline">NO ESPERAMOS EL FUTURO. LO COMANDAMOS.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Research HQ</h4>
+        <ul>
+          <li><a href="../index.html">Research Headquarters</a></li>
+          <li><a href="../index.html#overview">Unified Architecture</a></li>
+          <li><a href="../index.html#lineage">Historical Lineage</a></li>
+          <li><a href="../index.html#status">Implementation Status</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Founding 50</h4>
+        <ul>
+          <li><a href="#seats">Crown Seats</a></li>
+          <li><a href="#master-token">Master Token</a></li>
+          <li><a href="#chapters">Chapters</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Funding & Collaboration</h4>
+        <ul>
+          <li><a href="../funding/index.html">Funding & Collaboration</a></li>
+          <li><a href="../funding/index.html#resources">Resource Needs</a></li>
+          <li><a href="../funding/index.html#partners">Partnership Types</a></li>
+          <li><a href="../funding/index.html#transparency">Funding Transparency</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-bottom">
+        <p>AI-FlowStation · TECUANI IMPERIAL · Founding 50 · ALAS 2027 · Generación Fundadora</p>
+        <p>No sponsorship, certification, or deployment endorsement implied. <br>NO ESPERAMOS EL FUTURO. LO COMANDAMOS.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    const menuToggle = document.querySelector('.menu-toggle');
+    const mainNav = document.getElementById('main-nav');
+    if (menuToggle && mainNav) {
+      menuToggle.addEventListener('click', () => {
+        const expanded = menuToggle.getAttribute('aria-expanded') === 'true';
+        menuToggle.setAttribute('aria-expanded', !expanded);
+        mainNav.classList.toggle('open');
+      });
+    }
+
+    // Seat grid generation
+    const seatGrid = document.getElementById('seatGrid');
+    const seatDetail = document.getElementById('seatDetail');
+    const detailNumber = document.getElementById('detailNumber');
+    const detailStatus = document.getElementById('detailStatus');
+    const basePrice = document.getElementById('basePrice');
+    const bpSeat = document.getElementById('bpSeat');
+    const clearSelectionBtn = document.getElementById('clearSelectionBtn');
+    const seatGridEl = document.getElementById('seatGrid');
+    const tokenSeatNumber = document.getElementById('tokenSeatNumber');
+    const tokenSerial = document.getElementById('tokenSerial');
+    const tokenSeatNumber2 = document.getElementById('tokenSeatNumber');
+    const tokenSerial2 = document.getElementById('tokenSerial');
+    const clearSelectionBtn2 = document.getElementById('clearSelectionBtn');
+    const seatGridEl2 = document.getElementById('seatGrid');
+    const detailNumber2 = document.getElementById('detailNumber');
+    const detailStatus2 = document.getElementById('detailStatus');
+    const basePrice2 = document.getElementById('basePrice');
+    const bpSeat2 = document.getElementById('bpSeat');
+    const tokenSeatNumber2_2 = document.getElementById('tokenSeatNumber');
+    const tokenSerial2_2 = document.getElementById('tokenSerial');
+
+    // Chapter filter for gallery
+    const galleryFilters = document.querySelectorAll('.gallery-filter');
+    const galleryGrid = document.getElementById('galleryGrid');
+
+    // Seat data
+    const chapters = [
+      { name: 'Capítulo I: Los Primeros', range: [1, 10], lineage: 'Línea Fundacional Alpha' },
+      { name: 'Capítulo II: Los Guardianes', range: [11, 20], lineage: 'Línea Protectora Beta' },
+      { name: 'Capítulo III: Los Arquitectos', range: [21, 30], lineage: 'Línea Constructora Gamma' },
+      { name: 'Capítulo IV: Los Vigilantes', range: [31, 40], lineage: 'Línea Vigilante Delta' },
+      { name: 'Capítulo V: Los Legados', range: [41, 50], lineage: 'Línea Eterna Omega' }
+    ];
+
+    const seatData = {
+      1: { codename: 'EL PRIMERO', subtitle: 'The First', meaning: 'The inaugural recognition' },
+      2: { codename: 'LA SEMILLA', subtitle: 'The Seed', meaning: 'The origin point from which all growth proceeds' },
+      3: { codename: 'EL ALBA', subtitle: 'The Dawn', meaning: 'First light breaking over the founding horizon' },
+      4: { codename: 'LA RAÍZ', subtitle: 'The Root', meaning: 'Deep anchoring in sovereign ground' },
+      5: { codename: 'EL FARO', subtitle: 'The Beacon', meaning: 'Guiding signal for all who follow' },
+      6: { codename: 'LA CHISPA', subtitle: 'The Spark', meaning: 'The ignition of the founding fire' },
+      7: { codename: 'EL CAMINO', subtitle: 'The Path', meaning: 'The way forward, forged by walking' },
+      8: { codename: 'LA PIEDRA', subtitle: 'The Cornerstone', meaning: 'The tested stone upon which structure rests' },
+      9: { codename: 'EL JURAMENTO', subtitle: 'The Oath', meaning: 'The binding word that creates the covenant' },
+      10: { codename: 'LA LLAMA', subtitle: 'The Flame', meaning: 'Sustained fire that does not consume' },
+      11: { codename: 'EL CENTINELA', subtitle: 'The Sentinel', meaning: 'Unblinking watch over the perimeter' },
+      12: { codename: 'LA MURALLA', subtitle: 'The Bulwark', meaning: 'The wall that holds the line' },
+      13: { codename: 'EL ESCUDO', subtitle: 'The Shield', meaning: 'Active defense, not passive barrier' },
+      14: { codename: 'LA ATALAYA', subtitle: 'The Watchtower', meaning: 'Elevated vision, early warning' },
+      15: { codename: 'EL GUARDIÁN', subtitle: 'The Guardian', meaning: 'Personal stewardship of the trust' },
+      16: { codename: 'LA FORTALEZA', subtitle: 'The Fortress', meaning: 'Depth of defense, layers of protection' },
+      17: { codename: 'EL VIGÍA', subtitle: 'The Watchman', meaning: 'The one who stays awake while others sleep' },
+      17: { codename: 'LA BARRERA', subtitle: 'The Barrier', meaning: 'The threshold that filters intent' },
+      19: { codename: 'EL CUSTODIO', subtitle: 'The Custodian', meaning: 'Keeper of the keys, guardian of the vault' },
+      20: { codename: 'LA SOMBRA', subtitle: 'The Shadow', meaning: 'The unseen presence that deters' },
+      21: { codename: 'EL MAESTRO', subtitle: 'The Master Builder', meaning: 'The one who knows the craft in full' },
+      22: { codename: 'LA PLANTA', subtitle: 'The Blueprint', meaning: 'The plan that precedes the structure' },
+      23: { codename: 'EL INGENIO', subtitle: 'The Engine', meaning: 'The mechanism that converts will into motion' },
+      24: { codename: 'LA FORJA', subtitle: 'The Forge', meaning: 'Where raw material becomes instrument' },
+      25: { codename: 'EL ARQUITECTO', subtitle: 'The Architect', meaning: 'Designer of the sovereign structure' },
+      26: { codename: 'LA ESTRUCTURA', subtitle: 'The Structure', meaning: 'The standing form that bears load' },
+      27: { codename: 'EL DISEÑO', subtitle: 'The Design', meaning: 'Intent made visible, function made elegant' },
+      27: { codename: 'LA CIMIENTO', subtitle: 'The Foundation', meaning: 'The unseen mass that makes height possible' },
+      29: { codename: 'EL PILLAR', subtitle: 'The Pillar', meaning: 'Vertical integrity, uncompressed' },
+      30: { codename: 'LA CÚPULA', subtitle: 'The Dome', meaning: 'The crowning enclosure, the completed whole' },
+      31: { codename: 'EL OBSERVADOR', subtitle: 'The Observer', meaning: 'Pure perception, unclouded by desire' },
+      32: { codename: 'LA MIRA', subtitle: 'The Scope', meaning: 'Precision sight, calibrated intent' },
+      33: { codename: 'EL RASTREADOR', subtitle: 'The Tracker', meaning: 'Follows the trace across time and terrain' },
+      34: { codename: 'LA SEÑAL', subtitle: 'The Signal', meaning: 'Information transmitted, noise rejected' },
+      35: { codename: 'EL ESCÁNER', subtitle: 'The Scanner', meaning: 'Systematic sweep, nothing hidden' },
+      36: { codename: 'LA RED', subtitle: 'The Network', meaning: 'Interconnected watch, distributed sense' },
+      37: { codename: 'EL ANALISTA', subtitle: 'The Analyst', meaning: 'Pattern from chaos, meaning from noise' },
+      37: { codename: 'LA MEMORIA', subtitle: 'The Memory', meaning: 'The record that survives the moment' },
+      39: { codename: 'EL TESTIGO', subtitle: 'The Witness', meaning: 'Presence that testifies: this happened' },
+      40: { codename: 'LA VERDAD', subtitle: 'The Truth', meaning: 'The invariant that remains when illusions fall' },
+      41: { codename: 'EL HEREDERO', subtitle: 'The Heir', meaning: 'The one who receives and continues' },
+      42: { codename: 'LA CORONA', subtitle: 'The Crown', meaning: 'The symbol of sovereign founding authority' },
+      43: { codename: 'EL TRONO', subtitle: 'The Throne', meaning: 'The seat from which command is exercised' },
+      44: { codename: 'LA DINASTÍA', subtitle: 'The Dynasty', meaning: 'The line that endures beyond the founder' },
+      45: { codename: 'EL LEGADO', subtitle: 'The Legacy', meaning: 'What remains when the builder is gone' },
+      46: { codename: 'LA ETERNIDAD', subtitle: 'Eternity', meaning: 'The timeline that has no end' },
+      47: { codename: 'EL INFINITO', subtitle: 'The Infinite', meaning: 'The boundless scope of the founding act' },
+      48: { codename: 'LA LEYENDA', subtitle: 'The Legend', meaning: 'The story that outlives the witness' },
+      49: { codename: 'EL MITO', subtitle: 'The Myth', meaning: 'The archetype that shapes future belief' },
+      50: { codename: 'EL TEMPO', subtitle: 'Time Itself', meaning: 'The master that measures all legacies' },
+    };
+
+    function getChapter(seatNum) {
+      if (seatNum <= 10) return 'Capítulo I: Los Primeros';
+      if (seatNum <= 20) return 'Capítulo II: Los Guardianes';
+      if (seatNum <= 30) return 'Capítulo III: Los Arquitectos';
+      if (seatNum <= 40) return 'Capítulo IV: Los Vigilantes';
+      return 'Capítulo V: Los Legados';
+    }
+
+    function getLineage(seatNum) {
+      if (seatNum <= 10) return 'Línea Fundacional Alpha';
+      if (seatNum <= 20) return 'Línea Protectora Beta';
+      if (seatNum <= 30) return 'Línea Constructora Gamma';
+      if (seatNum <= 40) return 'Línea Vigilante Delta';
+      return 'Línea Eterna Omega';
+    }
+
+    function getChapterBadge(seatNum) {
+      if (seatNum <= 10) return 'Capítulo I: Los Primeros';
+      if (seatNum <= 20) return 'Capítulo II: Los Guardianes';
+      if (seatNum <= 30) return 'Capítulo III: Los Arquitectos';
+      if (seatNum <= 40) return 'Capítulo IV: Los Vigilantes';
+      return 'Capítulo V: Los Legados';
+    }
+
+    function getChapterClass(seatNum) {
+      if (seatNum <= 10) return 'chapter-1';
+      if (seatNum <= 20) return 'chapter-2';
+      if (seatNum <= 30) return 'chapter-3';
+      if (seatNum <= 40) return 'chapter-4';
+      return 'chapter-5';
+    }
+
+    function createSeatGrid() {
+      const grid = document.getElementById('seatGrid');
+      if (!grid) return;
+      
+      grid.innerHTML = '';
+      for (let i = 1; i <= 50; i++) {
+        const btn = document.createElement('button');
+        btn.className = 'seat-btn';
+        btn.dataset.seat = i;
+        btn.setAttribute('role', 'option');
+        btn.setAttribute('aria-label', `Seat ${String(i).padStart(3, '0')}/050`);
+        btn.innerHTML = `
+          <span class="seat-number">${String(i).padStart(3, '0')}</span>
+          <span class="seat-price">${i <= 40 ? '$1,000 USD' : 'Bidding'}</span>
+        `;
+        
+        if (i > 40) {
+          btn.classList.add('bidding-reserved');
+          btn.disabled = true;
+        }
+        
+        btn.addEventListener('click', () => selectSeat(i));
+        grid.appendChild(btn);
+      }
+    }
+
+    let selectedSeat = null;
+    function selectSeat(num) {
+      selectedSeat = num;
+      
+      // Update grid
+      document.querySelectorAll('.seat-btn').forEach(btn => {
+        btn.classList.remove('selected');
+        if (parseInt(btn.dataset.seat) === num) btn.classList.add('selected');
+      });
+      
+      // Update detail panel
+      const seat = seatData[num] || { codename: 'UNKNOWN', subtitle: 'Unknown', meaning: 'No data available' };
+      const chapter = getChapterBadge(num);
+      const lineage = getLineage(num);
+      
+      if (detailNumber) detailNumber.textContent = String(num).padStart(3, '0');
+      if (detailStatus) {
+        detailStatus.textContent = num <= 40 ? 'AVAILABLE' : 'RESERVED FOR BIDDING';
+        detailStatus.className = 'seat-detail-status ' + (num <= 40 ? 'available' : 'reserved');
+      }
+      if (basePrice) basePrice.textContent = num <= 40 ? '$1,000 USD (PROPOSED)' : 'Bidding Event';
+      if (bpSeat) bpSeat.textContent = String(num).padStart(3, '0');
+      
+      // Update token displays
+      if (tokenSeatNumber) tokenSeatNumber.textContent = `SEAT ${String(num).padStart(3, '0')}`;
+      if (tokenSerial) tokenSerial.textContent = `SERIAL TC-${String(num).padStart(3, '0')}/050`;
+      if (tokenSeatNumber2) tokenSeatNumber2.textContent = `SEAT ${String(num).padStart(3, '0')}`;
+      if (tokenSerial2) tokenSerial2.textContent = `SERIAL TC-${String(num).padStart(3, '0')}/050`;
+      if (detailNumber) detailNumber.textContent = String(num).padStart(3, '0');
+      if (detailStatus) {
+        detailStatus.textContent = num <= 40 ? 'AVAILABLE' : 'RESERVED FOR BIDDING';
+        detailStatus.className = 'seat-detail-status ' + (num <= 40 ? 'available' : 'reserved');
+      }
+      if (basePrice) basePrice.textContent = num <= 40 ? '$1,000 USD (PROPOSED)' : 'Bidding Event';
+      if (bpSeat) bpSeat.textContent = String(num).padStart(3, '0');
+      if (tokenSeatNumber) tokenSeatNumber.textContent = `SEAT ${String(num).padStart(3, '0')}`;
+      if (tokenSerial) tokenSerial.textContent = `SERIAL TC-${String(num).padStart(3, '0')}/050`;
+      if (tokenSeatNumber2) tokenSeatNumber2.textContent = `SEAT ${String(num).padStart(3, '0')}`;
+      if (tokenSerial2) tokenSerial2.textContent = `SERIAL TC-${String(num).padStart(3, '0')}/050`;
+      if (detailNumber2) detailNumber2.textContent = String(num).padStart(3, '0');
+      if (detailStatus2) {
+        detailStatus2.textContent = num <= 40 ? 'AVAILABLE' : 'RESERVED FOR BIDDING';
+        detailStatus2.className = 'seat-detail-status ' + (num <= 40 ? 'available' : 'reserved');
+      }
+      if (basePrice2) basePrice2.textContent = num <= 40 ? '$1,000 USD (PROPOSED)' : 'Bidding Event';
+      if (bpSeat2) bpSeat2.textContent = String(num).padStart(3, '0');
+      if (tokenSeatNumber2_2) tokenSeatNumber2_2.textContent = `SEAT ${String(num).padStart(3, '0')}`;
+      if (tokenSerial2_2) tokenSerial2_2.textContent = `SERIAL TC-${String(num).padStart(3, '0')}/050`;
+      
+      selectedSeat = num;
+    }
+
+    function clearSelection() {
+      selectedSeat = null;
+      document.querySelectorAll('.seat-btn').forEach(btn => btn.classList.remove('selected'));
+      if (seatDetail) seatDetail.setAttribute('aria-hidden', 'true');
+    }
+
+    // Gallery filter
+    const galleryFilters = document.querySelectorAll('.gallery-filter');
+    const galleryGrid = document.getElementById('galleryGrid');
+
+    function createGallery() {
+      if (!galleryGrid) return;
+      galleryGrid.innerHTML = '';
+      
+      const items = [
+        { type: 'emblem', title: 'TECUANI IMPERIAL Emblem', desc: 'Geometric predator silhouette with concentric imperial rings', svg: true },
+        { type: 'token', title: 'Master Token', desc: 'Physical and digital artifact with cryptographic attestation', svg: true },
+        { type: 'seats', title: 'Crown Seat 001', desc: 'EL PRIMERO — The First', svg: false },
+        { type: 'seats', title: 'Crown Seat 025', desc: 'EL ARQUITECTO — The Architect', svg: false },
+        { type: 'seats', title: 'Crown Seat 050', desc: 'EL TEMPO — Time Itself', svg: false },
+        { type: 'token', title: 'Master Token Face', desc: 'Physical token face with seat number and serial', svg: true },
+        { type: 'emblem', title: 'TECUANI IMPERIAL Core', desc: 'Geometric jaguar silhouette with crown elements', svg: true },
+      ];
+
+      galleryGrid.innerHTML = items.map(item => `
+        <article class="gallery-item" data-type="${item.type}">
+          <div class="gallery-thumb">
+            ${item.svg ? `
+              <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#C9A34A"/>
+                    <stop offset="50%" stop-color="#E8C56D"/>
+                    <stop offset="100%" stop-color="#C9A34A"/>
+                  </linearGradient>
+                  <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+                    <feGaussianBlur stdDeviation="3" result="blur"/>
+                    <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                  </filter>
+                </defs>
+                <circle class="glow-ring" cx="100" cy="100" r="90" fill="none" stroke="url(#goldGrad)" stroke-width="1" opacity="0.3" filter="url(#glow)"/>
+                <circle class="glow-ring" cx="100" cy="100" r="70" fill="none" stroke="url(#goldGrad)" stroke-width="0.5" opacity="0.2" filter="url(#glow)"/>
+                <circle cx="100" cy="100" r="50" fill="url(#goldGrad)"/>
+                <text x="100" y="110" font-family="Cinzel, serif" font-size="24" font-weight="700" fill="#0A0A0C" text-anchor="middle" dominant-baseline="middle">TC</text>
+                <text x="100" y="140" font-family="Cinzel, serif" font-size="16" font-weight="600" fill="#0A0A0C" text-anchor="middle" dominant-baseline="middle">SEAT 001</text>
+              </svg>
+            ` : `
+              <div style="width: 100%; height: 200px; background: linear-gradient(145deg, var(--obsidian-card) 0%, var(--obsidian-elevated) 100%); border: 1px solid var(--border); border-radius: var(--radius-lg); display: flex; align-items: center; justify-content: center;">
+                <span style="font-family: var(--font-mono); font-size: 14px; color: var(--imperial-gold-bright);">${item.title}</span>
+              </div>
+            `}
+          <div class="gallery-caption">
+            <h4>${item.title}</h4>
+            <p>${item.desc}</p>
+          </div>
+        </article>
+      `).join('');
+
+      document.querySelectorAll('.gallery-filter').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.gallery-filter').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          const filter = btn.dataset.filter;
+          document.querySelectorAll('.gallery-item').forEach(item => {
+            item.style.display = (filter === 'all' || item.dataset.type === filter) ? 'block' : 'none';
+          });
+        });
+      });
+    }
+
+    // Initialize
+    createSeatGrid();
+    createGallery();
+
+    // Seat selection
+    document.addEventListener('click', (e) => {
+      const seatBtn = e.target.closest('.seat-btn');
+      if (seatBtn) {
+        const num = parseInt(seatBtn.dataset.seat);
+        if (!isNaN(num) && num <= 40) selectSeat(num);
+      }
+    });
+
+    // Clear selection
+    const clearBtn = document.getElementById('clearSelectionBtn');
+    if (clearBtn) clearBtn.addEventListener('click', () => {
+      document.querySelectorAll('.seat-btn').forEach(b => b.classList.remove('selected'));
+      const detail = document.getElementById('seatDetail');
+      if (detail) detail.setAttribute('aria-hidden', 'true');
+    });
+
+    // Gallery filter
+    document.querySelectorAll('.gallery-filter').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.gallery-filter').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        document.querySelectorAll('.gallery-item').forEach(item => {
+          item.style.display = (filter === 'all' || item.dataset.type === filter) ? 'block' : 'none';
+        });
+      });
+    });
+
+    // Mobile menu toggle
+    const menuToggle = document.querySelector('.menu-toggle');
+    const mainNav = document.getElementById('main-nav');
+    if (menuToggle && mainNav) {
+      menuToggle.addEventListener('click', () => {
+        const expanded = menuToggle.getAttribute('aria-expanded') === 'true';
+        menuToggle.setAttribute('aria-expanded', !expanded);
+        mainNav.classList.toggle('open');
+      });
+    }
+
+    // Gallery filter
+    document.querySelectorAll('.gallery-filter').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.gallery-filter').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        document.querySelectorAll('.gallery-item').forEach(item => {
+          item.style.display = (filter === 'all' || item.dataset.type === filter) ? 'block' : 'none';
+        });
+      });
+    });
+
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const targetId = this.getAttribute('href');
+        if (targetId === '#') return;
+        const target = document.querySelector(targetId);
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  </script>
+</body>
+</html>

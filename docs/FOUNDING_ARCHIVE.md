@@ -329,7 +329,25 @@ AI-FlowStation/
 
 ---
 
-*Archive Version: 1.0*  
-*Date: 2027*  
+*Archive Version: 1.1*  
+*Date: 2026-11-27*  
 *Classification: Founding Ceremony — Historical Record*  
 *Location: `/docs/FOUNDING_ARCHIVE.md` in AI-FlowStation repository*
+
+---
+
+## APPENDIX: PROPOSED PRICING SCHEDULE (Subject to Founder Approval)
+
+The following pricing schedule is **PROPOSED** and has not been approved by the founder. It is documented here for transparency and review.
+
+| Seat Range | Pricing Model | Notes |
+|------------|---------------|-------|
+| 001 | $150 USD | Base price |
+| 002–040 | +$25 USD per successive seat | Seat 040 = $1,125 USD |
+| 041–050 | Reserved for separate bidding event | No fixed price; documented separately |
+
+**Total proposed standard seats:** 40 (001–040)  
+**Reserved for bidding:** 10 (041–050)  
+**Total Crown Seats:** 50
+
+> **Disclaimer:** All pricing is PROPOSED. No payment processing is operational. No seats are allocated. This schedule is for founder review only and does not constitute an offer, commitment, or binding agreement.

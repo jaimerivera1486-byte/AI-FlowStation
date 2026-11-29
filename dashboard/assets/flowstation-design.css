@@ -1,0 +1,372 @@
+/* ═══════════════════════════════════════════════════════════════════════════════
+   AI-FLOWSTATION — VISUAL DESIGN SYSTEM
+   Mission R-003: Flow Operations & Visual Prestige
+   Industrial Command Center + High-End Developer Workstation + Cybernetic Operations
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+/* ─── Design Tokens: Colors ─── */
+:root {
+  /* ── Primary Surfaces ── */
+  --fs-surface-0:   #05070a;  /* Obsidian black - deepest background */
+  --fs-surface-1:   #0a0e14;  /* Graphite - primary background */
+  --fs-surface-2:   #111820;  /* Deep navy - elevated panels */
+  --fs-surface-3:   #1a2230;  /* Raised surfaces, cards */
+  --fs-surface-4:   #222c3e;  /* Interactive elements, borders */
+
+  /* ── Metallic Finishes ── */
+  --fs-metallic-1:  #2a3444;  /* Subtle metallic border */
+  --fs-metallic-2:  #3a485c;  /* Brushed metal accent */
+  --fs-metallic-3:  #4a5c74;  /* Highlight metallic */
+
+  /* ── Semantic Accent Colors ── */
+  --fs-cyan:        #00d4aa;  /* Electric cyan - active info, command activity */
+  --fs-cyan-dim:    #00d4aa22;
+  --fs-cyan-glow:   #00d4aa44;
+
+  --fs-amber:       #fbbf24;  /* Amber/gold - execution, warnings */
+  --fs-amber-dim:   #fbbf2422;
+  --fs-amber-glow:  #fbbf2444;
+
+  --fs-green:       #22c55e;  /* Electric green - validated results */
+  --fs-green-dim:   #22c55e22;
+  --fs-green-glow:  #22c55e44;
+
+  --fs-magenta:     #f472b6;  /* Magenta - detection, investigation */
+  --fs-magenta-dim: #f472b622;
+  --fs-magenta-glow:#f472b644;
+
+  --fs-purple:      #a855f7;  /* Purple - intelligence, analysis */
+  --fs-purple-dim:  #a855f722;
+  --fs-purple-glow: #a855f744;
+
+  --fs-red:         #ef4444;  /* Red - critical, failure, halt */
+  --fs-red-dim:     #ef444422;
+  --fs-red-glow:    #ef444444;
+
+  /* ── Text ── */
+  --fs-text-primary:   #e8edf2;
+  --fs-text-secondary: #94a3b8;
+  --fs-text-dim:       #64748b;
+  --fs-text-inverse:   #05070a;
+
+  /* ── Borders ── */
+  --fs-border-subtle:  #1e293b;
+  --fs-border-default: #2a3444;
+  --fs-border-strong:  #3a485c;
+
+  /* ── Status Semantics ── */
+  --fs-status-idle:       var(--fs-text-dim);
+  --fs-status-queued:     var(--fs-cyan);
+  --fs-status-active:     var(--fs-cyan);
+  --fs-status-completed:  var(--fs-green);
+  --fs-status-blocked:    var(--fs-amber);
+  --fs-status-failed:     var(--fs-red);
+  --fs-status-waiting-op: var(--fs-magenta);
+  --fs-status-waiting-judge: var(--fs-purple);
+  --fs-status-unavailable: var(--fs-text-dim);
+
+  /* ── Typography ── */
+  --fs-font-mono:    'JetBrains Mono', 'Fira Code', 'SF Mono', 'Monospace', monospace;
+  --fs-font-ui:      'IBM Plex Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --fs-font-heading: 'Space Grotesk', 'IBM Plex Sans', sans-serif;
+
+  --fs-text-xs:      10px;
+  --fs-text-sm:      12px;
+  --fs-text-base:    13px;
+  --fs-text-lg:      14px;
+  --fs-text-xl:      16px;
+  --fs-text-2xl:     20px;
+  --fs-text-3xl:     24px;
+
+  /* ── Spacing ── */
+  --fs-space-1:  4px;
+  --fs-space-2:  8px;
+  --fs-space-3:  12px;
+  --fs-space-4:  16px;
+  --fs-space-5:  20px;
+  --fs-space-6:  24px;
+  --fs-space-8:  32px;
+  --fs-space-10: 40px;
+  --fs-space-12: 48px;
+
+  /* ── Border Radius ── */
+  --fs-radius-sm:  4px;
+  --fs-radius-md:  6px;
+  --fs-radius-lg:  8px;
+  --fs-radius-xl:  12px;
+
+  /* ── Shadows ── */
+  --fs-shadow-sm:  0 1px 2px rgba(0,0,0,0.3);
+  --fs-shadow-md:  0 4px 8px rgba(0,0,0,0.4);
+  --fs-shadow-lg:  0 8px 24px rgba(0,0,0,0.5);
+  --fs-shadow-glow-cyan:  0 0 12px var(--fs-cyan-glow);
+  --fs-shadow-glow-amber: 0 0 12px var(--fs-amber-glow);
+  --fs-shadow-glow-green: 0 0 12px var(--fs-green-glow);
+
+  /* ── Transitions ── */
+  --fs-transition-fast:  120ms ease;
+  --fs-transition-base:  200ms ease;
+  --fs-transition-slow:  300ms ease;
+
+  /* ── Z-Index ── */
+  --fs-z-base:      1;
+  --fs-z-raised:    10;
+  --fs-z-dropdown:  50;
+  --fs-z-modal:     100;
+  --fs-z-toast:     200;
+  --fs-z-tooltip:   300;
+
+  /* ── Layout ── */
+  --fs-header-height:    48px;
+  --fs-rail-width:       64px;
+  --fs-rail-width-expanded: 220px;
+  --fs-status-height:    32px;
+  --fs-panel-gap:        12px;
+}
+
+/* ─── Light Mode (for presentations) ─── */
+@media (prefers-color-scheme: light) {
+  :root {
+    --fs-surface-0:   #f8fafc;
+    --fs-surface-1:   #ffffff;
+    --fs-surface-2:   #f1f5f9;
+    --fs-surface-3:   #e2e8f0;
+    --fs-surface-4:   #cbd5e1;
+
+    --fs-metallic-1:  #94a3b8;
+    --fs-metallic-2:  #64748b;
+    --fs-metallic-3:  #475569;
+
+    --fs-text-primary:   #0f172a;
+    --fs-text-secondary: #334155;
+    --fs-text-dim:       #64748b;
+
+    --fs-border-subtle:  #e2e8f0;
+    --fs-border-default: #cbd5e1;
+    --fs-border-strong:  #94a3b8;
+
+    --fs-shadow-sm:  0 1px 2px rgba(0,0,0,0.08);
+    --fs-shadow-md:  0 4px 8px rgba(0,0,0,0.12);
+    --fs-shadow-lg:  0 8px 24px rgba(0,0,0,0.16);
+  }
+}
+
+/* ─── Operating Mode Variants ─── */
+
+/* LIVE Mode - Calm, readable, everyday operations */
+[data-fs-mode="live"] {
+  --fs-accent-primary: var(--fs-cyan);
+  --fs-bg-primary:     var(--fs-surface-1);
+  --fs-bg-elevated:    var(--fs-surface-2);
+  --fs-animation-speed: 1;
+}
+
+/* ELEGANT Mode - Clean, refined, presentations */
+[data-fs-mode="elegant"] {
+  --fs-accent-primary: var(--fs-purple);
+  --fs-bg-primary:     var(--fs-surface-0);
+  --fs-bg-elevated:    var(--fs-surface-1);
+  --fs-animation-speed: 0.5;
+  --fs-border-default: var(--fs-border-subtle);
+}
+
+/* HYPEMODE - Dense, technical, emergency/debug */
+[data-fs-mode="hypemode"] {
+  --fs-accent-primary: var(--fs-amber);
+  --fs-bg-primary:     var(--fs-surface-0);
+  --fs-bg-elevated:    var(--fs-surface-2);
+  --fs-animation-speed: 1.5;
+  --fs-text-base:      12px;
+  --fs-space-2:        6px;
+  --fs-space-3:        10px;
+}
+
+/* ─── Layout Variants ─── */
+
+/* HYBRID - Balanced workstation */
+[data-fs-layout="hybrid"] {
+  --fs-zone1-width: var(--fs-rail-width);
+  --fs-zone2-flex: 1;
+  --fs-zone3-width: 320px;
+  --fs-zone4-height: 280px;
+  --fs-zone5-height: var(--fs-status-height);
+}
+
+/* COMMAND COCKPIT - Operations-centered */
+[data-fs-layout="cockpit"] {
+  --fs-zone1-width: var(--fs-rail-width);
+  --fs-zone2-flex: 2;
+  --fs-zone3-width: 360px;
+  --fs-zone4-height: 200px;
+  --fs-zone5-height: var(--fs-status-height);
+}
+
+/* MODULAR - Flexible, resizable */
+[data-fs-layout="modular"] {
+  --fs-zone1-width: var(--fs-rail-width-expanded);
+  --fs-zone2-flex: 1;
+  --fs-zone3-width: 340px;
+  --fs-zone4-height: 300px;
+  --fs-zone5-height: var(--fs-status-height);
+}
+
+/* ─── Base Reset ─── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { font-size: var(--fs-text-base); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+
+body {
+  font-family: var(--fs-font-ui);
+  font-size: var(--fs-text-base);
+  line-height: 1.5;
+  color: var(--fs-text-primary);
+  background: var(--fs-bg-primary, var(--fs-surface-1));
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Monospace utility */
+.fs-mono { font-family: var(--fs-font-mono); }
+.fs-heading { font-family: var(--fs-font-heading); font-weight: 600; }
+
+/* ─── Focus Visible ─── */
+:focus-visible {
+  outline: 2px solid var(--fs-cyan);
+  outline-offset: 2px;
+}
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: var(--fs-surface-1); }
+::-webkit-scrollbar-thumb { background: var(--fs-border-default); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--fs-border-strong); }
+
+/* ─── Selection ─── */
+::selection { background: var(--fs-cyan-dim); color: var(--fs-cyan); }
+
+/* ─── Utility Classes ─── */
+.fs-hidden { display: none !important; }
+.fs-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+/* Text colors */
+.fs-text-primary { color: var(--fs-text-primary); }
+.fs-text-secondary { color: var(--fs-text-secondary); }
+.fs-text-dim { color: var(--fs-text-dim); }
+.fs-text-cyan { color: var(--fs-cyan); }
+.fs-text-amber { color: var(--fs-amber); }
+.fs-text-green { color: var(--fs-green); }
+.fs-text-magenta { color: var(--fs-magenta); }
+.fs-text-purple { color: var(--fs-purple); }
+.fs-text-red { color: var(--fs-red); }
+
+/* Backgrounds */
+.fs-bg-primary { background: var(--fs-bg-primary); }
+.fs-bg-elevated { background: var(--fs-bg-elevated); }
+.fs-bg-surface-1 { background: var(--fs-surface-1); }
+.fs-bg-surface-2 { background: var(--fs-surface-2); }
+.fs-bg-surface-3 { background: var(--fs-surface-3); }
+
+/* Borders */
+.fs-border { border: 1px solid var(--fs-border-default); }
+.fs-border-subtle { border: 1px solid var(--fs-border-subtle); }
+.fs-border-strong { border: 1px solid var(--fs-border-strong); }
+.fs-border-cyan { border-color: var(--fs-cyan); }
+.fs-border-amber { border-color: var(--fs-amber); }
+.fs-border-green { border-color: var(--fs-green); }
+.fs-border-magenta { border-color: var(--fs-magenta); }
+.fs-border-purple { border-color: var(--fs-purple); }
+.fs-border-red { border-color: var(--fs-red); }
+
+/* Radius */
+.fs-rounded-sm { border-radius: var(--fs-radius-sm); }
+.fs-rounded-md { border-radius: var(--fs-radius-md); }
+.fs-rounded-lg { border-radius: var(--fs-radius-lg); }
+.fs-rounded-xl { border-radius: var(--fs-radius-xl); }
+
+/* Shadows */
+.fs-shadow-sm { box-shadow: var(--fs-shadow-sm); }
+.fs-shadow-md { box-shadow: var(--fs-shadow-md); }
+.fs-shadow-lg { box-shadow: var(--fs-shadow-lg); }
+.fs-shadow-glow-cyan { box-shadow: var(--fs-shadow-glow-cyan); }
+.fs-shadow-glow-amber { box-shadow: var(--fs-shadow-glow-amber); }
+.fs-shadow-glow-green { box-shadow: var(--fs-shadow-glow-green); }
+
+/* Transitions */
+.fs-transition { transition: all var(--fs-transition-base); }
+.fs-transition-fast { transition: all var(--fs-transition-fast); }
+.fs-transition-slow { transition: all var(--fs-transition-slow); }
+
+/* ─── Layout Primitives ─── */
+.fs-flex { display: flex; }
+.fs-flex-col { flex-direction: column; }
+.fs-flex-1 { flex: 1; }
+.fs-flex-auto { flex: 1 1 auto; }
+.fs-flex-initial { flex: 0 1 auto; }
+.fs-flex-none { flex: none; }
+.fs-items-center { align-items: center; }
+.fs-items-start { align-items: flex-start; }
+.fs-items-end { align-items: flex-end; }
+.fs-items-stretch { align-items: stretch; }
+.fs-justify-center { justify-content: center; }
+.fs-justify-between { justify-content: space-between; }
+.fs-justify-start { justify-content: flex-start; }
+.fs-justify-end { justify-content: flex-end; }
+.fs-gap-1 { gap: var(--fs-space-1); }
+.fs-gap-2 { gap: var(--fs-space-2); }
+.fs-gap-3 { gap: var(--fs-space-3); }
+.fs-gap-4 { gap: var(--fs-space-4); }
+.fs-gap-5 { gap: var(--fs-space-5); }
+
+.fs-grid { display: grid; }
+.fs-grid-cols-1 { grid-template-columns: 1fr; }
+.fs-grid-cols-2 { grid-template-columns: repeat(2, 1fr); }
+.fs-grid-cols-3 { grid-template-columns: repeat(3, 1fr); }
+.fs-grid-cols-4 { grid-template-columns: repeat(4, 1fr); }
+
+.fs-p-1 { padding: var(--fs-space-1); }
+.fs-p-2 { padding: var(--fs-space-2); }
+.fs-p-3 { padding: var(--fs-space-3); }
+.fs-p-4 { padding: var(--fs-space-4); }
+.fs-p-5 { padding: var(--fs-space-5); }
+
+.fs-m-1 { margin: var(--fs-space-1); }
+.fs-m-2 { margin: var(--fs-space-2); }
+.fs-m-3 { margin: var(--fs-space-3); }
+.fs-m-4 { margin: var(--fs-space-4); }
+
+.fs-mt-auto { margin-top: auto; }
+.fs-mb-auto { margin-bottom: auto; }
+
+.fs-w-full { width: 100%; }
+.fs-h-full { height: 100%; }
+.fs-min-h-0 { min-height: 0; }
+.fs-overflow-auto { overflow: auto; }
+.fs-overflow-hidden { overflow: hidden; }
+.fs-overflow-y-auto { overflow-y: auto; }
+
+/* ─── Responsive Breakpoints ─── */
+@media (max-width: 480px) {
+  :root { --fs-text-base: 12px; --fs-space-3: 10px; --fs-space-4: 14px; }
+  .fs-mobile-stack { flex-direction: column; }
+  .fs-mobile-hide { display: none !important; }
+  .fs-mobile-full { width: 100% !important; }
+}
+
+@media (min-width: 481px) and (max-width: 768px) {
+  :root { --fs-text-base: 13px; }
+  .fs-tablet-hide { display: none !important; }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  .fs-desktop-sm-hide { display: none !important; }
+}
+
+@media (min-width: 1025px) {
+  .fs-desktop-only { display: block !important; }
+}
+
+/* ─── Print ─── */
+@media print {
+  [data-fs-mode="elegant"] { --fs-bg-primary: white; --fs-text-primary: black; }
+  .fs-no-print { display: none !important; }
+}

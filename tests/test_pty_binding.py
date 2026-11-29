@@ -225,16 +225,30 @@ class PTYBindingTests:
         self.start_dashboard_server()
         
         try:
+            # First, authenticate to get a token
+            auth_response = requests.post(
+                f"{self.base_url}/api/auth/login",
+                json={"operator_id": "test_operator", "credentials": "test"},
+                timeout=5
+            )
+            assert auth_response.status_code == 200, f"Auth login failed: {auth_response.text}"
+            auth_data = auth_response.json()
+            token = auth_data.get("token")
+            assert token, "No token in auth response"
+            
+            headers = {"Authorization": f"Bearer {token}", "Content-Type": "application/json"}
+            
             # Test session creation via API
             response = requests.post(
                 f"{self.base_url}/api/terminal/sessions",
                 json={
-                    "operator_id": "operator",
+                    "operator_id": "test_operator",
                     "command": "/bin/bash",
                     "working_directory": "/tmp",
                     "cols": 120,
                     "rows": 30
                 },
+                headers=headers,
                 timeout=5
             )
             assert response.status_code == 200, f"API create session failed: {response.text}"
@@ -244,7 +258,7 @@ class PTYBindingTests:
             print(f"[PASS] Dashboard API session creation: {session_id}")
             
             # Test session listing via API
-            response = requests.get(f"{self.base_url}/api/terminal/sessions", timeout=5)
+            response = requests.get(f"{self.base_url}/api/terminal/sessions", headers=headers, timeout=5)
             assert response.status_code == 200, f"API list sessions failed: {response.text}"
             data = response.json()
             assert "sessions" in data, "Missing sessions in response"
@@ -255,6 +269,7 @@ class PTYBindingTests:
             response = requests.post(
                 f"{self.base_url}/api/terminal/sessions/{session_id}/write",
                 json={"data": "echo 'api test'\n"},
+                headers=headers,
                 timeout=5
             )
             assert response.status_code == 200, f"API write failed: {response.text}"
@@ -262,7 +277,7 @@ class PTYBindingTests:
             
             # Test read via API
             time.sleep(0.5)
-            response = requests.get(f"{self.base_url}/api/terminal/sessions/{session_id}/read?max=4096", timeout=5)
+            response = requests.get(f"{self.base_url}/api/terminal/sessions/{session_id}/read?max=4096", headers=headers, timeout=5)
             assert response.status_code == 200, f"API read failed: {response.text}"
             data = response.json()
             assert "output" in data, "Missing output in response"
@@ -273,18 +288,19 @@ class PTYBindingTests:
             response = requests.post(
                 f"{self.base_url}/api/terminal/sessions/{session_id}/resize",
                 json={"cols": 150, "rows": 50},
+                headers=headers,
                 timeout=5
             )
             assert response.status_code == 200, f"API resize failed: {response.text}"
             print("[PASS] Dashboard API resize")
             
             # Test destroy via API
-            response = requests.delete(f"{self.base_url}/api/terminal/sessions/{session_id}", timeout=5)
+            response = requests.delete(f"{self.base_url}/api/terminal/sessions/{session_id}", headers=headers, timeout=5)
             assert response.status_code == 200, f"API destroy failed: {response.text}"
             print("[PASS] Dashboard API destroy")
             
             # Verify session is gone
-            response = requests.get(f"{self.base_url}/api/terminal/sessions", timeout=5)
+            response = requests.get(f"{self.base_url}/api/terminal/sessions", headers=headers, timeout=5)
             data = response.json()
             assert len(data["sessions"]) == 0, "Session should be destroyed"
             print("[PASS] Dashboard API session destroyed")

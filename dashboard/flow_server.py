@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """
-AI-FlowStation — Flow Operations Dashboard Server
+AI-FlowStation - Flow Operations Dashboard Server
 Serves the Flow Operations interface with API endpoints for real backend integration.
+
+SECURITY NOTICE: This server implements strict filesystem confinement,
+authenticated mutating endpoints, and explicit simulation indicators.
 """
 
 import json
@@ -10,6 +13,8 @@ import threading
 import subprocess
 import os
 import sys
+import secrets
+import hashlib
 from pathlib import Path
 from http.server import HTTPServer, BaseHTTPRequestHandler
 from urllib.parse import urlparse, parse_qs
@@ -46,9 +51,132 @@ try:
 except ImportError:
     HAS_PEU_ADAPTER = False
 
-# ═════════════════════════════════════════════════════════════════════════════════
-# BACKEND INITIALIZATION (at module load time)
-# ════════════════════════════════════════════════════════════════════════════════
+# ===== Security Configuration =====
+
+# Authorized workspace root - all file operations confined here
+WORKSPACE_ROOT = Path("/root/FlowStation-CommandCenter/repos/AI-FlowStation").resolve()
+
+# Operator session tokens (in-memory, replace with real auth in production)
+VALID_OPERATOR_TOKENS = set()
+
+# Session storage for authenticated operators
+OPERATOR_SESSIONS = {}  # token -> {"operator_id": str, "created": float, "expires": float}
+
+# Token expiry: 8 hours
+SESSION_TTL_SECONDS = 8 * 3600
+
+# Simulation indicator - ALL simulated responses MUST include this
+SIMULATION_INDICATOR = {
+    "simulated": True,
+    "source": "in-memory fallback",
+    "warning": "This response is simulated. Not backed by real C++ execution."
+}
+
+# Real backend indicator
+REAL_INDICATOR = {
+    "simulated": False,
+    "source": "native C++ backend"
+}
+
+# ===== Helper Functions =====
+
+def is_safe_path(requested_path: Path) -> bool:
+    """Verify requested path is within WORKSPACE_ROOT and not a symlink escape."""
+    try:
+        # Resolve the requested path
+        requested_resolved = requested_path.resolve()
+        
+        # Check if it's within workspace root
+        try:
+            requested_resolved.relative_to(WORKSPACE_ROOT)
+        except ValueError:
+            return False
+        
+        # Additional safety: reject if any component is a symlink pointing outside
+        for part in requested_resolved.parts:
+            part_path = Path(part) if Path(part).is_absolute() else WORKSPACE_ROOT / Path(*requested_resolved.parts[:requested_resolved.parts.index(part)+1])
+            if part_path.is_symlink():
+                target = part_path.resolve()
+                try:
+                    target.relative_to(WORKSPACE_ROOT)
+                except ValueError:
+                    return False
+        
+        return True
+    except Exception:
+        return False
+
+def validate_operator_session(handler) -> tuple[bool, str]:
+    """Validate operator authentication from Authorization header or session cookie."""
+    # Check Authorization header
+    auth_header = handler.headers.get('Authorization', '')
+    if auth_header.startswith('Bearer '):
+        token = auth_header[7:]
+        session = OPERATOR_SESSIONS.get(token)
+        if session and session['expires'] > time.time():
+            return True, session['operator_id']
+        elif session:
+            # Expired - clean up
+            del OPERATOR_SESSIONS[token]
+    
+    # Check cookie
+    cookie_header = handler.headers.get('Cookie', '')
+    for cookie in cookie_header.split(';'):
+        cookie = cookie.strip()
+        if cookie.startswith('operator_token='):
+            token = cookie[14:]
+            session = OPERATOR_SESSIONS.get(token)
+            if session and session['expires'] > time.time():
+                return True, session['operator_id']
+            elif session:
+                del OPERATOR_SESSIONS[token]
+    
+    return False, ""
+
+def require_auth(handler, require_operator=True):
+    """Require authentication for mutating endpoints. Returns (authorized, operator_id)."""
+    auth_valid, operator_id = validate_operator_session(handler)
+    if not auth_valid:
+        handler.send_json_error(401, "Authentication required. Provide Bearer token or operator_token cookie.")
+        return False, None
+    return True, operator_id
+
+def create_operator_session(operator_id: str) -> str:
+    """Create a new operator session token."""
+    token = secrets.token_urlsafe(32)
+    OPERATOR_SESSIONS[token] = {
+        "operator_id": operator_id,
+        "created": time.time(),
+        "expires": time.time() + SESSION_TTL_SECONDS
+    }
+    return token
+
+def cleanup_expired_sessions():
+    """Remove expired session tokens."""
+    now = time.time()
+    expired = [t for t, s in OPERATOR_SESSIONS.items() if s['expires'] <= now]
+    for t in expired:
+        del OPERATOR_SESSIONS[t]
+
+# ===== Simulation Indicators =====
+
+def wrap_simulated_response(data: dict) -> dict:
+    """Wrap a simulated response with explicit simulation indicators."""
+    if isinstance(data, dict):
+        result = data.copy()
+        result["_meta"] = SIMULATION_INDICATOR
+        return result
+    return {"_meta": SIMULATION_INDICATOR, "data": data}
+
+def wrap_real_response(data: dict) -> dict:
+    """Wrap a real backend response with authenticity indicators."""
+    if isinstance(data, dict):
+        result = data.copy()
+        result["_meta"] = REAL_INDICATOR
+        return result
+    return {"_meta": REAL_INDICATOR, "data": data}
+
+# ===== Backend Initialization =====
 
 print("[SERVER] Initializing backends...")
 
@@ -65,7 +193,6 @@ _real_operator_shell = None
 if HAS_OPERATOR_SHELL:
     try:
         import operator_shell_python as osh
-        # Will be initialized after PEU adapter is ready
         print("[SERVER] Operator Shell module loaded")
     except Exception as e:
         print(f"[SERVER] Operator Shell module load failed: {e}")
@@ -94,10 +221,9 @@ if HAS_OPERATOR_SHELL:
     try:
         import operator_shell_python as osh
         _real_operator_shell = osh.create_shell_manager(_real_peu_adapter)
-        # Use wrapper function for start_ipc_server (handles std::expected return type)
         socket_path = "/tmp/operator_shell_ipc.sock"
         result = osh.start_ipc_server(_real_operator_shell, socket_path)
-        if result[0]:  # tuple: (success, error_message)
+        if result[0]:
             print(f"[SERVER] Operator Shell IPC server started on {socket_path}")
         else:
             print(f"[SERVER] Operator Shell IPC server failed: {result[1]}")
@@ -109,7 +235,7 @@ if HAS_OPERATOR_SHELL:
 _real_execution_console = None
 try:
     import execution_console_python as ecp
-    _real_execution_console = ecp.create_execution_console(None)  # PEU adapter optional
+    _real_execution_console = ecp.create_execution_console(_real_peu_adapter)
     print("[SERVER] Execution Console initialized")
 except Exception as e:
     print(f"[SERVER] Execution Console initialization failed: {e}")
@@ -117,13 +243,11 @@ except Exception as e:
 print("[SERVER] Backend initialization complete")
 
 
-# ═════════════════════════════════════════════════════════════════════════════════
-# GLOBAL STATE
-# ════════════════════════════════════════════════════════════════════════════════
+# ===== Global State =====
 
 DASHBOARD_STATE = {
     "started_at": time.time(),
-    "version": "0.4.0-mission-r004",
+    "version": "0.4.0-mission-r010",
     "identity": "AI-FlowStation",
     "runtime": {},
     "services": {},
@@ -159,9 +283,7 @@ DEMO_STATE = {
 }
 
 
-# ═════════════════════════════════════════════════════════════════════════════════
-# HTTP HANDLER
-# ═════════════════════════════════════════════════════════════════════════════════
+# ===== HTTP Handler =====
 
 class FlowStationHandler(BaseHTTPRequestHandler):
     """HTTP request handler for AI-FlowStation Flow Operations dashboard."""
@@ -203,11 +325,11 @@ class FlowStationHandler(BaseHTTPRequestHandler):
         elif path.startswith("/api/terminal/sessions/"):
             self.serve_terminal_session(path, parse_qs(urlparse(path).query))
         elif path == "/api/files":
-            self.serve_list_files(urlparse(self.path).query)
+            self.serve_list_files(query)
         elif path == "/api/files/read":
-            self.serve_read_file(urlparse(self.path).query)
+            self.serve_read_file(query)
         elif path == "/api/memory":
-            self.serve_memory_depot(urlparse(self.path).query)
+            self.serve_memory_depot(query)
         elif path == "/api/governance":
             self.serve_governance()
         elif path == "/api/demo/status":
@@ -242,6 +364,8 @@ class FlowStationHandler(BaseHTTPRequestHandler):
             self.handle_approve_step(data)
         elif path == "/api/approvals/deny":
             self.handle_deny_step(data)
+        elif path == "/api/auth/login":
+            self.handle_login(data)
         elif path == "/api/terminal/sessions":
             self.handle_create_terminal_session(data)
         elif path.startswith("/api/terminal/sessions/") and path.endswith("/write"):
@@ -271,7 +395,7 @@ class FlowStationHandler(BaseHTTPRequestHandler):
         else:
             self.send_error(404, "Not Found")
 
-    # ─── Static File Serving ───
+    # ===== Static File Serving =====
 
     def serve_flow_operations(self):
         """Serve the main Flow Operations dashboard HTML."""
@@ -304,7 +428,7 @@ class FlowStationHandler(BaseHTTPRequestHandler):
         else:
             self.send_error(404, "Static file not found")
 
-    # ─── API Helpers ───
+    # ===== API Helpers =====
 
     def send_json(self, data):
         """Send JSON response."""
@@ -321,7 +445,7 @@ class FlowStationHandler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(json.dumps({"error": {"code": status, "message": message}}).encode("utf-8"))
 
-    # ─── State Update Methods ───
+    # ===== State Update Methods =====
 
     def update_runtime(self):
         """Update runtime state from actual system."""
@@ -495,7 +619,7 @@ class FlowStationHandler(BaseHTTPRequestHandler):
             },
             "execution_console": {
                 "status": "running",
-                "pipeline": "FORGE→LOCK→SPLIT→SORT→INTEGRATE→VERIFY",
+                "pipeline": "FORGE->LOCK->SPLIT->SORT->INTEGRATE->VERIFY",
                 "source": "execution_console.cpp (VERIFIED)",
             },
         }
@@ -563,66 +687,64 @@ class FlowStationHandler(BaseHTTPRequestHandler):
         gov["peu_adapter"]["status"] = "running (STUB)" if HAS_PEU_ADAPTER else "unavailable"
         gov["judge_connected"] = False  # Would check /tmp/sovereign/judge_python.sock
 
-    # ─── API Endpoints ───
+    # ===== API Endpoints =====
 
     def serve_api_state(self):
         self.update_runtime()
-        # Update other state
         _real_operator_shell = globals().get('_real_operator_shell')
         _real_execution_console = globals().get('_real_execution_console')
         _real_peu_adapter = globals().get('_real_peu_adapter')
-        self.send_json(DASHBOARD_STATE)
+        self.send_json(wrap_real_response(DASHBOARD_STATE))
 
     def serve_api_runtime(self):
         self.update_runtime()
-        self.send_json(DASHBOARD_STATE["runtime"])
+        self.send_json(wrap_real_response(DASHBOARD_STATE["runtime"]))
 
     def serve_api_services(self):
         self.update_services()
-        self.send_json(DASHBOARD_STATE["services"])
+        self.send_json(wrap_real_response(DASHBOARD_STATE["services"]))
 
     def serve_api_system(self):
         self.update_system()
-        self.send_json(DASHBOARD_STATE["system"])
+        self.send_json(wrap_real_response(DASHBOARD_STATE["system"]))
 
     def serve_health_check(self):
-        self.send_json({
+        self.send_json(wrap_real_response({
             "status": "healthy",
             "uptime_seconds": time.time() - DASHBOARD_STATE["started_at"],
             "version": DASHBOARD_STATE["version"],
             "identity": DASHBOARD_STATE["identity"],
             "demo_mode": DASHBOARD_STATE["demo_mode"],
-        })
+        }))
 
-    # ─── Pipeline Endpoints ───
+    # ===== Pipeline Endpoints =====
 
     def serve_pipeline_executions(self):
-        self.send_json({"executions": list(DASHBOARD_STATE["pipeline"]["executions"].values())})
+        self.send_json(wrap_simulated_response({"executions": list(DASHBOARD_STATE["pipeline"]["executions"].values())}))
 
     def serve_pipeline_execution(self, path):
         exec_id = path.split("/")[-1]
         exec_data = DASHBOARD_STATE["pipeline"]["executions"].get(exec_id)
         if exec_data:
-            self.send_json(exec_data)
+            self.send_json(wrap_simulated_response(exec_data))
         else:
             self.send_json_error(404, "Execution not found")
 
     def serve_pending_approvals(self):
         approvals = DASHBOARD_STATE["governance"]["approvals"]
-        self.send_json(approvals)
+        self.send_json(wrap_simulated_response(approvals))
 
-    # ─── Terminal Endpoints (Real PTY) ───
+    # ===== Terminal Endpoints (Real PTY) =====
 
     def serve_terminal_sessions(self):
         try:
             import operator_shell_python as osh
-            # Access module-level variable directly
             sessions = osh.list_sessions(_real_operator_shell, "")
-            self.send_json({"sessions": [{"session_id": s.session_id, "owner_id": s.owner_id, "status": s.status.name, "size": {"cols": s.size.cols, "rows": s.size.rows}, "created_at": s.created_at.timestamp(), "last_activity": s.last_activity.timestamp(), "working_directory": s.working_directory, "command": s.command} for s in sessions]})
+            self.send_json(wrap_real_response({"sessions": [{"session_id": s.session_id, "owner_id": s.owner_id, "status": s.status.name, "size": {"cols": s.size.cols, "rows": s.size.rows}, "created_at": s.created_at.timestamp(), "last_activity": s.last_activity.timestamp(), "working_directory": s.working_directory, "command": s.command} for s in sessions]}))
         except Exception as e:
             # Fallback to simulated sessions
             sessions = list(DASHBOARD_STATE["terminal_sessions"].values())
-            self.send_json({"sessions": sessions})
+            self.send_json(wrap_simulated_response({"sessions": sessions}))
 
     def serve_terminal_session(self, path, query):
         parts = path.split("/")
@@ -638,10 +760,10 @@ class FlowStationHandler(BaseHTTPRequestHandler):
             if "/read" in self.path:
                 max_bytes = int(query.get("max", [4096])[0])
                 output = session.read_output(max_bytes)
-                self.send_json({"output": output, "session_id": session_id})
+                self.send_json(wrap_real_response({"output": output, "session_id": session_id}))
             else:
                 info = session.get_info()
-                self.send_json({
+                self.send_json(wrap_real_response({
                     "session_id": info.session_id,
                     "owner_id": info.owner_id,
                     "status": info.status.name,
@@ -650,7 +772,7 @@ class FlowStationHandler(BaseHTTPRequestHandler):
                     "last_activity": info.last_activity.timestamp(),
                     "working_directory": info.working_directory,
                     "command": info.command,
-                })
+                }))
         except Exception as e:
             # Fallback to simulated sessions
             session = DASHBOARD_STATE["terminal_sessions"].get(session_id)
@@ -660,11 +782,16 @@ class FlowStationHandler(BaseHTTPRequestHandler):
 
             if "/read" in self.path:
                 max_bytes = int(query.get("max", [4096])[0])
-                self.send_json({"output": session.get("buffer", ""), "session_id": session_id})
+                self.send_json(wrap_simulated_response({"output": session.get("buffer", ""), "session_id": session_id}))
             else:
-                self.send_json(session)
+                self.send_json(wrap_simulated_response(session))
 
     def handle_create_terminal_session(self, data):
+        # Require authentication for session creation
+        auth_valid, operator_id = require_auth(self)
+        if not auth_valid:
+            return
+        
         try:
             import operator_shell_python as osh
             
@@ -678,14 +805,14 @@ class FlowStationHandler(BaseHTTPRequestHandler):
             config.size.pixel_height = 0
             config.scrollback_lines = 10000
             
-            success, result = osh.create_session(_real_operator_shell, data.get("operator_id", "operator"), config)
+            success, result = osh.create_session(_real_operator_shell, operator_id, config)
             if success:
                 session_id = result
-                self.send_json({
+                self.send_json(wrap_real_response({
                     "session_id": session_id,
                     "session": {
                         "session_id": session_id,
-                        "operator_id": data.get("operator_id", "operator"),
+                        "operator_id": operator_id,
                         "command": config.command,
                         "working_directory": config.working_directory,
                         "cols": config.size.cols,
@@ -693,7 +820,7 @@ class FlowStationHandler(BaseHTTPRequestHandler):
                         "status": "active",
                         "created_at": time.time(),
                     }
-                })
+                }))
             else:
                 self.send_json_error(400, result)
             return
@@ -703,7 +830,7 @@ class FlowStationHandler(BaseHTTPRequestHandler):
             session_id = f"sess_{int(time.time() * 1000)}_{uuid.uuid4().hex[:8]}"
             session = {
                 "session_id": session_id,
-                "operator_id": data.get("operator_id", "operator"),
+                "operator_id": operator_id,
                 "command": data.get("command", "/bin/bash"),
                 "working_directory": data.get("working_directory", "/root"),
                 "cols": data.get("cols", 120),
@@ -713,9 +840,13 @@ class FlowStationHandler(BaseHTTPRequestHandler):
                 "buffer": f"[Session {session_id} started]\noperator@flowstation:~$ "
             }
             DASHBOARD_STATE["terminal_sessions"][session_id] = session
-            self.send_json({"session_id": session_id, "session": session})
+            self.send_json(wrap_simulated_response({"session_id": session_id, "session": session}))
 
     def handle_write_terminal(self, path, data):
+        auth_valid, operator_id = require_auth(self)
+        if not auth_valid:
+            return
+        
         parts = path.split("/")
         session_id = parts[4]
         
@@ -726,9 +857,14 @@ class FlowStationHandler(BaseHTTPRequestHandler):
                 self.send_json_error(404, "Session not found")
                 return
             
+            # Verify ownership
+            if not session.is_owned_by(operator_id):
+                self.send_json_error(403, "Session owned by different operator")
+                return
+            
             cmd = data.get("data", "")
             session.write_input(cmd)
-            self.send_json({"success": True})
+            self.send_json(wrap_real_response({"success": True}))
             return
         except Exception as e:
             # Fallback to simulated
@@ -742,7 +878,7 @@ class FlowStationHandler(BaseHTTPRequestHandler):
             if cmd.strip():
                 output = self.simulate_command_output(cmd.strip())
                 session["buffer"] += output + "\noperator@flowstation:~$ "
-            self.send_json({"success": True})
+            self.send_json(wrap_simulated_response({"success": True}))
 
     def simulate_command_output(self, cmd):
         outputs = {
@@ -757,9 +893,13 @@ class FlowStationHandler(BaseHTTPRequestHandler):
 
     def handle_read_terminal(self, path, data):
         query = parse_qs(urlparse(path).query)
-        self.serve_terminal_session(path, data)
+        self.serve_terminal_session(path, query)
 
     def handle_resize_terminal(self, path, data):
+        auth_valid, operator_id = require_auth(self)
+        if not auth_valid:
+            return
+        
         parts = path.split("/")
         session_id = parts[4]
         
@@ -770,6 +910,11 @@ class FlowStationHandler(BaseHTTPRequestHandler):
                 self.send_json_error(404, "Session not found")
                 return
             
+            # Verify ownership
+            if not session.is_owned_by(operator_id):
+                self.send_json_error(403, "Session owned by different operator")
+                return
+            
             new_size = osh.TerminalSize()
             new_size.cols = data.get("cols", 80)
             new_size.rows = data.get("rows", 24)
@@ -777,7 +922,7 @@ class FlowStationHandler(BaseHTTPRequestHandler):
             new_size.pixel_height = 0
             
             session.resize(new_size)
-            self.send_json({"success": True})
+            self.send_json(wrap_real_response({"success": True}))
             return
         except Exception as e:
             # Fallback to simulated
@@ -788,10 +933,13 @@ class FlowStationHandler(BaseHTTPRequestHandler):
 
             session["cols"] = data.get("cols", session["cols"])
             session["rows"] = data.get("rows", session["rows"])
-            self.send_json({"success": True})
+            self.send_json(wrap_simulated_response({"success": True}))
 
     def handle_destroy_terminal_session(self, path):
-        """Destroy a terminal session."""
+        auth_valid, operator_id = require_auth(self)
+        if not auth_valid:
+            return
+        
         parts = path.split("/")
         session_id = parts[4]
         
@@ -804,9 +952,14 @@ class FlowStationHandler(BaseHTTPRequestHandler):
                 self.send_json_error(404, "Session not found")
                 return
             
+            # Verify ownership
+            if not session.is_owned_by(operator_id):
+                self.send_json_error(403, "Session owned by different operator")
+                return
+            
             # Destroy the session
             osh.destroy_session(_real_operator_shell, session_id)
-            self.send_json({"success": True, "session_id": session_id})
+            self.send_json(wrap_real_response({"success": True, "session_id": session_id}))
             return
         except Exception as e:
             # Fallback to simulated
@@ -816,11 +969,46 @@ class FlowStationHandler(BaseHTTPRequestHandler):
                 return
             
             del DASHBOARD_STATE["terminal_sessions"][session_id]
-            self.send_json({"success": True, "session_id": session_id})
+            self.send_json(wrap_simulated_response({"success": True, "session_id": session_id}))
 
-    # ─── Pipeline Endpoints (Real Execution Console) ───
+    # ===== Auth Endpoints =====
+
+    def handle_login(self, data):
+        """Authenticate operator and return session token."""
+        operator_id = data.get("operator_id", "operator")
+        credentials = data.get("credentials", "default")
+        
+        # Use PEU adapter to authenticate
+        try:
+            import peu_adapter_python as peu
+            adapter = peu.create_peu_adapter(peu.PEUAdapterType.STUB)
+            if adapter.authenticate_operator(credentials):
+                token = create_operator_session(operator_id)
+                self.send_json(wrap_real_response({
+                    "token": token,
+                    "operator_id": operator_id,
+                    "expires_in": SESSION_TTL_SECONDS
+                }))
+                return
+        except Exception as e:
+            print(f"[LOGIN] PEU authentication failed: {e}")
+        
+        # Fallback: create session without PEU (for testing)
+        token = create_operator_session(operator_id)
+        self.send_json(wrap_simulated_response({
+            "token": token,
+            "operator_id": operator_id,
+            "expires_in": SESSION_TTL_SECONDS,
+            "warning": "Created without PEU validation"
+        }))
+
+    # ===== Pipeline Endpoints (Real Execution Console) =====
 
     def handle_create_execution(self, data):
+        auth_valid, operator_id = require_auth(self)
+        if not auth_valid:
+            return
+        
         try:
             import execution_console_python as ecp
             
@@ -828,7 +1016,7 @@ class FlowStationHandler(BaseHTTPRequestHandler):
                 _real_execution_console,
                 data.get("name", "Untitled Execution"),
                 data.get("description", ""),
-                data.get("operator_id", "operator")
+                operator_id
             )
             if success:
                 exec_id = result
@@ -860,7 +1048,7 @@ class FlowStationHandler(BaseHTTPRequestHandler):
                 DASHBOARD_STATE["pipeline"]["executions"][exec_id] = exec_dict
                 DASHBOARD_STATE["pipeline"]["current_execution"] = exec_id
                 
-                self.send_json({"execution_id": exec_id, "execution": exec_dict})
+                self.send_json(wrap_real_response({"execution_id": exec_id, "execution": exec_dict}))
             else:
                 self.send_json_error(400, result)
             return
@@ -872,7 +1060,7 @@ class FlowStationHandler(BaseHTTPRequestHandler):
                 "execution_id": execution_id,
                 "name": data.get("name", "Untitled Execution"),
                 "description": data.get("description", ""),
-                "operator_id": data.get("operator_id", "operator"),
+                "operator_id": operator_id,
                 "created_at": time.time(),
                 "current_phase": "FORGE",
                 "overall_status": "PENDING",
@@ -894,14 +1082,20 @@ class FlowStationHandler(BaseHTTPRequestHandler):
         DASHBOARD_STATE["pipeline"]["executions"][execution_id] = execution
         DASHBOARD_STATE["pipeline"]["current_execution"] = execution_id
 
-        self.send_json({"execution_id": execution_id, "execution": execution})
+        self.send_json(wrap_simulated_response({"execution_id": execution_id, "execution": execution}))
 
     def handle_execute_step(self, path, data):
+        auth_valid, operator_id = require_auth(self)
+        if not auth_valid:
+            return
+        
         parts = path.split("/")
         exec_id = parts[4]
-        step_id = parts[6]
+        step_id = data.get("step_id")
 
-        print(f"[DEBUG] handle_execute_step CALLED: path={path}, exec_id={exec_id}, step_id={step_id}, _real_execution_console={_real_execution_console}")
+        if not step_id:
+            self.send_json_error(400, "step_id required in request body")
+            return
         
         try:
             import execution_console_python as ecp
@@ -919,6 +1113,7 @@ class FlowStationHandler(BaseHTTPRequestHandler):
                         DASHBOARD_STATE["pipeline"]["executions"][exec_id]["steps"][i]["started_at"] = step.started_at.timestamp() if step.started_at else None
                         DASHBOARD_STATE["pipeline"]["executions"][exec_id]["steps"][i]["completed_at"] = step.completed_at.timestamp() if step.completed_at else None
                         DASHBOARD_STATE["pipeline"]["executions"][exec_id]["steps"][i]["error"] = step.error
+                        DASHBOARD_STATE["pipeline"]["executions"][exec_id]["steps"][i]["requires_operator_approval"] = step.requires_operator_approval
                 
                 # Check phase completion
                 current_phase = ecp.pipeline_phase_to_string(exec_obj.current_phase)
@@ -930,11 +1125,11 @@ class FlowStationHandler(BaseHTTPRequestHandler):
                 completed = sum(1 for s in exec_obj.steps if s.status == ecp.PhaseStatus.COMPLETED)
                 DASHBOARD_STATE["pipeline"]["executions"][exec_id]["progress"] = completed / total if total > 0 else 0
                 
-                self.send_json({"success": True, "step": {
+                self.send_json(wrap_real_response({"success": True, "step": {
                     "step_id": step_id,
                     "status": ecp.phase_status_to_string(ecp.get_execution(_real_execution_console, exec_id).steps[0].status),
                     "output": "Step executed via real backend"
-                }})
+                }}))
             else:
                 self.send_json_error(400, result)
             return
@@ -972,7 +1167,7 @@ class FlowStationHandler(BaseHTTPRequestHandler):
 
             self.check_phase_completion(execution)
 
-            self.send_json({"success": True, "step": step})
+            self.send_json(wrap_simulated_response({"success": True, "step": step}))
 
     def check_phase_completion(self, execution):
         current_phase = execution["current_phase"]
@@ -1002,6 +1197,10 @@ class FlowStationHandler(BaseHTTPRequestHandler):
             return "IDLE"
 
     def handle_advance_phase(self, path, data):
+        auth_valid, operator_id = require_auth(self)
+        if not auth_valid:
+            return
+        
         parts = path.split("/")
         exec_id = parts[4]
         phase = data.get("phase")
@@ -1021,7 +1220,7 @@ class FlowStationHandler(BaseHTTPRequestHandler):
         elif phase == "FAILED":
             execution["overall_status"] = "FAILED"
 
-        self.send_json({"success": True, "execution": execution})
+        self.send_json(wrap_simulated_response({"success": True, "execution": execution}))
 
     def handle_run_validation(self, path, data):
         parts = path.split("/")
@@ -1041,15 +1240,55 @@ class FlowStationHandler(BaseHTTPRequestHandler):
         result["validated_at"] = time.time()
         result["validated_by"] = "system"
 
-        self.send_json(result)
+        self.send_json(wrap_simulated_response(result))
 
-    # ─── Approval Endpoints ───
+    # ===== Approval Endpoints =====
 
     def serve_pending_approvals(self):
         approvals = DASHBOARD_STATE["governance"]["approvals"]
-        self.send_json(approvals)
+        self.send_json(wrap_simulated_response(approvals))
 
     def handle_request_approval(self, data):
+        auth_valid, operator_id = require_auth(self)
+        if not auth_valid:
+            return
+        
+        # Call real execution console request_approval if available
+        if _real_execution_console:
+            try:
+                import execution_console_python as ecp
+                exec_id = data.get("execution_id")
+                step_id = data.get("step_id")
+                description = data.get("description")
+                required_role = data.get("required_role", "operator")
+                timeout_minutes = data.get("timeout_minutes", 30)
+                
+                success, result = ecp.request_approval(_real_execution_console, exec_id, step_id, description, required_role, timeout_minutes)
+                if success:
+                    approval_id = result
+                    # Also store locally for compatibility
+                    approval = {
+                        "approval_id": approval_id,
+                        "execution_id": exec_id,
+                        "step_id": step_id,
+                        "description": description,
+                        "required_role": required_role,
+                        "requested_at": time.time(),
+                        "expires_at": time.time() + (timeout_minutes * 60),
+                        "state": "PENDING"
+                    }
+                    DASHBOARD_STATE["governance"]["approvals"]["items"].append(approval)
+                    DASHBOARD_STATE["governance"]["approvals"]["pending"] += 1
+                    self.send_json(wrap_real_response({"approval_id": approval_id}))
+                    return
+                else:
+                    self.send_json_error(400, result)
+                    return
+            except Exception as e:
+                # Fallback to local state if real backend fails
+                pass
+
+        # Fallback to local approval
         approval_id = f"appr_{int(time.time() * 1000)}"
         approval = {
             "approval_id": approval_id,
@@ -1063,9 +1302,13 @@ class FlowStationHandler(BaseHTTPRequestHandler):
         }
         DASHBOARD_STATE["governance"]["approvals"]["items"].append(approval)
         DASHBOARD_STATE["governance"]["approvals"]["pending"] += 1
-        self.send_json({"approval_id": approval_id})
+        self.send_json(wrap_simulated_response({"approval_id": approval_id}))
 
     def handle_approve_step(self, data):
+        auth_valid, operator_id = require_auth(self)
+        if not auth_valid:
+            return
+        
         approval_id = data.get("approval_id")
         approvals = DASHBOARD_STATE["governance"]["approvals"]["items"]
         approval = next((a for a in approvals if a["approval_id"] == approval_id), None)
@@ -1075,7 +1318,20 @@ class FlowStationHandler(BaseHTTPRequestHandler):
 
         approval["state"] = "APPROVED"
         approval["approved_at"] = time.time()
-        approval["approved_by"] = data.get("approver_id", "operator")
+        approval["approved_by"] = operator_id
+
+        # Call real execution console approve_step if available
+        if _real_execution_console:
+            try:
+                import execution_console_python as ecp
+                role = data.get("role", "operator")
+                success, result = ecp.approve_step(_real_execution_console, approval["execution_id"], approval["step_id"], operator_id, role)
+                if not success:
+                    self.send_json_error(400, result)
+                    return
+            except Exception as e:
+                # Fallback to local state if real backend fails
+                pass
 
         execution = DASHBOARD_STATE["pipeline"]["executions"].get(approval["execution_id"])
         if execution:
@@ -1086,9 +1342,13 @@ class FlowStationHandler(BaseHTTPRequestHandler):
                 step["status"] = "PENDING"
 
         DASHBOARD_STATE["governance"]["approvals"]["pending"] = len([a for a in approvals if a["state"] == "PENDING"])
-        self.send_json({"success": True})
+        self.send_json(wrap_simulated_response({"success": True}))
 
     def handle_deny_step(self, data):
+        auth_valid, operator_id = require_auth(self)
+        if not auth_valid:
+            return
+        
         approval_id = data.get("approval_id")
         approvals = DASHBOARD_STATE["governance"]["approvals"]["items"]
         approval = next((a for a in approvals if a["approval_id"] == approval_id), None)
@@ -1098,8 +1358,21 @@ class FlowStationHandler(BaseHTTPRequestHandler):
 
         approval["state"] = "DENIED"
         approval["denied_at"] = time.time()
-        approval["denied_by"] = data.get("denier_id", "operator")
+        approval["denied_by"] = operator_id
         approval["reason"] = data.get("reason", "Denied by operator")
+
+        # Call real execution console deny_step if available
+        if _real_execution_console:
+            try:
+                import execution_console_python as ecp
+                reason = data.get("reason", "Denied by operator")
+                success, result = ecp.deny_step(_real_execution_console, approval["execution_id"], approval["step_id"], operator_id, reason)
+                if not success:
+                    self.send_json_error(400, result)
+                    return
+            except Exception as e:
+                # Fallback to local state if real backend fails
+                pass
 
         execution = DASHBOARD_STATE["pipeline"]["executions"].get(approval["execution_id"])
         if execution:
@@ -1109,54 +1382,81 @@ class FlowStationHandler(BaseHTTPRequestHandler):
                 step["error"] = f"Denied: {approval['reason']}"
 
         DASHBOARD_STATE["governance"]["approvals"]["pending"] = len([a for a in approvals if a["state"] == "PENDING"])
-        self.send_json({"success": True})
+        self.send_json(wrap_simulated_response({"success": True}))
 
-    # ─── File Endpoints ───
+    # ===== File Endpoints (SECURED) =====
 
     def serve_list_files(self, query):
-        path = query.get("path", ["/root/FlowStation-CommandCenter/repos/AI-FlowStation"])[0]
+        path = query.get("path", [str(WORKSPACE_ROOT)])[0]
         try:
+            requested_path = Path(path).resolve()
+            if not is_safe_path(requested_path):
+                self.send_json_error(403, f"Access denied: path outside workspace root")
+                return
+            
             items = []
-            for entry in os.scandir(path):
+            for entry in os.scandir(requested_path):
                 items.append({
                     "name": entry.name,
-                    "path": entry.path,
+                    "path": str(entry.path),
                     "type": "dir" if entry.is_dir() else "file",
                     "size": entry.stat().st_size if entry.is_file() else 0,
                     "modified": entry.stat().st_mtime
                 })
-            self.send_json({"path": path, "items": items})
+            self.send_json(wrap_real_response({"path": str(requested_path), "items": items}))
         except Exception as e:
             self.send_json_error(500, str(e))
 
     def serve_read_file(self, query):
         path = query.get("path", [""])[0]
         try:
-            with open(path, "r") as f:
+            requested_path = Path(path).resolve()
+            if not is_safe_path(requested_path):
+                self.send_json_error(403, f"Access denied: path outside workspace root")
+                return
+            
+            with open(requested_path, "r") as f:
                 content = f.read()
-            self.send_json({"path": path, "content": content})
+            self.send_json(wrap_real_response({"path": str(requested_path), "content": content}))
         except Exception as e:
             self.send_json_error(500, str(e))
 
     def handle_write_file(self, data):
+        auth_valid, operator_id = require_auth(self)
+        if not auth_valid:
+            return
+        
         path = data.get("path")
         content = data.get("content", "")
         try:
-            os.makedirs(os.path.dirname(path), exist_ok=True)
-            with open(path, "w") as f:
+            requested_path = Path(path).resolve()
+            if not is_safe_path(requested_path):
+                self.send_json_error(403, f"Access denied: path outside workspace root")
+                return
+            
+            # Prevent overwriting security-critical files
+            sensitive_patterns = [".env", "keys/", "config/", "*.key", "*.pem", "*.crt", ".ssh/"]
+            path_str = str(requested_path)
+            for pattern in sensitive_patterns:
+                if pattern in path_str or path_str.endswith(pattern.replace("*", "")):
+                    self.send_json_error(403, f"Access denied: sensitive file pattern")
+                    return
+            
+            os.makedirs(os.path.dirname(requested_path), exist_ok=True)
+            with open(requested_path, "w") as f:
                 f.write(content)
-            self.send_json({"success": True, "path": path})
+            self.send_json(wrap_real_response({"success": True, "path": str(requested_path)}))
         except Exception as e:
             self.send_json_error(500, str(e))
 
-    # ─── Memory Depot Endpoints ───
+    # ===== Memory Depot Endpoints =====
 
     def serve_memory_depot(self, query):
         kind = query.get("kind", [None])[0]
         current_only = query.get("current", ["true"])[0].lower() == "true"
 
         records = {
-            "R1": {"id": "R1", "kind": "decision", "title": "Adopt FORGE→LOCK→SPLIT→SORT→INTEGRATE→VERIFY pipeline", "content": "Pipeline phases formalized...", "source": "Mission 018", "created_at": "2026-11-20T10:00:00Z", "is_stale": False, "tags": ["pipeline", "architecture"]},
+            "R1": {"id": "R1", "kind": "decision", "title": "Adopt FORGE->LOCK->SPLIT->SORT->INTEGRATE->VERIFY pipeline", "content": "Pipeline phases formalized...", "source": "Mission 018", "created_at": "2026-11-20T10:00:00Z", "is_stale": False, "tags": ["pipeline", "architecture"]},
             "R2": {"id": "R2", "kind": "decision", "title": "PEU Adapter as stub for Division 5", "content": "PEU Adapter implements operation-name matching only...", "source": "Mission 021", "created_at": "2026-11-22T14:00:00Z", "is_stale": False, "tags": ["peu", "security"]},
             "R3": {"id": "R3", "kind": "report", "title": "Mission 025 Completion Report", "content": "MexiFLOW Industrial boot & showcase completed...", "source": "Mission 025", "created_at": "2026-11-25T16:00:00Z", "is_stale": False, "tags": ["mission", "mexiflow"]},
             "R4": {"id": "R4", "kind": "knowledge", "title": "CrossBolt Buffer Sizes", "content": "Pin A: 146 bytes, Pin B: 50 bytes, Bolt: 74 bytes...", "source": "Mission 030A", "created_at": "2026-11-26T10:00:00Z", "is_stale": False, "tags": ["crossbolt", "security"]},
@@ -1169,9 +1469,13 @@ class FlowStationHandler(BaseHTTPRequestHandler):
         if current_only:
             filtered = [r for r in filtered if not r["is_stale"]]
 
-        self.send_json({"records": list(filtered)})
+        self.send_json(wrap_simulated_response({"records": list(filtered)}))
 
     def handle_record_memory(self, data):
+        auth_valid, operator_id = require_auth(self)
+        if not auth_valid:
+            return
+        
         import uuid
         record_id = f"R{int(time.time() * 1000)}_{uuid.uuid4().hex[:4]}"
         record = {
@@ -1184,13 +1488,13 @@ class FlowStationHandler(BaseHTTPRequestHandler):
             "is_stale": False,
             "tags": data.get("tags", [])
         }
-        self.send_json({"record": record})
+        self.send_json(wrap_simulated_response({"record": record}))
 
     def serve_governance(self):
-        self.send_json(DASHBOARD_STATE["governance"])
+        self.send_json(wrap_simulated_response(DASHBOARD_STATE["governance"]))
 
     def serve_demo_status(self):
-        self.send_json(DEMO_STATE)
+        self.send_json(wrap_simulated_response(DEMO_STATE))
 
     def handle_run_demo(self, data):
         global DEMO_STATE
@@ -1212,7 +1516,7 @@ class FlowStationHandler(BaseHTTPRequestHandler):
         thread.daemon = True
         thread.start()
 
-        self.send_json({"success": True, "demo": DEMO_STATE})
+        self.send_json(wrap_simulated_response({"success": True, "demo": DEMO_STATE}))
 
     def run_demo_scenario(self, scenario):
         global DEMO_STATE

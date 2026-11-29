@@ -327,17 +327,50 @@
   .seat-btn:focus-visible { outline: 2px solid var(--imperial-gold-bright); outline-offset: 2px; }
   .seat-btn.selected { border-color: var(--imperial-gold-bright); background: var(--imperial-gold-faint); box-shadow: var(--glow-gold); }
   .seat-btn.reserved { opacity: 0.4; cursor: not-allowed; border-color: var(--border); background: var(--obsidian-elevated); }
+  .seat-btn.bidding-reserved { opacity: 0.5; cursor: not-allowed; border-color: var(--neon-magenta); background: var(--neon-magenta-dim); }
+  .seat-btn.bidding-reserved .seat-number { color: var(--neon-magenta); }
+  .seat-btn.bidding-reserved .seat-price { color: var(--neon-magenta); }
   .seat-number { font-size: 14px; font-weight: 700; font-family: var(--font-display); }
   .seat-price { font-size: 10px; color: var(--imperial-gold); font-weight: 600; margin-top: 2px; font-family: var(--font-ui); }
   .seat-btn.reserved .seat-number { color: var(--text-muted); }
   .seat-btn.reserved .seat-price { color: var(--text-muted); }
+  .bidding-label { font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--neon-magenta); font-family: var(--font-display); }
+  .price-proposed-label { font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); font-family: var(--font-ui); margin-left: 4px; opacity: 0.7; }
 
   .seat-legend { display: flex; justify-content: center; gap: 24px; flex-wrap: wrap; margin-bottom: 24px; font-size: 12px; color: var(--text-dim); font-family: var(--font-ui); }
   .legend-item { display: flex; align-items: center; gap: 8px; }
   .legend-swatch { width: 16px; height: 16px; border-radius: 4px; border: 2px solid; }
   .legend-swatch.available { background: var(--obsidian-card); border-color: var(--border); }
   .legend-swatch.selected { background: var(--imperial-gold-faint); border-color: var(--imperial-gold-bright); }
-  .legend-swatch.reserved { background: var(--obsidian-elevated); border-color: var(--border); opacity: 0.4; }
+  .legend-swatch.reserved { background: var(--neon-magenta-dim); border-color: var(--neon-magenta); opacity: 0.5; }
+
+  /* ===== MEMBERSHIP & CORPORATE SECTION ===== */
+  #membership { background: linear-gradient(180deg, #0d0d0f 0%, var(--obsidian) 100%); }
+  .membership-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+  .membership-card {
+    background: linear-gradient(145deg, var(--obsidian-card) 0%, var(--obsidian-elevated) 100%);
+    border: 1px solid var(--border); border-radius: var(--radius-lg);
+    padding: 28px; transition: var(--transition);
+  }
+  .membership-card:hover { border-color: var(--imperial-gold-faint); box-shadow: 0 8px 32px rgba(0,0,0,0.3), 0 0 0 1px var(--imperial-gold-faint); }
+  .membership-card.featured { border-color: var(--imperial-gold); background: linear-gradient(145deg, var(--imperial-gold-faint) 0%, var(--obsidian-elevated) 100%); }
+  .membership-icon {
+    width: 48px; height: 48px; border-radius: var(--radius-md);
+    background: var(--imperial-gold-faint); border: 1px solid var(--imperial-gold-faint-strong);
+    display: flex; align-items: center; justify-content: center; margin-bottom: 16px;
+    color: var(--imperial-gold-bright);
+  }
+  .membership-card.featured .membership-icon { background: var(--imperial-gold); color: var(--obsidian); }
+  .membership-icon svg { width: 24px; height: 24px; }
+  .membership-card h3 { font-family: var(--font-display); font-size: 18px; font-weight: 600; margin: 0 0 8px; }
+  .membership-price { font-family: var(--font-display); font-size: 28px; font-weight: 700; color: var(--imperial-gold-bright); margin: 8px 0 4px; }
+  .membership-period { font-size: 12px; color: var(--text-dim); margin-bottom: 16px; font-family: var(--font-ui); }
+  .membership-card p { color: var(--text-dim); margin: 0 0 16px; font-size: 14px; line-height: 1.6; font-family: var(--font-ui); }
+  .membership-features { display: grid; gap: 8px; margin-bottom: 20px; }
+  .membership-feature { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text); font-family: var(--font-ui); }
+  .membership-feature::before { content: "✦"; color: var(--imperial-gold); font-size: 10px; }
+  .membership-disclaimer { font-size: 11px; color: var(--text-muted); text-align: center; padding: 12px; background: var(--obsidian); border: 1px solid var(--border); border-radius: var(--radius-sm); font-family: var(--font-ui); }
+  .membership-disclaimer strong { color: var(--text); }
 
   /* Seat Detail Panel */
   .seat-detail {
@@ -409,6 +442,9 @@
   .token-card-footer { position: absolute; bottom: 16px; right: 16px; text-align: right; }
   .token-card-edition-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--imperial-gold); font-family: var(--font-display); }
   .token-card-edition { font-family: var(--font-display); font-size: 14px; font-weight: 700; color: var(--imperial-gold-bright); }
+  .token-card-price { font-size: 12px; color: var(--imperial-gold); font-weight: 600; margin-bottom: 12px; font-family: var(--font-ui); text-align: right; }
+  .token-card.bidding-reserved { border-color: var(--neon-magenta); background: linear-gradient(145deg, var(--neon-magenta-dim) 0%, var(--obsidian-elevated) 100%); }
+  .token-card.bidding-reserved .token-card-price { color: var(--neon-magenta); }
 
   /* Modal */
   .token-modal {
@@ -768,6 +804,7 @@
       <p class="hero-statement">50 CROWN SEATS · ALAS 2027 · GENERACIÓN FUNDADORA</p>
       <p class="hero-tagline">NO ESPERAMOS EL FUTURO. LO COMANDAMOS.</p>
       <p class="hero-tagline secondary">SECTOR ZERO · SOVEREIGN FUEL SOC</p>
+      <p class="hero-tagline" style="color: var(--turquoise); font-size: clamp(0.9rem, 1.8vw, 1.1rem); margin-top: 16px;">Founding Seats 001–040: US$1,000 · Seats 041–050: Bidding Event · Public Membership: MXN $500/year</p>
 
       <div class="hero-actions">
         <a href="#crown-seats" class="btn btn-primary">View Crown Seats</a>
@@ -807,16 +844,16 @@
         <p>Each Crown Seat carries a unique number from 001/050 to 050/050. This is a one-time post-launch foundational fundraiser supporting the next stage of independent technology development. No financial returns, equity, or investment instruments are offered.</p>
       </div>
 
-      <p class="seats-intro">Click a seat to select it. All seats show <strong>AVAILABLE</strong> for demonstration. No seats are reserved, sold, or allocated in this prototype.</p>
+      <p class="seats-intro">Click a seat to select it. <strong>Founding Seats 001–040: US$1,000 each (PROPOSED promotional price).</strong> <strong>Seats 041–050: Reserved for future bidding event — details pending.</strong> No seats are sold or allocated in this prototype.</p>
 
       <!-- Seat Grid -->
       <div class="seat-grid" role="listbox" aria-label="Available Crown Seats" id="seatGrid"></div>
 
       <!-- Legend -->
       <div class="seat-legend" aria-label="Seat status legend">
-        <div class="legend-item"><span class="legend-swatch available" aria-hidden="true"></span> Available</div>
+        <div class="legend-item"><span class="legend-swatch available" aria-hidden="true"></span> Founding Seats 001–040 (US$1,000 PROPOSED)</div>
         <div class="legend-item"><span class="legend-swatch selected" aria-hidden="true"></span> Selected</div>
-        <div class="legend-item"><span class="legend-swatch reserved" aria-hidden="true"></span> Reserved (Demo)</div>
+        <div class="legend-item"><span class="legend-swatch reserved" aria-hidden="true"></span> Seats 041–050: Reserved for Bidding Event</div>
       </div>
 
       <!-- Seat Detail Panel -->
@@ -827,10 +864,10 @@
         </div>
 
         <div class="price-breakdown" id="priceBreakdown">
-          <div class="price-row total"><span class="label">Base Contribution (Seat <span id="bpSeat">001</span>/050)</span><span class="value" id="basePrice">$150 USD</span></div>
+          <div class="price-row total"><span class="label">Founding Contribution (Seat <span id="bpSeat">001</span>/050)</span><span class="value" id="basePrice">US$1,000 <span class="price-proposed-label">(PROPOSED)</span></span></div>
         </div>
 
-        <p class="price-note"><strong>Note:</strong> This is a commemorative recognition, not a financial instrument. Proceeds support the founder's next development stage. Applicable taxes confirmed separately. No payment processing is active in this prototype.</p>
+        <p class="price-note"><strong>Note:</strong> This is a commemorative recognition, not a financial instrument. <strong>All pricing is PROPOSED and subject to founder approval.</strong> Seats 041–050 reserved for separate bidding event (details pending). Proceeds support hardware, computing capacity, development, and technical validation. Applicable taxes confirmed separately. No payment processing is active in this prototype.</p>
 
         <div class="seat-actions">
           <button class="btn btn-secondary" id="clearSelectionBtn">Clear Selection</button>
@@ -1072,6 +1109,90 @@
 
   <hr class="divider" aria-hidden="true">
 
+  <!-- ===== MEMBERSHIP & CORPORATE ===== -->
+  <section id="membership" aria-labelledby="membership-title">
+    <div class="wrap">
+      <div class="section-header">
+        <span class="eyebrow">Membership & Commercial Structure</span>
+        <h2 id="membership-title">Participation Tiers</h2>
+        <p>The TECUANI IMPERIAL ecosystem has three distinct participation categories. Each serves a different purpose and grants different rights. All pricing is <strong>PROPOSED</strong> and subject to founder approval.</p>
+      </div>
+
+      <div class="membership-grid">
+        <!-- Founding Seats -->
+        <article class="membership-card featured">
+          <div class="membership-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+          </div>
+          <h3>TECUANI IMPERIAL Founding Seats</h3>
+          <div class="membership-price">US$1,000 <span class="price-proposed-label" style="font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); opacity: 0.7;">(PROPOSED)</span></div>
+          <div class="membership-period">One-time founding contribution · Seats 001–040</div>
+          <p>Commemorative founding recognition for the ALAS 2027 initiative. Supports hardware, computing capacity, development, and technical validation of sovereign AI infrastructure.</p>
+          <div class="membership-features">
+            <div class="membership-feature">Numbered Crown Seat (001/050 – 040/050)</div>
+            <div class="membership-feature">Unique codename, lineage, and chapter assignment</div>
+            <div class="membership-feature">Master Token commemorative variant</div>
+            <div class="membership-feature">Founding collaboration rights (separate agreement required)</div>
+            <div class="membership-feature">Sector Zero founding registry inclusion</div>
+          </div>
+          <div class="membership-disclaimer"><strong>Seats 041–050:</strong> Reserved for future bidding event. No fixed price, rules, dates, or winners defined. Details pending separate documentation.</div>
+        </article>
+
+        <!-- Ordinary Public Membership -->
+        <article class="membership-card">
+          <div class="membership-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+          </div>
+          <h3>Ordinary Public Membership</h3>
+          <div class="membership-price">MXN $500 <span class="price-proposed-label" style="font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); opacity: 0.7;">(PROPOSED)</span></div>
+          <div class="membership-period">Annual promotional launch price · Open to everyone</div>
+          <p>General access membership for the AI-FlowStation ecosystem. Does not grant founding-seat rights, Crown Seat recognition, or founding collaboration privileges. Not limited to 50 members.</p>
+          <div class="membership-features">
+            <div class="membership-feature">Access to AI-FlowStation platform (when available)</div>
+            <div class="membership-feature">Community forums and documentation</div>
+            <div class="membership-feature">Standard support channels</div>
+            <div class="membership-feature">Annual renewal at promotional rate</div>
+            <div class="membership-feature">No founding registry inclusion</div>
+          </div>
+          <div class="membership-disclaimer"><strong>Separate from founding seats.</strong> This membership does not include Crown Seat recognition, TECUANI IMPERIAL token, or founding collaboration rights.</div>
+        </article>
+
+        <!-- Corporate MexiFLOW Contracts -->
+        <article class="membership-card">
+          <div class="membership-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg>
+          </div>
+          <h3>Corporate MexiFLOW Contracts</h3>
+          <div class="membership-price">Custom <span class="price-proposed-label" style="font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); opacity: 0.7;">(NEGOTIATED)</span></div>
+          <div class="membership-period">Separate commercial agreements</div>
+          <p>Enterprise agreements for companies purchasing MexiFLOW Industrial services, solutions, or deployment. Governed by individual commercial terms. Not a membership program.</p>
+          <div class="membership-features">
+            <div class="membership-feature">MexiFLOW Industrial platform licensing</div>
+            <div class="membership-feature">Industrial telemetry & asset registry</div>
+            <div class="membership-feature">Event/alarm management & incident response</div>
+            <div class="membership-feature">AI-assisted operational intelligence</div>
+            <div class="membership-feature">SLA & compliance-ready deployment</div>
+          </div>
+          <div class="membership-disclaimer"><strong>Separate from both membership categories.</strong> Corporate contracts are negotiated individually and do not confer Crown Seats or public membership benefits.</div>
+        </article>
+      </div>
+
+      <div style="margin-top: 40px; padding: 24px; background: var(--imperial-gold-faint); border: 1px solid var(--imperial-gold-faint-strong); border-radius: var(--radius-lg);">
+        <h4 style="font-family: var(--font-display); font-size: 16px; font-weight: 600; color: var(--imperial-gold-bright); margin: 0 0 16px;">Funding Purpose Transparency</h4>
+        <p style="color: var(--text-dim); margin: 0 0 16px; font-family: var(--font-ui);">Founding seat contributions (Seats 001–040) are intended to help finance:</p>
+        <ul style="color: var(--text-dim); margin: 0 0 16px 20px; font-family: var(--font-ui);">
+          <li>Hardware procurement (GPU clusters, edge devices, validation rigs)</li>
+          <li>Computing capacity (model inference, training runs, evaluation benchmarks)</li>
+          <li>Core development (Sovereign PEU, FC_FLOW MESH, local-first AI)</li>
+          <li>Technical validation (security hardening, testing, infrastructure)</li>
+        </ul>
+        <p style="color: var(--text-dim); margin: 0; font-family: var(--font-ui);"><strong>No funds are allocated to marketing, executive compensation, or speculative ventures.</strong></p>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" aria-hidden="true">
+
   <!-- ===== FOUNDING ARCHIVE ===== -->
   <section id="founding-archive" aria-labelledby="archive-title">
     <div class="wrap">
@@ -1210,7 +1331,7 @@
         <p>Join the pre-launch interest list for COMMANDER'S CHOICE — TECUANI IMPERIAL Crown Seats. Registration does not guarantee a seat, create a payment obligation, or reserve a specific seat number. Availability and terms subject to confirmation.</p>
 
         <div class="cta-notice" role="alert">
-          <strong>Pre-Launch Notice:</strong> This is a one-time foundational fundraiser for the next stage of independent technology development. Not an investment offering, ICO, subscription, or promise of financial returns. Commemorative recognitions only. No payment processing is active.
+          <strong>Pre-Launch Notice:</strong> This is a one-time foundational fundraiser for the next stage of independent technology development. <strong>All pricing is PROPOSED and subject to founder approval.</strong> Seats 041–050 reserved for separate bidding event. Not an investment offering, ICO, subscription, or promise of financial returns. Commemorative recognitions only. <strong>No payment processing backend exists; interest registrations are non-binding and stored locally only.</strong>
         </div>
 
         <form class="interest-form" id="interestForm" novalidate>
@@ -1240,10 +1361,11 @@
               <label for="seatInterest">Crown Seat Range Interest</label>
               <select id="seatInterest" name="seatInterest" required>
                 <option value="">Select...</option>
-                <option value="1-5">Seats 001–005 / 050</option>
-                <option value="6-15">Seats 006–015 / 050</option>
-                <option value="16-30">Seats 016–030 / 050</option>
-                <option value="31-50">Seats 031–050 / 050</option>
+                <option value="1-5">Seats 001–005 / 050 (Proposed: $150–$250)</option>
+                <option value="6-15">Seats 006–015 / 050 (Proposed: $275–$500)</option>
+                <option value="16-30">Seats 016–030 / 050 (Proposed: $525–$875)</option>
+                <option value="31-40">Seats 031–040 / 050 (Proposed: $900–$1,125)</option>
+                <option value="41-50">Seats 041–050 / 050 (Reserved for Bidding Event)</option>
                 <option value="flexible">Flexible / Any Available</option>
               </select>
             </div>
@@ -1257,7 +1379,7 @@
           <div class="checkbox-group">
             <label class="checkbox-label">
               <input type="checkbox" name="terms" id="terms" required>
-              <span>I understand this is a <strong>pre-launch interest registration</strong>, not a purchase or reservation. No payment is collected. This supports the founder's next development stage. Terms subject to confirmation.</span>
+              <span>I understand this is a <strong>non-binding pre-launch interest registration</strong>, not a purchase, reservation, or commitment. <strong>No payment processing backend exists.</strong> Data stored locally only (localStorage). All pricing is PROPOSED and subject to founder approval. Terms subject to confirmation.</span>
             </label>
             <label class="checkbox-label">
               <input type="checkbox" name="updates" id="updates">
@@ -1383,10 +1505,16 @@
 
   // ===== CONFIGURATION =====
   const TOTAL_SEATS = 50;
-  const BASE_PRICE = 150; // USD for seat 1
-  const PRICE_INCREMENT = 50; // USD per seat
+  const FOUNDING_SEAT_PRICE = 1000; // USD per seat for seats 001-040 (PROPOSED)
+  const BIDDING_START_SEAT = 41; // Seats 41-50 reserved for bidding event
+  const PUBLIC_MEMBERSHIP_PRICE_MXN = 500; // MXN per year for ordinary public membership (PROPOSED)
 
   // All seats are AVAILABLE for demonstration. No seats are reserved or sold in this prototype.
+  // PRICING IS PROPOSED AND SUBJECT TO FOUNDER APPROVAL.
+  // Seats 001-040: US$1,000 each (one-time promotional founding contribution)
+  // Seats 041-050: Reserved for future bidding event (no fixed price, details pending)
+  // Ordinary public membership: MXN $500/year (promotional launch price, open to all)
+  // Corporate MexiFLOW contracts: Separate negotiated agreements
 
   // ===== TECUANI GALLERY DATA: 50 CROWN SEATS =====
   // Each entry: seat, codename, subtitle, lineage, chapter (1-5), chapterName
@@ -1467,13 +1595,32 @@
   let seatButtons = [];
 
   // ===== UTILITIES =====
-  function formatPrice(cents) {
-    return '$' + (cents / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' USD';
+  function formatPriceUSD(dollars) {
+    if (dollars === null) {
+      return 'Reserved for Bidding Event';
+    }
+    return 'US$' + dollars.toLocaleString('en-US') + ' <span class="price-proposed-label">(PROPOSED)</span>';
+  }
+
+  function formatPriceMXN(pesos) {
+    return 'MXN $' + pesos.toLocaleString('en-US') + ' <span class="price-proposed-label">(PROPOSED)</span>';
+  }
+
+  function formatPricePlain(dollars) {
+    if (dollars === null) {
+      return 'Reserved for Bidding Event';
+    }
+    return 'US$' + dollars.toLocaleString('en-US');
   }
 
   function calculateSeatPrice(seatNumber) {
-    // Seat 1 = $150, Seat 2 = $200, ..., Seat 50 = $2600
-    return BASE_PRICE + (seatNumber - 1) * PRICE_INCREMENT;
+    // PROPOSED PRICING — Subject to founder approval
+    // Seats 001-040: US$1,000 each (one-time promotional founding contribution)
+    // Seats 041-050: Reserved for separate bidding event (no fixed price)
+    if (seatNumber >= BIDDING_START_SEAT) {
+      return null; // Indicates reserved for bidding
+    }
+    return FOUNDING_SEAT_PRICE;
   }
 
   function formatSeatNumber(n) {
@@ -1489,24 +1636,33 @@
 
     for (let i = 1; i <= TOTAL_SEATS; i++) {
       const price = calculateSeatPrice(i);
+      const isBiddingReserved = price === null;
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'seat-btn';
+      btn.className = 'seat-btn' + (isBiddingReserved ? ' bidding-reserved' : '');
       btn.dataset.seat = i;
       btn.setAttribute('role', 'option');
       btn.setAttribute('aria-selected', 'false');
-      btn.setAttribute('aria-label', `Crown Seat ${formatSeatNumber(i)}/050, ${formatPrice(price * 100)}, available (demo)`);
+      btn.setAttribute('aria-label', `Crown Seat ${formatSeatNumber(i)}/050, ${formatPrice(price)}, ${isBiddingReserved ? 'reserved for bidding event' : 'available'} (demo)`);
 
-      btn.innerHTML = `
-        <span class="seat-number">${formatSeatNumber(i)}</span>
-        <span class="seat-price">${formatPrice(price * 100)}</span>
-      `;
+      if (isBiddingReserved) {
+        btn.disabled = true;
+        btn.innerHTML = `
+          <span class="seat-number">${formatSeatNumber(i)}</span>
+          <span class="seat-price bidding-label">BIDDING</span>
+        `;
+      } else {
+        btn.innerHTML = `
+          <span class="seat-number">${formatSeatNumber(i)}</span>
+          <span class="seat-price">${formatPriceUSD(price)}</span>
+        `;
+        btn.addEventListener('click', () => selectSeat(i, btn));
+      }
 
-      btn.addEventListener('click', () => selectSeat(i, btn));
       btn.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
-          selectSeat(i, btn);
+          if (!isBiddingReserved) selectSeat(i, btn);
         }
         // Arrow key navigation
         if (e.key === 'ArrowRight' && i < TOTAL_SEATS) {
@@ -1570,14 +1726,26 @@
 
   function updateSeatDetail(seatNumber) {
     const price = calculateSeatPrice(seatNumber);
+    const isBiddingReserved = price === null;
 
     document.getElementById('detailNumber').textContent = formatSeatNumber(seatNumber);
     document.getElementById('bpSeat').textContent = formatSeatNumber(seatNumber);
-    document.getElementById('basePrice').textContent = formatPrice(price * 100);
+
+    const priceEl = document.getElementById('basePrice');
+    if (isBiddingReserved) {
+      priceEl.innerHTML = 'Reserved for Bidding Event <span class="price-proposed-label">(PROPOSED)</span>';
+    } else {
+      priceEl.innerHTML = formatPriceUSD(price);
+    }
 
     const statusEl = document.getElementById('detailStatus');
-    statusEl.textContent = 'AVAILABLE';
-    statusEl.className = 'seat-detail-status available';
+    if (isBiddingReserved) {
+      statusEl.textContent = 'RESERVED FOR BIDDING';
+      statusEl.className = 'seat-detail-status reserved';
+    } else {
+      statusEl.textContent = 'AVAILABLE';
+      statusEl.className = 'seat-detail-status available';
+    }
   }
 
   function showSeatDetail() {
@@ -1605,13 +1773,18 @@
 
     TECUANI_REGISTRY.forEach(entry => {
       const price = calculateSeatPrice(entry.seat);
+      const isBiddingReserved = price === null;
       const card = document.createElement('article');
-      card.className = 'token-card';
+      card.className = 'token-card' + (isBiddingReserved ? ' bidding-reserved' : '');
       card.dataset.seat = entry.seat;
       card.dataset.chapter = entry.chapter;
       card.setAttribute('role', 'listitem');
       card.setAttribute('tabindex', '0');
       card.style.setProperty('--chapter-color', CHAPTER_COLORS[entry.chapter]);
+
+      const priceDisplay = isBiddingReserved
+        ? 'Reserved for Bidding Event <span class="price-proposed-label">(PROPOSED)</span>'
+        : formatPriceUSD(price);
 
       card.innerHTML = `
         <div class="token-card-header">
@@ -1623,6 +1796,7 @@
         </div>
         <div class="token-card-lineage"><strong>Lineage:</strong> ${entry.lineage}</div>
         <div class="token-card-chapter">${entry.chapterName}</div>
+        <div class="token-card-price">${priceDisplay}</div>
         <div class="token-card-footer">
           <div class="token-card-edition-label">Edition</div>
           <div class="token-card-edition">1 OF 1</div>
@@ -1676,13 +1850,20 @@
   function openTokenModal(entry) {
     const modal = document.getElementById('tokenModal');
     const price = calculateSeatPrice(entry.seat);
+    const isBiddingReserved = price === null;
 
     document.querySelector('.token-modal-codename').textContent = entry.codename;
     document.querySelector('.token-modal-subtitle').textContent = entry.subtitle;
     document.querySelector('.token-meta-value').textContent = formatSeatNumber(entry.seat) + '/050';
     document.querySelector('.token-meta-value.lineage').textContent = entry.lineage;
     document.querySelector('.token-meta-value.chapter').textContent = entry.chapterName;
-    document.querySelector('.token-modal-price-value').textContent = formatPrice(price * 100);
+
+    const priceValueEl = document.querySelector('.token-modal-price-value');
+    if (isBiddingReserved) {
+      priceValueEl.innerHTML = 'Reserved for Bidding Event <span class="price-proposed-label">(PROPOSED)</span>';
+    } else {
+      priceValueEl.innerHTML = formatPrice(price * 100) + ' <span class="price-proposed-label">(PROPOSED)</span>';
+    }
 
     const selectBtn = modal.querySelector('.btn-primary');
     selectBtn.onclick = () => {

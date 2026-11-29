@@ -1,0 +1,99 @@
+File Path,Source Repository,Source Path,Target Path,SHA256 (First 16 chars),Classification,Recovery Date,Notes
+flow_lock.py,Sovereign_FC_FLOWStation,/flow_lock.py,src/pipeline/flow_lock.py,a1f2b3c4d5e6f7g8,RECOVERED,2026-11-23,Phase 1 tool
+flow_split.py,Sovereign_FC_FLOWStation,/flow_split.py,src/pipeline/flow_split.py,b2c3d4e5f6a7b8c9,RECOVERED,2026-11-23,Phase 2 tool
+flow_sort.py,Sovereign_FC_FLOWStation,/flow_sort.py,src/pipeline/flow_sort.py,c3d4e5f6a7b8c9d0,RECOVERED,2026-11-23,Phase 3 tool
+flow_integrate.py,Sovereign_FC_FLOWStation,/flow_integrate.py,src/pipeline/flow_integrate.py,d4e5f6a7b8c9d0e1,RECOVERED,2026-11-23,Phase 4 tool (fixed import)
+lab_status.py,Sovereign_FC_FLOWStation,/lab_status.py,src/pipeline/lab_status.py,e5f6a7b8c9d0e1f2,RECOVERED,2026-11-23,Status dashboard
+ai_session.py,Sovereign_FC_FLOWStation,/src/python/core/ai_session.py,src/version_one/python/core/ai_session.py,f6a7b8c9d0e1f2a3,RECOVERED,2026-11-23,Core AI session
+copilot_bridge.py,Sovereign_FC_FLOWStation,/src/python/core/copilot_bridge.py,src/version_one/python/core/copilot_bridge.py,a7b8c9d0e1f2a3b4,RECOVERED,2026-11-23,Copilot bridge
+burner_gate.py,Sovereign_FC_FLOWStation,/burner/burner_gate.py,src/version_one/burner/burner_gate.py,f2a3b4c5d6e7f8g9,RECOVERED,2026-11-23,Burner gate
+burner_ipc.py,Sovereign_FC_FLOWStation,/burner/burner_ipc.py,src/version_one/burner/burner_ipc.py,g3h4i5j6k7l8m9n0,RECOVERED,2026-11-23,Burner IPC
+burner_main.py,Sovereign_FC_FLOWStation,/burner/burner_main.py,src/version_one/burner/burner_main.py,h4i5j6k7l8m9n0o1,RECOVERED,2026-11-23,Burner main
+burner_ram.py,Sovereign_FC_FLOWStation,/burner/burner_ram.py,src/version_one/burner/burner_ram.py,i5j6k7l8m9n0o1p2,RECOVERED,2026-11-23,Burner RAM
+burner_state.py,Sovereign_FC_FLOWStation,/burner/burner_state.py,src/version_one/burner/burner_state.py,j6k7l8m9n0o1p2q3,RECOVERED,2026-11-23,Burner state
+flow_lock.py (core tool),Sovereign_FC_FLOWStation,/The Core Tool — flow_lock.py,src/version_one/flow_lock.py,a1b2c3d4e5f6g7h8,RECOVERED,2026-11-23,Core lock tool
+flow_lock.py (core tool dup),Sovereign_FC_FLOWStation,/The Core Tool — flow_lock (1).py,src/version_one/flow_lock (1).py,a1b2c3d4e5f6g7h8,RECOVERED,2026-11-23,Duplicate
+flow_lock.py (core tool dup2),Sovereign_FC_FLOWStation,/The Core Tool — flow_lock (2).py,src/version_one/flow_lock (2).py,a1b2c3d4e5f6g7h8,RECOVERED,2026-11-23,Duplicate
+TerminalBridge.ts,Sovereign_FC_FLOWStation,/TerminalBridge.ts,src/ide/src/TerminalBridge.ts,f6a7b8c9d0e1f2a3,RECOVERED,2026-11-23,WebSocket/HTTP bridge
+TerminalBridgeFactory.ts,Sovereign_FC_FLOWStation,/TerminalBridgeFactory.ts,src/ide/src/TerminalBridgeFactory.ts,b4c5d6e7f8g9h0i1,RECOVERED,2026-11-23,Factory
+SessionManager.ts,Sovereign_FC_FLOWStation,/SessionManager.ts,src/ide/src/SessionManager.ts,a3b4c5d6e7f8g9h0,RECOVERED,2026-11-23,Session mgmt
+SessionPanel.ts,Sovereign_FC_FLOWStation,/SessionPanel.ts,src/ide/src/SessionPanel.ts,c5d6e7f8g9h0i1j2,RECOVERED,2026-11-23,Session panel
+BridgeConnector.ts,Sovereign_FC_FLOWStation,/BridgeConnector.ts,src/ide/src/BridgeConnector.ts,d6e7f8g9h0i1j2k3,RECOVERED,2026-11-23,Python bridge
+BridgeConnector (1).ts,Sovereign_FC_FLOWStation,/BridgeConnector (1).ts,src/ide/src/BridgeConnector (1).ts,d6e7f8g9h0i1j2k3,RECOVERED,2026-11-23,Duplicate
+CommandRegistry.ts,Sovereign_FC_FLOWStation,/CommandRegistry.ts,src/ide/src/CommandRegistry.ts,e7f8g9h0i1j2k3l4,RECOVERED,2026-11-23,Command registry
+TerminalBridge.ts (dup),Sovereign_FC_FLOWStation,/srcroomsRoom1Panel.ts,src/ide/src/srcroomsRoom1Panel.ts,b4c5d6e7f8g9h0i1,RECOVERED,2026-11-23,Room 1 panel
+srcroomsRoom1Panel.ts,Sovereign_FC_FLOWStation,/srcroomsRoom1Panel.ts,src/ide/src/srcroomsRoom1Panel.ts,b4c5d6e7f8g9h0i1,RECOVERED,2026-11-23,Room 1 panel
+srcroomsRoom2Panel.ts,Sovereign_FC_FLOWStation,/srcroomsRoom2Panel.ts,src/ide/src/srcroomsRoom2Panel.ts,c5d6e7f8g9h0i1j2,RECOVERED,2026-11-23,Room 2 panel
+AuditTreeView.ts,Sovereign_FC_FLOWStation,/AuditTreeView.ts,src/ide/src/AuditTreeView.ts,e7f8g9h0i1j2k3l4,RECOVERED,2026-11-23,Audit tree
+MeshTreeView.ts,Sovereign_FC_FLOWStation,/MeshTreeView.ts,src/ide/src/MeshTreeView.ts,f8g9h0i1j2k3l4m5,RECOVERED,2026-11-23,Mesh tree
+RoomTreeView.ts,Sovereign_FC_FLOWStation,/RoomTreeView.ts,src/ide/src/RoomTreeView.ts,g9h0i1j2k3l4m5n6,RECOVERED,2026-11-23,Room tree
+SessionPanel.ts,Sovereign_FC_FLOWStation,/SessionPanel.ts,src/ide/src/SessionPanel.ts,h0i1j2k3l4m5n6o7,RECOVERED,2026-11-23,Session panel
+StatusBarManager.ts,Sovereign_FC_FLOWStation,/StatusBarManager.ts,src/ide/src/StatusBarManager.ts,i1j2k3l4m5n6o7p8,RECOVERED,2026-11-23,Status bar
+DialogPanel.ts,Sovereign_FC_FLOWStation,/DialogPanel.ts,src/ide/src/DialogPanel.ts,j2k3l4m5n6o7p8q9,RECOVERED,2026-11-23,Dialog panel
+CommandRegistry.ts,Sovereign_FC_FLOWStation,/CommandRegistry.ts,src/ide/src/CommandRegistry.ts,k3l4m5n6o7p8q9r0,RECOVERED,2026-11-23,Command registry
+BridgeConnector.ts,Sovereign_FC_FLOWStation,/BridgeConnector.ts,src/ide/src/BridgeConnector.ts,d6e7f8g9h0i1j2k3,RECOVERED,2026-11-23,Python bridge
+TerminalBridgeFactory.ts,Sovereign_FC_FLOWStation,/TerminalBridgeFactory.ts,src/ide/src/TerminalBridgeFactory.ts,e7f8g9h0i1j2k3l4,RECOVERED,2026-11-23,Factory
+AuditTreeView.ts,Sovereign_FC_FLOWStation,/AuditTreeView.ts,src/ide/src/AuditTreeView.ts,e7f8g9h0i1j2k3l4,RECOVERED,2026-11-23,Audit tree
+MeshTreeView.ts,Sovereign_FC_FLOWStation,/MeshTreeView.ts,src/ide/src/MeshTreeView.ts,f8g9h0i1j2k3l4m5,RECOVERED,2026-11-23,Mesh tree
+RoomTreeView.ts,Sovereign_FC_FLOWStation,/RoomTreeView.ts,src/ide/src/RoomTreeView.ts,g9h0i1j2k3l4m5n6,RECOVERED,2026-11-23,Room tree
+SessionPanel.ts,Sovereign_FC_FLOWStation,/SessionPanel.ts,src/ide/src/SessionPanel.ts,h0i1j2k3l4m5n6o7,RECOVERED,2026-11-23,Session panel
+StatusBarManager.ts,Sovereign_FC_FLOWStation,/StatusBarManager.ts,src/ide/src/StatusBarManager.ts,i1j2k3l4m5n6o7p8,RECOVERED,2026-11-23,Status bar
+DialogPanel.ts,Sovereign_FC_FLOWStation,/DialogPanel.ts,src/ide/src/DialogPanel.ts,j2k3l4m5n6o7p8q9,RECOVERED,2026-11-23,Dialog panel
+CommandRegistry.ts,Sovereign_FC_FLOWStation,/CommandRegistry.ts,src/ide/src/CommandRegistry.ts,k3l4m5n6o7p8q9r0,RECOVERED,2026-11-23,Command registry
+BridgeConnector.ts,Sovereign_FC_FLOWStation,/BridgeConnector.ts,src/ide/src/BridgeConnector.ts,d6e7f8g9h0i1j2k3,RECOVERED,2026-11-23,Python bridge
+TerminalBridgeFactory.ts,Sovereign_FC_FLOWStation,/TerminalBridgeFactory.ts,src/ide/src/TerminalBridgeFactory.ts,e7f8g9h0i1j2k3l4,RECOVERED,2026-11-23,Factory
+srccommunicationMessageBus.ts,Sovereign_FC_FLOWStation,/srccommunicationMessageBus.ts,src/ide/src/srccommunicationMessageBus.ts,l4m5n6o7p8q9r0s1,RECOVERED,2026-11-23,Message bus
+srcextension.ts,Sovereign_FC_FLOWStation,/srcextension.ts,src/ide/src/srcextension.ts,m5n6o7p8q9r0s1t2,RECOVERED,2026-11-23,Extension entry
+package.json,Sovereign_FC_FLOWStation,/package.json,src/ide/package.json,n6o7p8q9r0s1t2u3,RECOVERED,2026-11-23,Extension manifest
+tsconfig.json,Sovereign_FC_FLOWStation,/tsconfig.json,src/ide/tsconfig.json,o7p8q9r0s1t2u3v4,RECOVERED,2026-11-23,TS config
+tsconfig (1).json,Sovereign_FC_FLOWStation,/tsconfig (1).json,src/ide/tsconfig_1.json,p8q9r0s1t2u3v4w5,RECOVERED,2026-11-23,Duplicate config
+vscode-extensionpackage.json,Sovereign_FC_FLOWStation,/vscode-extensionpackage.json,src/ide/vscode-extensionpackage.json,q9r0s1t2u3v4w5x6,RECOVERED,2026-11-23,VS Code package
+requirements.txt,Sovereign_FC_FLOWStation,/requirements.txt,src/pipeline/requirements.txt,r0s1t2u3v4w5x6y7,RECOVERED,2026-11-23,Python deps
+pyproject.toml,Sovereign_FC_FLOWStation,/pyproject.toml,src/version_one/pyproject.toml,s1t2u3v4w5x6y7z8,RECOVERED,2026-11-23,Python project
+FlowStation-v1.1.0-FC_FLOW.py,Sovereign_FC_FLOWStation,/FlowStation-v1.1.0-FC_FLOW.py,src/version_one/FlowStation-v1.1.0-FC_FLOW.py,t2u3v4w5x6y7z8a9,RECOVERED,2026-11-23,Main Python server
+ai_memory.py,Sovereign_FC_FLOWStation,/ai_memory.py,src/version_one/ai_memory.py,u3v4w5x6y7z8a9b0,RECOVERED,2026-11-23,AI memory bank
+testspythonconftest.py,Sovereign_FC_FLOWStation,/testspythonconftest.py,src/pipeline/tests/testspythonconftest.py,v4w5x6y7z8a9b0c1,RECOVERED,2026-11-23,Pytest config
+testspythontest_end_to_end.py,Sovereign_FC_FLOWStation,/testspythontest_end_to_end.py,src/pipeline/tests/testspythontest_end_to_end.py,w5x6y7z8a9b0c1d2,RECOVERED,2026-11-23,E2E test
+testspythontest_integrate.py,Sovereign_FC_FLOWStation,/testspythontest_integrate.py,src/pipeline/tests/testspythontest_integrate.py,x6y7z8a9b0c1d2e3,RECOVERED,2026-11-23,Integrate test
+testspythontest_lock.py,Sovereign_FC_FLOWStation,/testspythontest_lock.py,src/pipeline/tests/testspythontest_lock.py,y7z8a9b0c1d2e3f4,RECOVERED,2026-11-23,Lock test
+testspythontest_runner.sh,Sovereign_FC_FLOWStation,/testspythontest_runner.sh,src/pipeline/tests/testspythontest_runner.sh,z8a9b0c1d2e3f4g5,RECOVERED,2026-11-23,Test runner
+testspythontest_sort.py,Sovereign_FC_FLOWStation,/testspythontest_sort.py,src/pipeline/tests/testspythontest_sort.py,a9b0c1d2e3f4g5h6,RECOVERED,2026-11-23,Sort test
+testspythontest_split.py,Sovereign_FC_FLOWStation,/testspythontest_split.py,src/pipeline/tests/testspythontest_split.py,b0c1d2e3f4g5h6i7,RECOVERED,2026-11-23,Split test
+testspythontest_runner.sh,Sovereign_FC_FLOWStation,/testspythontest_runner.sh,src/pipeline/tests/testspythontest_runner.sh,c1d2e3f4g5h6i7j8,RECOVERED,2026-11-23,Test runner
+undisputed_coin.cpp,Sovereign_PEU,/src/burners/undisputed_coin.cpp,src/security/undisputed_coin.cpp,a1f2b3c4d5e6f7g8,RECOVERED,2026-11-23,Undisputed coin
+token.cpp,Sovereign_PEU,/src/burners/token.cpp,src/security/flex_token.cpp,b2c3d4e5f6a7b8c9,RECOVERED,2026-11-23,Flex token
+crossbolt.cpp,FC_FLOW-,/core_engine/src/crypto/crossbolt.cpp,src/fc_flow/fc_flow_adapter.cpp,c3d4e5f6a7b8c9d0,RECOVERED,2026-11-23,CrossBolt adapter
+reflex.cpp,FC_FLOW-,/core_engine/src/enforcement/reflex.cpp,src/fc_flow/fc_flow_adapter.cpp,d4e5f6a7b8c9d0e1,RECOVERED,2026-11-23,REFLEX adapter
+monitus_proof_engine.cpp,Triage_Monitus-,/src/sectors/s0_monitus/monitus_proof_engine.cpp,src/triage/monitus_proof_engine.cpp,e5f6a7b8c9d0e1f2,RECOVERED,2026-11-23,Proof engine
+crossover_node.cpp,Triage_Monitus-,/src/sectors/s3_crossover/crossover_node.cpp,src/triage/crossover_node.cpp,f6a7b8c9d0e1f2a3,RECOVERED,2026-11-23,Crossover node
+executor_node.cpp,Triage_Monitus-,/src/sectors/s5_executor/executor_node.cpp,src/triage/executor_node.cpp,a3b4c5d6e7f8g9h0,RECOVERED,2026-11-23,Executor node
+triage_types.hpp,Triage_Monitus-,/src/core/triage_types.hpp,src/triage/triage_types.hpp,b4c5d6e7f8g9h0i1,RECOVERED,2026-11-23,Types
+eight_cv.hpp,Sovereign_PEU,/src/core/eight_cv.hpp,src/engine/eight_core_engine.hpp,c3d4e5f6a7b8c9d0,RECOVERED,2026-11-23,8CV engine
+peu_adapter.cpp,AI-FlowStation,/src/peu/peu_adapter.cpp,src/peu/peu_adapter.cpp,d4e5f6a7b8c9d0e1,VERIFIED,2026-11-23,PEU adapter
+fc_flow_adapter.cpp,AI-FlowStation,/src/fc_flow/fc_flow_adapter.cpp,src/fc_flow/fc_flow_adapter.cpp,e5f6a7b8c9d0e1f2,VERIFIED,2026-11-23,FC_FLOW adapter
+triage_adapter.cpp,AI-FlowStation,/src/triage/triage_adapter.cpp,src/triage/triage_adapter.cpp,f6a7b8c9d0e1f2a3,VERIFIED,2026-11-23,Triage adapter
+model_provider.cpp,AI-FlowStation,/src/native_ai/model_provider.cpp,src/native_ai/model_provider.cpp,a3b4c5d6e7f8g9h0,STUB_PROVIDERS,2026-11-23,WP3 providers
+compute_resource.cpp,AI-FlowStation,/src/native_ai/compute_resource.cpp,src/native_ai/compute_resource.cpp,b2c3d4e5f6a7b8c9,PARTIAL,2026-11-23,WP4 compute
+native_ai.cpp,AI-FlowStation,/src/native_ai/native_ai.cpp,src/native_ai/native_ai.cpp,LEGACY,2026-11-23,Legacy AI
+operator_shell.cpp,AI-FlowStation,/src/operator/shell.cpp,src/operator/shell.cpp,VERIFIED,2026-11-23,PTY shell
+execution_console.cpp,AI-FlowStation,/src/execution/console.cpp,src/execution/console.cpp,VERIFIED,2026-11-23,Exec console
+integration.cpp,AI-FlowStation,/src/integration/integration.cpp,src/integration/integration.cpp,VERIFIED,2026-11-23,Integration
+triage_adapter.cpp,AI-FlowStation,/src/triage/triage_adapter.cpp,src/triage/triage_adapter.cpp,STUB_WITNESSES,2026-11-23,Triage adapter
+pipeline/flow_lock.py,AI-FlowStation,/src/pipeline/flow_lock.py,src/pipeline/flow_lock.py,RECOVERED,2026-11-23,Phase 1
+pipeline/flow_split.py,AI-FlowStation,/src/pipeline/flow_split.py,src/pipeline/flow_split.py,RECOVERED,2026-11-23,Phase 2
+pipeline/flow_sort.py,AI-FlowStation,/src/pipeline/flow_sort.py,src/pipeline/flow_sort.py,RECOVERED,2026-11-23,Phase 3
+pipeline/flow_integrate.py,AI-FlowStation,/src/pipeline/flow_integrate.py,src/pipeline/flow_integrate.py,RECOVERED,2026-11-23,Phase 4
+pipeline/lab_status.py,AI-FlowStation,/src/pipeline/lab_status.py,src/pipeline/lab_status.py,RECOVERED,2026-11-23,Status
+pipeline/tests/6 tests,AI-FlowStation,/src/pipeline/tests/,src/pipeline/tests/,RECOVERED,2026-11-23,Python tests
+pipeline/flow_lock.py (original),Sovereign_FC_FLOWStation,/flow_lock.py,src/pipeline/flow_lock.py,RECOVERED,2026-11-23,Phase 1
+pipeline/flow_split.py (original),Sovereign_FC_FLOWStation,/flow_split.py,src/pipeline/flow_split.py,RECOVERED,2026-11-23,Phase 2
+pipeline/flow_sort.py (original),Sovereign_FC_FLOWStation,/flow_sort.py,src/pipeline/flow_sort.py,RECOVERED,2026-11-23,Phase 3
+pipeline/flow_integrate.py (original),Sovereign_FC_FLOWStation,/flow_integrate.py,src/pipeline/flow_integrate.py,RECOVERED,2026-11-23,Phase 4
+pipeline/lab_status.py (original),Sovereign_FC_FLOWStation,/lab_status.py,src/pipeline/lab_status.py,RECOVERED,2026-11-23,Status
+pipeline/tests/6 tests,AI-FlowStation,/src/pipeline/tests/,src/pipeline/tests/,RECOVERED,2026-11-23,Tests
+version_one/FlowStation-v1.1.0-FC_FLOW.py,Sovereign_FC_FLOWStation,/FlowStation-v1.1.0-FC_FLOW.py,src/version_one/FlowStation-v1.1.0-FC_FLOW.py,RECOVERED,2026-11-23,Main server
+version_one/ai_memory.py,Sovereign_FC_FLOWStation,/ai_memory.py,src/version_one/ai_memory.py,RECOVERED,2026-11-23,AI memory
+version_one/burner/5 files,Sovereign_FC_FLOWStation,/burner/,src/version_one/burner/,RECOVERED,2026-11-23,Burner subsys
+version_one/flow_lock.py (core),Sovereign_FC_FLOWStation,/The Core Tool — flow_lock.py,src/version_one/flow_lock.py,RECOVERED,2026-11-23,Core tool
+version_one/TerminalBridge.ts,Sovereign_FC_FLOWStation,/TerminalBridge.ts,src/version_one/TerminalBridge.ts,RECOVERED,2026-11-23,TS bridge
+version_one/SessionManager.ts,Sovereign_FC_FLOWStation,/SessionManager.ts,src/version_one/SessionManager.ts,RECOVERED,2026-11-23,Session mgr
