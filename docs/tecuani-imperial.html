@@ -430,6 +430,83 @@ img{max-width:100%;height:auto;display:block}
 .seat-card.available .seat-status{background:rgba(214,193,138,0.1);animation:pulse 2s ease-in-out infinite}
 .seat-card.reserved .seat-status{background:var(--gold);color:#040404;border-color:var(--gold)}
 
+.seat-meta{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:16px;
+  padding-top:16px;
+  border-top:1px solid var(--obsidian-line);
+}
+.seat-archetype{
+  font-family:"Outfit",sans-serif;
+  font-size:.7rem;
+  font-weight:600;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--gold);
+  background:rgba(214,193,138,0.1);
+  padding:4px 10px;
+  border-radius:100px;
+  border:1px solid rgba(214,193,138,0.2);
+}
+.seat-phase{
+  font-family:"Outfit",sans-serif;
+  font-size:.7rem;
+  color:var(--text-muted);
+  background:var(--obsidian-card);
+  padding:4px 10px;
+  border-radius:100px;
+  border:1px solid var(--obsidian-line);
+}
+.seat-card.revealed .seat-archetype{background:rgba(0,212,170,0.1);color:var(--turquoise);border-color:rgba(0,212,170,0.2)}
+.seat-card.reserved .seat-archetype{background:rgba(244,114,182,0.1);color:var(--magenta);border-color:rgba(244,114,182,0.2)}
+
+/* Coming soon legal links */
+.coming-soon{
+  pointer-events:none;
+  opacity:.6;
+  position:relative;
+}
+.coming-soon::after{
+  content:'';
+  position:absolute;
+  bottom:-2px;left:0;right:0;
+  height:1px;
+  background:var(--obsidian-line);
+}
+.coming-label{
+  font-size:.7rem;
+  font-weight:400;
+  color:var(--text-muted);
+  text-transform:none;
+  letter-spacing:0;
+  margin-left:4px;
+}
+
+/* Interest notice */
+#interest-notice strong{color:var(--gold)}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce){
+  .reveal{opacity:1;transform:none;transition:none}
+  .floating-particles{animation:none}
+  .hero-scroll-indicator{animation:none}
+  .section-badge span,.hero-badge span{animation:none}
+  .seat-card,.philosophy-card,.ecosystem-card,.cta-card{transition:none}
+  .seat-card::before,.philosophy-card::before,.ecosystem-card::after{transition:none}
+}
+
+/* Focus visible for keyboard navigation */
+*:focus-visible{
+  outline:2px solid var(--gold);
+  outline-offset:2px;
+}
+.btn:focus-visible,.nav-link:focus-visible,.footer-links a:focus-visible{
+  outline:2px solid var(--gold);
+  outline-offset:2px;
+}
+
 /* Philosophy Section */
 .philosophy-section{
   background:
@@ -938,18 +1015,21 @@ img{max-width:100%;height:auto;display:block}
         </p>
       </div>
 
-      <div class="founding-grid" role="list" aria-label="Founding seats">
-        <!-- Seats 1-10 will be rendered by JS -->
+      <div class="founding-grid" role="list" aria-label="Founding seats" id="founding-grid">
+        <!-- All 50 seats will be rendered by JS -->
       </div>
 
       <div style="text-align:center;margin-top:48px">
         <p class="body-font" style="color:var(--text-muted);max-width:600px;margin:0 auto 24px">
           Official details coming soon. A discreet waitlist option will be available for those who wish to express interest.
         </p>
-        <button class="btn btn-secondary" type="button" aria-label="Join waitlist for The Founding 50">
+        <button class="btn btn-secondary" type="button" id="express-interest-btn" aria-label="Express interest in The Founding 50" aria-describedby="interest-notice">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2z"/><polyline points="22 6 12 18 8 12"/></svg>
           EXPRESS INTEREST
         </button>
+        <p id="interest-notice" class="body-font" style="color:var(--text-muted);font-size:.85rem;margin-top:12px;max-width:600px;margin-left:auto;margin-right:auto">
+          <strong>Notice:</strong> Interest registration is not yet active. Clicking will open your email client with a pre-drafted message. No data is collected by this website. Privacy notice and formal waitlist forthcoming pending Founder approval.
+        </p>
       </div>
     </div>
   </section>
@@ -1150,9 +1230,9 @@ img{max-width:100%;height:auto;display:block}
         <nav aria-label="Legal">
           <h3 class="footer-title">Legal</h3>
           <div class="footer-links">
-            <a href="#">Privacy Policy</a>
-            <a href="#">Terms of Use</a>
-            <a href="#">Disclaimer</a>
+            <a href="#" class="coming-soon" aria-disabled="true" tabindex="-1">Privacy Policy <span class="coming-label">(forthcoming)</span></a>
+            <a href="#" class="coming-soon" aria-disabled="true" tabindex="-1">Terms of Use <span class="coming-label">(forthcoming)</span></a>
+            <a href="#" class="coming-soon" aria-disabled="true" tabindex="-1">Disclaimer <span class="coming-label">(forthcoming)</span></a>
           </div>
         </nav>
       </div>
@@ -1215,44 +1295,132 @@ img{max-width:100%;height:auto;display:block}
       });
     }
 
-    // Generate founding seat cards
+    // Generate founding seat cards - exactly 50 unique seats (01-50)
     const foundingGrid = document.querySelector('.founding-grid');
     if (foundingGrid) {
       const seats = [
-        {num:1, title:"Visionary Architect", desc:"Sets the architectural vision for the entire ecosystem.", benefits:["Lifetime advisory role","Direct founder access","Governance vote weight 2x"]},
-        {num:2, title:"Chief Architect", desc:"Defines the technical architecture across all divisions.", benefits:["Architecture review board","Technical veto power","Lifetime license"]},
-        {num:3, title:"Security Sovereign", desc:"Oversees the privacy and security architecture.", benefits:["Security audit access","Key ceremony participant","Veto on crypto changes"]},
-        {num:4, title:"Industrial Visionary", desc:"Shapes the industrial intelligence roadmap.", benefits:["Pilot program priority","Industrial advisory board","Factory visit access"]},
-        {num:5, title:"AI Sovereignty Steward", desc:"Guardian of the local-first AI principle.", benefits:["Model approval authority","Training data veto","Local-first veto"]},
-        {num:6, title:"Governance Architect", desc:"Designs the authority and Green Light workflows.", benefits:["Governance council seat","Workflow veto","Process design input"]},
-        {num:7, title:"Memory Keeper", desc:"Steward of the Memory Depot and provenance.", benefits:["Archive access","Provenance authority","Retention policy vote"]},
-        {num:8, title:"Network Architect", desc:"Designs the mesh topology and token economics.", benefits:["Topology design input","Token economics vote","Mesh parameter veto"]},
-        {num:9, title:"Identity Sovereign", desc:"Guardian of UNDISPUTED/FLEX token architecture.", benefits:["Token architecture veto","Key ceremony lead","Identity standard vote"]},
-        {num:10, title:"Community Steward", desc:"Guardian of the developer and operator community.", benefits:["Community council seat","Grant allocation vote","Hackathon judge"]},
-        {num:11, title:"Reserved", desc:"Reserved for strategic institutional partner.", benefits:["TBD"],status:"reserved"},
-        {num:12, title:"Reserved", desc:"Reserved for strategic institutional partner.", benefits:["TBD"],status:"reserved"},
-        {num:13, title:"Open", desc:"Available for founding member.", benefits:["Full founding benefits"],status:"available"},
-        {num:14, title:"Open", desc:"Available for founding member.", benefits:["Full founding benefits"],status:"available"},
-        {num:14, title:"Open", desc:"Available for founding member.", benefits:["Full founding benefits"],status:"available"},
+        // REVEALED SEATS (1-10) - Publicly announced roles
+        {num: 1, title: "Visionary Architect", desc: "Sets the architectural vision for the entire ecosystem.", benefits: ["Proposed: Lifetime advisory role*", "Proposed: Direct founder access*", "Proposed: Governance vote weight 2x*"], status: "revealed", archetype: "The Architect"},
+        {num: 2, title: "Chief Architect", desc: "Defines the technical architecture across all divisions.", benefits: ["Proposed: Architecture review board*", "Proposed: Technical veto power*", "Proposed: Lifetime license*"], status: "revealed", archetype: "The Architect"},
+        {num: 3, title: "Security Sovereign", desc: "Oversees the privacy and security architecture.", benefits: ["Proposed: Security audit access*", "Proposed: Key ceremony participant*", "Proposed: Veto on crypto changes*"], status: "revealed", archetype: "The Guardian"},
+        {num: 4, title: "Industrial Visionary", desc: "Shapes the industrial intelligence roadmap.", benefits: ["Proposed: Pilot program priority*", "Proposed: Industrial advisory board*", "Proposed: Factory visit access*"], status: "revealed", archetype: "The Industrialist"},
+        {num: 5, title: "AI Sovereignty Steward", desc: "Guardian of the local-first AI principle.", benefits: ["Proposed: Model approval authority*", "Proposed: Training data veto*", "Proposed: Local-first veto*"], status: "revealed", archetype: "The Guardian"},
+        {num: 6, title: "Governance Architect", desc: "Designs the authority and Green Light workflows.", benefits: ["Proposed: Governance council seat*", "Proposed: Workflow veto*", "Proposed: Process design input*"], status: "revealed", archetype: "The Lawgiver"},
+        {num: 7, title: "Memory Keeper", desc: "Steward of the Memory Depot and provenance.", benefits: ["Proposed: Archive access*", "Proposed: Provenance authority*", "Proposed: Retention policy vote*"], status: "revealed", archetype: "The Archivist"},
+        {num: 8, title: "Network Architect", desc: "Designs the mesh topology and token economics.", benefits: ["Proposed: Topology design input*", "Proposed: Token economics vote*", "Proposed: Mesh parameter veto*"], status: "revealed", archetype: "The Connector"},
+        {num: 9, title: "Identity Sovereign", desc: "Guardian of UNDISPUTED/FLEX token architecture.", benefits: ["Proposed: Token architecture veto*", "Proposed: Key ceremony lead*", "Proposed: Identity standard vote*"], status: "revealed", archetype: "The Guardian"},
+        {num: 10, title: "Community Steward", desc: "Guardian of the developer and operator community.", benefits: ["Proposed: Community council seat*", "Proposed: Grant allocation vote*", "Proposed: Hackathon judge*"], status: "revealed", archetype: "The Steward"},
+        // RESERVED SEATS (11-50) - Announced roles pending fill / Strategic reserves
+        {num: 11, title: "Industrial Integration Architect", desc: "Bridging sovereign tech to factory floor systems.", benefits: ["Proposed: Industrial advisory board*", "Proposed: Pilot program authority*", "Proposed: OT/IT integration lead*"], status: "reserved", phase: 2, reveal: "Q2 2027", focus: "Industrial integration"},
+        {num: 12, title: "Predictive Maintenance Architect", desc: "Predictive maintenance algorithms, vibration analysis, ML for OT.", benefits: ["Proposed: Predictive analytics lead*", "Proposed: ML ops authority*", "Proposed: OT/IT integration*"], status: "reserved", phase: 2, reveal: "Q2 2027", focus: "Predictive maintenance"},
+        {num: 13, title: "Quality Intelligence Lead", desc: "AI-powered visual inspection, defect detection, quality gates.", benefits: ["Proposed: QA automation lead*", "Proposed: Computer vision authority*", "Proposed: Inspection standards*"], status: "reserved", phase: 2, reveal: "Q2 2027", focus: "Quality inspection"},
+        {num: 14, title: "Energy Optimization Strategist", desc: "Industrial energy optimization, carbon footprint, efficiency.", benefits: ["Proposed: Energy analytics lead*", "Proposed: Sustainability metrics*", "Proposed: Carbon tracking*"], status: "reserved", phase: 2, reveal: "Q2 2027", focus: "Energy optimization"},
+        {num: 15, title: "Supply Chain Intelligence Lead", desc: "Supply chain visibility, logistics optimization, traceability.", benefits: ["Proposed: Logistics analytics*", "Proposed: Supply chain veto*", "Proposed: Traceability standards*"], status: "reserved", phase: 2, reveal: "Q2 2027", focus: "Supply chain"},
+        {num: 16, title: "Foundation Model Curator", desc: "Model selection, evaluation, safety, alignment.", benefits: ["Proposed: Model registry authority*", "Proposed: Safety gatekeeper*", "Proposed: Alignment oversight*"], status: "reserved", phase: 2, reveal: "Q2 2027", focus: "AI models"},
+        {num: 17, title: "Edge AI Deployment Lead", desc: "Edge inference optimization, quantization, compilation.", benefits: ["Proposed: Edge runtime authority*", "Proposed: Quantization standards*", "Proposed: Hardware abstraction*"], status: "reserved", phase: 2, reveal: "Q2 2027", focus: "Edge AI"},
+        {num: 18, title: "Multimodal AI Architect", desc: "Vision + Language + Sensor fusion for industrial.", benefits: ["Proposed: Multimodal standards*", "Proposed: Fusion architecture*", "Proposed: Sensor fusion lead*"], status: "reserved", phase: 2, reveal: "Q2 2027", focus: "Multimodal AI"},
+        {num: 19, title: "AI Safety & Alignment Lead", desc: "Alignment, interpretability, robustness, red-teaming.", benefits: ["Proposed: Safety gatekeeper*", "Proposed: Red team lead*", "Proposed: Interpretability standards*"], status: "reserved", phase: 2, reveal: "Q2 2027", focus: "AI Safety"},
+        {num: 20, title: "Training Infrastructure Lead", desc: "Distributed training, data pipelines, compute optimization.", benefits: ["Proposed: Compute allocation*", "Proposed: Data pipeline veto*", "Proposed: Training standards*"], status: "reserved", phase: 2, reveal: "Q2 2027", focus: "Training infra"},
+        {num: 21, title: "Cryptographic Architecture Lead", desc: "Post-quantum crypto, key management, ZK proofs.", benefits: ["Proposed: Crypto standards*", "Proposed: Key ceremony lead*", "Proposed: ZK proof authority*"], status: "reserved", phase: 3, reveal: "Q3 2027", focus: "Cryptography"},
+        {num: 22, title: "Zero-Trust Architecture Lead", desc: "Zero-trust networks, identity, micro-segmentation.", benefits: ["Proposed: ZTA standards*", "Proposed: Identity veto*", "Proposed: Micro-segmentation*"], status: "reserved", phase: 3, reveal: "Q3 2027", focus: "Zero-trust"},
+        {num: 23, title: "Hardware Security Lead", desc: "HSM integration, secure boot, side-channel resistance.", benefits: ["Proposed: HSM authority*", "Proposed: Secure boot veto*", "Proposed: Side-channel veto*"], status: "reserved", phase: 3, reveal: "Q3 2027", focus: "Hardware security"},
+        {num: 24, title: "Privacy & Data Sovereignty Lead", desc: "Data residency, privacy-by-design, regulatory compliance.", benefits: ["Proposed: Data sovereignty*", "Proposed: Privacy veto*", "Proposed: Compliance standards*"], status: "reserved", phase: 3, reveal: "Q3 2027", focus: "Privacy"},
+        {num: 25, title: "Red Team / Adversarial Lead", desc: "Red teaming, penetration testing, chaos engineering.", benefits: ["Proposed: Red team lead*", "Proposed: Chaos engineering*", "Proposed: Adversarial testing*"], status: "reserved", phase: 3, reveal: "Q3 2027", focus: "Red teaming"},
+        {num: 26, title: "OT/IT Convergence Lead", desc: "Brownfield integration, legacy system modernization.", benefits: ["Proposed: OT/IT bridge*", "Proposed: Legacy veto*", "Proposed: Brownfield authority*"], status: "reserved", phase: 3, reveal: "Q3 2027", focus: "OT/IT convergence"},
+        {num: 27, title: "Digital Twin Architect", desc: "Physics-based simulation, real-time synchronization.", benefits: ["Proposed: Twin standards*", "Proposed: Simulation veto*", "Proposed: Physics engine*"], status: "reserved", phase: 3, reveal: "Q3 2027", focus: "Digital twins"},
+        {num: 28, title: "Robotics & Automation Lead", desc: "Robot fleets, motion planning, safety-certified control.", benefits: ["Proposed: Robotics standards*", "Proposed: Safety veto*", "Proposed: Fleet orchestration*"], status: "reserved", phase: 3, reveal: "Q3 2027", focus: "Robotics"},
+        {num: 29, title: "Additive Manufacturing Lead", desc: "3D printing, distributed manufacturing, on-demand production.", benefits: ["Proposed: AM standards*", "Proposed: Distributed veto*", "Proposed: On-demand authority*"], status: "reserved", phase: 3, reveal: "Q3 2027", focus: "Additive mfg"},
+        {num: 30, title: "Industrial Data Platform Lead", desc: "Unified namespace, historian, time-series, analytics.", benefits: ["Proposed: Data standards*", "Proposed: Unified namespace*", "Proposed: Analytics veto*"], status: "reserved", phase: 3, reveal: "Q3 2027", focus: "Industrial data"},
+        {num: 31, title: "Developer Experience Lead", desc: "Developer experience, SDKs, documentation, onboarding.", benefits: ["Proposed: DX standards*", "Proposed: SDK authority*", "Proposed: Onboarding veto*"], status: "reserved", phase: 4, reveal: "Q4 2027", focus: "DX"},
+        {num: 32, title: "Community & Ecosystem Lead", desc: "Community growth, events, hackathons, ambassadors.", benefits: ["Proposed: Community veto*", "Proposed: Event authority*", "Proposed: Ambassador program*"], status: "reserved", phase: 4, reveal: "Q4 2027", focus: "Community"},
+        {num: 33, title: "Education & Certification Lead", desc: "Certification programs, curriculum, certification.", benefits: ["Proposed: Cert standards*", "Proposed: Curriculum veto*", "Proposed: Accreditation*"], status: "reserved", phase: 4, reveal: "Q4 2027", focus: "Education"},
+        {num: 34, title: "Open Source & Standards Lead", desc: "Open source strategy, standards bodies, interoperability.", benefits: ["Proposed: OSPO authority*", "Proposed: Standards veto*", "Proposed: Interop standards*"], status: "reserved", phase: 4, reveal: "Q4 2027", focus: "Open source"},
+        {num: 35, title: "International Expansion Lead", desc: "LatAm expansion, regulatory navigation, partnerships.", benefits: ["Proposed: LatAm veto*", "Proposed: Regulatory navigation*", "Proposed: Expansion authority*"], status: "reserved", phase: 4, reveal: "Q4 2027", focus: "International"},
+        {num: 36, title: "Advanced Materials Intelligence", desc: "Materials informatics, computational materials science.", benefits: ["Proposed: Materials veto*", "Proposed: Computational authority*", "Proposed: Informatics lead*"], status: "reserved", phase: 4, reveal: "Q4 2027", focus: "Materials"},
+        {num: 37, title: "Bio-Industrial Intelligence", desc: "Bioprocess optimization, fermentation, bio-manufacturing.", benefits: ["Proposed: Bio veto*", "Proposed: Fermentation authority*", "Proposed: Bio-mfg standards*"], status: "reserved", phase: 4, reveal: "Q4 2027", focus: "Bio-industrial"},
+        {num: 38, title: "Energy Systems Intelligence", desc: "Grid integration, renewable integration, microgrids.", benefits: ["Proposed: Grid veto*", "Proposed: Renewable authority*", "Proposed: Microgrid lead*"], status: "reserved", phase: 4, reveal: "Q4 2027", focus: "Energy"},
+        {num: 39, title: "Logistics & Supply Chain Intelligence", desc: "End-to-end supply chain visibility, optimization.", benefits: ["Proposed: Logistics veto*", "Proposed: Traceability standards*", "Proposed: Supply chain authority*"], status: "reserved", phase: 4, reveal: "Q4 2027", focus: "Logistics"},
+        {num: 40, title: "Regulatory & Compliance Intelligence", desc: "Regulatory intelligence, compliance automation, audit readiness.", benefits: ["Proposed: Regulatory veto*", "Proposed: Compliance automation*", "Proposed: Audit standards*"], status: "reserved", phase: 4, reveal: "Q4 2027", focus: "Regulatory"},
+        {num: 41, title: "Institutional Partnerships Lead", desc: "University, research institute, government partnerships.", benefits: ["Proposed: Academic veto*", "Proposed: Research authority*", "Proposed: Gov liaison*"], status: "reserved", phase: 4, reveal: "Q4 2027", focus: "Institutional"},
+        {num: 42, title: "Venture & Investment Liaison", desc: "Strategic investments, portfolio companies, M&A.", benefits: ["Proposed: Investment veto*", "Proposed: Portfolio authority*", "Proposed: M&A authority*"], status: "reserved", phase: 4, reveal: "Q4 2027", focus: "Venture"},
+        {num: 43, title: "Intellectual Property Strategist", desc: "Patent strategy, IP portfolio, licensing.", benefits: ["Proposed: IP veto*", "Proposed: Portfolio authority*", "Proposed: Licensing lead*"], status: "reserved", phase: 4, reveal: "Q4 2027", focus: "IP"},
+        {num: 44, title: "Strategic Reserve #1", desc: "Reserved for exceptional candidate / strategic pivot.", benefits: ["TBD — pending Founder approval*"], status: "reserved", phase: 4, reveal: "Q4 2027", focus: "Strategic reserve"},
+        {num: 45, title: "Strategic Reserve #2", desc: "Reserved for exceptional candidate / strategic pivot.", benefits: ["TBD — pending Founder approval*"], status: "reserved", phase: 4, reveal: "Q4 2027", focus: "Strategic reserve"},
+        {num: 46, title: "Strategic Reserve #3", desc: "Reserved for exceptional candidate.", benefits: ["TBD — pending Founder approval*"], status: "reserved", phase: 4, reveal: "Q4 2027", focus: "Strategic reserve"},
+        {num: 47, title: "Strategic Reserve #4", desc: "Reserved for exceptional candidate.", benefits: ["TBD — pending Founder approval*"], status: "reserved", phase: 4, reveal: "Q4 2027", focus: "Strategic reserve"},
+        {num: 48, title: "Strategic Reserve #5", desc: "Reserved for exceptional candidate.", benefits: ["TBD — pending Founder approval*"], status: "reserved", phase: 4, reveal: "Q4 2027", focus: "Strategic reserve"},
+        {num: 49, title: "Strategic Reserve #6", desc: "Reserved for exceptional candidate.", benefits: ["TBD — pending Founder approval*"], status: "reserved", phase: 4, reveal: "Q4 2027", focus: "Strategic reserve"},
+        {num: 50, title: "Strategic Reserve #7 — The Omega Seat", desc: "The final seat. The omega. The seat that completes the circle.", benefits: ["Proposed: Final vote in deadlock*", "Proposed: Ceremonial role*", "Proposed: Symbolic completion*"], status: "reserved", phase: 4, reveal: "Q4 2027", focus: "Omega — Final seat"}
       ];
 
+      const statusLabels = {
+        revealed: 'REVEALED',
+        reserved: 'EN RESERVA',
+        available: 'DISPONIBLE',
+        claimed: 'RECLAMADO'
+      };
+
       seats.forEach((seat, index) => {
+        const status = seat.status || 'available';
+        const statusLabel = statusLabels[status] || status.toUpperCase();
+        
         const card = document.createElement('article');
-        card.className = `seat-card reveal ${seat.status || 'available'}`;
+        card.className = `seat-card reveal ${status}`;
         card.setAttribute('role', 'listitem');
         card.style.transitionDelay = `${index * 0.05}s`;
+        
+        // All benefits marked as proposed pending Founder approval
+        const benefitsHtml = seat.benefits ? seat.benefits.map(b => 
+          `<span class="benefit-tag" role="listitem">${b}</span>`).join('') : '';
+        
+        const phaseHtml = seat.phase ? `<span class="seat-phase">Fase ${seat.phase} — ${seat.reveal}</span>` : '';
+        
         card.innerHTML = `
-          <div class="seat-status" aria-label="Seat ${seat.num} ${seat.status || 'available'}">${seat.num}</div>
-          <div class="seat-number">${seat.num}</div>
+          <div class="seat-status" aria-label="Seat ${String(seat.num).padStart(2, '0')} ${status}">${String(seat.num).padStart(2, '0')}</div>
+          <div class="seat-number">${String(seat.num).padStart(2, '0')}</div>
           <h3 class="seat-title">${seat.title}</h3>
           <p class="seat-desc">${seat.desc}</p>
           <div class="seat-benefits" role="list">
-            ${seat.benefits.map(b => `<span class="benefit-tag" role="listitem">${b}</span>`).join('')}
+            ${benefitsHtml}
+          </div>
+          <div class="seat-meta">
+            <span class="seat-archetype">${seat.archetype || ''}</span>
+            <span class="seat-status ${status}">${statusLabel}</span>
+            ${phaseHtml}
           </div>
         `;
         foundingGrid.appendChild(card);
-      }
+      });
     }
+
+    // Express Interest button - opens mailto (no data collected by this site)
+    const expressInterestBtn = document.getElementById('express-interest-btn');
+    if (expressInterestBtn) {
+      expressInterestBtn.addEventListener('click', () => {
+        const subject = encodeURIComponent('Interest: Tecuani Imperial — The Founding 50');
+        const body = encodeURIComponent(
+          'I would like to express interest in The Founding 50.\n\n' +
+          'Seat of interest (if known): \n' +
+          'Name: \n' +
+          'Affiliation (optional): \n' +
+          'Message: \n\n' +
+          '---\n' +
+          'This email is generated from the Tecuani Imperial landing page. ' +
+          'No personal data is collected or stored by the website. ' +
+          'Formal waitlist and privacy notice forthcoming pending Founder approval.'
+        );
+        window.location.href = `mailto:founder@tecuani.imperial?subject=${subject}&body=${body}`;
+      });
+    }
+
+    // Prevent clicks on "coming soon" legal links
+    document.querySelectorAll('.coming-soon').forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        // Could show a toast notification here
+        console.log('Legal document forthcoming - not yet available');
+      });
+    });
 
     // Navbar scroll effect already handled above
   </script>
