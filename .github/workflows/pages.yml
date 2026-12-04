@@ -1,7 +1,7 @@
 name: Deploy AI-FlowStation website
 on:
   push:
-    branches: [main, mission/001-foundation]
+    branches: [main, mission/001-foundation, rebuild/peu-evidence-baseline]
     paths:
       - "docs/**"
       - ".github/workflows/pages.yml"
