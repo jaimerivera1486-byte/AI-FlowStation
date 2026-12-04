@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VENTURA INVESTOR DOSSIER 2026 — MexiFLOW Industrial / AI-FlowStation / Sovereign PEU</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Space+Grotesk:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap');
+
+@page {
+  size: A4;
+  margin: 16mm 14mm;
+  @top-center { content: element(header); }
+  @bottom-center { content: element(footer); }
+  @bottom-right { content: counter(page); font-family: "Outfit", sans-serif; font-size: 8pt; color: #8a8580; }
+}
+
+:root {
+  --obsidian: #040404;
+  --obsidian-elevated: #0a0a0a;
+  --obsidian-card: #0e0e0e;
+  --gold: #d6c18a;
+  --gold-light: #e8d4a8;
+  --gold-dim: #9a8a5a;
+  --turquoise: #00d4aa;
+  --turquoise-dim: #00b896;
+  --magenta: #f472b6;
+  --magenta-dim: #d45aa5;
+  --text: #f5f0eb;
+  --text-dim: #c8c0b8;
+  --text-muted: #8a8580;
+  --obsidian-line: #1a1a1a;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { font-size: 9pt; line-height: 1.5; }
+
+body {
+  font-family: "Outfit", sans-serif;
+  background: var(--obsidian);
+  color: var(--text);
+  font-size: 9pt;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+header { position: running(header); font-size: 7pt; text-transform: uppercase; letter-spacing: 0.12em; color: var(--gold); text-align: center; padding: 6px 0; border-bottom: 1px solid var(--obsidian-line); font-family: "Space Grotesk", sans-serif; font-weight: 600; }
+footer { position: running(footer); font-size: 7pt; color: var(--text-muted); text-align: center; padding: 4px 0; border-top: 1px solid var(--obsidian-line); font-family: "Outfit", sans-serif; }
+
+/* Cover Page */
+.cover-page {
+  page-break-after: always;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  padding: 25mm 12mm;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(214,193,138,0.15) 0%, transparent 60%),
+    radial-gradient(ellipse at 50% 100%, rgba(244,114,182,0.08) 0%, transparent 50%),
+    var(--obsidian);
+}
+
+.cover-page::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200' fill='%23d6c18a'%3E%3Cpath d='M100 180 Q80 140 60 100 Q40 80 60 40 Q80 20 100 0 Q120 20 140 40 Q160 80 140 100 Q180 140 100 180 Z'/%3E%3Cellipse cx='70' cy='70' rx='12' ry='12'/%3E%3Cellipse cx='130' cy='70' rx='12' ry='12'/%3E%3Cellipse cx='100' cy='110' rx='20' ry='8'/%3E%3C/svg%3E");
+  background-size: 300px;
+  background-repeat: no-repeat;
+  background-position: center;
+  opacity: 0.03;
+  pointer-events: none;
+}
+
+.cover-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 20px;
+  border: 1px solid var(--gold);
+  border-radius: 100px;
+  font-family: "Outfit", sans-serif;
+  font-size: 9pt;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
+  background: rgba(214,193,138,0.08);
+  margin-bottom: 24px;
+}
+.cover-badge span { width: 6px; height: 6px; background: var(--gold); border-radius: 50%; animation: pulse 2s ease-in-out infinite; }
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+
+.cover-title {
+  font-family: "Cinzel", serif;
+  font-weight: 900;
+  font-size: 36pt;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--text);
+  margin: 0 0 16px;
+  max-width: 90%;
+}
+.cover-title .gold { color: var(--gold); }
+.cover-title .turquoise { color: var(--turquoise); }
+
+.cover-subtitle {
+  font-family: "Outfit", sans-serif;
+  font-size: 12pt;
+  font-weight: 300;
+  line-height: 1.5;
+  color: var(--text-dim);
+  max-width: 520px;
+  margin: 0 auto 28px;
+}
+
+.cover-tagline {
+  font-family: "Cinzel", serif;
+  font-weight: 600;
+  font-size: 14pt;
+  letter-spacing: 0.02em;
+  color: var(--gold);
+  margin-bottom: 32px;
+}
+
+.cover-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 28px;
+  justify-content: center;
+  font-family: "Outfit", sans-serif;
+  font-size: 8.5pt;
+  color: var(--text-dim);
+  margin-bottom: 24px;
+}
+.cover-meta div { display: flex; flex-direction: column; gap: 3px; align-items: center; }
+.cover-meta .label { font-size: 7pt; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold); }
+.cover-meta .value { font-weight: 400; color: var(--text); }
+
+.cover-disclaimer {
+  font-family: "Outfit", sans-serif;
+  font-size: 6.5pt;
+  font-weight: 300;
+  line-height: 1.4;
+  color: var(--text-muted);
+  max-width: 480px;
+  margin: 0 auto;
+  border-top: 1px solid var(--obsidian-line);
+  padding-top: 12px;
+}
+
+/* Section Pages */
+.section-page { padding: 6mm 5mm; }
+.section-page.break-after { page-break-after: always; }
+
+.section-header {
+  text-align: center;
+  margin-bottom: 18px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--obsidian-line);
+}
+.section-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 12px;
+  border: 1px solid var(--gold);
+  border-radius: 100px;
+  font-family: "Outfit", sans-serif;
+  font-size: 7pt;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
+  background: rgba(214,193,138,0.08);
+  margin-bottom: 10px;
+}
+.section-badge span { width: 5px; height: 5px; background: var(--gold); border-radius: 50%; }
+.section-title {
+  font-family: "Cinzel", serif;
+  font-weight: 700;
+  font-size: 20pt;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  margin: 4px 0 10px;
+}
+.section-title .gold { color: var(--gold); }
+.section-title .turquoise { color: var(--turquoise); }
+.section-subtitle {
+  font-family: "Outfit", sans-serif;
+  font-size: 9.5pt;
+  font-weight: 300;
+  line-height: 1.5;
+  color: var(--text-dim);
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+/* Typography */
+h1 { font-family: "Cinzel", serif; font-weight: 700; font-size: 16pt; color: var(--text); margin: 20px 0 10px; line-height: 1.2; }
+h2 { font-family: "Space Grotesk", sans-serif; font-weight: 600; font-size: 12pt; color: var(--text); margin: 16px 0 6px; }
+h3 { font-family: "Space Grotesk", sans-serif; font-weight: 500; font-size: 9.5pt; color: var(--gold); margin: 12px 0 4px; text-transform: uppercase; letter-spacing: 0.05em; }
+p { margin: 6px 0; color: var(--text-dim); }
+strong { color: var(--text); }
+.gold { color: var(--gold); }
+.turquoise { color: var(--turquoise); }
+.magenta { color: var(--magenta); }
+
+/* Tables */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 10px 0;
+  font-size: 7.5pt;
+  font-family: "Outfit", sans-serif;
+  page-break-inside: avoid;
+}
+th, td {
+  padding: 4px 6px;
+  text-align: left;
+  border: 1px solid var(--obsidian-line);
+}
+th {
+  background: var(--obsidian-elevated);
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 600;
+  font-size: 7pt;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+td { color: var(--text-dim); background: var(--obsidian-card); }
+tr:nth-child(even) td { background: var(--obsidian-elevated); }
+
+/* Code/ASCII diagrams */
+pre, .ascii-diagram {
+  font-family: "Space Grotesk", monospace;
+  font-size: 6.5pt;
+  line-height: 1.25;
+  background: var(--obsidian-card);
+  border: 1px solid var(--obsidian-line);
+  border-radius: 4px;
+  padding: 8px;
+  overflow-x: auto;
+  color: var(--text-dim);
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  margin: 8px 0;
+  page-break-inside: avoid;
+}
+
+/* Lists */
+ul, ol { margin: 4px 0 4px 16px; }
+li { margin: 2px 0; color: var(--text-dim); }
+li strong { color: var(--text); }
+
+/* Callout boxes */
+.callout {
+  border-left: 2px solid var(--gold);
+  background: rgba(214,193,138,0.05);
+  padding: 8px 12px;
+  margin: 10px 0;
+  border-radius: 0 5px 5px 0;
+  font-size: 8pt;
+}
+.callout.warning { border-color: var(--magenta); background: rgba(244,114,182,0.05); }
+.callout.success { border-color: var(--turquoise); background: rgba(0,212,170,0.05); }
+.callout-title { font-family: "Space Grotesk", sans-serif; font-weight: 600; font-size: 8pt; text-transform: uppercase; letter-spacing: 0.05em; color: var(--gold); margin-bottom: 6px; }
+.callout.warning .callout-title { color: var(--magenta); }
+.callout.success .callout-title { color: var(--turquoise); }
+
+/* Status badges */
+.badge { display: inline-flex; align-items: center; gap: 3px; padding: 1px 5px; border-radius: 3px; font-size: 6pt; font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em; font-family: "Outfit", sans-serif; }
+.badge-success { background: rgba(0,212,170,0.15); color: var(--turquoise); border: 1px solid var(--turquoise); }
+.badge-warning { background: rgba(244,114,182,0.15); color: var(--magenta); border: 1px solid var(--magenta); }
+.badge-pending { background: rgba(214,193,138,0.15); color: var(--gold); border: 1px solid var(--gold); }
+.badge-projected { background: var(--obsidian-line); color: var(--text-muted); border: 1px solid var(--obsidian-line); }
+
+/* Two-column layout */
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 14px 0; }
+@media print { .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; } }
+
+.card {
+  background: linear-gradient(145deg, var(--obsidian-card), var(--obsidian-elevated));
+  border: 1px solid var(--obsidian-line);
+  border-radius: 6px;
+  padding: 12px;
+  transition: none;
+}
+.card h3 { margin-top: 0; margin-bottom: 6px; }
+.card-icon { width: 32px; height: 32px; border-radius: 6px; background: linear-gradient(135deg, var(--gold), var(--gold-dim)); display: flex; align-items: center; justify-content: center; margin-bottom: 6px; }
+.card-icon svg { width: 16px; height: 16px; color: #040404; }
+
+/* Footnotes */
+.footnote { font-size: 6.5pt; color: var(--text-muted); margin-top: 16px; padding-top: 8px; border-top: 1px solid var(--obsidian-line); }
+.footnote sup { font-size: 5.5pt; vertical-align: super; color: var(--gold); }
+
+/* Print optimizations */
+@media print {
+  body { font-size: 8.5pt; }
+  .cover-page { min-height: auto; padding: 25mm 12mm 18mm; }
+  .section-page { padding: 5mm 4mm; }
+  h1 { font-size: 15pt; }
+  h2 { font-size: 11pt; }
+  table { font-size: 7pt; }
+  pre { font-size: 6pt; }
+  .cover-title { font-size: 32pt; }
+  .cover-subtitle { font-size: 11pt; }
+  .cover-tagline { font-size: 12pt; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============ COVER PAGE ============ -->
+<div class="cover-page">
+  <div class="cover-badge"><span aria-hidden="true"></span>CONFIDENTIAL — INVESTOR DOSSIER</div>
+  <h1 class="cover-title">VENTURA<br><span class="gold">INVESTOR</span> <span class="turquoise">DOSSIER</span></h1>
+  <p class="cover-subtitle">Three independent opportunities. One connected technological vision. A solo Mexican builder accelerating a working architecture for sovereign AI infrastructure and industrial intelligence.</p>
+  <p class="cover-tagline">Proudly from Mexico to the world.</p>
+  <div class="cover-meta">
+    <div><span class="label">Version</span><span class="value">2.0 (Amended)</span></div>
+    <div><span class="label">Date</span><span class="value">December 2026</span></div>
+    <div><span class="label">Classification</span><span class="value">Pre-Seed / Confidential</span></div>
+    <div><span class="label">Founder</span><span class="value">Jaime Rivera Zamorano</span></div>
+    <div><span class="label">Location</span><span class="value">Piedras Negras, Coahuila</span></div>
+    <div><span class="label">Contact</span><span class="value">funding@mexiflow-industrial.com</span></div>
+  </div>
+  <p class="cover-disclaimer"><strong>Disclaimer:</strong> Informational only. Not an offer. Financial figures are projections. Technical claims categorized: IMPLEMENTED, TESTED, PROTOTYPE, EXPERIMENTAL, PLANNED, EXTERNAL OPPORTUNITY, UNVERIFIED. Industry references provide context, not endorsement. Founder retains final authority.</p>
+</div>
+
+<!-- ============ EXECUTIVE OVERVIEW + FOUNDER ============ -->
+<div class="section-page break-after">
+  <header>VENTURA INVESTOR DOSSIER — EXECUTIVE OVERVIEW</header>
+  <div class="section-header">
+    <span class="section-badge"><span aria-hidden="true"></span>EXECUTIVE OVERVIEW</span>
+    <h1 class="section-title">The <span class="gold">Opportunity</span></h1>
+    <p class="section-subtitle">We are not raising for an idea. We are raising to accelerate a working architecture.</p>
+  </div>
+
+  <h2>Three Initiatives, One Vision</h2>
+  <p><strong>MexiFLOW Industrial</strong> is a projected industrial AI orchestration initiative built on <strong>Sovereign PEU</strong> (privacy/security architecture inspired by Article 16 Mexican Constitution) and <strong>AI-FlowStation</strong> (operator-controlled, local-first AI engineering platform).</p>
+
+  <div class="ascii-diagram">
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                         MEXIFLOW INDUSTRIAL ECOSYSTEM                       │
+├─────────────────────────┬─────────────────────────┬─────────────────────────┤
+│   AI-FLOWSTATION        │   SOVEREIGN PEU         │   FC_FLOW MESH          │
+│   (Division 5)          │   (Division 1)          │   (Divisions 1, 3, 4)   │
+│   ─────────────────     │   ─────────────────     │   ─────────────────     │
+│   • 4-Room Dashboard    │   • LawGic Judge        │   • Buzzkill/Censor     │
+│   • 6-Phase Pipeline    │   • 8CV Engine          │   • PredatorGate        │
+│   • Logic Lock (SHA-256)│   • ERM + JudgeServer   │   • CrossBolt           │
+│   • PTY Terminal (C++)  │   • Room 0 SOC/Apex     │   • BlackSeal/React/    │
+│   • Memory Depot        │   • ScrambleBoot        │     Reflex              │
+│   • Governance Model    │   • War Mode            │   • Triage Dual Lock    │
+│   • PEU Adapter (STUB)  │                         │   • Sectors S0–S6       │
+│   • FC_FLOW Adapter     │                         │     (STUB)              │
+│   • Triage Adapter      │                         │                         │
+│   ─────────────────     │   STATUS:               │   STATUS:               │
+│   STATUS: CORE [OK]       │   AUTHORITATIVE [OK]      │   PARTIAL [!]            │
+└─────────────────────────┴─────────────────────────┴─────────────────────────┘
+                                ▲
+                                │
+                      ┌─────────┴─────────┐
+                      │ MEXIFLOW INDUSTRIAL │
+                      │ (Projected / Planned) │
+                      │ • Industrial orchestration │
+                      │ • Engineering workflows    │
+                      │ • Manufacturing intelligence│
+                      │ • NO PLC/machinery control │
+                      └─────────────────────────────┘
+  </div>
+
+  <h2>Status Summary</h2>
+  <table>
+    <thead><tr><th>Initiative</th><th>Status</th><th>Key Metric</th></tr></thead>
+    <tbody>
+      <tr><td>Sovereign PEU (Div 1)</td><td><span class="badge badge-success">AUTHORITATIVE</span></td><td>LawGic 1,060 lines; 8CV 0.27s; 222K valid/s/core</td></tr>
+      <tr><td>AI-FlowStation (Div 5)</td><td><span class="badge badge-success">CORE</span></td><td>53/53 Py; 18/19 C++ (95%); 14/14 gov</td></tr>
+      <tr><td>Triage Monitus (Div 3)</td><td><span class="badge badge-success">SPECIALIZED</span></td><td>Dual Lock HMAC/SHA-256; HW DNA binding</td></tr>
+      <tr><td>FC_FLOW- (Div 4)</td><td><span class="badge badge-warning">PARTIAL</span></td><td>Censor/CrossBolt/Reflex real, unwired; sectors STUB</td></tr>
+      <tr><td>Cross-repo adapters</td><td><span class="badge badge-warning">STUB</span></td><td>PEU/FC_FLOW/Triage adapters not live</td></tr>
+      <tr><td>MexiFLOW Industrial</td><td><span class="badge badge-projected">PROJECTED</span></td><td>Industrial orchestration, not a product</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout">
+    <div class="callout-title">Investment Thesis</div>
+    <p>Three independent opportunities. One connected vision. Each may open its own market with independent commercialization. Integration creates compounding value. Capital deployed progressively.</p>
+  </div>
+
+  <h2>Funding Ask (Pre-Seed)</h2>
+  <table>
+    <thead><tr><th>Category</th><th>Amount</th><th>Purpose</th></tr></thead>
+    <tbody>
+      <tr><td>Cash Investment</td><td>$150K–$300K</td><td>12–18 months runway, founder salary, contractors</td></tr>
+      <tr><td>Cloud Credits</td><td>$200K–$500K</td><td>AWS/GCP/Azure + NVIDIA Inception credits</td></tr>
+      <tr><td>Hardware</td><td>$30K–$50K</td><td>ARM64 workstations, GPU compute access</td></tr>
+      <tr><td>Strategic</td><td>—</td><td>Industrial pilots, corporate partnerships, mentorship</td></tr>
+    </tbody>
+  </table>
+  <p><strong>Equity:</strong> 5–10% (SAFE, cap $3M–$5M) | <strong>Structure:</strong> SAFE with MFN, pro-rata rights</p>
+
+  <div class="callout warning">
+    <div class="callout-title">Reality Check</div>
+    <p><strong>Hopes and dreams are not a business strategy.</strong> We remain focused on reality, evidence, execution, measurable results. Development is bare-bones. Limited hardware/compute. Once funded, infrastructure evaluated by: technical requirements, security, cost, measurable productivity, demonstrable industrial results.</p>
+  </div>
+</div>
+
+<!-- ============ FOUNDER & ORIGIN ============ -->
+<div class="section-page break-after">
+  <header>VENTURA INVESTOR DOSSIER — FOUNDER & ORIGIN</header>
+  <div class="section-header">
+    <span class="section-badge"><span aria-hidden="true"></span>FOUNDER & ORIGIN</span>
+    <h1 class="section-title">The <span class="gold">Builder</span> Behind the Architecture</h1>
+    <p class="section-subtitle">Solo development. Zero external funding. Capital efficiency proven.</p>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <h3>Jaime Rivera Zamorano</h3>
+      <p><strong>Role:</strong> Solo Founder / Lead Architect / Lead Engineer<br>
+      <strong>Location:</strong> Piedras Negras, Coahuila, Mexico<br>
+      <strong>Philosophy:</strong> "Ships whether funded or not" — capital efficiency proven</p>
+      <h3>Inspiration & Principles</h3>
+      <ul>
+        <li><strong>Article 16, Mexican Constitution</strong> — privacy and data protection as constitutional rights</li>
+        <li><strong>Command structures for disciplined containment</strong> — human authority as architectural primitive</li>
+        <li><strong>Marine Corps-inspired org structure</strong> — rank-based authority, warrant/Green Light, zero-tolerance</li>
+      </ul>
+      <p class="footnote"><sup>†</sup> Inspiration, not certification. No government endorsement, military affiliation, or constitutional certification implied.</p>
+    </div>
+    <div class="card">
+      <h3>Demonstrated Output (Solo, Zero Funding)</h3>
+      <table>
+        <thead><tr><th>Deliverable</th><th>Scope</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>Sovereign PEU LawGic</td><td>1,060 lines, full Judge</td><td><span class="badge badge-success">IMPLEMENTED</span></td></tr>
+          <tr><td>8CV Engine</td><td>6-room mesh, 0.27s tick</td><td><span class="badge badge-success">IMPLEMENTED</span></td></tr>
+          <tr><td>Buzzkill Enforcement</td><td>Warrant+GL, zero-tolerance</td><td><span class="badge badge-success">IMPLEMENTED</span></td></tr>
+          <tr><td>PredatorGate</td><td>HMAC/replay/strike/burn</td><td><span class="badge badge-success">IMPLEMENTED</span></td></tr>
+          <tr><td>Python Judge Server</td><td>Sole GL issuer, HMAC rulings</td><td><span class="badge badge-success">IMPLEMENTED</span></td></tr>
+          <tr><td>AI-FlowStation Dashboard</td><td>15+ endpoints, mobile</td><td><span class="badge badge-success">IMPLEMENTED</span></td></tr>
+          <tr><td>6-Phase Pipeline</td><td>FORGE→VERIFY, E2E tested</td><td><span class="badge badge-success">IMPLEMENTED</span></td></tr>
+          <tr><td>Logic Lock</td><td>SHA-256, tamper detection</td><td><span class="badge badge-success">IMPLEMENTED</span></td></tr>
+          <tr><td>PTY Terminal</td><td>C++ operator shell, pybind11</td><td><span class="badge badge-success">IMPLEMENTED</span></td></tr>
+          <tr><td>Memory Depot</td><td>SQLite + XChaCha20 + Argon2id</td><td><span class="badge badge-success">IMPLEMENTED</span></td></tr>
+          <tr><td>Governance Model</td><td>Operator rank 5, Green Light</td><td><span class="badge badge-success">IMPLEMENTED</span></td></tr>
+          <tr><td>Triage Monitus</td><td>Dual Lock HMAC/SHA-256</td><td><span class="badge badge-success">IMPLEMENTED</span></td></tr>
+          <tr><td>CrossBolt</td><td>libsodium PIN A/B</td><td><span class="badge badge-warning">EXPERIMENTAL</span></td></tr>
+          <tr><td>BlackSeal/React/Reflex</td><td>Isolation/escalation/sub-ms</td><td><span class="badge badge-warning">EXPERIMENTAL</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <h2>Origin: Piedras Negras, Coahuila</h2>
+  <p>MexiFLOW originates from Piedras Negras, Coahuila — a border region at the intersection of industrial manufacturing and cross-border technology transfer. This is not outsourcing. It is <strong>Mexican engineering</strong> building sovereign technology for industrial intelligence.</p>
+  <p>Inspiration from command structures for disciplined containment operations and Article 16 (privacy/data protection). These are <strong>design inspirations</strong>, not certifications.</p>
+
+  <div class="callout">
+    <div class="callout-title">Tagline</div>
+    <p><strong>Proudly from Mexico to the world.</strong></p>
+  </div>
+</div>
+
+<!-- ============ SOVEREIGN PEU: ORIGIN + PRINCIPLES ============ -->
+<div class="section-page break-after">
+  <header>VENTURA INVESTOR DOSSIER — SOVEREIGN PEU</header>
+  <div class="section-header">
+    <span class="section-badge"><span aria-hidden="true"></span>SOVEREIGN PEU</span>
+    <h1 class="section-title">Foundation: <span class="gold">Privacy Enforcement Unit</span></h1>
+    <p class="section-subtitle">Moral principles seeded in code. Article 16 inspiration. Human authority as primitive.</p>
+  </div>
+
+  <h2>Moral & Operational Principles</h2>
+  <div class="two-col">
+    <div class="card"><h3>Protection</h3><p>Privacy as constitutional right. Local-first execution. Zero cloud deps. Data never leaves operator domain without consent.</p></div>
+    <div class="card"><h3>Discipline</h3><p>Zero-tolerance enforcement. Warrant + Green Light required for every privileged action. Three strikes = token burned.</p></div>
+    <div class="card"><h3>Justice</h3><p>LawGic Judge — sole Green Light authority. 3FA. Warrants L1–L5. Override max 2. Justice log. Verdict archive.</p></div>
+    <div class="card"><h3>Human Responsibility</h3><p>Operator retains ultimate authority. AI proposes; operator decides. No autonomous industrial execution. Rank 5 = human.</p></div>
+  </div>
+
+  <h2>Command Structure (Marine Corps-Inspired)</h2>
+  <table>
+    <thead><tr><th>Rank</th><th>Role</th><th>Authority</th></tr></thead>
+    <tbody>
+      <tr><td>Rank 5</td><td>Human Operator</td><td>Ultimate authority, final decision-maker</td></tr>
+      <tr><td>Rank 4</td><td>Room 0 Apex</td><td>System coordination, infrastructure, service health</td></tr>
+      <tr><td>Rank 3</td><td>LawGic Judge (Room 2)</td><td>Sole Green Light authorization authority</td></tr>
+      <tr><td>Rank 2</td><td>ERM / Buzzkill</td><td>Risk evaluation, enforcement, zero-tolerance</td></tr>
+      <tr><td>Rank 1</td><td>Rooms 1, 3, 4, 5</td><td>Execute within authorized responsibilities</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout warning">
+    <div class="callout-title">Disclaimer</div>
+    <p>No military affiliation, government endorsement, or constitutional certification implied. Article 16 is design inspiration for privacy-by-architecture.</p>
+  </div>
+
+  <h2>Evolution: Architecture to Ecosystem</h2>
+  <p>Sovereign PEU began as C++20 zero-trust mesh, token authority, human-in-the-loop governance. Now the foundational trust layer for the entire MexiFLOW ecosystem:</p>
+  <ul>
+    <li><strong>Token Authority</strong> — 3FA, UNDISPUTED/FLEX tokens, HMAC-SHA256</li>
+    <li><strong>Arbitration</strong> — LawGic Judge, warrant/Green Light workflow</li>
+    <li><strong>Enforcement</strong> — Buzzkill (zero-tolerance), PredatorGate (token lifecycle)</li>
+    <li><strong>Audit</strong> — Justice log, verdict archive, Room Fall fail-closed</li>
+    <li><strong>Infrastructure</strong> — Room 0 SOC/Apex, ScrambleBoot, mesh networking</li>
+  </ul>
+</div>
+
+<!-- ============ PEU PRINCIPLES + ARTICLE 16 ============ -->
+<div class="section-page break-after">
+  <header>VENTURA INVESTOR DOSSIER — PEU PRINCIPLES</header>
+  <div class="section-header">
+    <span class="section-badge"><span aria-hidden="true"></span>PRINCIPLES & INSPIRATION</span>
+    <h1 class="section-title">Article 16 & <span class="gold">Operational</span> Philosophy</h1>
+    <p class="section-subtitle">Privacy as architecture. Authority as code. Human command as primitive.</p>
+  </div>
+
+  <h2>Article 16 — Constitutional Inspiration</h2>
+  <p>Article 16 establishes right to privacy and protection of personal data. This is an architectural constraint shaping every layer of Sovereign PEU:</p>
+
+  <div class="two-col">
+    <div class="card"><h3>Local-First by Default</h3><p>No cloud dependencies in production. All computation, storage, inference on operator hardware. Data sovereignty enforced by architecture, not policy.</p></div>
+    <div class="card"><h3>Warrant + Green Light</h3><p>Every privileged action requires warrant (L1–L5) AND Green Light from LawGic Judge. No exceptions. No backdoors. Operator can override (max 2) — logged.</p></div>
+    <div class="card"><h3>Zero-Tolerance Enforcement</h3><p>Buzzkill: warrant required + Green Light required = execution allowed. Missing either = token zapped. Three zaps = token burned. Escalation to SIT at 3.</p></div>
+    <div class="card"><h3>Human-in-the-Loop</h3><p>AI proposes; operator decides. Rank 5 (human operator) only entity that can issue certain warrant types. No autonomous industrial execution.</p></div>
+  </div>
+
+  <h2>Operational Philosophy: "AI Assists. Operator Commands."</h2>
+  <p>Governs every integration point:</p>
+  <ul>
+    <li><strong>Sovereign PEU</strong> — LawGic Judge authorizes; operator overrides; AI provides evidence</li>
+    <li><strong>AI-FlowStation</strong> — AI generates code; operator reviews; Logic Lock seals</li>
+    <li><strong>MexiFLOW Industrial</strong> — AI monitors/diagnoses; operator approves; certified systems execute</li>
+    <li><strong>Triage Monitus</strong> — Dual Lock proves integrity; operator authorizes response</li>
+  </ul>
+
+  <h2>Security Architecture Principles</h2>
+  <table>
+    <thead><tr><th>Principle</th><th>Implementation</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td>Token Authority</td><td>UNDISPUTED/FLEX tokens; HMAC-SHA256</td><td><span class="badge badge-success">IMPLEMENTED</span></td></tr>
+      <tr><td>3FA Authentication</td><td>Token + PIN + hardware DNA</td><td><span class="badge badge-success">IMPLEMENTED</span></td></tr>
+      <tr><td>Warrant Levels L1–L5</td><td>Graduated authority from read-only to War Mode</td><td><span class="badge badge-success">IMPLEMENTED</span></td></tr>
+      <tr><td>Green Light Workflow</td><td>LawGic Judge sole issuer; HMAC-SHA256 signatures</td><td><span class="badge badge-success">IMPLEMENTED</span></td></tr>
+      <tr><td>Override Limit (2 max)</td><td>Hard-coded limit; every override logged in justice log</td><td><span class="badge badge-success">IMPLEMENTED</span></td></tr>
+      <tr><td>Room Fall (Fail-Closed)</td><td>Automatic lockdown when authority chain breaks</td><td><span class="badge badge-success">IMPLEMENTED</span></td></tr>
+      <tr><td>Key Rotation / HSM</td><td>Planned — currently hardcoded keys (documented gap)</td><td><span class="badge badge-warning">PLANNED</span></td></tr>
+      <tr><td>Mesh Networking</td><td>Unix sockets + HMAC relay; 8CV 0.27s tick sync</td><td><span class="badge badge-warning">PARTIAL</span></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ============ SECURITY ARCHITECTURE ============ -->
+<div class="section-page break-after">
+  <header>VENTURA INVESTOR DOSSIER — SECURITY ARCHITECTURE</header>
+  <div class="section-header">
+    <span class="section-badge"><span aria-hidden="true"></span>SECURITY ARCHITECTURE</span>
+    <h1 class="section-title">Zero-Trust Mesh & <span class="gold">Operational</span> Philosophy</h1>
+    <p class="section-subtitle">Warrant + Green Light = Execution. Everything else = blocked.</p>
+  </div>
+
+  <h2>Six-Room Zero-Trust Mesh</h2>
+  <div class="ascii-diagram">
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                        SOVEREIGN PEU — ROOM ARCHITECTURE                    │
+├─────────────────────────────────────────────────────────────────────────────┤
+│   ┌─────────┐ ┌─────────┐ ┌─────────┐ ┌─────────┐ ┌─────────┐ ┌─────────┐  │
+│   │ ROOM 0  │ │ ROOM 1  │ │ ROOM 2  │ │ ROOM 3  │ │ ROOM 4  │ │ ROOM 5  │  │
+│   │  APEX   │ │ CYPHER  │ │ LAWGIC  │ │RETRIBUTION│ │ AIZONE  │ │   SIT   │  │
+│   │  SOC    │ │ REIGN   │ │ JUDGE   │ │          │ │          │ │          │  │
+│   └────┬────┘ └────┬────┘ └────┬────┘ └────┬────┘ └────┬────┘ └────┬────┘  │
+│        │           │           │           │           │           │         │
+│        └───────────┼───────────┼───────────┼───────────┼───────────┘         │
+│                    ▼           ▼           ▼           ▼                     │
+│          ┌─────────────────────────────────────────────┐                    │
+│          │           8CV ENGINE (0.27s tick)           │                    │
+│          │  Token validation • Energy flow • Sync      │                    │
+│          └─────────────────────────────────────────────┘                    │
+└─────────────────────────────────────────────────────────────────────────────┘
+  </div>
+
+  <h2>Core Security Components</h2>
+  <table>
+    <thead><tr><th>Component</th><th>Lines</th><th>Key Capability</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td>LawGic Judge</td><td>1,060</td><td>3FA, warrants L1–L5, Green Light, Room Fall, override (2 max), justice log</td><td><span class="badge badge-success">IMPLEMENTED</span></td></tr>
+      <tr><td>8CV Engine</td><td>~2,000</td><td>6-room mesh, 0.27s tick, 222K validations/sec/core</td><td><span class="badge badge-success">IMPLEMENTED</span></td></tr>
+      <tr><td>Buzzkill</td><td>~800</td><td>Warrant+GL required, zero-tolerance, SIT escalation at 3</td><td><span class="badge badge-success">IMPLEMENTED</span></td></tr>
+      <tr><td>PredatorGate</td><td>~600</td><td>HMAC token birth/admit, replay, rate-limit, strike/burn, mlock</td><td><span class="badge badge-success">IMPLEMENTED</span></td></tr>
+      <tr><td>Python Judge Server</td><td>~200</td><td><strong>Sole Green Light issuer</strong> — HMAC-SHA256 ruling signatures</td><td><span class="badge badge-success">IMPLEMENTED</span></td></tr>
+      <tr><td>Python ERM Server</td><td>~150</td><td>Evidence scoring (threshold 0.75 cumulative)</td><td><span class="badge badge-success">IMPLEMENTED</span></td></tr>
+      <tr><td>Room 0 SOC/Apex</td><td>~1,200</td><td>Cross-room intel, GL consensus, threat radar, verdict feed</td><td><span class="badge badge-success">IMPLEMENTED</span></td></tr>
+      <tr><td>ScrambleBoot</td><td>~400</td><td>Hardening, key distribution, MDM detection, rotation</td><td><span class="badge badge-success">IMPLEMENTED</span></td></tr>
+    </tbody>
+  </table>
+
+  <h2>Documented Security Gaps (Honest Disclosure)</h2>
+  <table>
+    <thead><tr><th>Gap</th><th>Severity</th><th>Mitigation</th></tr></thead>
+    <tbody>
+      <tr><td><code>SOVEREIGN_TEST_MODE=1</code> bypasses all signatures</td><td>HIGH</td><td>Remove TEST_MODE, rotate keys, enforce production config</td></tr>
+      <tr><td>Hardcoded <code>SECRET_KEY</code></td><td>HIGH</td><td>Implement key management, HSM integration</td></tr>
+      <tr><td>Socket permissions <code>chmod 0666</code></td><td>MEDIUM</td><td>Restrict to 0600, user/group isolation</td></tr>
+      <tr><td>Relay unauthenticated</td><td>MEDIUM</td><td>Add HMAC/message auth to relay</td></tr>
+      <tr><td>Justice log uses <code>std::hash</code> not HMAC</td><td>MEDIUM</td><td>Replace with HMAC-SHA256</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout">
+    <div class="callout-title">Remediation Priority</div>
+    <p>All gaps documented in <code>SECTOR2_COMPLETE_DISCOVERY_INVENTORY.md</code> and <code>CRITICAL_WEAKNESS_AND_RECOVERY_REGISTER.md</code>. Phase 0 fixes (12 P0) planned for immediate execution. Estimated: 2–3 weeks for core gaps.</p>
+  </div>
+</div>
+
+<!-- ============ AI-FLOWSTATION OVERVIEW + DEV FACTORY ============ -->
+<div class="section-page break-after">
+  <header>VENTURA INVESTOR DOSSIER — AI-FLOWSTATION</header>
+  <div class="section-header">
+    <span class="section-badge"><span aria-hidden="true"></span>AI-FLOWSTATION</span>
+    <h1 class="section-title">The <span class="gold">Development</span> Factory</h1>
+    <p class="section-subtitle">Operator-controlled, local-first AI engineering platform. Modular workflows. Real PTY terminal.</p>
+  </div>
+
+  <h2>Four-Room Command Center</h2>
+  <div class="two-col">
+    <div class="card"><h3>Room 1 — FORGE</h3><p>AI-assisted code generation, spec parsing, scaffold creation. Integrates local llama.cpp and external providers (STUB).</p></div>
+    <div class="card"><h3>Room 2 — LOCK</h3><p>Logic Lock — SHA-256 content hashing, tamper detection, immutable build artifacts. 17/17 tests passing.</p></div>
+    <div class="card"><h3>Room 3 — SPLIT/SORT</h3><p>Code partitioning, dependency analysis, topological sorting for parallel builds.</p></div>
+    <div class="card"><h3>Room 4 — INTEGRATE/VERIFY</h3><p>Cross-repo integration, automated testing, E2E validation. 53/53 Python pipeline tests.</p></div>
+  </div>
+
+  <h2>Core Capabilities</h2>
+  <table>
+    <thead><tr><th>Capability</th><th>Classification</th><th>Evidence</th></tr></thead>
+    <tbody>
+      <tr><td>Four-Room Dashboard</td><td><span class="badge badge-success">IMPLEMENTED</span></td><td>15+ API endpoints, HTTP 8080, mobile-responsive</td></tr>
+      <tr><td>Pipeline FORGE→VERIFY</td><td><span class="badge badge-success">IMPLEMENTED</span></td><td>E2E test passes, 53/53 Python tests</td></tr>
+      <tr><td>Logic Lock (SHA-256)</td><td><span class="badge badge-success">IMPLEMENTED</span></td><td>17/17 lock tests pass</td></tr>
+      <tr><td>PTY Terminal (C++)</td><td><span class="badge badge-success">IMPLEMENTED</span></td><td>20/20 C++ tests, 11/11 pybind11 binding tests</td></tr>
+      <tr><td>Memory Depot + Bank</td><td><span class="badge badge-success">IMPLEMENTED</span></td><td>Python + C++ (SQLite + XChaCha20 + Argon2id)</td></tr>
+      <tr><td>Governance/Authority</td><td><span class="badge badge-success">IMPLEMENTED</span></td><td>14/14 tests, Green Light workflow coded</td></tr>
+      <tr><td>PEU Adapter</td><td><span class="badge badge-warning">STUB</span></td><td>JudgeServer not deployed (<code>/tmp/sovereign/judge_python.sock</code>)</td></tr>
+      <tr><td>FC_FLOW Adapter</td><td><span class="badge badge-warning">STUB</span></td><td><code>FC_FLOW_CORE_AVAILABLE=FALSE</code> in CMake</td></tr>
+      <tr><td>Triage Adapter</td><td><span class="badge badge-warning">STUB</span></td><td>Simulated witnesses only</td></tr>
+      <tr><td>Native AI Providers</td><td><span class="badge badge-warning">STUB</span></td><td>llama.cpp, OpenAI, Anthropic — all STUB</td></tr>
+    </tbody>
+  </table>
+
+  <h2>6-Phase Sovereign Pipeline</h2>
+  <div class="ascii-diagram">
+FORGE → LOCK → SPLIT → SORT → INTEGRATE → VERIFY
+  │       │       │        │         │         │
+  ▼       ▼       ▼        ▼         ▼         ▼
+ AI Gen  SHA-256  Partition  Topo     Cross-    E2E
+         Lock    & Deps    Sort     Repo      Tests
+  </div>
+
+  <h2>Architecture Highlights</h2>
+  <ul>
+    <li><strong>Operator-controlled:</strong> Human retains ultimate authority over all AI-generated output</li>
+    <li><strong>Local-first:</strong> Zero cloud dependencies for core workflow; external providers optional</li>
+    <li><strong>Real PTY Terminal:</strong> C++ operator shell with pybind11 bindings — not simulated</li>
+    <li><strong>Memory Depot:</strong> Encrypted knowledge base (XChaCha20 + Argon2id) with SQLite indexing</li>
+    <li><strong>Logic Lock:</strong> SHA-256 content hashing with tamper detection — builds immutable</li>
+    <li><strong>Governance Model:</strong> Operator rank 5, Green Light workflow, warrant-based authorization</li>
+  </ul>
+</div>
+
+<!-- ============ MEXIFLOW INDUSTRIAL + MARKET ============ -->
+<div class="section-page break-after">
+  <header>VENTURA INVESTOR DOSSIER — MEXIFLOW INDUSTRIAL</header>
+  <div class="section-header">
+    <span class="section-badge"><span aria-hidden="true"></span>MEXIFLOW INDUSTRIAL</span>
+    <h1 class="section-title">The <span class="gold">Industrial</span> Flagship</h1>
+    <p class="section-subtitle">Projected industrial intelligence layer. Monitoring, diagnostics, operational decision support. Operator-supervised only.</p>
+  </div>
+
+  <div class="callout warning">
+    <div class="callout-title">Critical Distinction</div>
+    <p><strong>MexiFLOW Industrial does NOT control PLCs, machinery, SIL systems, or emergency stops.</strong> Execution layer remains in certified systems under responsible operators. MexiFLOW provides governance, validation, evidence, authorization layer only.</p>
+  </div>
+
+  <h2>Intended Capabilities</h2>
+  <div class="two-col">
+    <div class="card"><h3>Industrial Monitoring</h3><p>Real-time telemetry ingestion, anomaly detection, asset health scoring. Operator-supervised dashboards.</p></div>
+    <div class="card"><h3>Diagnostics & Prevention</h3><p>Predictive maintenance algorithms, vibration analysis, ML for OT. Root cause analysis with evidence trails.</p></div>
+    <div class="card"><h3>Digital Twins</h3><p>Physics-based simulation, real-time sync. Scenario modeling for operational decisions.</p></div>
+    <div class="card"><h3>Energy Optimization</h3><p>Industrial energy optimization, carbon footprint tracking, efficiency analytics. Sustainability metrics.</p></div>
+    <div class="card"><h3>Quality Intelligence</h3><p>AI-powered visual inspection, defect detection, quality gates. Computer vision for manufacturing.</p></div>
+    <div class="card"><h3>Supply Chain Intelligence</h3><p>Supply chain visibility, logistics optimization, traceability. End-to-end tracking with evidence.</p></div>
+  </div>
+
+  <h2>Governance: Operator Commands</h2>
+  <p>Every action follows Sovereign PEU authority chain:</p>
+  <ol>
+    <li>AI detects anomaly/opportunity</li>
+    <li>AI proposes action with evidence (ERM scoring ≥ 0.75)</li>
+    <li>LawGic Judge evaluates warrant request (L1–L5)</li>
+    <li>Green Light issued (HMAC-SHA256 signature)</li>
+    <li>Operator approves (Rank 5 authority)</li>
+    <li>Certified system executes — MexiFLOW never directly actuates</li>
+  </ol>
+
+  <h2>Market Context (Verified Data)</h2>
+  <table>
+    <thead><tr><th>Metric</th><th>Source</th><th>Year</th></tr></thead>
+    <tbody>
+      <tr><td>Mexican startups raised <strong>$1.1B</strong> (53% YoY)</td><td>Crunchbase / Mexico Business News</td><td>2025</td></tr>
+      <tr><td>AI captured <strong>~1/3 of VC</strong> in LatAm (up from 15%)</td><td>LinkedIn / Shizune</td><td>2025</td></tr>
+      <tr><td>Mexican AI startups raised <strong>$600M</strong></td><td>Alcor / Startup Genome</td><td>2024</td></tr>
+      <tr><td>Mexico surpassed Brazil as <strong>#1 LatAm VC recipient</strong></td><td>Crunchbase</td><td>Q2 2025</td></tr>
+      <tr><td><strong>38%</strong> of Mexican businesses use AI (up from 29%)</td><td>AWS / Mexico Business News</td><td>2025</td></tr>
+      <tr><td>Microsoft investing in Mexico AI/cloud infrastructure</td><td>Inter-American Dialogue</td><td>2025</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Industry Evolution: Model Access → Integrated Ecosystems</h2>
+  <p>HyperFRAME Research (Steven Dickens, CEO) post-Dell Analyst Summit 2026: industry moving beyond "model access" to <strong>integrated ecosystems</strong> spanning 6 layers. Our three initiatives map to distinct but complementary layers:</p>
+  <table>
+    <thead><tr><th>Initiative</th><th>Industry Layer</th><th>Role</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Sovereign PEU</strong></td><td>Security, Governance, Observability (Layer 5)</td><td>Foundational zero-trust mesh: token authority, 3FA, LawGic Judge, warrant/Green Light, zero-tolerance, audit trails. <em>Trust foundation</em>.</td><td><span class="badge badge-success">IMPLEMENTED</span></td></tr>
+      <tr><td><strong>AI-FlowStation</strong></td><td>Orchestration, Automation, Integration (Layers 3–4)</td><td>Operator-controlled dev platform: 4-room command center, 6-phase pipeline, Logic Lock, PTY terminal, Memory Depot, cross-repo adapters. <em>Dev & orchestration layer</em>.</td><td><span class="badge badge-success">IMPLEMENTED</span></td></tr>
+      <tr><td><strong>MexiFLOW Industrial</strong></td><td>Industrial Application Layer (Layer 6)</td><td>Projected industrial application: monitoring, diagnostics, operational intelligence, human-supervised decision support. <em>Industrial application layer</em> consuming the stack.</td><td><span class="badge badge-projected">PROJECTED</span></td></tr>
+    </tbody>
+  </table>
+
+  <div class="footnote"><sup>†</sup> HyperFRAME Research, "Dell Analyst Summit 2026 Analysis" (Steven Dickens). Independent context; does not imply endorsement/validation.</div>
+
+  <div class="callout">
+    <div class="callout-title">Status: PROJECTED</div>
+    <p>MexiFLOW Industrial is a <strong>planned initiative</strong>, not a shipped product. No pilots executed. No customers signed. Describes intended architecture/market based on proven foundational technologies.</p>
+  </div>
+</div>
+
+<!-- ============ INTEGRATION + COMMERCIALIZATION ============ -->
+<div class="section-page break-after">
+  <header>VENTURA INVESTOR DOSSIER — INTEGRATION & COMMERCIALIZATION</header>
+  <div class="section-header">
+    <span class="section-badge"><span aria-hidden="true"></span>INTEGRATION & COMMERCIALIZATION</span>
+    <h1 class="section-title">How <span class="gold">Pieces</span> Connect & Independent Revenue Paths</h1>
+    <p class="section-subtitle">Shared technological foundation. Progressive capital deployment.</p>
+  </div>
+
+  <h2>Integration Architecture</h2>
+  <div class="ascii-diagram">
+                    ┌────────────────────────────────────────┐
+                    │        MEXIFLOW INDUSTRIAL             │
+                    │      (Projected / Planned)             │
+                    │  Industrial orchestration, monitoring, │
+                    │  diagnostics, digital twins, energy    │
+                    │  NO PLC/machinery control              │
+                    └─────────────────┬──────────────────────┘
+                                      │ CONSUMES
+                    ┌─────────────────▼──────────────────────┐
+                    │       AI-FLOWSTATION                   │
+                    │         (Core Implemented)             │
+                    │  4-room dashboard, 6-phase pipeline,   │
+                    │  Logic Lock, PTY terminal, Memory      │
+                    │  Depot, Governance, Cross-repo adapters│
+                    └─────────────────┬──────────────────────┘
+                                      │ CONSUMES
+                    ┌─────────────────▼──────────────────────┐
+                    │       SOVEREIGN PEU                    │
+                    │      (Authoritative)                   │
+                    │  LawGic Judge, 8CV Engine, Buzzkill,   │
+                    │  PredatorGate, Python Judge/ERM,       │
+                    │  Room 0 Apex, ScrambleBoot             │
+                    └────────────────────────────────────────┘
+  </div>
+
+  <h2>Independent Commercialization Pathways</h2>
+  <div class="two-col">
+    <div class="card">
+      <h3>Sovereign PEU</h3>
+      <ul>
+        <li>LawGic Judge API (per-request / enterprise)</li>
+        <li>Buzzkill Enforcement Library (SDK license)</li>
+        <li>PredatorGate Token Gateway (per-node)</li>
+        <li>8CV Engine (core license + throughput tiers)</li>
+        <li>Warrant/GL Workflow Engine (enterprise)</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>AI-FlowStation</h3>
+      <ul>
+        <li>AI-FlowStation Cloud (SaaS per seat)</li>
+        <li>AI-FlowStation On-Prem (enterprise license)</li>
+        <li>Logic Lock Standalone (per-pipeline)</li>
+        <li>PTY Terminal (per-operator)</li>
+        <li>Memory Depot (per-GB + compute)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <h3>Triage Monitus</h3>
+      <ul>
+        <li>Dual Lock Proof Engine (per-device)</li>
+        <li>Crossover Node (enterprise license)</li>
+        <li>Executor Node (per-executor — XOR mismatch)</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>MexiFLOW Industrial</h3>
+      <ul>
+        <li>Predictive Maintenance (SaaS per asset/mo)</li>
+        <li>Visual Inspection AI (SaaS per camera/mo)</li>
+        <li>Energy Optimization (SaaS + outcome sharing)</li>
+        <li>Digital Twin Orchestration (enterprise)</li>
+        <li>Supply Chain Intelligence (SaaS per node/mo)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout">
+    <div class="callout-title">No Guaranteed Revenue</div>
+    <p>Potential pathways based on implemented capabilities (PEU, AI-FlowStation core, Triage) and projected (MexiFLOW Industrial, AI-FlowStation SaaS). No revenue generated. No customers signed. Addressable markets, not confirmed demand.</p>
+  </div>
+
+  <h2>Integration Value</h2>
+  <ul>
+    <li><strong>Trust Foundation →</strong> PEU provides warrant/GL for every MexiFLOW action</li>
+    <li><strong>Development Velocity →</strong> AI-FlowStation builds MexiFLOW modules with Logic Lock integrity</li>
+    <li><strong>Evidence Chain →</strong> Triage Dual Lock proves device integrity for industrial deployment</li>
+    <li><strong>Operator Control →</strong> Human authority primitive flows through entire stack</li>
+  </ul>
+</div>
+
+<!-- ============ OPERATING CONDITIONS + INFRASTRUCTURE ============ -->
+<div class="section-page break-after">
+  <header>VENTURA INVESTOR DOSSIER — CONDITIONS & INFRASTRUCTURE</header>
+  <div class="section-header">
+    <span class="section-badge"><span aria-hidden="true"></span>CONDITIONS & INFRASTRUCTURE</span>
+    <h1 class="section-title">Reality <span class="gold">First</span> & Workstation Plan</h1>
+    <p class="section-subtitle">Transparent constraints. Justified acquisitions. Measurable productivity.</p>
+  </div>
+
+  <h2>Current Bare-Bones Environment</h2>
+  <table>
+    <thead><tr><th>Constraint</th><th>Impact</th><th>Remediation</th></tr></thead>
+    <tbody>
+      <tr><td>No ARM64 workstation</td><td>Cross-compilation latency; no native ARM64 validation</td><td>Mac Studio M2 Ultra / Ampere Altra</td></tr>
+      <tr><td>No local GPU compute</td><td>Cannot run local LLMs, ONNX, model quantization</td><td>RTX 4090/6000 Ada + DGX Cloud credits</td></tr>
+      <tr><td>Limited RAM/storage</td><td>Cannot run multi-repo integration tests simultaneously</td><td>128GB+ RAM, 4TB+ NVMe per workstation</td></tr>
+      <tr><td>Single-machine dev</td><td>No CI/CD cluster; manual test execution</td><td>GitHub Actions self-hosted runners + cloud CI</td></tr>
+      <tr><td>No industrial hardware</td><td>Cannot test MexiFLOW with real PLCs/sensors</td><td>Pilot partnerships; simulation environments</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Why Dedicated Hardware Is Foundational</h2>
+  <table>
+    <thead><tr><th>Development Need</th><th>Why Local Hardware Matters</th></tr></thead>
+    <tbody>
+      <tr><td>Native C++ & Python Engineering</td><td>Zero-latency iteration on Sovereign PEU (C++20) and AI-FlowStation</td></tr>
+      <tr><td>Linux-Based Development & Testing</td><td>ARM64 native validation of PEU, AI-FlowStation, FC_FLOW</td></tr>
+      <tr><td>Local AI Model Experimentation</td><td>llama.cpp, ONNX Runtime, quantization without API latency/data egress</td></tr>
+      <tr><td>Multi-Repository Integration</td><td>Simultaneous work across 5 repositories</td></tr>
+      <tr><td>Automation & Orchestration Testing</td><td>E2E pipeline runs, Logic Lock, cross-repo adapter validation</td></tr>
+      <tr><td>Industrial Simulation</td><td>Synthetic telemetry, MexiFLOW dashboard, synthetic scenarios</td></tr>
+      <tr><td>Security Validation</td><td>Local pen testing, Logic Lock tampering, PEU War Mode, HMAC validation</td></tr>
+      <tr><td>Reproducible Demonstrations</td><td>Live demos for investors/partners without cloud dependency/API quotas</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout warning">
+    <div class="callout-title">Infrastructure = Foundational Requirement</div>
+    <p>Not a convenience. Cloud credits supplement but cannot replace local hardware for systems programming, kernel-level work, reproducible security validation.</p>
+  </div>
+
+  <h2>Phased Acquisition Plan</h2>
+  <h3>Phase 0 — Immediate (Weeks 1–4)</h3>
+  <table>
+    <thead><tr><th>Item</th><th>Justification</th><th>Est. Cost</th><th>Source</th></tr></thead>
+    <tbody>
+      <tr><td>ARM64 Workstation</td><td>Native ARM64 C++/Python validation</td><td>$5K–$8K</td><td>Cash / NVIDIA Inception</td></tr>
+      <tr><td>RTX 4090 24GB (×2) or RTX 6000 Ada</td><td>Local LLM inference, ONNX, quantization</td><td>$3K–$7K</td><td>Cash / NVIDIA Inception</td></tr>
+      <tr><td>128GB DDR5 RAM + 4TB NVMe</td><td>Multi-repo builds, integration tests</td><td>$1K–$2K</td><td>Cash</td></tr>
+      <tr><td>NVIDIA Inception Membership</td><td>$100K DGX Cloud, preferred GPU pricing, DLI training</td><td>Free (equity-free)</td><td>Application pending</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Phase 1 — Foundation (Months 2–6)</h3>
+  <table>
+    <thead><tr><th>Item</th><th>Justification</th><th>Est. Cost</th><th>Source</th></tr></thead>
+    <tbody>
+      <tr><td>Second ARM64 Workstation</td><td>Parallel dev (founder + contractor); CI/CD runner</td><td>$5K–$8K</td><td>Cash</td></tr>
+      <tr><td>AWS/GCP/Azure Credits ($200K–$500K)</td><td>Cloud CI/CD, GPU burst, model training, simulation</td><td>Credits</td><td>AWS Activate / GCP / Azure / NVIDIA</td></tr>
+      <tr><td>Industrial Simulation Hardware</td><td>PLC simulators, sensor arrays, HIL test bench</td><td>$10K–$20K</td><td>Grants / Corporate partnership</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout">
+    <div class="callout-title">Non-Dilutive Priority</div>
+    <p>Grants (INADEM, CONACYT, Plan Mexico), cloud credits (NVIDIA Inception, AWS Activate, GCP, Azure), and corporate partnerships prioritized over cash for infrastructure.</p>
+  </div>
+</div>
+
+<!-- ============ TECHNICAL VALIDATION + FUNDING ============ -->
+<div class="section-page break-after">
+  <header>VENTURA INVESTOR DOSSIER — VALIDATION & FUNDING</header>
+  <div class="section-header">
+    <span class="section-badge"><span aria-hidden="true"></span>VALIDATION & FUNDING</span>
+    <h1 class="section-title">Evidence-Based <span class="gold">Claims</span> & Capital Strategy</h1>
+    <p class="section-subtitle">Every metric traced to source. Separated funding categories. No misleading figures.</p>
+  </div>
+
+  <h2>Verified Implementation Metrics</h2>
+  <table>
+    <thead><tr><th>Metric</th><th>Value</th><th>Source</th><th>Verification</th></tr></thead>
+    <tbody>
+      <tr><td>LawGic Judge</td><td>1,060 lines C++20</td><td><code>room_core.cpp</code> @ <code>6957962</code></td><td><span class="badge badge-success">SOURCE</span></td></tr>
+      <tr><td>8CV Engine tick</td><td>0.27s</td><td><code>eight_cv.hpp</code></td><td><span class="badge badge-success">SOURCE</span></td></tr>
+      <tr><td>Token validation</td><td>222K/sec/core</td><td><code>bench_sovereign.cpp</code></td><td><span class="badge badge-warning">SOURCE — NOT INDEPENDENT</span></td></tr>
+      <tr><td>FlexToken verification</td><td>523K/sec/core</td><td><code>FlowStation-v1.1.0</code> comment</td><td><span class="badge badge-warning">SOURCE — NOT BENCHMARKED</span></td></tr>
+      <tr><td>HMAC derivations/sec</td><td>222K+/sec</td><td><code>CRYPTO_SPEC.MD</code> (Div 3)</td><td><span class="badge badge-warning">SOURCE — NOT BENCHMARKED</span></td></tr>
+      <tr><td>Attacks blocked (Triage)</td><td>900,867</td><td>README, ATTACK_SCENARIOS (Div 3)</td><td><span class="badge badge-pending">NOT VERIFIED</span></td></tr>
+      <tr><td>AI-FlowStation Py tests</td><td>53/53 pass</td><td><code>src/pipeline/tests/</code></td><td><span class="badge badge-success">VERIFIED</span></td></tr>
+      <tr><td>AI-FlowStation C++ tests</td><td>18/19 pass (95%)</td><td>CMake <code>ctest</code></td><td><span class="badge badge-success">VERIFIED</span></td></tr>
+      <tr><td>Governance/Authority</td><td>14/14 pass</td><td><code>authority.py</code>, <code>ai_access_control.cpp</code></td><td><span class="badge badge-success">VERIFIED</span></td></tr>
+      <tr><td>Logic Lock tests</td><td>17/17 pass</td><td><code>test_lock.py</code></td><td><span class="badge badge-success">VERIFIED</span></td></tr>
+      <tr><td>PTY Terminal tests</td><td>31/31 pass</td><td><code>src/operator/</code></td><td><span class="badge badge-success">VERIFIED</span></td></tr>
+    </tbody>
+  </table>
+
+  <h2>Critical Technical Gaps</h2>
+  <table>
+    <thead><tr><th>Gap</th><th>Severity</th><th>Mitigation</th></tr></thead>
+    <tbody>
+      <tr><td>D3 HMAC→XOR mismatch</td><td>HIGH</td><td>Fix executor to verify HMAC (2–4 weeks)</td></tr>
+      <tr><td>D1 TEST_MODE bypass</td><td>HIGH</td><td>Remove TEST_MODE, rotate keys (2–3 weeks)</td></tr>
+      <tr><td>D1 hardcoded keys</td><td>HIGH</td><td>Implement key management, HSM (4–6 weeks)</td></tr>
+      <tr><td>D1 socket 0666</td><td>MEDIUM</td><td>Restrict to 0600, user/group isolation (1 week)</td></tr>
+      <tr><td>D1 relay unauthenticated</td><td>MEDIUM</td><td>Add HMAC/message auth to relay (2 weeks)</td></tr>
+      <tr><td>D1 justice_log std::hash</td><td>MEDIUM</td><td>Replace with HMAC-SHA256 (1 week)</td></tr>
+      <tr><td>D4 ERM stub</td><td>HIGH</td><td>Wire real ERM or Censor-native check (3–4 weeks)</td></tr>
+      <tr><td>D4 sectors STUB</td><td>MEDIUM</td><td>Implement S0–S6 or deprecate (6–8 weeks)</td></tr>
+      <tr><td>Cross-repo adapters STUB</td><td>MEDIUM</td><td>Build PEU/FC_FLOW/Triage adapters (6–8 weeks)</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Funding Categories (Strictly Separated)</h2>
+  <table>
+    <thead><tr><th>Category</th><th>Instruments</th><th>Target</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Cash Investment</strong></td><td>SAFE (cap $3M–$5M), priced equity</td><td>$150K–$300K</td><td>12–18 months runway</td></tr>
+      <tr><td><strong>Grants & Prizes</strong></td><td>INADEM, CONACYT, Plan Mexico, competitions</td><td>$50K–$280K</td><td>Non-dilutive, matching req.</td></tr>
+      <tr><td><strong>Cloud Credits</strong></td><td>AWS Activate, GCP, Azure, NVIDIA Inception</td><td>$200K–$500K</td><td>Not cash — infra only</td></tr>
+      <tr><td><strong>Hardware</strong></td><td>NVIDIA Inception, AWS/GCP credits, direct</td><td>$30K–$50K</td><td>ARM64 workstations, GPU</td></tr>
+      <tr><td><strong>Strategic Partnerships</strong></td><td>Corporate pilots, joint development</td><td>—</td><td>Revenue-bearing pilots</td></tr>
+      <tr><td><strong>Mentorship/Intro</strong></td><td>Angel syndicates, accelerator alumni</td><td>—</td><td>Warm intros to VCs</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout warning">
+    <div class="callout-title">Never Combined</div>
+    <p>We distinguish: Personal employment income, Startup investment, Grants, Credits/discounts, Revenue from contracts. <strong>Never combined into one misleading income figure.</strong></p>
+  </div>
+
+  <h2>Use of Funds ($250K Cash Scenario)</h2>
+  <table>
+    <thead><tr><th>Allocation</th><th>%</th><th>Amount</th></tr></thead>
+    <tbody>
+      <tr><td>Founder salary</td><td>35%</td><td>$87.5K</td></tr>
+      <tr><td>Contractor engineering</td><td>25%</td><td>$62.5K</td></tr>
+      <tr><td>Hardware/Compute</td><td>15%</td><td>$37.5K</td></tr>
+      <tr><td>Legal/Incorporation</td><td>10%</td><td>$25K</td></tr>
+      <tr><td>Travel/Events</td><td>5%</td><td>$12.5K</td></tr>
+      <tr><td>Contingency</td><td>10%</td><td>$25K</td></tr>
+      <tr><td><strong>TOTAL</strong></td><td>100%</td><td><strong>$250K</strong></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ============ EWOR/ALAS + CORPORATE PARTNERSHIPS ============ -->
+<div class="section-page break-after">
+  <header>VENTURA INVESTOR DOSSIER — EXTERNAL PROGRAMS</header>
+  <div class="section-header">
+    <span class="section-badge"><span aria-hidden="true"></span>EXTERNAL PROGRAMS & PARTNERSHIPS</span>
+    <h1 class="section-title">EWOR, ALAS, <span class="gold">NVIDIA</span> & Corporate Investors</h1>
+    <p class="section-subtitle">Distinguishing eligibility from acceptance. Membership from funding.</p>
+  </div>
+
+  <h2>Key Program Status</h2>
+  <table>
+    <thead><tr><th>Program</th><th>Status</th><th>Key Detail</th></tr></thead>
+    <tbody>
+      <tr><td>EWOR Fellowship</td><td><span class="badge badge-warning">APPLICATION SUBMITTED</span></td><td>€150K investment, global network. <strong>Do not claim acceptance or investment.</strong></td></tr>
+      <tr><td>ALAS Next Gen Builder 2027</td><td><span class="badge badge-success">SELECTED</span></td><td>Per founder's documented correspondence. <strong>Do not claim cash award unless documented.</strong></td></tr>
+      <tr><td>NVIDIA Inception</td><td><span class="badge badge-warning">ELIGIBLE — APPLICATION PENDING</span></td><td>$100K+ DGX/AWS credits, DLI training, investor intros. <strong>Membership ≠ funding.</strong></td></tr>
+      <tr><td>Google for Startups Accelerator Mexico</td><td><span class="badge badge-pending">QUARTERLY</span></td><td>Equity-free, 10 weeks, AI/ML, $200K GCP credits</td></tr>
+      <tr><td>MassChallenge Mexico</td><td><span class="badge badge-pending">ROLLING</span></td><td>Zero equity, 4 months, mentorship, cash prizes</td></tr>
+      <tr><td>Microsoft for Startups Founders Hub</td><td><span class="badge badge-pending">ROLLING</span></td><td>Free, $150K Azure, GitHub Enterprise, OpenAI credits</td></tr>
+      <tr><td>AWS Activate</td><td><span class="badge badge-pending">ROLLING</span></td><td>Free, $1K–$100K credits, Bedrock AI models</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout">
+    <div class="callout-title">Status Transparency</div>
+    <p><strong>Application ≠ Accepted. Selected ≠ Cash award. Eligible ≠ Member. Member ≠ Funding.</strong> Each status tracked separately. No benefit counted as secured funding until formally confirmed.</p>
+  </div>
+
+  <h2>Tier 1: Mexican VC Funds (AI/DeepTech)</h2>
+  <table>
+    <thead><tr><th>Fund</th><th>Stage</th><th>Check Size</th><th>AI Focus</th></tr></thead>
+    <tbody>
+      <tr><td>ALLVP</td><td>Pre-seed, Seed, A</td><td>$125K–$48M</td><td>Explicit AI fund (ALLVP IV $150M)</td></tr>
+      <tr><td>Angel Ventures Mexico</td><td>Angel, Seed, A</td><td>$100K–$1M+</td><td>Fintech, foodtech, AI</td></tr>
+      <tr><td>HI Ventures (ex-ALLVP)</td><td>Seed, Early</td><td>$250K–$2M+</td><td>Launched Mexico AI fund 2025</td></tr>
+      <tr><td>Cometa</td><td>Seed, Series A</td><td>$250K–$2M</td><td>AI, fintech, marketplaces</td></tr>
+      <tr><td>DILA Capital</td><td>Seed, Early</td><td>$250K–$2M</td><td>Consumer, fintech</td></tr>
+      <tr><td>Bridge Latam</td><td>Seed, Series A</td><td>—</td><td>Technology, AI</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Tier 5: Strategic Corporate Investors</h2>
+  <table>
+    <thead><tr><th>Corporate</th><th>Focus</th><th>Program</th></tr></thead>
+    <tbody>
+      <tr><td>Telefónica / Wayra</td><td>IoT, AI, Cybersecurity</td><td>Wayra accelerator</td></tr>
+      <tr><td>Santander</td><td>Fintech, AI</td><td>InnoHub partner</td></tr>
+      <tr><td>Scotiabank</td><td>Fintech, AI</td><td>InnoHub partner</td></tr>
+      <tr><td>Banregio</td><td>Industrial tech</td><td>InnoHub partner</td></tr>
+      <tr><td>HSBC Mexico</td><td>Fintech, AI</td><td>InnoHub partner</td></tr>
+      <tr><td>Microsoft Mexico</td><td>AI, Cloud</td><td>AI Fest, partnerships</td></tr>
+      <tr><td>NVIDIA</td><td>AI, GPU compute</td><td>Inception program</td></tr>
+      <tr><td>AWS / GCP / Azure</td><td>Cloud, AI</td><td>Startup credits</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Industrial Pilot Strategy</h2>
+  <p>Priority: Revenue-bearing pilots with Tier 1/2 Mexican manufacturers (automotive, aerospace, electronics). Target: CONACYT/INADEM grant partnerships for pilot funding. Timeline: Start conversations now; use grants for runway while sales cycle matures (>12 months typical). <strong>No pilots executed. No customers signed.</strong></p>
+</div>
+
+<!-- ============ TECUANI IMPERIAL FOUNDING 50 ============ -->
+<div class="section-page break-after">
+  <header>VENTURA INVESTOR DOSSIER — TECUANI IMPERIAL</header>
+  <div class="section-header">
+    <span class="section-badge"><span aria-hidden="true"></span>TECUANI IMPERIAL</span>
+    <h1 class="section-title">The <span class="gold">Founding</span> 50</h1>
+    <p class="section-subtitle">Alternative capitalization. Exclusive. Collectible. Historically meaningful.</p>
+  </div>
+
+  <h2>Concept & Terms (Founder-Supplied)</h2>
+  <p><strong>Tecuani Imperial — The Founding 50</strong> is an alternative capitalization concept distinct from equity investment. One-time, exclusive opportunity to participate in the origin story.</p>
+
+  <div class="callout warning">
+    <div class="callout-title">Not Equity</div>
+    <p><strong>A founding seat is NOT equity ownership.</strong> Distinct participation mechanism. Any equity arrangement separately negotiated and legally documented.</p>
+  </div>
+
+  <table>
+    <thead><tr><th>Term</th><th>Detail</th></tr></thead>
+    <tbody>
+      <tr><td>Total Seats</td><td>Exactly 50 — no additional seats ever created</td></tr>
+      <tr><td>Exclusivity</td><td>One-time, exclusive opportunity</td></tr>
+      <tr><td>Beneficiary Options</td><td>Exclusive beneficiary options intended</td></tr>
+      <tr><td>Equity Path</td><td>One designated seat may be offered via equity arrangement</td></tr>
+      <tr><td>Legal Status</td><td>Proposed until legally reviewed and formally established</td></tr>
+      <tr><td>Pricing</td><td>Not published. No payment gateway. No financial return promises.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Seat Structure</h2>
+  <table>
+    <thead><tr><th>Seats</th><th>Category</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr><td>1–10</td><td>REVEALED</td><td>Publicly announced roles (Visionary Architect, Chief Architect, Security Sovereign, Industrial Visionary, AI Sovereignty Steward, Governance Architect, Memory Keeper, Network Architect, Identity Sovereign, Community Steward)</td></tr>
+      <tr><td>11–43</td><td>RESERVED</td><td>Announced roles pending fill (Phases 2–4, Q2–Q4 2027)</td></tr>
+      <tr><td>44–49</td><td>STRATEGIC RESERVE</td><td>Reserved for exceptional candidate / strategic pivot</td></tr>
+      <tr><td>50</td><td>OMEGA SEAT</td><td>The final seat. The omega. Completes the circle.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Proposed Benefits (Pending Founder Approval)</h2>
+  <p>All benefits marked <strong>*</strong> are proposed pending Founder approval: Lifetime advisory role*, Direct founder access*, Governance vote weight 2x*, Architecture review board*, Technical veto power*, Lifetime license*, Security audit access*, Key ceremony participant*, Veto on crypto changes*, Pilot program priority*, Industrial advisory board*, Factory visit access*, Model approval authority*, Training data veto*, Local-first veto*, Governance council seat*, Workflow veto*, Process design input*, Archive access*, Provenance authority*, Retention policy vote*, Topology design input*, Token economics vote*, Mesh parameter veto*, Token architecture veto*, Key ceremony lead*, Identity standard vote*, Community council seat*, Grant allocation vote*, Hackathon judge*... (28+ benefits total)</p>
+
+  <div class="callout">
+    <div class="callout-title">Exclusivity & Collectibility</div>
+    <p>Seats 1–10 revealed with archetypes (The Architect, The Guardian, The Industrialist, The Lawgiver, The Archivist, The Connector, The Steward). Seats 11–50 follow phased reveal (Q2–Q4 2027) with strategic reserves. Must feel exclusive, collectible, historically meaningful — not an ordinary subscription.</p>
+  </div>
+
+  <h2>Interest Expression</h2>
+  <p>Official details coming soon. Discreet waitlist forthcoming. No personal data collected by website. Privacy notice pending Founder approval. Contact: <code>founder@tecuani.imperial</code></p>
+</div>
+
+<!-- ============ CLOSING THESIS ============ -->
+<div class="section-page">
+  <header>VENTURA INVESTOR DOSSIER — CLOSING</header>
+  <div class="section-header">
+    <span class="section-badge"><span aria-hidden="true"></span>CLOSING THESIS</span>
+    <h1 class="section-title">Mission, <span class="gold">Vision</span> & Contact</h1>
+    <p class="section-subtitle">Three independent opportunities. One connected technological vision.</p>
+  </div>
+
+  <div class="callout success">
+    <div class="callout-title">Three Independent Opportunities. One Connected Technological Vision.</div>
+    <p><strong>Sovereign PEU</strong> — Foundational zero-trust mesh, human authority primitive, privacy-by-constitution. Authoritative implementation.</p>
+    <p><strong>AI-FlowStation</strong> — Operator-controlled development factory, Logic Lock, real PTY terminal, Memory Depot. Core implemented.</p>
+    <p><strong>MexiFLOW Industrial</strong> — Projected industrial intelligence layer. Consumes the stack. Operator-supervised only.</p>
+    <p>Each may open its own market. Each has potential independent commercialization. Integration creates compounding value. Capital deployed progressively.</p>
+  </div>
+
+  <h2>Our Commitment</h2>
+  <p>We are a solo Mexican builder in Piedras Negras, Coahuila. We have architected a 4-division ecosystem with 18 implementation records and 32 unique capabilities — all with zero external funding. We ship whether funded or not.</p>
+  <p>We remain focused on reality, evidence, execution, and measurable results. We will not build financial projections around funding that has not been secured, partnerships that have not been signed, or capabilities that have not been demonstrated.</p>
+  <p>Once funding is secured through qualified programs, investors, or strategic partnerships, higher-level workstation infrastructure and relevant industrial technologies will be evaluated and incorporated based on technical requirements, security, cost, measurable engineering productivity, and demonstrable industrial results.</p>
+
+  <h2>Contact</h2>
+  <div class="two-col">
+    <div class="card">
+      <h3>Founder</h3>
+      <p><strong>Jaime Rivera Zamorano</strong><br>
+      Solo Founder / Lead Architect / Lead Engineer<br>
+      Piedras Negras, Coahuila, Mexico</p>
+    </div>
+    <div class="card">
+      <h3>Channels</h3>
+      <p><strong>Investment:</strong> funding@mexiflow-industrial.com<br>
+      <strong>Founder Direct:</strong> founder@mexiflow-industrial.com<br>
+      <strong>Tecuani Imperial:</strong> founder@tecuani.imperial<br>
+      <strong>GitHub:</strong> github.com/jaimerivera1486-byte/AI-FlowStation</p>
+    </div>
+  </div>
+
+  <h2>Evidence Access</h2>
+  <p>Full technical evidence hub (101 documents, cross-referenced):<br>
+  <code>https://github.com/jaimerivera1486-byte/AI-FlowStation/tree/rebuild/peu-evidence-baseline/docs/peu-rebuild/evidence/</code></p>
+
+  <div class="callout">
+    <div class="callout-title">Final Disclaimer</div>
+    <p>Informational only. Not an offer. Financial figures are projections. Technical claims categorized by implementation status. Industry references provide context, not endorsement. Founder retains final authority over all claims and publication.</p>
+  </div>
+
+  <p style="text-align: center; margin-top: 32px; font-family: 'Cinzel', serif; font-weight: 700; font-size: 16pt; color: var(--gold); letter-spacing: 0.02em;">
+    Proudly from Mexico to the world.
+  </p>
+</div>
+
+</body>
+</html>

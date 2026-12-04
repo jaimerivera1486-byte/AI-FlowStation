@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SOVEREIGN PEU — TECUANI IMPERIAL COMMEMORATIVE EDITION</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Space+Grotesk:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap');
+
+@page {
+  size: A4;
+  margin: 0;
+  @top-center { content: element(header); }
+  @bottom-center { content: element(footer); }
+}
+
+:root {
+  --obsidian: #040404;
+  --obsidian-deep: #020202;
+  --obsidian-card: #0a0a0a;
+  --gold: #d6c18a;
+  --gold-light: #e8d4a8;
+  --gold-dim: #9a8a5a;
+  --gold-glow: rgba(214,193,138,0.4);
+  --turquoise: #00d4aa;
+  --turquoise-light: #40e8c8;
+  --turquoise-dim: #00b896;
+  --turquoise-glow: rgba(0,212,170,0.4);
+  --magenta: #f472b6;
+  --magenta-light: #f8a8d4;
+  --magenta-dim: #d45aa5;
+  --magenta-glow: rgba(244,114,182,0.4);
+  --text: #faf8f5;
+  --text-dim: #d4d0c8;
+  --text-muted: #9a9590;
+  --obsidian-line: #1a1a1a;
+  --obsidian-border: #2a2a2a;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { font-size: 10pt; }
+
+body {
+  font-family: "Outfit", sans-serif;
+  background: var(--obsidian);
+  color: var(--text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Background pattern for all pages */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image:
+    radial-gradient(ellipse at 20% 20%, rgba(214,193,138,0.03) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 80%, rgba(0,212,170,0.02) 0%, transparent 50%),
+    radial-gradient(ellipse at 40% 60%, rgba(244,114,182,0.02) 0%, transparent 50%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='%23d6c18a' stroke-width='0.3' opacity='0.02'%3E%3Cpath d='M50 10 Q30 30 20 50 Q30 70 50 90 Q70 70 80 50 Q70 30 50 10 Z'/%3E%3Cellipse cx='35' cy='35' rx='8' ry='8'/%3E%3Cellipse cx='65' cy='35' rx='8' ry='8'/%3E%3Cellipse cx='50' cy='65' rx='12' ry='6'/%3E%3C/svg%3E");
+  background-size: 200px;
+  background-repeat: repeat;
+  pointer-events: none;
+  z-index: -1;
+}
+
+header { position: running(header); font-size: 6.5pt; text-transform: uppercase; letter-spacing: 0.15em; color: var(--gold); text-align: center; padding: 8px 0; border-bottom: 1px solid var(--obsidian-border); font-family: "Space Grotesk", sans-serif; font-weight: 600; background: linear-gradient(180deg, var(--obsidian), transparent); }
+footer { position: running(footer); font-size: 6.5pt; color: var(--text-muted); text-align: center; padding: 8px 0; border-top: 1px solid var(--obsidian-border); font-family: "Outfit", sans-serif; background: linear-gradient(180deg, transparent, var(--obsidian)); }
+
+/* Page container */
+.page {
+  min-height: 100vh;
+  page-break-after: always;
+  position: relative;
+  padding: 0;
+}
+
+.page:last-child { page-break-after: auto; }
+
+/* Gold accent line */
+.gold-line {
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  margin: 20px 0;
+}
+
+/* Turquoise accent line */
+.turquoise-line {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--turquoise), transparent);
+  margin: 16px 0;
+}
+
+/* Magenta accent line */
+.magenta-line {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--magenta), transparent);
+  margin: 16px 0;
+}
+
+/* Typography */
+h1 { font-family: "Cinzel", serif; font-weight: 900; color: var(--text); line-height: 1.1; margin: 0; }
+h2 { font-family: "Cinzel", serif; font-weight: 700; color: var(--gold); line-height: 1.2; margin: 24px 0 12px; }
+h3 { font-family: "Space Grotesk", sans-serif; font-weight: 600; color: var(--turquoise); text-transform: uppercase; letter-spacing: 0.08em; margin: 16px 0 8px; font-size: 10pt; }
+h4 { font-family: "Space Grotesk", sans-serif; font-weight: 500; color: var(--magenta); text-transform: uppercase; letter-spacing: 0.05em; margin: 12px 0 6px; font-size: 9pt; }
+p { color: var(--text-dim); margin: 8px 0; line-height: 1.65; }
+.gold { color: var(--gold); }
+.turquoise { color: var(--turquoise); }
+.magenta { color: var(--magenta); }
+strong { color: var(--text); }
+
+/* Decorative elements */
+.deco-corner {
+  position: absolute;
+  width: 60px;
+  height: 60px;
+  border: 1px solid var(--gold);
+  opacity: 0.3;
+}
+.deco-corner.tl { top: 20px; left: 20px; border-right: none; border-bottom: none; border-radius: 8px 0 0 0; }
+.deco-corner.tr { top: 20px; right: 20px; border-left: none; border-bottom: none; border-radius: 0 8px 0 0; }
+.deco-corner.bl { bottom: 20px; left: 20px; border-right: none; border-top: none; border-radius: 0 0 0 8px; }
+.deco-corner.br { bottom: 20px; right: 20px; border-left: none; border-top: none; border-radius: 0 0 8px 0; }
+
+/* Jaguar silhouette decorative */
+.jaguar-silhouette {
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200' fill='%23d6c18a'%3E%3Cpath d='M100 180 Q80 140 60 100 Q40 80 60 40 Q80 20 100 0 Q120 20 140 40 Q160 80 140 100 Q180 140 100 180 Z'/%3E%3Cellipse cx='70' cy='70' rx='12' ry='12'/%3E%3Cellipse cx='130' cy='70' rx='12' ry='12'/%3E%3Cellipse cx='100' cy='110' rx='20' ry='8'/%3E%3C/svg%3E");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  pointer-events: none;
+}
+
+/* Layout containers */
+.content {
+  max-width: 180mm;
+  margin: 0 auto;
+  padding: 30mm 20mm;
+  position: relative;
+  z-index: 1;
+}
+
+.content-narrow {
+  max-width: 140mm;
+  margin: 0 auto;
+  padding: 25mm 20mm;
+  position: relative;
+  z-index: 1;
+}
+
+/* Cover Page */
+.cover-page {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  min-height: 100vh;
+  position: relative;
+  background:
+    radial-gradient(ellipse at 50% 30%, rgba(214,193,138,0.18) 0%, transparent 60%),
+    radial-gradient(ellipse at 50% 80%, rgba(244,114,182,0.1) 0%, transparent 50%),
+    var(--obsidian);
+}
+
+.cover-page .jaguar-silhouette {
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 300px;
+  height: 300px;
+  opacity: 0.06;
+}
+
+.cover-title {
+  font-family: "Cinzel", serif;
+  font-weight: 900;
+  font-size: clamp(42pt, 8vw, 64pt);
+  line-height: 1.0;
+  letter-spacing: -0.03em;
+  color: var(--text);
+  margin: 0 0 8px;
+  text-shadow: 0 0 40px var(--gold-glow), 0 0 80px var(--gold-glow);
+}
+
+.cover-title .gold { color: var(--gold); text-shadow: 0 0 30px var(--gold-glow); }
+.cover-title .turquoise { color: var(--turquoise); text-shadow: 0 0 30px var(--turquoise-glow); }
+.cover-title .magenta { color: var(--magenta); text-shadow: 0 0 30px var(--magenta-glow); }
+
+.cover-subtitle {
+  font-family: "Outfit", sans-serif;
+  font-size: clamp(14pt, 2.5vw, 20pt);
+  font-weight: 300;
+  line-height: 1.6;
+  color: var(--text-dim);
+  max-width: 700px;
+  margin: 16px auto 32px;
+  letter-spacing: 0.01em;
+}
+
+.cover-tagline {
+  font-family: "Cinzel", serif;
+  font-weight: 600;
+  font-size: clamp(16pt, 3vw, 24pt);
+  letter-spacing: 0.04em;
+  color: var(--gold);
+  margin-bottom: 48px;
+  text-shadow: 0 0 20px var(--gold-glow);
+}
+
+.cover-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px 40px;
+  justify-content: center;
+  font-family: "Outfit", sans-serif;
+  font-size: 10pt;
+  color: var(--text-dim);
+  margin-bottom: 48px;
+}
+.cover-meta div { display: flex; flex-direction: column; gap: 4px; align-items: center; }
+.cover-meta .label { font-size: 8pt; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); }
+.cover-meta .value { font-weight: 400; color: var(--text); }
+
+.cover-quote {
+  font-family: "Cinzel", serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 14pt;
+  color: var(--turquoise);
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.7;
+  border-left: 3px solid var(--turquoise);
+  padding-left: 24px;
+}
+
+/* Section title blocks */
+.section-block {
+  text-align: center;
+  margin: 48px 0 32px;
+  padding: 24px 0;
+  position: relative;
+}
+
+.section-block::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.section-number {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 7pt;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 8px;
+  display: block;
+}
+
+.section-main-title {
+  font-family: "Cinzel", serif;
+  font-weight: 700;
+  font-size: 28pt;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  margin: 8px 0 16px;
+}
+
+.section-main-title .gold { color: var(--gold); }
+.section-main-title .turquoise { color: var(--turquoise); }
+.section-main-title .magenta { color: var(--magenta); }
+
+.section-subtitle-text {
+  font-family: "Outfit", sans-serif;
+  font-size: 12pt;
+  font-weight: 300;
+  line-height: 1.7;
+  color: var(--text-dim);
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* Two column layout */
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin: 24px 0;
+}
+
+/* Cards */
+.art-card {
+  background: linear-gradient(145deg, var(--obsidian-card), var(--obsidian-deep));
+  border: 1px solid var(--obsidian-border);
+  border-radius: 16px;
+  padding: 28px;
+  position: relative;
+  overflow: hidden;
+}
+
+.art-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.art-card.gold-border { border-color: var(--gold); }
+.art-card.turquoise-border { border-color: var(--turquoise); }
+.art-card.magenta-border { border-color: var(--magenta); }
+
+.art-card h3 {
+  font-family: "Cinzel", serif;
+  font-weight: 700;
+  font-size: 14pt;
+  color: var(--gold);
+  margin-bottom: 12px;
+}
+
+.art-card p { font-size: 9.5pt; line-height: 1.7; }
+
+/* Lists */
+ul.art-list { list-style: none; padding: 0; margin: 16px 0; }
+ul.art-list li {
+  position: relative;
+  padding-left: 24px;
+  margin: 10px 0;
+  color: var(--text-dim);
+  font-size: 9.5pt;
+  line-height: 1.6;
+}
+ul.art-list li::before {
+  content: "◆";
+  position: absolute;
+  left: 0;
+  color: var(--gold);
+  font-size: 8pt;
+}
+
+/* Tables */
+.art-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0;
+  font-size: 8.5pt;
+  font-family: "Outfit", sans-serif;
+  page-break-inside: avoid;
+}
+.art-table th, .art-table td {
+  padding: 10px 12px;
+  text-align: left;
+  border: 1px solid var(--obsidian-border);
+}
+.art-table th {
+  background: var(--obsidian-card);
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 600;
+  font-size: 7.5pt;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.art-table td { color: var(--text-dim); background: var(--obsidian-card); }
+.art-table tr:nth-child(even) td { background: var(--obsidian-deep); }
+
+/* Callouts */
+.art-callout {
+  border-left: 3px solid var(--gold);
+  background: linear-gradient(90deg, rgba(214,193,138,0.08), transparent);
+  padding: 16px 20px;
+  margin: 20px 0;
+  border-radius: 0 12px 12px 0;
+  position: relative;
+}
+.art-callout.turquoise { border-color: var(--turquoise); background: linear-gradient(90deg, rgba(0,212,170,0.08), transparent); }
+.art-callout.magenta { border-color: var(--magenta); background: linear-gradient(90deg, rgba(244,114,182,0.08), transparent); }
+.art-callout-title {
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 600;
+  font-size: 8pt;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+.art-callout.turquoise .art-callout-title { color: var(--turquoise); }
+.art-callout.magenta .art-callout-title { color: var(--magenta); }
+
+/* Quote blocks */
+.art-quote {
+  font-family: "Cinzel", serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 13pt;
+  line-height: 1.7;
+  color: var(--turquoise);
+  margin: 24px 0;
+  padding: 0 24px;
+  border-left: 3px solid var(--turquoise);
+  background: rgba(0,212,170,0.03);
+  padding: 16px 24px;
+  border-radius: 0 8px 8px 0;
+}
+
+/* Print */
+@media print {
+  body { font-size: 9pt; }
+  .page { min-height: auto; }
+  .content { padding: 20mm 15mm; }
+  .content-narrow { padding: 18mm 15mm; }
+  .cover-page { min-height: auto; }
+  h1 { font-size: 22pt; }
+  h2 { font-size: 16pt; }
+  .section-main-title { font-size: 24pt; }
+  .cover-title { font-size: 48pt; }
+  .cover-subtitle { font-size: 16pt; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============ COVER PAGE ============ -->
+<div class="page cover-page">
+  <div class="jaguar-silhouette"></div>
+  <div class="deco-corner tl"></div>
+  <div class="deco-corner tr"></div>
+  <div class="deco-corner bl"></div>
+  <div class="deco-corner br"></div>
+  
+  <div class="content">
+    <h1 class="cover-title">SOVEREIGN PEU<br><span class="gold">Privacy Enforcement Unit</span></h1>
+    <p class="cover-subtitle">Una inspiración nacional, sembrada en código.<br>An invitation to witness the origin and evolution of a Mexican technology initiative.</p>
+    <p class="cover-tagline">TECUANI IMPERIAL — COMMEMORATIVE EDITION</p>
+    <div class="cover-meta">
+      <div><span class="label">Edición</span><span class="value">Primera / 2026</span></div>
+      <div><span class="label">Origen</span><span class="value">Piedras Negras, Coahuila</span></div>
+      <div><span class="label">Arquitecto</span><span class="value">Jaime Rivera Zamorano</span></div>
+      <div><span class="label">Clasificación</span><span class="value">Coleccionista / Limitada</span></div>
+    </div>
+    <p class="cover-quote">"Tres oportunidades independientes. Una visión tecnológica conectada. El operador manda; la IA asiste."</p>
+  </div>
+</div>
+
+<!-- ============ PAGE 2: MANIFESTO ============ -->
+<div class="page">
+  <div class="jaguar-silhouette" style="top: 10%; right: 5%; width: 200px; height: 200px; opacity: 0.03;"></div>
+  <div class="content-narrow">
+    <div class="section-block">
+      <span class="section-number">Capítulo I</span>
+      <h1 class="section-main-title"><span class="gold">SOVEREIGN PEU</span></h1>
+      <p class="section-subtitle-text">Privacy Enforcement Unit — La unidad fundacional. Principios morales sembrados en código.</p>
+    </div>
+
+    <h2>El Manifiesto</h2>
+    <p>Sovereign PEU no nació de un requisito de mercado. Nació de una convicción moral: la privacidad es un derecho constitucional, no una opción de configuración. La autoridad pertenece al ser humano, no al algoritmo. La ejecución sin supervisión es una traición a la responsabilidad.</p>
+
+    <div class="art-quote">
+      "La privacidad por arquitectura. La autoridad como código. El mando humano como primitiva."
+    </div>
+
+    <h2>Cuatro Pilares</h2>
+    <div class="grid-2">
+      <div class="art-card gold-border">
+        <h3>PROTECCIÓN</h3>
+        <p>Privacidad como derecho constitucional (Artículo 16). Ejecución local-first. Zero cloud dependencies. Los datos nunca salen del dominio del operador sin consentimiento explícito.</p>
+      </div>
+      <div class="art-card gold-border">
+        <h3>DISCIPLINA</h3>
+        <p>Zero-tolerance enforcement. Warrant + Green Light requeridos para cada acción privilegiada. Tres strikes = token quemado. Escalación a SIT en 3.</p>
+      </div>
+      <div class="art-card gold-border">
+        <h3>JUSTICIA</h3>
+        <p>LawGic Judge — única autoridad Green Light. 3FA autenticación. Warrants L1–L5. Override máximo 2. Justice log. Verdict archive. Room Fall fail-closed.</p>
+      </div>
+      <div class="art-card gold-border">
+        <h3>RESPONSABILIDAD HUMANA</h3>
+        <p>Operador retiene autoridad suprema. IA propone; operador decide. No ejecución industrial autónoma. Rank 5 = operador humano. IA asiste; operador manda.</p>
+      </div>
+    </div>
+
+    <div class="art-callout turquoise">
+      <div class="art-callout-title">Inspiración Constitucional</div>
+      <p>Artículo 16 de la Constitución Política de los Estados Unidos Mexicanos: derecho a la privacidad y protección de datos personales. Esto no es cumplimiento — es restricción arquitectónica que da forma a cada capa de Sovereign PEU. <strong>Inspiración, no certificación.</strong> Sin afiliación militar, endorsement gubernamental, o certificación constitucional implícita.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ============ PAGE 3: ARCHITECTURE ============ -->
+<div class="page">
+  <div class="jaguar-silhouette" style="bottom: 10%; left: 5%; width: 180px; height: 180px; opacity: 0.03;"></div>
+  <div class="content-narrow">
+    <div class="section-block">
+      <span class="section-number">Capítulo II</span>
+      <h1 class="section-main-title"><span class="gold">ARQUITECTURA</span> DE <span class="turquoise">CONFIANZA</span></h1>
+      <p class="section-subtitle-text">Six-room zero-trust mesh. 0.27s tick. Human authority as architectural primitive.</p>
+    </div>
+
+    <h2>El Mesh de Seis Salas</h2>
+    <div class="art-table-container">
+      <table class="art-table">
+        <thead><tr><th>Sala</th><th>Rol</th><th>Capacidad Clave</th><th>Estado</th></tr></thead>
+        <tbody>
+          <tr><td>Room 0 — APEX SOC</td><td>Coordinación suprema</td><td>Cross-room intel, GL consensus, threat radar, verdict feed</td><td><span class="badge badge-success">IMPLEMENTADO</span></td></tr>
+          <tr><td>Room 1 — CYPHER REIGN</td><td>Autenticación trigger</td><td>3FA workflow, token validation, identity verification</td><td><span class="badge badge-success">IMPLEMENTADO</span></td></tr>
+          <tr><td>Room 2 — LAWGIC JUDGE</td><td>Autoridad Green Light</td><td>3FA, warrants L1–L5, Room Fall, override (2 max), justice log</td><td><span class="badge badge-success">IMPLEMENTADO</span></td></tr>
+          <tr><td>Room 3 — RETRIBUTION</td><td>Evaluación/Respuesta</td><td>Warrant evaluation, authorized response coordination, SIT escalation</td><td><span class="badge badge-success">IMPLEMENTADO</span></td></tr>
+          <tr><td>Room 4 — AIZONE</td><td>Inteligencia de zona</td><td>Interceptor, Tank Token request, zone intelligence</td><td><span class="badge badge-success">IMPLEMENTADO</span></td></tr>
+          <tr><td>Room 5 — SIT</td><td>Inteligencia especial</td><td>Special intel, tactical reporting, authorized mission protocols</td><td><span class="badge badge-success">IMPLEMENTADO</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Componentes Nucleares</h2>
+    <div class="grid-2">
+      <div class="art-card turquoise-border">
+        <h3>LawGic Judge (1,060 líneas)</h3>
+        <p>Único emisor Green Light. HMAC-SHA256 ruling signatures. 3FA. Warrants L1–L5. Room Fall. Override max 2. Justice log. Verdict archive.</p>
+      </div>
+      <div class="art-card turquoise-border">
+        <h3>8CV Engine (~2,000 líneas)</h3>
+        <p>6-room mesh. 0.27s tick. Token validation. 222K validaciones/seg/core. Energy flow sync.</p>
+      </div>
+      <div class="art-card turquoise-border">
+        <h3>Buzzkill Enforcement (~800)</h3>
+        <p>Warrant+GL requeridos. Zero-tolerance. SIT escalation en 3. Token zap/burn.</p>
+      </div>
+      <div class="art-card turquoise-border">
+        <h3>PredatorGate (~600)</h3>
+        <p>HMAC token birth/admit. Replay protection. Rate-limit. Strike/burn. mlock.</p>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="art-card turquoise-border">
+        <h3>Python Judge Server (~200)</h3>
+        <p><strong>Único emisor Green Light</strong> — HMAC-SHA256 ruling signatures. Sole authority.</p>
+      </div>
+      <div class="art-card turquoise-border">
+        <h3>Python ERM Server (~150)</h3>
+        <p>Evidence scoring. Threshold 0.75 cumulative. Risk evaluation para LawGic.</p>
+      </div>
+      <div class="art-card turquoise-border">
+        <h3>ScrambleBoot (~400)</h3>
+        <p>Hardening, key distribution, MDM detection, rotation. Boot seguro.</p>
+      </div>
+      <div class="art-card turquoise-border">
+        <h3>Room 0 SOC/Apex (~1,200)</h3>
+        <p>Cross-room intel, GL consensus, threat radar, verdict feed. Apex coordination.</p>
+      </div>
+    </div>
+
+    <div class="art-callout magenta">
+      <div class="art-callout-title">Gaps Documentados (Honest Disclosure)</div>
+      <p><code>SOVEREIGN_TEST_MODE=1</code> bypassa firmas. <code>SECRET_KEY</code> hardcoded. Sockets <code>chmod 0666</code>. Relay no autenticado. Justice log usa <code>std::hash</code> no HMAC. Todos en <code>CRITICAL_WEAKNESS_AND_RECOVERY_REGISTER.md</code>. Phase 0 fixes planeados.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ============ PAGE 4: EVOLUTION ============ -->
+<div class="page">
+  <div class="jaguar-silhouette" style="top: 15%; right: 8%; width: 150px; height: 150px; opacity: 0.02;"></div>
+  <div class="content-narrow">
+    <div class="section-block">
+      <span class="section-number">Capítulo III</span>
+      <h1 class="section-main-title"><span class="gold">EVOLUCIÓN</span>: DE <span class="turquoise">ARQUITECTURA</span> A <span class="magenta">ECOSISTEMA</span></h1>
+      <p class="section-subtitle-text">Tres iniciativas. Una visión conectada. Capital deployment progresivo.</p>
+    </div>
+
+    <h2>La Evolución en Tres Fases</h2>
+    
+    <div class="art-card gold-border">
+      <h3>Fase 1: SOVEREIGN PEU — La Fundación</h3>
+      <p>Arquitectura C++20 de zero-trust mesh, token authority, human-in-the-loop governance. LawGic Judge, 8CV Engine, Buzzkill, PredatorGate, Python Judge/ERM, Room 0 Apex, ScrambleBoot. <strong>Status: AUTHORITATIVE IMPLEMENTATION</strong></p>
+    </div>
+
+    <div class="art-card turquoise-border">
+      <h3>Fase 2: AI-FLOWSTATION — La Fábrica de Desarrollo</h3>
+      <p>Plataforma operator-controlled, local-first. 4-room dashboard, 6-phase pipeline (FORGE→LOCK→SPLIT→SORT→INTEGRATE→VERIFY), Logic Lock (SHA-256), PTY Terminal C++ real, Memory Depot (XChaCha20+Argon2id), Governance Model. Adapters PEU/FC_FLOW/Triage en STUB. <strong>Status: CORE IMPLEMENTED</strong></p>
+    </div>
+
+    <div class="art-card magenta-border">
+      <h3>Fase 3: MEXIFLOW INDUSTRIAL — La Capa Industrial</h3>
+      <p>Iniciativa proyectada de orquestación AI industrial. Monitoring, diagnostics, digital twins, predictive maintenance, energy optimization, quality inspection. <strong>NO controla PLCs, machinery, SIL systems.</strong> Provee governance, validation, evidence, authorization layer. Execution layer remains in certified systems. <strong>Status: PROJECTED / PLANNED</strong></p>
+    </div>
+
+    <h2>Integración: Trust Foundation → Dev Velocity → Evidence Chain → Operator Control</h2>
+    <div class="grid-2">
+      <div class="art-card">
+        <h3>Trust Foundation →</h3>
+        <p>Sovereign PEU provee warrant/GL para cada acción MexiFLOW.</p>
+      </div>
+      <div class="art-card">
+        <h3>Dev Velocity →</h3>
+        <p>AI-FlowStation construye módulos MexiFLOW con Logic Lock integrity.</p>
+      </div>
+      <div class="art-card">
+        <h3>Evidence Chain →</h3>
+        <p>Triage Dual Lock prueba integridad de dispositivo para deployment industrial.</p>
+      </div>
+      <div class="art-card">
+        <h3>Operator Control →</h3>
+        <p>Human authority primitive fluye a través de todo el stack.</p>
+      </div>
+    </div>
+
+    <div class="art-callout turquoise">
+      <div class="art-callout-title">Tres Oportunidades Independientes</div>
+      <p>Cada una puede abrir su propio mercado. Cada una tiene camino de comercialización independiente. Integración crea valor compuesto. Capital deployed progresivamente. Inversores evalúan entry points individuales entendiendo el portfolio completo.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ============ PAGE 5: AI-FLOWSTATION ============ -->
+<div class="page">
+  <div class="jaguar-silhouette" style="bottom: 8%; left: 8%; width: 200px; height: 200px; opacity: 0.03;"></div>
+  <div class="content-narrow">
+    <div class="section-block">
+      <span class="section-number">Capítulo IV</span>
+      <h1 class="section-main-title"><span class="turquoise">AI-FLOWSTATION</span></h1>
+      <p class="section-subtitle-text">Operator-controlled development factory. Local-first. Real PTY terminal. Modular workflows.</p>
+    </div>
+
+    <h2>4-Room Command Center</h2>
+    <div class="grid-2">
+      <div class="art-card turquoise-border">
+        <h3>ROOM 1 — FORGE</h3>
+        <p>AI-assisted code generation, spec parsing, scaffold creation. Local llama.cpp integration + external providers (STUB).</p>
+      </div>
+      <div class="art-card turquoise-border">
+        <h3>ROOM 2 — LOCK</h3>
+        <p>Logic Lock — SHA-256 content hashing, tamper detection, immutable build artifacts. 17/17 tests.</p>
+      </div>
+      <div class="art-card turquoise-border">
+        <h3>ROOM 3 — SPLIT/SORT</h3>
+        <p>Code partitioning, dependency analysis, topological sorting para parallel builds.</p>
+      </div>
+      <div class="art-card turquoise-border">
+        <h3>ROOM 4 — INTEGRATE/VERIFY</h3>
+        <p>Cross-repo integration, automated testing, E2E validation. 53/53 Python pipeline tests.</p>
+      </div>
+    </div>
+
+    <h2>Core Capabilities</h2>
+    <table class="art-table">
+      <thead><tr><th>Capability</th><th>Status</th><th>Evidence</th></tr></thead>
+      <tbody>
+        <tr><td>Four-Room Dashboard</td><td><span class="badge badge-success">IMPLEMENTED</span></td><td>15+ API endpoints, HTTP 8080, mobile-responsive</td></tr>
+        <tr><td>Pipeline FORGE→VERIFY</td><td><span class="badge badge-success">IMPLEMENTED</span></td><td>E2E test passes, 53/53 Python tests</td></tr>
+        <tr><td>Logic Lock (SHA-256)</td><td><span class="badge badge-success">IMPLEMENTED</span></td><td>17/17 lock tests pass</td></tr>
+        <tr><td>PTY Terminal (C++)</td><td><span class="badge badge-success">IMPLEMENTED</span></td><td>20/20 C++ tests, 11/11 pybind11 bindings</td></tr>
+        <tr><td>Memory Depot + Bank</td><td><span class="badge badge-success">IMPLEMENTED</span></td><td>Python + C++ (SQLite + XChaCha20 + Argon2id)</td></tr>
+        <tr><td>Governance/Authority</td><td><span class="badge badge-success">IMPLEMENTED</span></td><td>14/14 tests, Green Light workflow coded</td></tr>
+        <tr><td>PEU Adapter</td><td><span class="badge badge-warning">STUB</span></td><td>JudgeServer not deployed</td></tr>
+        <tr><td>FC_FLOW Adapter</td><td><span class="badge badge-warning">STUB</span></td><td><code>FC_FLOW_CORE_AVAILABLE=FALSE</code></td></tr>
+        <tr><td>Triage Adapter</td><td><span class="badge badge-warning">STUB</span></td><td>Simulated witnesses only</td></tr>
+        <tr><td>Native AI Providers</td><td><span class="badge badge-warning">STUB</span></td><td>llama.cpp, OpenAI, Anthropic — all STUB</td></tr>
+      </tbody>
+    </table>
+
+    <div class="art-quote">
+      "El operador manda. La IA asiste. Logic Lock sella. Memory Depot recuerda."
+    </div>
+
+    <h2>Integración Cross-Division</h2>
+    <p>AI-FlowStation conecta divisiones independientes vía adapters explícitos: PEU Adapter (JudgeServer socket), FC_FLOW Adapter (Censor/CrossBolt), Triage Adapter (Monitus ProofEngine), AI Provider Adapter (llama.cpp/OpenAI/Anthropic). Todos en STUB — roadmap para wiring live mesh.</p>
+  </div>
+</div>
+
+<!-- ============ PAGE 6: TRIAGE MONITUS ============ -->
+<div class="page">
+  <div class="jaguar-silhouette" style="top: 10%; right: 8%; width: 180px; height: 180px; opacity: 0.02;"></div>
+  <div class="content-narrow">
+    <div class="section-block">
+      <span class="section-number">Capítulo V</span>
+      <h1 class="section-main-title"><span class="magenta">TRIAGE MONITUS</span></h1>
+      <p class="section-subtitle-text">Dual Lock Proof Engine. HMAC + SHA-256 orthogonal witnesses. Hardware DNA binding.</p>
+    </div>
+
+    <h2>Arquitectura Dual Lock</h2>
+    <p>Double-witness cryptographic architecture para integridad de dispositivos médicos/industriales. Dos testigos ortogonales sin claves compartidas.</p>
+
+    <div class="grid-2">
+      <div class="art-card magenta-border">
+        <h3>Monitus Proof Engine</h3>
+        <p>HMAC-SHA256 (6 componentes). Hardware DNA binding. Flow-cycle temporal binding. <strong>Status: IMPLEMENTED</strong></p>
+      </div>
+      <div class="art-card magenta-border">
+        <h3>Crossover Node</h3>
+        <p>SHA-256. Testigo ortogonal (no claves compartidas). Verificación independiente. <strong>Status: IMPLEMENTED</strong></p>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="art-card magenta-border">
+        <h3>Executor Node</h3>
+        <p>XOR verify. <span class="badge badge-warning">MISMATCH CRÍTICO</span> — Proof engine genera HMAC, executor verifica XOR. Fix requerido.</p>
+      </div>
+      <div class="art-card magenta-border">
+        <h3>Sector 4 Interceptor</h3>
+        <p>Honeypot/Buzzkill tokens. Proof rotation (3hr). No en CMake. <span class="badge badge-pending">UNBUILT</span></p>
+      </div>
+    </div>
+
+    <div class="art-callout magenta">
+      <div class="art-callout-title">Gap Crítico: HMAC → XOR Mismatch</div>
+      <p>Proof engine genera HMAC-SHA256 pero executor verifica con XOR. Dual Lock proof path roto. Fix: executor verifica HMAC o proof engine emite XOR. Timeline: 2–4 semanas.</p>
+    </div>
+
+    <h2>Aplicaciones</h2>
+    <ul class="art-list">
+      <li>Medical device integrity verification — hardware DNA binding + temporal flow-cycle</li>
+      <li>Industrial device integrity — orthogonal witness (no shared keys) prevents single-point compromise</li>
+      <li>Order-bound execution — executor node ensures commands execute only with valid dual-witness proof</li>
+      <li>Honeypot/Buzzkill integration — Sector 4 Interceptor con proof rotation 3hr (planeado)</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ============ PAGE 7: FC_FLOW MESH ============ -->
+<div class="page">
+  <div class="jaguar-silhouette" style="top: 15%; left: 8%; width: 160px; height: 160px; opacity: 0.02;"></div>
+  <div class="content-narrow">
+    <div class="section-block">
+      <span class="section-number">Capítulo VI</span>
+      <h1 class="section-main-title"><span class="gold">FC_FLOW MESH</span></h1>
+      <p class="section-subtitle-text">Rebranded mesh. Real implementations, unwired. libsodium crypto. Sub-ms response.</p>
+    </div>
+
+    <h2>Componentes Rebrandeds + Nuevos</h2>
+    <table class="art-table">
+      <thead><tr><th>Componente</th><th>Origen</th><th>Status</th><th>Notas</th></tr></thead>
+      <tbody>
+        <tr><td>Censor</td><td>Div 1 Buzzkill</td><td><span class="badge badge-warning">REAL, UNWIRED</span></td><td>ERM stub hace non-functional</td></tr>
+        <tr><td>CrossBolt / CrossBoltLock</td><td>Nuevo (libsodium)</td><td><span class="badge badge-warning">REAL, UNWIRED</span></td><td>PIN A/B, replay/stale protection</td></tr>
+        <tr><td>BlackSeal / React / Reflex</td><td>Nuevo</td><td><span class="badge badge-warning">REAL, UNWIRED</span></td><td>Isolation, escalation, sub-ms response</td></tr>
+        <tr><td>Monitus (port Div 3)</td><td>Div 3 Monitus</td><td><span class="badge badge-warning">REAL, UNWIRED</span></td><td>Ring buffer de bolt events</td></tr>
+        <tr><td>PredatorGate / CrossValidator</td><td>Div 1/2 pattern</td><td><span class="badge badge-warning">REAL, UNWIRED</span></td><td>Token ecosystem</td></tr>
+        <tr><td>Sectors S0–S6</td><td>Rebranded rooms</td><td><span class="badge badge-pending">STUB</span></td><td>23-line boot/shutdown/is_live only</td></tr>
+      </tbody>
+    </table>
+
+    <div class="art-callout gold-border">
+      <div class="art-callout-title">Innovación Criptográfica: libsodium</div>
+      <p>CrossBolt usa libsodium para PIN A/B dual, replay protection, stale detection. BlackSeal/React/Reflex: isolation layers, escalation engine, sub-millisecond response. Token ecosystem unificado con PredatorGate patterns.</p>
+    </div>
+
+    <h2>Gap Principal: ERM Stub</h2>
+    <p>Censor (rebranded Buzzkill) requiere ERM para warrant check. ERM stub hace Censor non-functional. Fix: wire real ERM o implement Censor-native warrant check. Timeline: 3–4 semanas.</p>
+  </div>
+</div>
+
+<!-- ============ PAGE 8: MEXIFLOW INDUSTRIAL ============ -->
+<div class="page">
+  <div class="jaguar-silhouette" style="bottom: 10%; right: 5%; width: 220px; height: 220px; opacity: 0.03;"></div>
+  <div class="content-narrow">
+    <div class="section-block">
+      <span class="section-number">Capítulo VII</span>
+      <h1 class="section-main-title"><span class="magenta">MEXIFLOW INDUSTRIAL</span></h1>
+      <p class="section-subtitle-text">Iniciativa proyectada. Industrial AI orchestration. Operator-supervised only. NO PLC control.</p>
+    </div>
+
+    <div class="art-callout warning">
+      <div class="art-callout-title">Distinción Crítica</div>
+      <p><strong>MexiFLOW Industrial NO controla PLCs, machinery, SIL systems, emergency stops.</strong> Execution layer remains in certified systems under responsible operators. MexiFLOW provides governance, validation, evidence, authorization layer only.</p>
+    </div>
+
+    <h2>Módulos Proyectados</h2>
+    <div class="grid-2">
+      <div class="art-card magenta-border"><h3>Predictive Maintenance</h3><p>Vibration analysis, ML para OT, predictive algorithms. SaaS per asset/month.</p></div>
+      <div class="art-card magenta-border"><h3>Visual Inspection AI</h3><p>Computer vision defect detection, quality gates. SaaS per camera/month.</p></div>
+      <div class="art-card magenta-border"><h3>Digital Twins</h3><p>Physics-based simulation, real-time sync, scenario modeling. Enterprise license.</p></div>
+      <div class="art-card magenta-border"><h3>Energy Optimization</h3><p>Carbon footprint, efficiency analytics, sustainability metrics. SaaS + outcome sharing.</p></div>
+      <div class="art-card magenta-border"><h3>Quality Intelligence</h3><p>AI-powered visual inspection, quality gates. Manufacturing computer vision.</p></div>
+      <div class="art-card magenta-border"><h3>Supply Chain Intelligence</h3><p>Logistics optimization, traceability, end-to-end visibility. SaaS per node/month.</p></div>
+    </div>
+
+    <h2>Governance: Operator Commands</h2>
+    <ol style="margin-left: 20px; color: var(--text-dim);">
+      <li>AI detects anomaly/opportunity</li>
+      <li>AI proposes action with evidence (ERM scoring ≥ 0.75)</li>
+      <li>LawGic Judge evaluates warrant request (L1–L5)</li>
+      <li>Green Light issued (HMAC-SHA256 signature)</li>
+      <li>Operator approves (Rank 5 authority)</li>
+      <li>Certified system executes — MexiFLOW never directly actuates</li>
+    </ol>
+
+    <h2>Market Context (Verified)</h2>
+    <table class="art-table">
+      <thead><tr><th>Métrica</th><th>Fuente</th><th>Año</th></tr></thead>
+      <tbody>
+        <tr><td>Mexican startups: <strong>$1.1B</strong> (53% YoY)</td><td>Crunchbase / Mexico Business News</td><td>2025</td></tr>
+        <tr><td>AI = ~1/3 VC en LatAm (up from 15%)</td><td>LinkedIn / Shizune</td><td>2025</td></tr>
+        <tr><td>Mexican AI startups: <strong>$600M</strong></td><td>Alcor / Startup Genome</td><td>2024</td></tr>
+        <tr><td>México #1 LatAm VC recipient (vs Brazil)</td><td>Crunchbase</td><td>Q2 2025</td></tr>
+        <tr><td>38% negocios mexicanos usan AI (up from 29%)</td><td>AWS / Mexico Business News</td><td>2025</td></tr>
+      </tbody>
+    </table>
+
+    <div class="art-callout turquoise">
+      <div class="art-callout-title">Status: PROJECTED</div>
+      <p>No es producto actual. No pilots ejecutados. No customers firmados. Arquitectura intencional y mercado basado en tecnologías fundacionales probadas (Sovereign PEU, AI-FlowStation).</p>
+    </div>
+  </div>
+</div>
+
+<!-- ============ PAGE 9: ORIGIN STORY ============ -->
+<div class="page">
+  <div class="jaguar-silhouette" style="top: 20%; left: 50%; transform: translateX(-50%); width: 250px; height: 250px; opacity: 0.04;"></div>
+  <div class="content-narrow">
+    <div class="section-block">
+      <span class="section-number">Capítulo VIII</span>
+      <h1 class="section-main-title"><span class="gold">ORIGEN</span>: <span class="turquoise">PIEDRAS NEGRAS</span></h1>
+      <p class="section-subtitle-text">Frontera norte. Manufactura industrial. Ingeniería mexicana soberana.</p>
+    </div>
+
+    <div class="art-quote">
+      "No es una historia de outsourcing. Es una historia de ingeniería mexicana construyendo tecnología soberana para inteligencia industrial."
+    </div>
+
+    <h2>Piedras Negras, Coahuila</h2>
+    <p>Región fronteriza en la intersección de manufactura industrial y transferencia tecnológica transfronteriza. Aquí nació MexiFLOW — no en Silicon Valley, no en Bangalore, no en Shenzhen. En el norte de México, donde la industria automotriz, aeroespacial y electrónica convergen.</p>
+
+    <h2>Inspiraciones Duales</h2>
+    <div class="grid-2">
+      <div class="art-card gold-border">
+        <h3>Estructuras de Comando</h3>
+        <p>Marine Corps-inspired organizational structure para operaciones de contención disciplinada. Rank-based authority. Warrant/Green Light workflow. Zero-tolerance enforcement. Human operator Rank 5 = final authority.</p>
+      </div>
+      <div class="art-card turquoise-border">
+        <h3>Artículo 16 Constitucional</h3>
+        <p>Constitución Política de los Estados Unidos Mexicanos — derecho a la privacidad y protección de datos personales. Privacy-by-architecture, no policy. Local-first execution. Zero cloud dependencies.</p>
+      </div>
+    </div>
+
+    <div class="art-callout turquoise">
+      <div class="art-callout-title">Disclaimer</div>
+      <p>Inspiración de diseño, no certificación. Sin afiliación militar, endorsement gubernamental, o certificación constitucional implícita. El fundador retiene autoridad final sobre todas las reclamaciones.</p>
+    </div>
+
+    <h2>El Fundador</h2>
+    <p><strong>Jaime Rivera Zamorano</strong> — Solo Founder / Lead Architect / Lead Engineer. Piedras Negras, Coahuila. "Ships whether funded or not" — capital efficiency proven. 18 implementation records. 32 unique capabilities. Zero external funding.</p>
+    <p>Contact: <code>founder@mexiflow-industrial.com</code> | <code>funding@mexiflow-industrial.com</code> | GitHub: <code>jaimerivera1486-byte</code></p>
+  </div>
+</div>
+
+<!-- ============ PAGE 10: TECUANI IMPERIAL ============ -->
+<div class="page">
+  <div class="jaguar-silhouette" style="top: 50%; left: 50%; transform: translate(-50%, -50%); width: 400px; height: 400px; opacity: 0.05;"></div>
+  <div class="content-narrow">
+    <div class="section-block">
+      <span class="section-number">Capítulo IX</span>
+      <h1 class="section-main-title"><span class="gold">TECUANI</span> <span class="turquoise">IMPERIAL</span></h1>
+      <p class="section-subtitle-text">The Founding 50. Una invitación a ser parte del comienzo. Exclusivo. Coleccionable. Histórico.</p>
+    </div>
+
+    <div class="art-card gold-border" style="text-align: center; padding: 40px 20px;">
+      <h2 style="font-size: 28pt; margin-bottom: 16px;">50 ASIENTOS</h2>
+      <p style="font-size: 14pt; color: var(--gold); margin-bottom: 24px;">NUNCA MÁS SE CREARÁN</p>
+      <p style="font-size: 11pt; color: var(--text-dim);">One-time. Exclusive. Historically meaningful.</p>
+    </div>
+
+    <h2>Estructura de Asientos</h2>
+    <table class="art-table">
+      <thead><tr><th>Asientos</th><th>Categoría</th><th>Descripción</th></tr></thead>
+      <tbody>
+        <tr><td>1–10</td><td>REVEALED</td><td>Visionary Architect, Chief Architect, Security Sovereign, Industrial Visionary, AI Sovereignty Steward, Governance Architect, Memory Keeper, Network Architect, Identity Sovereign, Community Steward</td></tr>
+        <tr><td>11–43</td><td>RESERVED</td><td>Announced roles pending fill (Phases 2–4, Q2–Q4 2027)</td></tr>
+        <tr><td>44–49</td><td>STRATEGIC RESERVE</td><td>Exceptional candidate / strategic pivot</td></tr>
+        <tr><td>50</td><td>OMEGA SEAT</td><td>The final seat. The omega. Completes the circle.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="art-callout warning">
+      <div class="art-callout-title">No Es Equity</div>
+      <p><strong>Un asiento fundacional NO es propiedad accionaria.</strong> Mecanismo de participación distinto. Cualquier arreglo de equity se negocia y documenta legalmente por separado. Un asiento designado puede ofrecerse vía equity arrangement — pendiente aprobación legal.</p>
+    </div>
+
+    <h2>Beneficios Propuestos (Pendientes Aprobación Fundador)</h2>
+    <p>Todos marcados <strong>*</strong> son propuestos: Lifetime advisory role*, Direct founder access*, Governance vote weight 2x*, Architecture review board*, Technical veto power*, Lifetime license*, Security audit access*, Key ceremony participant*, Veto on crypto changes*, Pilot program priority*, Industrial advisory board*, Factory visit access*, Model approval authority*, Training data veto*, Local-first veto*, Governance council seat*, Workflow veto*, Process design input*, Archive access*, Provenance authority*, Retention policy vote*, Topology design input*, Token economics vote*, Mesh parameter veto*, Token architecture veto*, Key ceremony lead*, Identity standard vote*, Community council seat*, Grant allocation vote*, Hackathon judge*... (28+ total)</p>
+
+    <div class="art-quote">
+      "El Founding 50 debe sentirse exclusivo, coleccionable, históricamente significativo — no como un producto de suscripción ordinario."
+    </div>
+
+    <h2>Expresión de Interés</h2>
+    <p>Detalles oficiales coming soon. Waitlist discreta forthcoming. No personal data collected by website. Privacy notice pending Founder approval. Contact: <code>founder@tecuani.imperial</code></p>
+  </div>
+</div>
+
+<!-- ============ PAGE 11: CLOSING ============ -->
+<div class="page">
+  <div class="jaguar-silhouette" style="bottom: 5%; right: 5%; width: 300px; height: 300px; opacity: 0.04;"></div>
+  <div class="content-narrow">
+    <div class="section-block">
+      <span class="section-number">Epílogo</span>
+      <h1 class="section-main-title"><span class="gold">MISIÓN</span> <span class="turquoise">VISIÓN</span> <span class="magenta">CONTACTO</span></h1>
+      <p class="section-subtitle-text">Tres oportunidades independientes. Una visión tecnológica conectada.</p>
+    </div>
+
+    <div class="art-callout success" style="border-left-color: var(--gold); background: linear-gradient(90deg, rgba(214,193,138,0.1), transparent);">
+      <div class="art-callout-title" style="color: var(--gold);">Tesis de Inversión</div>
+      <p><strong>Sovereign PEU</strong> — Foundational zero-trust mesh, human authority primitive, privacy-by-constitution. Authoritative implementation.</p>
+      <p><strong>AI-FlowStation</strong> — Operator-controlled development factory, Logic Lock, real PTY terminal, Memory Depot. Core implemented.</p>
+      <p><strong>MexiFLOW Industrial</strong> — Projected industrial intelligence layer. Consumes the stack. Operator-supervised only.</p>
+      <p>Cada una puede abrir su propio mercado. Cada una tiene camino de comercialización independiente. Integración crea valor compuesto. Capital deployed progresivamente.</p>
+    </div>
+
+    <h2>Nuestro Compromiso</h2>
+    <p>Somos un builder mexicano solitario en Piedras Negras, Coahuila. Hemos architected un ecosistema de 4 divisiones con 18 implementation records y 32 unique capabilities — todo con zero external funding. Ships whether funded or not.</p>
+    <p>Permanecemos enfocados en realidad, evidencia, ejecución, resultados medibles. No construimos proyecciones financieras alrededor de funding no asegurado, partnerships no firmados, o capacidades no demostradas.</p>
+    <p>Una vez asegurado funding through qualified programs, investors, o strategic partnerships, higher-level workstation infrastructure y relevant industrial technologies serán evaluadas e incorporadas basadas en: technical requirements, security, cost, measurable engineering productivity, demonstrable industrial results.</p>
+
+    <h2>Contacto</h2>
+    <div class="grid-2">
+      <div class="art-card gold-border">
+        <h3>Fundador</h3>
+        <p><strong>Jaime Rivera Zamorano</strong><br>Solo Founder / Lead Architect / Lead Engineer<br>Piedras Negras, Coahuila, México</p>
+      </div>
+      <div class="art-card gold-border">
+        <h3>Canales</h3>
+        <p><strong>Inversión:</strong> funding@mexiflow-industrial.com<br><strong>Fundador Directo:</strong> founder@mexiflow-industrial.com<br><strong>Tecuani Imperial:</strong> founder@tecuani.imperial<br><strong>GitHub:</strong> github.com/jaimerivera1486-byte/AI-FlowStation</p>
+      </div>
+    </div>
+
+    <h2>Evidence Hub</h2>
+    <p>101 documentos técnicos, cross-referenced, contradiction-mapped:<br>
+    <code>github.com/jaimerivera1486-byte/AI-FlowStation/tree/rebuild/peu-evidence-baseline/docs/peu-rebuild/evidence/</code></p>
+
+    <div class="gold-line"></div>
+
+    <p style="text-align: center; margin-top: 48px; font-family: 'Cinzel', serif; font-weight: 900; font-size: 22pt; color: var(--gold); letter-spacing: 0.02em; text-shadow: 0 0 30px var(--gold-glow);">
+      Proudly from Mexico to the world.
+    </p>
+
+    <p style="text-align: center; margin-top: 16px; font-family: 'Cinzel', serif; font-style: italic; font-weight: 400; font-size: 11pt; color: var(--turquoise);">
+      "Una inspiración nacional, sembrada en código."
+    </p>
+
+    <p style="text-align: center; margin-top: 32px; font-family: 'Outfit', sans-serif; font-size: 7pt; color: var(--text-muted);">
+      Primera Edición Conmemorativa — 2026 — Tecuani Imperial — SOVEREIGN PEU Privacy Enforcement Unit<br>
+      Documento confidencial — Solo para revisión autorizada — Founder retains final authority over all claims
+    </p>
+  </div>
+</div>
+
+</body>
+</html>
