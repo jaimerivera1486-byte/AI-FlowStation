@@ -1,0 +1,1260 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#040404">
+<meta name="description" content="TECUANI IMPERIAL — THE FOUNDING 50. An invitation to become part of the beginning of an emerging Mexican technology initiative.">
+<title>TECUANI IMPERIAL — THE FOUNDING 50</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Space+Grotesk:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --obsidian:#040404;
+  --obsidian-elevated:#0a0a0a;
+  --obsidian-card:#0e0e0e;
+  --gold:#d6c18a;
+  --gold-light:#e8d4a8;
+  --gold-dim:#9a8a5a;
+  --turquoise:#00d4aa;
+  --turquoise-dim:#00b896;
+  --magenta:#f472b6;
+  --magenta-dim:#d45aa5;
+  --text:#f5f0eb;
+  --text-dim:#c8c0b8;
+  --text-muted:#8a8580;
+  --obsidian-line:#1a1a1a;
+  --gold-glow:rgba(214,193,138,0.15);
+  --turquoise-glow:rgba(0,212,170,0.15);
+  --magenta-glow:rgba(244,114,182,0.15);
+}
+*, *::before, *::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){
+  *, *::before, *::after{animation-duration:0.01ms !important;transition-duration:0.01ms !important}
+}
+body{
+  margin:0;
+  background:var(--obsidian);
+  color:var(--text);
+  font-family:"Outfit",system-ui,-apple-system,sans-serif;
+  line-height:1.7;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+a{color:var(--turquoise);text-decoration:none;transition:color .2s ease}
+a:hover{color:var(--gold)}
+img{max-width:100%;height:auto;display:block}
+.wrap{width:min(1400px,calc(100% - 48px));margin:0 auto;padding:0 24px}
+.skip-link{position:absolute;top:-100%;left:50%;transform:translateX(-50%);background:var(--gold);color:#040404;padding:12px 24px;border-radius:8px;font-weight:600;z-index:10000;transition:top .2s}
+.skip-link:focus{top:16px}
+
+/* Background layers */
+.bg-layers{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.bg-gradient{
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% -10%, rgba(214,193,138,0.08) 0%, transparent 50%),
+    radial-gradient(ellipse 60% 50% at 100% 100%, rgba(244,114,182,0.06) 0%, transparent 40%),
+    radial-gradient(ellipse 50% 40% at 0% 0%, rgba(0,212,170,0.05) 0%, transparent 35%),
+    var(--obsidian);
+}
+.geometric-pattern{
+  position:absolute;
+  inset:0;
+  background-image:
+    repeating-linear-gradient(45deg, transparent, transparent 40px, rgba(214,193,138,0.015) 40px, rgba(214,193,138,0.015) 80px),
+    repeating-linear-gradient(-45deg, transparent, transparent 60px, rgba(0,212,170,0.01) 60px, rgba(0,212,170,0.01) 120px);
+  opacity:0.6;
+}
+.jaguar-silhouette{
+  position:absolute;
+  bottom:-50px;
+  right:-50px;
+  width:400px;
+  height:400px;
+  opacity:0.02;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200' fill='%23d6c18a'%3E%3Cpath d='M100 180 Q80 140 60 100 Q40 80 60 40 Q80 20 100 0 Q120 20 140 40 Q160 80 140 100 Q180 140 100 180 Z'/%3E%3Cellipse cx='70' cy='70' rx='12' ry='12'/%3E%3Cellipse cx='130' cy='70' rx='12' ry='12'/%3E%3Cellipse cx='100' cy='110' rx='20' ry='8'/%3E%3C/svg%3E");
+  background-size:contain;
+  background-repeat:no-repeat;
+  background-position:center;
+  pointer-events:none;
+}
+.floating-particles{
+  position:absolute;inset:0;
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(214,193,138,0.15) 1px, transparent 1px),
+    radial-gradient(circle at 80% 80%, rgba(0,212,170,0.1) 1px, transparent 1px),
+    radial-gradient(circle at 40% 60%, rgba(244,114,182,0.08) 1px, transparent 1px);
+  background-size: 200px 200px, 300px 300px, 250px 250px;
+  animation: drift 60s linear infinite;
+}
+@keyframes drift{0%{transform:translate(0,0)}100%{transform:translate(-50px,-50px)}}
+
+.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* Skip link */
+.skip-link{position:absolute;top:-100%;left:50%;transform:translateX(-50%);background:var(--gold);color:#040404;padding:12px 24px;border-radius:8px;font-weight:600;font-family:"Outfit",sans-serif;z-index:10000;transition:top .2s}
+.skip-link:focus{top:16px}
+
+/* Typography */
+.display-font{font-family:"Cinzel",serif;font-weight:700;letter-spacing:.02em}
+.heading-font{font-family:"Space Grotesk",sans-serif;font-weight:600}
+.body-font{font-family:"Outfit",sans-serif}
+
+/* Buttons */
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  padding:16px 32px;
+  border-radius:100px;
+  font-family:"Outfit",sans-serif;
+  font-weight:600;
+  font-size:1rem;
+  letter-spacing:.02em;
+  text-decoration:none;
+  border:2px solid transparent;
+  cursor:pointer;
+  transition:all .3s cubic-bezier(0.4,0,0.2,1);
+  position:relative;
+  overflow:hidden;
+}
+.btn::before{
+  content:'';
+  position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(255,255,255,0.1),transparent);
+  opacity:0;
+  transition:opacity .3s ease;
+}
+.btn:hover::before{opacity:1}
+.btn-primary{
+  background:linear-gradient(135deg,var(--gold),#c4b07a);
+  color:#040404;
+  border-color:transparent;
+  box-shadow:0 4px 24px rgba(214,193,138,0.3), 0 0 0 1px rgba(214,193,138,0.2);
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(214,193,138,0.4), 0 0 0 1px var(--gold)}
+.btn-secondary{
+  background:transparent;
+  color:var(--gold);
+  border-color:var(--gold);
+}
+.btn-secondary:hover{background:rgba(214,193,138,0.1);transform:translateY(-2px)}
+.btn-tertiary{
+  background:transparent;
+  color:var(--text-dim);
+  border-color:var(--obsidian-line);
+}
+.btn-tertiary:hover{border-color:var(--gold);color:var(--gold)}
+.btn-lg{padding:20px 40px;font-size:1.1rem}
+.btn-sm{padding:10px 20px;font-size:.9rem}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+
+/* Navigation */
+.navbar{
+  position:fixed;
+  top:0;left:0;right:0;
+  z-index:1000;
+  background:rgba(4,4,4,0.85);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--obsidian-line);
+  transition:transform .3s ease, background .3s ease;
+}
+.navbar.scrolled{background:rgba(4,4,4,0.95);box-shadow:0 4px 32px rgba(0,0,0,0.4)}
+.navbar-inner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  height:72px;
+}
+.nav-brand{
+  font-family:"Cinzel",serif;
+  font-weight:700;
+  font-size:1.25rem;
+  letter-spacing:.04em;
+  color:var(--text);
+  text-decoration:none;
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.nav-brand span{color:var(--gold)}
+.nav-links{display:flex;gap:8px;align-items:center}
+.nav-link{
+  color:var(--text-dim);
+  text-decoration:none;
+  font-family:"Outfit",sans-serif;
+  font-weight:500;
+  font-size:.9rem;
+  padding:8px 16px;
+  border-radius:8px;
+  transition:all .2s ease;
+}
+.nav-link:hover{color:var(--gold);background:rgba(214,193,138,0.1)}
+.nav-cta{margin-left:8px}
+
+/* Hero Section */
+.hero{
+  position:relative;
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:120px 24px 80px;
+  overflow:hidden;
+}
+.hero-content{
+  position:relative;
+  z-index:10;
+  max-width:900px;
+  width:100%;
+  text-align:center;
+}
+.hero-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:8px 20px;
+  border:1px solid var(--gold);
+  border-radius:100px;
+  font-family:"Outfit",sans-serif;
+  font-size:.75rem;
+  font-weight:600;
+  letter-spacing:.15em;
+  text-transform:uppercase;
+  color:var(--gold);
+  background:rgba(214,193,138,0.08);
+  margin-bottom:32px;
+  animation:fadeInUp 1s ease-out .2s both;
+}
+.hero-badge span{
+  width:6px;height:6px;
+  background:var(--gold);
+  border-radius:50%;
+  animation:pulse 2s ease-in-out infinite;
+}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.hero-title{
+  font-family:"Cinzel",serif;
+  font-weight:900;
+  font-size:clamp(3rem,8vw,7rem);
+  line-height:1.05;
+  letter-spacing:-.03em;
+  color:var(--text);
+  margin:0 0 24px;
+  animation:fadeInUp 1s ease-out .4s both;
+}
+.hero-title .gold{color:var(--gold)}
+.hero-title .turquoise{color:var(--turquoise)}
+.hero-subtitle{
+  font-family:"Outfit",sans-serif;
+  font-size:clamp(1.25rem,3vw,1.75rem);
+  font-weight:300;
+  line-height:1.6;
+  color:var(--text-dim);
+  max-width:720px;
+  margin:0 auto 40px;
+  animation:fadeInUp 1s ease-out .6s both;
+}
+.hero-tagline{
+  font-family:"Cinzel",serif;
+  font-weight:600;
+  font-size:clamp(1rem,2.5vw,1.5rem);
+  letter-spacing:.02em;
+  color:var(--gold);
+  margin-bottom:48px;
+  animation:fadeInUp 1s ease-out .8s both;
+}
+.hero-cta-group{
+  display:flex;
+  flex-wrap:wrap;
+  gap:16px;
+  justify-content:center;
+  align-items:center;
+  margin-top:16px;
+  animation:fadeInUp 1s ease-out 1s both;
+}
+.hero-scroll-indicator{
+  position:absolute;
+  bottom:40px;
+  left:50%;
+  transform:translateX(-50%);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:12px;
+  color:var(--text-muted);
+  font-size:.8rem;
+  font-family:"Outfit",sans-serif;
+  animation:fadeInUp 1s ease-out 1.2s both, bounce 2s ease-in-out 2s infinite;
+}
+.hero-scroll-indicator svg{width:24px;height:24px;color:var(--gold);animation:bounce 1.5s ease-in-out infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+
+/* Section Base */
+.section{
+  position:relative;
+  padding:120px 24px;
+}
+.section-inner{max-width:1200px;margin:0 auto}
+.section-header{text-align:center;margin-bottom:64px}
+.section-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:6px 16px;
+  border:1px solid var(--gold);
+  border-radius:100px;
+  font-family:"Outfit",sans-serif;
+  font-size:.7rem;
+  font-weight:600;
+  letter-spacing:.15em;
+  text-transform:uppercase;
+  color:var(--gold);
+  background:rgba(214,193,138,0.08);
+  margin-bottom:24px;
+}
+.section-badge span{width:5px;height:5px;background:var(--gold);border-radius:50%;animation:pulse 2s ease-in-out infinite}
+.section-title{
+  font-family:"Cinzel",serif;
+  font-weight:700;
+  font-size:clamp(2.5rem,5vw,4.5rem);
+  line-height:1.1;
+  letter-spacing:-.02em;
+  color:var(--text);
+  margin:16px 0 16px;
+}
+.section-title .gold{color:var(--gold)}
+.section-subtitle{
+  font-family:"Outfit",sans-serif;
+  font-size:clamp(1.1rem,2vw,1.35rem);
+  font-weight:300;
+  line-height:1.7;
+  color:var(--text-dim);
+  max-width:680px;
+  margin:16px auto 0;
+}
+
+/* Founding Seats Section */
+.founding-section{background:linear-gradient(180deg,transparent 0%,rgba(214,193,138,0.03) 50%,transparent 100%)}
+.founding-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:24px;
+  margin-top:48px;
+}
+.seat-card{
+  position:relative;
+  background:linear-gradient(145deg,var(--obsidian-card),var(--obsidian-elevated));
+  border:1px solid var(--obsidian-line);
+  border-radius:20px;
+  padding:32px;
+  transition:all .4s cubic-bezier(0.4,0,0.2,1);
+  overflow:hidden;
+}
+.seat-card::before{
+  content:'';
+  position:absolute;
+  top:0;left:0;right:0;
+  height:3px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  opacity:0;
+  transition:opacity .4s ease;
+}
+.seat-card:hover{
+  transform:translateY(-8px);
+  border-color:var(--gold);
+  box-shadow:0 24px 48px rgba(0,0,0,0.4), 0 0 0 1px var(--gold);
+}
+.seat-card:hover::before{opacity:1}
+.seat-number{
+  font-family:"Cinzel",serif;
+  font-weight:900;
+  font-size:3.5rem;
+  line-height:1;
+  color:var(--gold);
+  letter-spacing:-.02em;
+  margin-bottom:8px;
+  opacity:.9;
+}
+.seat-title{
+  font-family:"Space Grotesk",sans-serif;
+  font-weight:600;
+  font-size:1.25rem;
+  color:var(--text);
+  margin-bottom:8px;
+}
+.seat-desc{
+  font-family:"Outfit",sans-serif;
+  font-size:.95rem;
+  color:var(--text-dim);
+  line-height:1.7;
+  margin-bottom:24px;
+}
+.seat-benefits{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:16px;
+}
+.benefit-tag{
+  font-family:"Outfit",sans-serif;
+  font-size:.75rem;
+  font-weight:500;
+  color:var(--gold);
+  background:rgba(214,193,138,0.1);
+  border:1px solid rgba(214,193,138,0.2);
+  padding:6px 12px;
+  border-radius:100px;
+}
+.seat-status{
+  position:absolute;
+  top:24px;
+  right:24px;
+  width:48px;height:48px;
+  border-radius:50%;
+  border:2px solid var(--gold);
+  display:flex;align-items:center;justify-content:center;
+  font-family:"Cinzel",serif;
+  font-weight:700;
+  font-size:1.1rem;
+  color:var(--gold);
+}
+.seat-card.available .seat-status{background:rgba(214,193,138,0.1);animation:pulse 2s ease-in-out infinite}
+.seat-card.reserved .seat-status{background:var(--gold);color:#040404;border-color:var(--gold)}
+
+/* Philosophy Section */
+.philosophy-section{
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(214,193,138,0.06) 0%, transparent 60%),
+    var(--obsidian);
+}
+.philosophy-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+  gap:24px;
+  margin-top:48px;
+}
+.philosophy-card{
+  background:linear-gradient(145deg,var(--obsidian-card),var(--obsidian-elevated));
+  border:1px solid var(--obsidian-line);
+  border-radius:20px;
+  padding:36px;
+  position:relative;
+  transition:all .4s ease;
+}
+.philosophy-card::before{
+  content:'';
+  position:absolute;
+  top:0;left:50%;
+  width:60px;height:3px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  transform:translateX(-50%);
+}
+.philosophy-card:hover{
+  transform:translateY(-4px);
+  border-color:var(--gold);
+  box-shadow:0 16px 32px rgba(0,0,0,0.3), 0 0 0 1px var(--gold);
+}
+.philosophy-icon{
+  width:56px;height:56px;
+  border-radius:16px;
+  background:linear-gradient(135deg,var(--gold),var(--gold-dim));
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:20px;
+}
+.philosophy-icon svg{width:28px;height:28px;color:#040404}
+.philosophy-title{
+  font-family:"Cinzel",serif;
+  font-weight:700;
+  font-size:1.5rem;
+  color:var(--text);
+  margin:0 0 12px;
+}
+.philosophy-desc{
+  font-family:"Outfit",sans-serif;
+  font-size:1rem;
+  line-height:1.7;
+  color:var(--text-dim);
+  margin:0;
+}
+
+/* Ecosystem Section */
+.ecosystem-section{
+  background:
+    radial-gradient(ellipse at 0% 100%, rgba(0,212,170,0.08) 0%, transparent 50%),
+    radial-gradient(ellipse at 100% 0%, rgba(244,114,182,0.05) 0%, transparent 50%),
+    var(--obsidian);
+}
+.ecosystem-diagram{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:24px;
+  margin-top:48px;
+}
+.ecosystem-card{
+  background:linear-gradient(145deg,var(--obsidian-card),var(--obsidian-elevated));
+  border:1px solid var(--obsidian-line);
+  border-radius:20px;
+  padding:32px;
+  text-align:center;
+  transition:all .4s ease;
+  position:relative;
+  overflow:hidden;
+}
+.ecosystem-card::after{
+  content:'';
+  position:absolute;
+  bottom:0;left:0;right:0;
+  height:3px;
+  background:linear-gradient(90deg,transparent,var(--turquoise),transparent);
+  opacity:0;
+  transition:opacity .4s ease;
+}
+.ecosystem-card:hover{
+  transform:translateY(-4px);
+  border-color:var(--turquoise);
+  box-shadow:0 16px 32px rgba(0,0,0,0.3), 0 0 0 1px var(--turquoise);
+}
+.ecosystem-card:hover::after{opacity:1}
+.eco-icon{
+  width:64px;height:64px;
+  border-radius:18px;
+  background:linear-gradient(135deg,var(--turquoise),var(--turquoise-dim));
+  display:flex;align-items:center;justify-content:center;
+  margin:0 auto 20px;
+}
+.eco-icon svg{width:32px;height:32px;color:#040404}
+.eco-title{
+  font-family:"Cinzel",serif;
+  font-weight:700;
+  font-size:1.35rem;
+  color:var(--text);
+  margin:0 0 10px;
+}
+.eco-desc{
+  font-family:"Outfit",sans-serif;
+  font-size:.95rem;
+  color:var(--text-dim);
+  line-height:1.7;
+  margin:0 0 20px;
+}
+.eco-tags{
+  display:flex;flex-wrap:wrap;gap:8px;justify-content:center;
+}
+.eco-tag{
+  font-family:"Outfit",sans-serif;
+  font-size:.7rem;
+  font-weight:500;
+  letter-spacing:.05em;
+  text-transform:uppercase;
+  padding:4px 10px;
+  border-radius:100px;
+  border:1px solid var(--obsidian-line);
+  color:var(--text-muted);
+  background:var(--obsidian-card);
+}
+
+/* Origin Section */
+.origin-section{
+  background:
+    radial-gradient(ellipse at 50% 50%, rgba(244,114,182,0.06) 0%, transparent 70%),
+    var(--obsidian);
+}
+.origin-content{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:64px;
+  align-items:center;
+  gap:64px;
+}
+.origin-visual{
+  position:relative;
+}
+.origin-map{
+  position:relative;
+  width:100%;
+  aspect-ratio:1;
+  max-width:500px;
+  margin:0 auto;
+  border-radius:24px;
+  overflow:hidden;
+  border:1px solid var(--obsidian-line);
+  background:linear-gradient(145deg,var(--obsidian-card),var(--obsidian-elevated));
+}
+.map-placeholder{
+  width:100%;height:100%;
+  display:flex;align-items:center;justify-content:center;
+  flex-direction:column;
+  gap:16px;
+  padding:48px;
+  color:var(--text-muted);
+}
+.map-placeholder svg{width:120px;height:120px;color:var(--gold);opacity:.6}
+.origin-content-text{
+  display:flex;flex-direction:column;gap:24px;
+}
+.origin-title{
+  font-family:"Cinzel",serif;
+  font-weight:700;
+  font-size:clamp(2rem,4vw,3.5rem);
+  line-height:1.15;
+  letter-spacing:-.02em;
+  color:var(--text);
+}
+.origin-title .gold{color:var(--gold)}
+.origin-desc{
+  font-family:"Outfit",sans-serif;
+  font-size:1.1rem;
+  line-height:1.8;
+  color:var(--text-dim);
+  max-width:540px;
+}
+.origin-highlights{
+  display:flex;flex-wrap:wrap;gap:16px;margin-top:16px;
+}
+.highlight-item{
+  display:flex;align-items:center;gap:12px;
+  padding:16px 20px;
+  background:var(--obsidian-card);
+  border:1px solid var(--obsidian-line);
+  border-radius:12px;
+  transition:all .3s ease;
+}
+.highlight-item:hover{border-color:var(--gold);transform:translateY(-2px)}
+.highlight-icon{width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,var(--gold),var(--gold-dim));display:flex;align-items:center;justify-content:center}
+.highlight-icon svg{width:20px;height:20px;color:#040404}
+.highlight-text{font-family:"Outfit",sans-serif;font-size:.9rem;color:var(--text);font-weight:500}
+
+/* CTA Section */
+.cta-section{
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(214,193,138,0.12) 0%, transparent 60%),
+    radial-gradient(ellipse at 50% 100%, rgba(244,114,182,0.06) 0%, transparent 50%),
+    var(--obsidian);
+  text-align:center;
+  padding:100px 24px;
+}
+.cta-title{
+  font-family:"Cinzel",serif;
+  font-weight:700;
+  font-size:clamp(2.5rem,5vw,4.5rem);
+  line-height:1.1;
+  letter-spacing:-.02em;
+  color:var(--text);
+  margin:0 0 20px;
+}
+.cta-title .gold{color:var(--gold)}
+.cta-subtitle{
+  font-family:"Outfit",sans-serif;
+  font-size:clamp(1.1rem,2vw,1.35rem);
+  font-weight:300;
+  line-height:1.7;
+  color:var(--text-dim);
+  max-width:680px;
+  margin:0 auto 48px;
+}
+.cta-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:24px;
+  max-width:900px;
+  margin:0 auto;
+}
+.cta-card{
+  background:linear-gradient(145deg,var(--obsidian-card),var(--obsidian-elevated));
+  border:1px solid var(--obsidian-line);
+  border-radius:20px;
+  padding:40px 32px;
+  text-align:left;
+  transition:all .4s ease;
+  display:flex;flex-direction:column;
+  text-decoration:none;
+  color:inherit;
+}
+.cta-card:hover{
+  transform:translateY(-8px);
+  border-color:var(--gold);
+  box-shadow:0 24px 48px rgba(0,0,0,0.4), 0 0 0 1px var(--gold);
+}
+.cta-icon{
+  width:56px;height:56px;
+  border-radius:16px;
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:20px;
+}
+.cta-card:nth-child(1) .cta-icon{background:linear-gradient(135deg,var(--gold),var(--gold-dim))}
+.cta-card:nth-child(2) .cta-icon{background:linear-gradient(135deg,var(--turquoise),var(--turquoise-dim))}
+.cta-card:nth-child(3) .cta-icon{background:linear-gradient(135deg,var(--magenta),var(--magenta-dim))}
+.cta-icon svg{width:28px;height:28px;color:#040404}
+.cta-title{
+  font-family:"Cinzel",serif;
+  font-weight:700;
+  font-size:1.35rem;
+  color:var(--text);
+  margin:0 0 10px;
+}
+.cta-desc{
+  font-family:"Outfit",sans-serif;
+  font-size:.95rem;
+  line-height:1.7;
+  color:var(--text-dim);
+  margin:0 0 20px;
+}
+.cta-arrow{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font-family:"Outfit",sans-serif;
+  font-weight:600;
+  font-size:.9rem;
+  color:var(--gold);
+}
+.cta-arrow svg{width:20px;height:20px;transition:transform .3s ease}
+.cta-card:hover .cta-arrow svg{transform:translateX(6px)}
+
+/* Footer */
+.footer{
+  background:var(--obsidian);
+  border-top:1px solid var(--obsidian-line);
+  padding:64px 24px 48px;
+}
+.footer-inner{max-width:1200px;margin:0 auto}
+.footer-grid{
+  display:grid;
+  grid-template-columns:2fr repeat(3,1fr);
+  gap:48px;
+  margin-bottom:48px;
+}
+.footer-brand{
+  font-family:"Cinzel",serif;
+  font-weight:700;
+  font-size:1.5rem;
+  letter-spacing:.04em;
+  color:var(--text);
+  margin-bottom:16px;
+}
+.footer-brand span{color:var(--gold)}
+.footer-tagline{
+  font-family:"Outfit",sans-serif;
+  font-size:1rem;
+  color:var(--text-dim);
+  line-height:1.7;
+  max-width:280px;
+}
+.footer-title{
+  font-family:"Space Grotesk",sans-serif;
+  font-weight:600;
+  font-size:.75rem;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--gold);
+  margin-bottom:16px;
+}
+.footer-links{display:flex;flex-direction:column;gap:10px}
+.footer-links a{
+  color:var(--text-dim);
+  text-decoration:none;
+  font-family:"Outfit",sans-serif;
+  font-size:.9rem;
+  transition:color .2s ease;
+}
+.footer-links a:hover{color:var(--gold)}
+.footer-bottom{
+  border-top:1px solid var(--obsidian-line);
+  padding-top:32px;
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  align-items:center;
+  gap:16px;
+  color:var(--text-muted);
+  font-family:"Outfit",sans-serif;
+  font-size:.85rem;
+}
+.footer-social{display:flex;gap:16px}
+.footer-social a{color:var(--text-muted);transition:color .2s}
+.footer-social a:hover{color:var(--gold)}
+.footer-social svg{width:20px;height:20px}
+
+/* Responsive */
+@media(max-width:1024px){
+  .origin-content{grid-template-columns:1fr;gap:48px}
+  .origin-visual{order:2}
+  .origin-content-text{order:1}
+}
+@media(max-width:768px){
+  .navbar-inner{height:64px}
+  .nav-links{display:none}
+  .hero{padding:100px 20px 60px}
+  .section{padding:80px 20px}
+  .founding-grid,.philosophy-grid,.ecosystem-grid,.cta-grid{grid-template-columns:1fr}
+  .origin-content{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:32px}
+  .footer-brand{grid-column:span 2}
+  .footer-bottom{flex-direction:column;text-align:center;gap:16px}
+  .section{padding:80px 20px}
+  .hero{padding:100px 20px 60px}
+}
+@media(max-width:480px){
+  .hero-title{font-size:clamp(2.5rem,10vw,4rem)}
+  .section-title{font-size:clamp(2rem,6vw,3rem)}
+  .btn-lg{padding:16px 28px;font-size:1rem}
+  .seat-number{font-size:2.5rem}
+  .cta-title{font-size:clamp(2rem,8vw,3rem)}
+}
+
+/* Scroll Reveal Animation */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .8s cubic-bezier(0.4,0,0.2,1), transform .8s cubic-bezier(0.4,0,0.2,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-delay-1{transition-delay:.1s}
+.reveal-delay-2{transition-delay:.2s}
+.reveal-delay-3{transition-delay:.3s}
+.reveal-delay-4{transition-delay:.4s}
+.reveal-delay-5{transition-delay:.5s}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce){
+  *, *::before, *::after{
+    animation-duration:.01ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.01ms !important;
+  }
+  .hero-scroll-indicator svg{animation:none}
+  .seat-card.available .seat-status{animation:none}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:1}}
+  .floating-particles{animation:none}
+  .jaguar-silhouette{animation:none}
+  .floating-particles{animation:none}
+}
+
+/* Print Styles */
+@media print{
+  .navbar,.hero-scroll-indicator,.btn{display:none}
+  .hero,.section{padding:40px 0;page-break-inside:avoid}
+  body{background:white;color:black}
+  .bg-layers,.floating-particles,.jaguar-silhouette{display:none}
+}
+</style>
+</head>
+<body>
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<!-- Background Layers -->
+<div class="bg-layers" aria-hidden="true">
+  <div class="bg-gradient"></div>
+  <div class="geometric-pattern"></div>
+  <div class="jaguar-silhouette" aria-hidden="true"></div>
+  <div class="floating-particles"></div>
+</div>
+
+<!-- Navigation -->
+<nav class="navbar" role="navigation" aria-label="Main navigation">
+  <div class="wrap navbar-inner">
+    <a href="index.html" class="nav-brand" aria-label="MexiFLOW Industrial Home">
+      <svg width="32" height="32" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M50 10 Q30 30 20 50 Q30 70 50 90 Q70 70 80 50 Q70 30 50 10 Z" fill="currentColor"/>
+        <circle cx="35" cy="40" r="8" fill="currentColor"/>
+        <circle cx="65" cy="40" r="8" fill="currentColor"/>
+        <ellipse cx="50" cy="70" rx="15" ry="6" fill="currentColor"/>
+      </svg>
+      <span>MEXIFLOW INDUSTRIAL</span>
+    </a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="index.html" class="nav-link">MexiFLOW Industrial</a>
+      <a href="index.html#architecture" class="nav-link">Architecture</a>
+      <a href="index.html#governance" class="nav-link">Governance</a>
+      <a href="index.html#status" class="nav-link">Status</a>
+      <a href="index.html#industrial" class="nav-link">Industrial</a>
+      <a href="index.html#contact" class="nav-link">Contact</a>
+      <a href="tecuani-imperial.html" class="nav-link nav-cta btn btn-primary btn-sm">TECUANI IMPERIAL</a>
+    </nav>
+  </div>
+</nav>
+
+<main id="main-content">
+  <!-- Hero Section -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="bg-layers" aria-hidden="true">
+      <div class="bg-gradient"></div>
+      <div class="geometric-pattern"></div>
+      <div class="jaguar-silhouette" aria-hidden="true"></div>
+      <div class="floating-particles"></div>
+    </div>
+
+    <div class="wrap hero-content">
+      <div class="hero-badge" aria-label="Introduction phase">
+        <span aria-hidden="true"></span>
+        THE FOUNDING 50 — INTRODUCTION PHASE
+      </div>
+
+      <h1 id="hero-title" class="hero-title display-font">
+        TECUANI <span class="gold">IMPERIAL</span>
+      </h1>
+
+      <p class="hero-subtitle body-font">
+        An invitation to become part of the beginning of an emerging Mexican technology initiative.
+        The Founding 50 represents early participation in the story, vision and development of the MexiFLOW ecosystem.
+      </p>
+
+      <p class="hero-tagline display-font">
+        50 FOUNDING SEATS &nbsp;|&nbsp; STATUS: INTRODUCTION PHASE
+      </p>
+
+      <div class="hero-cta-group">
+        <a href="#founding-seats" class="btn btn-primary btn-lg">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          VIEW THE FOUNDING 50
+        </a>
+        <a href="#ecosystem" class="btn btn-secondary btn-lg">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+          EXPLORE THE ECOSYSTEM
+        </a>
+      </div>
+
+      <div class="hero-scroll-indicator" aria-hidden="true">
+        <span class="body-font" style="font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;">Scroll to begin</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- Founding Seats Section -->
+  <section id="founding-seats" class="founding-section section reveal" aria-labelledby="founding-title">
+    <div class="wrap section-inner">
+      <div class="section-header">
+        <span class="section-badge"><span aria-hidden="true"></span>THE FOUNDING 50</span>
+        <h2 id="founding-title" class="section-title display-font">50 <span class="gold">FOUNDING SEATS</span></h2>
+        <p class="section-subtitle">
+          Fifty numbered seats. Fifty invitations to participate in the origin story of a Mexican technology initiative.
+          No prices published. No payment gateways. No promises of financial returns. An invitation to witness and participate in the origin story.
+        </p>
+      </div>
+
+      <div class="founding-grid" role="list" aria-label="Founding seats">
+        <!-- Seats 1-10 will be rendered by JS -->
+      </div>
+
+      <div style="text-align:center;margin-top:48px">
+        <p class="body-font" style="color:var(--text-muted);max-width:600px;margin:0 auto 24px">
+          Official details coming soon. A discreet waitlist option will be available for those who wish to express interest.
+        </p>
+        <button class="btn btn-secondary" type="button" aria-label="Join waitlist for The Founding 50">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2z"/><polyline points="22 6 12 18 8 12"/></svg>
+          EXPRESS INTEREST
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Philosophy Section -->
+  <section class="philosophy-section section reveal" aria-labelledby="philosophy-title">
+    <div class="wrap section-inner">
+      <div class="section-header">
+        <span class="section-badge"><span aria-hidden="true"></span>PHILOSOPHY</span>
+        <h2 id="philosophy-title" class="section-title display-font">The <span class="gold">Principles</span> That Guide Us</h2>
+        <p class="section-subtitle">These principles are not marketing. They are the architectural constraints we build upon.</p>
+      </div>
+
+      <div class="philosophy-grid" role="list">
+        <article class="philosophy-card reveal" role="listitem">
+          <div class="philosophy-icon" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+          </div>
+          <h3 class="philosophy-title">Operator Authority</h3>
+          <p class="philosophy-desc">The human operator retains ultimate authority. AI proposes; the operator decides. No autonomous industrial execution.</p>
+        </article>
+        <article class="philosophy-card reveal" style="transition-delay:.1s" role="listitem">
+          <div class="philosophy-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 8v13M8 11h8M16 11h.01"/></svg>
+          </div>
+          <h3 class="philosophy-title">Privacy by Architecture</h3>
+          <p class="philosophy-desc">Local-first execution. Zero cloud dependencies in production. Data never leaves the operator's domain without explicit consent.</p>
+        </article>
+        <article class="philosophy-card reveal" style="transition-delay:.2s" role="listitem">
+          <svg class="philosophy-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+        </div>
+        <h3 class="philosophy-title">Authority as Architecture</h3>
+        <p class="philosophy-desc">Green Light authority is not policy. It is cryptographic enforcement. No execution without warrant and Green Light.</p>
+        </article>
+        <article class="philosophy-card reveal" style="transition-delay:.3s" role="listitem">
+          <svg class="philosophy-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        </div>
+        <h3 class="philosophy-title">Time as Truth</h3>
+        <p class="philosophy-desc">The 8CV engine ticks at 0.27s. Energy, tokens, and validation flow in synchronized rhythm. Timing is the trust anchor.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ecosystem Section -->
+  <section id="ecosystem" class="ecosystem-section section reveal" aria-labelledby="ecosystem-title">
+    <div class="wrap section-inner">
+      <div class="section-header">
+        <span class="section-badge"><span aria-hidden="true"></span>ECOSYSTEM</span>
+        <h2 id="ecosystem-title" class="section-title display-font">The <span class="gold">MexiFLOW</span> Ecosystem</h2>
+        <p class="section-subtitle">Three interconnected systems. One mission: operator authority in industrial intelligence.</p>
+      </div>
+
+      <div class="ecosystem-diagram" role="list">
+        <article class="ecosystem-card reveal" role="listitem">
+          <div class="eco-icon" aria-hidden="true">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v-4"/></svg>
+          </div>
+          <h3 class="eco-title">AI-FlowStation</h3>
+          <p class="eco-desc">Operator-controlled AI engineering platform. Four-room command center, sovereign pipeline, Logic Lock, real PTY terminal, Memory Depot.</p>
+          <div class="eco-tags">
+            <span class="eco-tag">FORGE→LOCK→SPLIT→SORT→INTEGRATE→VERIFY</span>
+            <span class="eco-tag">Logic Lock (SHA-256)</span>
+            <span class="eco-tag">Real PTY Terminal</span>
+            <span class="eco-tag">Memory Depot (XChaCha20)</span>
+          </div>
+        </article>
+        <article class="ecosystem-card">
+          <div class="eco-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+          </div>
+          <h3 class="eco-title">Sovereign PEU</h3>
+          <p class="eco-desc">Foundational authority architecture. LawGic Judge, 8CV Engine, Buzzkill, PredatorGate, ERM, Room 0 Apex.</p>
+          <div class="eco-tags">
+            <span class="eco-tag">LawGic Judge (Room 2)</span>
+            <span class="eco-tag">8CV Engine (0.27s)</span>
+            <span class="eco-tag">Buzzkill Enforcement</span>
+            <span class="eco-tag">Python Judge Server</span>
+          </div>
+        </article>
+        <article class="ecosystem-card">
+          <svg class="eco-icon" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v-4"/></svg>
+        </div>
+        <h3 class="eco-title">MexiFLOW Industrial</h3>
+        <p class="eco-desc">Projected industrial intelligence layer. Monitoring, diagnostics, operational decision support. Operator-supervised only.</p>
+        <div class="eco-tags">
+          <span class="eco-tag">Predictive Maintenance</span>
+          <span class="eco-tag">Visual Inspection</span>
+          <span class="eco-tag">Energy Optimization</span>
+          <span class="eco-tag">Operator-Supervised</span>
+        </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Origin Section -->
+  <section class="origin-section section reveal" aria-labelledby="origin-title">
+    <div class="wrap section-inner origin-content">
+      <div class="origin-visual">
+        <div class="origin-map">
+          <div class="map-placeholder" role="img" aria-label="Map showing Piedras Negras, Coahuila, Mexico">
+            <svg viewBox="0 0 100 100" width="120" height="120" aria-hidden="true"><circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.3"/><circle cx="50" cy="50" r="8" fill="currentColor"/><text x="50" y="95" text-anchor="middle" font-size="10" fill="currentColor" opacity="0.5">Piedras Negras</text></svg>
+            <p class="body-font" style="font-size:.9rem;color:var(--text-muted);">Piedras Negras, Coahuila, México</p>
+          </div>
+        </div>
+      </div>
+      <div class="origin-content-text">
+        <h2 id="origin-title" class="origin-title display-font">Born in <span class="gold">Piedras Negras</span>, Coahuila, México</h2>
+        <p class="origin-desc">
+          MexiFLOW originates from Piedras Negras, Coahuila — a border region at the intersection of industrial manufacturing and cross-border technology transfer. This is not a story of outsourcing. It is a story of <span class="gold">Mexican engineering</span> building sovereign technology for industrial intelligence.
+        </p>
+        <p class="origin-desc">
+          The project draws inspiration from command structures for disciplined containment operations and from Article 16 of the Constitución Política de los Estados Unidos Mexicanos (privacy and data protection). These are <strong>design inspirations</strong>, not certifications. No government endorsement, military affiliation, or constitutional certification is implied.
+        </p>
+        <div class="origin-highlights">
+          <div class="highlight-item">
+            <div class="highlight-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/></svg></div>
+            <span class="highlight-text">Sovereign PEU: Division 1 Authority</span>
+          </div>
+          <div class="highlight-item">
+            <div class="highlight-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v-4"/></svg></div>
+            <span class="highlight-text">AI-FlowStation: Development Platform</span>
+          </div>
+          <div class="highlight-item">
+            <svg class="highlight-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/></svg></div>
+            <span class="highlight-text">MexiFLOW Industrial: Projected Initiative</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta-section section reveal" aria-labelledby="cta-title">
+    <div class="wrap">
+      <div class="section-header">
+        <span class="section-badge"><span aria-hidden="true"></span>ENGAGE</span>
+        <h2 id="cta-title" class="section-title display-font">Choose Your <span class="gold">Path</span></h2>
+        <p class="section-subtitle">Three ways to engage with the MexiFLOW ecosystem. Choose the path that aligns with your role.</p>
+      </div>
+
+      <div class="cta-grid" role="list">
+        <a href="index.html" class="cta-card reveal" role="listitem">
+          <div class="cta-icon" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v-4"/></svg>
+          </div>
+          <h3 class="cta-title">EXPLORE MEXIFLOW</h3>
+          <p class="cta-desc">Explore the industrial technology vision. Architecture, governance, development status, and the roadmap toward industrial intelligence.</p>
+          <span class="cta-arrow"><span>Explore</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+        </a>
+        <a href="tecuani-imperial.html#founding-seats" class="cta-card" role="listitem">
+          <div class="cta-icon" style="background:linear-gradient(135deg,var(--turquoise),var(--turquoise-dim))">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          </div>
+          <h3 class="cta-title">DISCOVER TECUANI IMPERIAL</h3>
+          <p class="cta-desc">Enter the Founding 50 introduction. Learn about the founding-seat concept, the philosophy, and how to express interest.</p>
+          <span class="cta-arrow"><span>Discover</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+        </a>
+        <a href="index.html#contact" class="cta-card" role="listitem">
+          <div class="cta-icon" style="background:linear-gradient(135deg,var(--magenta),var(--magenta-dim))">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-20 13S3 17 3 10S9 3 12 3s9 7 9 13z"/><path d="M12 17v-4M12 9v-.01"/></svg>
+          </div>
+          <h3 class="cta-title">BECOME A FOUNDING PARTNER</h3>
+          <p class="cta-desc">Collaboration and partnership inquiries. Industrial pilots, technology partnerships, institutional collaboration, and strategic alignment.</p>
+          <span class="cta-arrow"><span>Inquire</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer" role="contentinfo">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand display-font">TECUANI <span>IMPERIAL</span></div>
+          <p class="footer-tagline">An invitation to become part of the beginning. Proudly from Mexico to the world.</p>
+        </div>
+        <nav aria-label="MexiFLOW Ecosystem">
+          <h3 class="footer-title">MexiFLOW Ecosystem</h3>
+          <div class="footer-links">
+            <a href="index.html">MexiFLOW Industrial</a>
+            <a href="index.html#architecture">Sovereign PEU</a>
+            <a href="index.html#architecture">AI-FlowStation</a>
+            <a href="index.html#governance">Governance Model</a>
+          </div>
+        </nav>
+        <nav aria-label="Resources">
+          <h3 class="footer-title">Resources</h3>
+          <div class="footer-links">
+            <a href="index.html#status">Development Status</a>
+            <a href="index.html#community">Community</a>
+            <a href="index.html#contact">Contact</a>
+            <a href="https://github.com/jaimerivera1486-byte/AI-FlowStation" target="_blank" rel="noopener">GitHub Repository</a>
+          </div>
+        </nav>
+        <nav aria-label="Legal">
+          <h3 class="footer-title">Legal</h3>
+          <div class="footer-links">
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Use</a>
+            <a href="#">Disclaimer</a>
+          </div>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 MexiFLOW Industrial. All rights reserved.</p>
+        <div class="footer-social">
+          <a href="https://github.com/jaimerivera1486-byte" target="_blank" rel="noopener" aria-label="GitHub"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.876-1.333-2.38-1.333-2.38-1.087-.792.082-.779.082-.779 1.205.084 1.839 1.237 1.839 1.237 1.07 1.804 2.807 1.301 3.498.997.077-.78.419-1.58.762-1.77-2.665-.3-5.466-1.332-5.466-5.93 0-1.311.469-2.38 1.236-3.221-.124-.305-.535-1.524.117-3.176 0 0 1.005-.322 3.3 1.23A11.52 11.52 0 0112 3.496c1.987.55 4.013.875 6.04.875s4.013-.325 6.04-.875c.655-1.653.215-2.874.117-3.176.77.84 1.705 2.273 1.236 3.221.765.88 1.406 1.952 1.406 3.221 0 4.605-2.807 5.907-5.475 5.93.401.19.686.42.76.577.197.312.3.777.3.577 0 .213-.003.42-.003.477 0 4.667 3.438 10.287 8.207 11.387C24 17.373 24 12 24 12c0-6.627-5.373-12-12-12z"/></svg>
+        </a>
+        <a href="https://twitter.com/jaimerivera1486" target="_blank" rel="noopener" aria-label="Twitter"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c.5 3 4 7 9.89 7.22 4.31-.2 8.3-2 11.5-4.84v.08c0 4.27 2.58 8.01 6.2 9.29a10.5 10.5 0 0 1-9.74 3l-.08-.23c2.55 1.4 5.7 2.2 9 2.24 5.15 0 9.53-3.9 9.53-8.9 0-.74-.14-1.29-.31-1.83 3.86-3.13 7.16-8.23 7.16-13.05 0-.46-.02-.92-.06-1.37 2.6-1.9 5.4-5.5 7.3-10.2 1.2-2.1 2.7-4.1 4.5-5.9z"/></svg>
+        </a>
+        </div>
+        <p style="font-family:'Outfit',sans-serif;font-size:.85rem;color:var(--text-muted);text-align:center">Proudly from Mexico to the world.</p>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // Navigation scroll effect
+    const navbar = document.querySelector('.navbar');
+    let lastScroll = 0;
+    window.addEventListener('scroll', () => {
+      const currentScroll = window.pageYOffset;
+      if (currentScroll > 100) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+      lastScroll = currentScroll;
+    }, {passive: true});
+
+    // Scroll reveal
+    const revealElements = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, {threshold: 0.1, rootMargin: '0px 0px -50px 0px'});
+
+    revealElements.forEach(el => observer.observe(el));
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({behavior: 'smooth', block: 'start'});
+        }
+      });
+    });
+
+    // Navbar CTA button scroll
+    const navCta = document.querySelector('.nav-cta');
+    if (navCta) {
+      navCta.addEventListener('click', (e) => {
+        e.preventDefault();
+        document.querySelector('#founding-seats').scrollIntoView({behavior: 'smooth'});
+      });
+    }
+
+    // Generate founding seat cards
+    const foundingGrid = document.querySelector('.founding-grid');
+    if (foundingGrid) {
+      const seats = [
+        {num:1, title:"Visionary Architect", desc:"Sets the architectural vision for the entire ecosystem.", benefits:["Lifetime advisory role","Direct founder access","Governance vote weight 2x"]},
+        {num:2, title:"Chief Architect", desc:"Defines the technical architecture across all divisions.", benefits:["Architecture review board","Technical veto power","Lifetime license"]},
+        {num:3, title:"Security Sovereign", desc:"Oversees the privacy and security architecture.", benefits:["Security audit access","Key ceremony participant","Veto on crypto changes"]},
+        {num:4, title:"Industrial Visionary", desc:"Shapes the industrial intelligence roadmap.", benefits:["Pilot program priority","Industrial advisory board","Factory visit access"]},
+        {num:5, title:"AI Sovereignty Steward", desc:"Guardian of the local-first AI principle.", benefits:["Model approval authority","Training data veto","Local-first veto"]},
+        {num:6, title:"Governance Architect", desc:"Designs the authority and Green Light workflows.", benefits:["Governance council seat","Workflow veto","Process design input"]},
+        {num:7, title:"Memory Keeper", desc:"Steward of the Memory Depot and provenance.", benefits:["Archive access","Provenance authority","Retention policy vote"]},
+        {num:8, title:"Network Architect", desc:"Designs the mesh topology and token economics.", benefits:["Topology design input","Token economics vote","Mesh parameter veto"]},
+        {num:9, title:"Identity Sovereign", desc:"Guardian of UNDISPUTED/FLEX token architecture.", benefits:["Token architecture veto","Key ceremony lead","Identity standard vote"]},
+        {num:10, title:"Community Steward", desc:"Guardian of the developer and operator community.", benefits:["Community council seat","Grant allocation vote","Hackathon judge"]},
+        {num:11, title:"Reserved", desc:"Reserved for strategic institutional partner.", benefits:["TBD"],status:"reserved"},
+        {num:12, title:"Reserved", desc:"Reserved for strategic institutional partner.", benefits:["TBD"],status:"reserved"},
+        {num:13, title:"Open", desc:"Available for founding member.", benefits:["Full founding benefits"],status:"available"},
+        {num:14, title:"Open", desc:"Available for founding member.", benefits:["Full founding benefits"],status:"available"},
+        {num:14, title:"Open", desc:"Available for founding member.", benefits:["Full founding benefits"],status:"available"},
+      ];
+
+      seats.forEach((seat, index) => {
+        const card = document.createElement('article');
+        card.className = `seat-card reveal ${seat.status || 'available'}`;
+        card.setAttribute('role', 'listitem');
+        card.style.transitionDelay = `${index * 0.05}s`;
+        card.innerHTML = `
+          <div class="seat-status" aria-label="Seat ${seat.num} ${seat.status || 'available'}">${seat.num}</div>
+          <div class="seat-number">${seat.num}</div>
+          <h3 class="seat-title">${seat.title}</h3>
+          <p class="seat-desc">${seat.desc}</p>
+          <div class="seat-benefits" role="list">
+            ${seat.benefits.map(b => `<span class="benefit-tag" role="listitem">${b}</span>`).join('')}
+          </div>
+        `;
+        foundingGrid.appendChild(card);
+      }
+    }
+
+    // Navbar scroll effect already handled above
+  </script>
+</body>
+</html>
