@@ -1,0 +1,24 @@
+diff --git a/tests/CMakeLists.txt b/tests/CMakeLists.txt
+index 2e96e8b..e7b516e 100644
+--- a/tests/CMakeLists.txt
++++ b/tests/CMakeLists.txt
+@@ -41,6 +41,19 @@ target_link_libraries(test_decoy_token PRIVATE OpenSSL::Crypto Threads::Threads)
+ add_test(NAME test_decoy_token COMMAND test_decoy_token)
+ enable_perf(test_decoy_token)
+ 
++# ── test_room2 ────────────────────────────────────────────────────────────────
++add_executable(test_room2
++    ${CMAKE_SOURCE_DIR}/tests/test_room2.cpp)
++target_include_directories(test_room2 PRIVATE
++    ${CMAKE_SOURCE_DIR}/include
++    ${CMAKE_SOURCE_DIR}/src
++    ${CMAKE_SOURCE_DIR}/src/core
++    ${CMAKE_SOURCE_DIR}/src/rooms/room2_lawgic
++    ${CMAKE_SOURCE_DIR}/src/burners)
++target_link_libraries(test_room2 PRIVATE burners OpenSSL::Crypto Threads::Threads)
++add_test(NAME test_room2 COMMAND test_room2)
++enable_perf(test_room2)
++
+ # ── test_stress_bench ─────────────────────────────────────────────────────────
+ add_executable(test_stress_bench
+     ${CMAKE_SOURCE_DIR}/tests/stress_bench.cpp)

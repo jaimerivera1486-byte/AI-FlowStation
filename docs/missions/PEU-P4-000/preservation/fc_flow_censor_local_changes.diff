@@ -1,0 +1,36 @@
+diff --git a/core_engine/src/enforcement/censor.cpp b/core_engine/src/enforcement/censor.cpp
+index 81daa9a..39078f7 100644
+--- a/core_engine/src/enforcement/censor.cpp
++++ b/core_engine/src/enforcement/censor.cpp
+@@ -88,7 +88,8 @@ CensorResult Censor::enforce(const std::string& target_id,
+            target_id.c_str(), MODE_NAMES[static_cast<uint8_t>(mode)]);
+ 
+     // ── VALIDATE WARRANT ─────────────────────────────
+-    if (erm_ && !erm_->has_warrant(target_id, now_ms)) {
++    bool warrant_valid = (erm_ && erm_->has_warrant(target_id, now_ms));
++    if (!warrant_valid) {
+         printf("[CENSOR] DENIED — No active warrant — Target: %s\n",
+                target_id.c_str());
+         printf("[CENSOR] Report to Judge — get warrant first\n");
+@@ -96,7 +97,8 @@ CensorResult Censor::enforce(const std::string& target_id,
+     }
+ 
+     // ── VALIDATE GREEN LIGHT ─────────────────────────
+-    if (erm_ && !erm_->has_green_light(target_id, now_ms)) {
++    bool green_light_valid = (erm_ && erm_->has_green_light(target_id, now_ms));
++    if (!green_light_valid) {
+         printf("[CENSOR] DENIED — No green light — Target: %s\n",
+                target_id.c_str());
+         printf("[CENSOR] Judge must authorize green light\n");
+@@ -207,7 +209,10 @@ CensorResult Censor::enforce_zero_tolerance(const std::string& target_id,
+     if (incident != IncidentType::ROOM_FALL &&
+         incident != IncidentType::ACCOUNT_TAKEOVER &&
+         incident != IncidentType::HOSTILE_CONNECT &&
+-        incident != IncidentType::MESH_PROBE) {
++        incident != IncidentType::MESH_PROBE &&
++        incident != IncidentType::TOKEN_FORGE &&
++        incident != IncidentType::FUEL_DRAIN &&
++        incident != IncidentType::REPLAY_ATTACK) {
+         printf("[CENSOR] DENIED — not a zero tolerance incident\n");
+         return CensorResult::DENIED;
+     }

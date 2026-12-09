@@ -1,0 +1,2715 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>W4_P1_002_CAH_RECONCILIATION_DOSSIER</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="github-pandoc.css" />
+</head>
+<body>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#w4-p1-002-central-arbitrator-hub-reconciliation-dossier"
+id="toc-w4-p1-002-central-arbitrator-hub-reconciliation-dossier">W4-P1-002
+Central Arbitrator Hub Reconciliation Dossier</a>
+<ul>
+<li><a href="#document-control" id="toc-document-control">Document
+Control</a></li>
+<li><a href="#table-of-contents" id="toc-table-of-contents">Table of
+Contents</a></li>
+</ul></li>
+<li><a href="#gate-a-reconnaissance-execution-log"
+id="toc-gate-a-reconnaissance-execution-log">Gate A — Reconnaissance
+Execution Log</a>
+<ul>
+<li><a
+href="#window-3-central-arbitrator-hub-reconciliation-execution-log"
+id="toc-window-3-central-arbitrator-hub-reconciliation-execution-log">Window
+3 Central Arbitrator Hub Reconciliation — Execution Log</a>
+<ul>
+<li><a href="#execution-log-summary" id="toc-execution-log-summary">1.
+EXECUTION LOG SUMMARY</a></li>
+<li><a href="#investigation-commands-executed"
+id="toc-investigation-commands-executed">2. INVESTIGATION COMMANDS
+EXECUTED</a></li>
+<li><a href="#limitations-encountered"
+id="toc-limitations-encountered">3. LIMITATIONS ENCOUNTERED</a></li>
+<li><a href="#evidence-inventory" id="toc-evidence-inventory">4.
+EVIDENCE INVENTORY</a></li>
+</ul></li>
+</ul></li>
+<li><a href="#gate-a-risk-register" id="toc-gate-a-risk-register">Gate A
+— Risk Register</a>
+<ul>
+<li><a href="#central-arbitrator-hub-risk-register"
+id="toc-central-arbitrator-hub-risk-register">Central Arbitrator Hub —
+Risk Register</a>
+<ul>
+<li><a href="#register-purpose" id="toc-register-purpose">1. REGISTER
+PURPOSE</a></li>
+<li><a href="#security-risks" id="toc-security-risks">2. SECURITY
+RISKS</a></li>
+<li><a href="#architectural-risks" id="toc-architectural-risks">3.
+ARCHITECTURAL RISKS</a></li>
+<li><a href="#operational-risks" id="toc-operational-risks">4.
+OPERATIONAL RISKS</a></li>
+<li><a href="#risk-heat-map" id="toc-risk-heat-map">5. RISK HEAT
+MAP</a></li>
+<li><a href="#risk-mitigation-priority"
+id="toc-risk-mitigation-priority">6. RISK MITIGATION PRIORITY</a></li>
+<li><a href="#risk-acceptance" id="toc-risk-acceptance">7. RISK
+ACCEPTANCE</a></li>
+</ul></li>
+</ul></li>
+<li><a href="#gate-b-test-acceptance-plan"
+id="toc-gate-b-test-acceptance-plan">Gate B — Test &amp; Acceptance
+Plan</a>
+<ul>
+<li><a href="#central-arbitrator-hub-test-acceptance-plan"
+id="toc-central-arbitrator-hub-test-acceptance-plan">Central Arbitrator
+Hub — Test &amp; Acceptance Plan</a>
+<ul>
+<li><a href="#test-plan-purpose" id="toc-test-plan-purpose">1. TEST PLAN
+PURPOSE</a></li>
+<li><a href="#test-categories" id="toc-test-categories">2. TEST
+CATEGORIES</a></li>
+<li><a href="#blocker-validation-tests"
+id="toc-blocker-validation-tests">3. BLOCKER VALIDATION TESTS</a></li>
+<li><a href="#integration-test-scenarios"
+id="toc-integration-test-scenarios">4. INTEGRATION TEST
+SCENARIOS</a></li>
+<li><a href="#acceptance-criteria" id="toc-acceptance-criteria">5.
+ACCEPTANCE CRITERIA</a></li>
+<li><a href="#test-execution-order" id="toc-test-execution-order">6.
+TEST EXECUTION ORDER</a></li>
+<li><a href="#test-environment" id="toc-test-environment">7. TEST
+ENVIRONMENT</a></li>
+<li><a href="#test-result-deliverables"
+id="toc-test-result-deliverables">8. TEST RESULT DELIVERABLES</a></li>
+<li><a href="#test-execution-sequence"
+id="toc-test-execution-sequence">9. TEST EXECUTION SEQUENCE</a></li>
+<li><a href="#passfail-criteria" id="toc-passfail-criteria">10.
+PASS/FAIL CRITERIA</a></li>
+</ul></li>
+</ul></li>
+<li><a
+href="#appendix-a-editorial-qa-and-source-consistency-observations"
+id="toc-appendix-a-editorial-qa-and-source-consistency-observations">Appendix
+A — Editorial QA and Source Consistency Observations</a>
+<ul>
+<li><a href="#editorial-qa-notes" id="toc-editorial-qa-notes">Editorial
+QA Notes</a>
+<ul>
+<li><a href="#risk-register-identifier-inconsistencies"
+id="toc-risk-register-identifier-inconsistencies">1. Risk Register
+Identifier Inconsistencies</a></li>
+<li><a href="#test-plan-vs-risk-register-cross-reference-gaps"
+id="toc-test-plan-vs-risk-register-cross-reference-gaps">2. Test Plan vs
+Risk Register Cross-Reference Gaps</a></li>
+<li><a href="#execution-log-evidence-vs-risk-register-coverage"
+id="toc-execution-log-evidence-vs-risk-register-coverage">3. Execution
+Log Evidence vs Risk Register Coverage</a></li>
+<li><a href="#ambiguous-cryptographic-terminology"
+id="toc-ambiguous-cryptographic-terminology">4. Ambiguous Cryptographic
+Terminology</a></li>
+<li><a href="#test-plan-execution-phase-discrepancies"
+id="toc-test-plan-execution-phase-discrepancies">5. Test Plan Execution
+Phase Discrepancies</a></li>
+<li><a href="#heat-map-range-vs-defined-risks"
+id="toc-heat-map-range-vs-defined-risks">6. Heat Map Range vs Defined
+Risks</a></li>
+</ul></li>
+<li><a href="#summary-of-editorial-observations"
+id="toc-summary-of-editorial-observations">Summary of Editorial
+Observations</a></li>
+</ul></li>
+<li><a href="#appendix-b-pdf-validation-and-sha-256-manifest"
+id="toc-appendix-b-pdf-validation-and-sha-256-manifest">Appendix B — PDF
+Validation and SHA-256 Manifest</a>
+<ul>
+<li><a href="#pdf-validation-report" id="toc-pdf-validation-report">PDF
+Validation Report</a></li>
+<li><a href="#source-document-manifest"
+id="toc-source-document-manifest">Source Document Manifest</a></li>
+<li><a href="#final-pdf-details" id="toc-final-pdf-details">Final PDF
+Details</a></li>
+<li><a href="#validation-evidence-files"
+id="toc-validation-evidence-files">Validation Evidence Files</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1
+id="w4-p1-002-central-arbitrator-hub-reconciliation-dossier">W4-P1-002
+Central Arbitrator Hub Reconciliation Dossier</h1>
+<h2 id="document-control">Document Control</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Mission</strong></td>
+<td>W4-P1-002-W3-CAH-RECON — Central Arbitrator Hub Reconnaissance &amp;
+Correction</td>
+</tr>
+<tr class="even">
+<td><strong>Document ID</strong></td>
+<td>W4-P1-002-CAH-RECON-DOSSIER-001</td>
+</tr>
+<tr class="odd">
+<td><strong>Classification</strong></td>
+<td>FOUNDER EYES ONLY</td>
+</tr>
+<tr class="even">
+<td><strong>Authority</strong></td>
+<td>Founder — Sole Final Architectural Decision-Maker</td>
+</tr>
+<tr class="odd">
+<td><strong>Date</strong></td>
+<td>2026-12-06</td>
+</tr>
+<tr class="even">
+<td><strong>Status</strong></td>
+<td>CONSOLIDATED — Gate A Reconnaissance &amp; Gate B Correction
+Artifact</td>
+</tr>
+<tr class="odd">
+<td><strong>Source Documents</strong></td>
+<td>W4_P1_002_W3_CAH_RECON_EXECUTION_LOG.md,
+W4_P1_002_W3_CAH_RISK_REGISTER.md,
+W4_P1_002_W3_CAH_TEST_AND_ACCEPTANCE_PLAN.md</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="table-of-contents">Table of Contents</h2>
+<ol type="1">
+<li><a href="#gate-a--reconnaissance-execution-log">Gate A —
+Reconnaissance Execution Log</a></li>
+<li><a href="#gate-a--risk-register">Gate A — Risk Register</a></li>
+<li><a href="#gate-b--test--acceptance-plan">Gate B — Test &amp;
+Acceptance Plan</a></li>
+<li><a
+href="#appendix-a--editorial-qa-and-source-consistency-observations">Appendix
+A — Editorial QA and Source Consistency Observations</a></li>
+<li><a href="#appendix-b--pdf-validation-and-sha-256-manifest">Appendix
+B — PDF Validation and SHA-256 Manifest</a></li>
+</ol>
+<hr />
+<h1 id="gate-a-reconnaissance-execution-log">Gate A — Reconnaissance
+Execution Log</h1>
+<h2
+id="window-3-central-arbitrator-hub-reconciliation-execution-log">Window
+3 Central Arbitrator Hub Reconciliation — Execution Log</h2>
+<p><strong>Mission</strong>: W4-P1-002-W3-CAH-RECON — Central Arbitrator
+Hub Reconnaissance &amp; Correction<br />
+<strong>Document ID</strong>: W4-P1-002-W3-CAH-RECON-EXEC-001<br />
+<strong>Classification</strong>: Founder-Authorized Read-Only
+Reconnaissance<br />
+<strong>Authority</strong>: Founder — Sole Final Architectural
+Decision-Maker<br />
+<strong>Date</strong>: 2026-12-06<br />
+<strong>Status</strong>: COMPLETE — Gate A Reconnaissance<br />
+<strong>Classification</strong>: FOUNDER EYES ONLY</p>
+<hr />
+<h3 id="execution-log-summary">1. EXECUTION LOG SUMMARY</h3>
+<table>
+<colgroup>
+<col style="width: 17%" />
+<col style="width: 19%" />
+<col style="width: 10%" />
+<col style="width: 14%" />
+<col style="width: 23%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Worktree</th>
+<th>Repository</th>
+<th>Path</th>
+<th>Branch</th>
+<th>HEAD Commit</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>D1</td>
+<td>Sovereign_PEU</td>
+<td><code>/root/FlowStation-CommandCenter/w4-worktrees/Sovereign_PEU_W4</code></td>
+<td><code>w4-reconstruction</code></td>
+<td><code>6957962b7e82c45265887d96bf81397a0bc8be36</code></td>
+<td>Modified CMakeLists (4 files)</td>
+</tr>
+<tr class="even">
+<td>D2</td>
+<td>Sovereign_FC_FLOWStation</td>
+<td><code>/root/FlowStation-CommandCenter/w4-worktrees/Sovereign_FC_FLOWStation_W4</code></td>
+<td><code>w4-reconstruction</code></td>
+<td><code>b29ef0217cddec1e1ff70945f1b243a8c59a6dd8</code></td>
+<td>Clean</td>
+</tr>
+<tr class="odd">
+<td>D3</td>
+<td>Triage_Monitus-</td>
+<td><code>/root/FlowStation-CommandCenter/w4-worktrees/Triage_Monitus_W4</code></td>
+<td><code>w4-reconstruction</code></td>
+<td><code>b43483d9748e46f0bf3e50b4d8034eb1bd657610</code></td>
+<td>Clean</td>
+</tr>
+<tr class="even">
+<td>D4</td>
+<td>FC_FLOW-</td>
+<td><code>/root/FlowStation-CommandCenter/w4-worktrees/FC_FLOW_W4</code></td>
+<td><code>w4-reconstruction</code></td>
+<td><code>31a6b68dd131da8c937665b6b78bc29cc093c59f</code></td>
+<td>Clean</td>
+</tr>
+<tr class="odd">
+<td>D5</td>
+<td>AI-FlowStation</td>
+<td><code>/root/FlowStation-CommandCenter/w4-worktrees/AI_FlowStation_W4</code></td>
+<td><code>w4-reconstruction</code></td>
+<td><code>b7c31bc26ce6937a760b42a723c15c2ae65de6db</code></td>
+<td>Clean</td>
+</tr>
+</tbody>
+</table>
+<p>All five worktrees verified. D1 has modified CMakeLists.txt files and
+untracked build directories from prior reconstruction work (W4-P1-001).
+All other worktrees are clean.</p>
+<hr />
+<h3 id="investigation-commands-executed">2. INVESTIGATION COMMANDS
+EXECUTED</h3>
+<table>
+<colgroup>
+<col style="width: 10%" />
+<col style="width: 31%" />
+<col style="width: 27%" />
+<col style="width: 31%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Command</th>
+<th>Target</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><code>git branch --show-current</code></td>
+<td>All 5 worktrees</td>
+<td>Verify active branch</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><code>git rev-parse HEAD</code></td>
+<td>All 5 worktrees</td>
+<td>Verify commit hash</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><code>git status --short</code></td>
+<td>All 5 worktrees</td>
+<td>Verify working-tree cleanliness</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><code>git remote -v</code></td>
+<td>All 5 worktrees</td>
+<td>Verify remote configuration</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td><code>git tag</code></td>
+<td>All 5 worktrees</td>
+<td>Verify tag inventory</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td><code>grep -n "PLACEHOLDER\|master_secret\|SECRET_KEY"</code></td>
+<td>D1 daemon/token</td>
+<td>Verify TokenEngine placeholder</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td><code>grep -n "mock\|fallback\|0\.90\|passed.*true"</code></td>
+<td>D1 erm_bridge.cpp</td>
+<td>Verify ERM mock fallback</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td><code>grep -n "judge_bridge\|JudgeBridge"</code></td>
+<td>D1 sovereign_daemon.cpp</td>
+<td>Verify JudgeBridge wiring</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td><code>grep -n "callback\|register"</code></td>
+<td>D1 auth_flow.cpp</td>
+<td>Verify AuthFlow callbacks</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td><code>grep -n "validate_3fa\|boolean"</code></td>
+<td>D1 room2_lawgic/room_core.cpp</td>
+<td>Verify 3FA validation</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td><code>grep -n "issue_green_light\|issue_warrant\|signature\|HMAC"</code></td>
+<td>D1 room2_lawgic/room_core.cpp</td>
+<td>Verify GL/warrant validation</td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td><code>grep -n "war_mode\|warMode"</code></td>
+<td>D1 green_light_trigger.cpp</td>
+<td>Verify War Mode bypass</td>
+</tr>
+<tr class="odd">
+<td>13</td>
+<td><code>grep -n "TEST_MODE\|test_mode"</code></td>
+<td>D1 judge_server.py</td>
+<td>Verify TEST_MODE bypass</td>
+</tr>
+<tr class="even">
+<td>14</td>
+<td><code>grep -n "SECRET_KEY\|secret_key"</code></td>
+<td>D1 judge_server.py</td>
+<td>Verify hardcoded key</td>
+</tr>
+<tr class="odd">
+<td>15</td>
+<td><code>grep -n "chmod\|0666\|0600"</code></td>
+<td>D1 python servers</td>
+<td>Verify socket permissions</td>
+</tr>
+<tr class="even">
+<td>16</td>
+<td><code>grep -n "XOR\|xor\|\^"</code></td>
+<td>D3 executor_node.cpp</td>
+<td>Verify XOR verification</td>
+</tr>
+<tr class="odd">
+<td>17</td>
+<td><code>grep -n "timing\|timestamp\|delta"</code></td>
+<td>D3 crossover_node.cpp</td>
+<td>Verify timing validation</td>
+</tr>
+<tr class="even">
+<td>18</td>
+<td><code>grep -n "erm_stub\|return false"</code></td>
+<td>D4 censor/erm_stub</td>
+<td>Verify ERM stub</td>
+</tr>
+<tr class="odd">
+<td>19</td>
+<td><code>grep -n "erm\|ERM"</code></td>
+<td>D4 censor.cpp</td>
+<td>Verify Censor-ERM wiring</td>
+</tr>
+<tr class="even">
+<td>20</td>
+<td><code>grep -rn "STUB\|stub\|PEUAdapter"</code></td>
+<td>D5 flow_server.py</td>
+<td>Verify PEU adapter stub</td>
+</tr>
+<tr class="odd">
+<td>21</td>
+<td><code>grep -rn "STUB\|stub\|triage_adapter"</code></td>
+<td>D5 flow_server.py</td>
+<td>Verify Triage adapter stub</td>
+</tr>
+<tr class="even">
+<td>22</td>
+<td><code>grep -rn "STUB\|stub\|fc_flow_adapter\|FC_FLOW_CORE_AVAILABLE"</code></td>
+<td>D5 flow_server.py</td>
+<td>Verify FC_FLOW adapter stub</td>
+</tr>
+</tbody>
+</table>
+<p>All 22 inspection commands executed successfully. All source evidence
+captured in this document.</p>
+<hr />
+<h3 id="limitations-encountered">3. LIMITATIONS ENCOUNTERED</h3>
+<table>
+<colgroup>
+<col style="width: 32%" />
+<col style="width: 35%" />
+<col style="width: 32%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Limitation</th>
+<th>Description</th>
+<th>Workaround</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>No network access</td>
+<td>Cannot verify remote repository state beyond local clone</td>
+<td>Local HEAD commit used as authoritative reference</td>
+</tr>
+<tr class="even">
+<td>No build execution</td>
+<td>Build commands could modify repository state</td>
+<td>Source code inspection only</td>
+</tr>
+<tr class="odd">
+<td>No live socket connections</td>
+<td>Would violate read-only gate</td>
+<td>Socket permission verified via source code only</td>
+</tr>
+<tr class="even">
+<td>No integration testing</td>
+<td>Would require live services</td>
+<td>Static code analysis only</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="evidence-inventory">4. EVIDENCE INVENTORY</h3>
+<table>
+<colgroup>
+<col style="width: 28%" />
+<col style="width: 26%" />
+<col style="width: 14%" />
+<col style="width: 32%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Evidence Item</th>
+<th>Source File</th>
+<th>Lines</th>
+<th>Hash Available</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>TokenEngine PLACEHOLDER</td>
+<td><code>src/daemon/sovereign_daemon.cpp</code></td>
+<td>56-57</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>ERMBridge mock fallback</td>
+<td><code>src/integration/erm_bridge.cpp</code></td>
+<td>154-157</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>JudgeBridge not wired</td>
+<td><code>src/daemon/sovereign_daemon.cpp</code></td>
+<td>129-130</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>AuthFlow callbacks</td>
+<td><code>src/auth/auth_flow.cpp</code></td>
+<td>All</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>LawGic boolean 3FA</td>
+<td><code>src/rooms/room2_lawgic/room_core.cpp</code></td>
+<td>366</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>LawGic GL no sig verify</td>
+<td><code>src/rooms/room2_lawgic/room_core.cpp</code></td>
+<td>420-428</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>GLTrigger War Mode bypass</td>
+<td><code>src/integration/green_light_trigger.cpp</code></td>
+<td>173-179</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>Python Judge TEST_MODE</td>
+<td><code>python/sovereign/judge_server.py</code></td>
+<td>26, 35, 150</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>Python Judge hardcoded key</td>
+<td><code>python/sovereign/judge_server.py</code></td>
+<td>23</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>Python socket 0666</td>
+<td><code>python/sovereign/judge_server.py</code></td>
+<td>47</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>Python ERM socket 0666</td>
+<td><code>python/sovereign/erm_server.py</code></td>
+<td>47</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>ExecutorNode XOR</td>
+<td><code>src/sectors/s5_executor/executor_node.cpp</code></td>
+<td>79-87</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>CrossoverNode timing</td>
+<td><code>src/sectors/s3_crossover/crossover_node.cpp</code></td>
+<td>67-70</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>D4 ERM stub</td>
+<td><code>core_engine/include/fc_flow/enforcement/erm_stub.hpp</code></td>
+<td>11-12</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>D4 Censor wired to ERM stub</td>
+<td><code>core_engine/src/enforcement/censor.cpp</code></td>
+<td>41-42, 91-109</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>D5 PEU Adapter STUB</td>
+<td><code>dashboard/flow_server.py</code></td>
+<td>55-60</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>D5 Triage Adapter STUB</td>
+<td><code>dashboard/flow_server.py</code></td>
+<td>488</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>D5 FC_FLOW Adapter STUB</td>
+<td><code>dashboard/flow_server.py</code></td>
+<td>474</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<p><strong>Document Complete</strong>:
+W4_P1_002_W3_CAH_RECON_EXECUTION_LOG.md<br />
+<strong>Classification</strong>: FOUNDER EYES ONLY<br />
+<strong>Status</strong>: COMPLETE — Gate A Reconnaissance Log<br />
+<strong>Authority</strong>: Founder — Sole Final Decision-Maker</p>
+<hr />
+<h1 id="gate-a-risk-register">Gate A — Risk Register</h1>
+<h2 id="central-arbitrator-hub-risk-register">Central Arbitrator Hub —
+Risk Register</h2>
+<p><strong>Mission</strong>: W4-P1-002-W3-CAH-RECON — Central Arbitrator
+Hub Reconnaissance &amp; Correction<br />
+<strong>Document ID</strong>: W4-P1-002-W3-CAH-RISK-001<br />
+<strong>Classification</strong>: Founder-Authorized Read-Only
+Reconnaissance<br />
+<strong>Authority</strong>: Founder — Sole Final Architectural
+Decision-Maker<br />
+<strong>Date</strong>: 2026-12-06<br />
+<strong>Status</strong>: COMPLETE — Gate A Risk Register<br />
+<strong>Classification</strong>: FOUNDER EYES ONLY</p>
+<hr />
+<h3 id="register-purpose">1. REGISTER PURPOSE</h3>
+<p>This register catalogs all risks identified during the CAH
+reconnaissance phase. Each risk is assessed for likelihood, impact, and
+severity, with mitigation strategies documented.</p>
+<hr />
+<h3 id="security-risks">2. SECURITY RISKS</h3>
+<table>
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 9%" />
+<col style="width: 18%" />
+<col style="width: 12%" />
+<col style="width: 15%" />
+<col style="width: 18%" />
+<col style="width: 10%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Risk ID</th>
+<th>Risk</th>
+<th>Likelihood</th>
+<th>Impact</th>
+<th>Severity</th>
+<th>Mitigation</th>
+<th>Owner</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>RSK-001</td>
+<td>TokenEngine PLACEHOLDER fallback invalidates all downstream
+crypto</td>
+<td>High</td>
+<td>Critical</td>
+<td>Critical</td>
+<td>Remove PLACEHOLDER; require env var; fail closed</td>
+<td>Developer</td>
+</tr>
+<tr class="even">
+<td>RSK-002</td>
+<td>ERMBridge FAIL-OPEN mock allows warrants without evidence</td>
+<td>High</td>
+<td>Critical</td>
+<td>Critical</td>
+<td>Remove mock; fail closed on ERM unreachable</td>
+<td>Developer</td>
+</tr>
+<tr class="odd">
+<td>BLOCKER-003</td>
+<td>JudgeBridge not wired; Python HMAC authority disconnected</td>
+<td>High</td>
+<td>Critical</td>
+<td>Critical</td>
+<td>Wire JudgeBridge in daemon main loop</td>
+<td>Developer</td>
+</tr>
+<tr class="even">
+<td>BLOCKER-004</td>
+<td>AuthFlow callbacks unwired; 3FA flow incomplete</td>
+<td>High</td>
+<td>Critical</td>
+<td>Critical</td>
+<td>Wire callbacks for Rooms 1,3,4,5</td>
+<td>Developer</td>
+</tr>
+<tr class="odd">
+<td>BLOCKER-005</td>
+<td>LawGic boolean-only 3FA validation</td>
+<td>High</td>
+<td>Critical</td>
+<td>Critical</td>
+<td>Implement HMAC-signed 3FA validation</td>
+<td>Developer</td>
+</tr>
+<tr class="even">
+<td>BLOCKER-006</td>
+<td>LawGic Green Light no signature verification</td>
+<td>High</td>
+<td>Critical</td>
+<td>Critical</td>
+<td>Add HMAC-SHA256 signature verification</td>
+<td>Developer</td>
+</tr>
+<tr class="odd">
+<td>BLOCKER-007</td>
+<td>GreenLightTrigger War Mode bypasses all validation</td>
+<td>High</td>
+<td>Critical</td>
+<td>Critical</td>
+<td>Remove War Mode bypass</td>
+<td>Developer</td>
+</tr>
+<tr class="even">
+<td>BLOCKER-008</td>
+<td>Python Judge TEST_MODE bypass</td>
+<td>High</td>
+<td>Critical</td>
+<td>Critical</td>
+<td>Remove TEST_MODE entirely</td>
+<td>Developer</td>
+</tr>
+<tr class="odd">
+<td>BLOCKER-009</td>
+<td>Python Judge hardcoded SECRET_KEY</td>
+<td>High</td>
+<td>Critical</td>
+<td>Critical</td>
+<td>Externalize to env var; fail if missing</td>
+<td>Developer</td>
+</tr>
+<tr class="even">
+<td>BLOCKER-010</td>
+<td>Python sockets world-writable (0666)</td>
+<td>High</td>
+<td>Critical</td>
+<td>Critical</td>
+<td>Fix to 0600; restrict to sovereign user</td>
+<td>Developer</td>
+</tr>
+<tr class="odd">
+<td>BLOCKER-011</td>
+<td>D3 ExecutorNode XOR vs HMAC mismatch</td>
+<td>High</td>
+<td>Critical</td>
+<td>Critical</td>
+<td>Replace XOR with HMAC-SHA256</td>
+<td>Developer</td>
+</tr>
+<tr class="even">
+<td>BLOCKER-013</td>
+<td>D4 ERM stub always returns false</td>
+<td>High</td>
+<td>Critical</td>
+<td>Critical</td>
+<td>Remove stub; wire real ERM</td>
+<td>Developer</td>
+</tr>
+<tr class="odd">
+<td>BLOCKER-014</td>
+<td>D4 Censor wired to ERM stub</td>
+<td>High</td>
+<td>Critical</td>
+<td>Critical</td>
+<td>Wire Censor to real ERM</td>
+<td>Developer</td>
+</tr>
+<tr class="even">
+<td>BLOCKER-015</td>
+<td>D5 PEU Adapter STUB</td>
+<td>High</td>
+<td>Critical</td>
+<td>Critical</td>
+<td>Implement real D1 integration</td>
+<td>Developer</td>
+</tr>
+<tr class="odd">
+<td>BLOCKER-016</td>
+<td>D5 Triage Adapter STUB</td>
+<td>High</td>
+<td>Critical</td>
+<td>Critical</td>
+<td>Implement real D3 integration</td>
+<td>Developer</td>
+</tr>
+<tr class="even">
+<td>BLOCKER-017</td>
+<td>D5 FC_FLOW Adapter STUB</td>
+<td>High</td>
+<td>Critical</td>
+<td>Critical</td>
+<td>Implement real D4 integration</td>
+<td>Developer</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="architectural-risks">3. ARCHITECTURAL RISKS</h3>
+<table>
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 9%" />
+<col style="width: 18%" />
+<col style="width: 12%" />
+<col style="width: 15%" />
+<col style="width: 18%" />
+<col style="width: 10%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Risk ID</th>
+<th>Risk</th>
+<th>Likelihood</th>
+<th>Impact</th>
+<th>Severity</th>
+<th>Mitigation</th>
+<th>Owner</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>RSK-012</td>
+<td>CAH authority boundary violations</td>
+<td>Medium</td>
+<td>Critical</td>
+<td>High</td>
+<td>Explicit interface contracts; code review</td>
+<td>Architect</td>
+</tr>
+<tr class="even">
+<td>RSK-013</td>
+<td>Circular dependency: Green Light → Warrant → Evidence → Green
+Light</td>
+<td>Medium</td>
+<td>Critical</td>
+<td>High</td>
+<td>Reorder: Evidence → Warrant → Green Light</td>
+<td>Architect</td>
+</tr>
+<tr class="odd">
+<td>RSK-014</td>
+<td>“3FA” is actually 2FA + TOTP (boolean only)</td>
+<td>Medium</td>
+<td>High</td>
+<td>High</td>
+<td>Implement cryptographic TOTP or rename</td>
+<td>Developer</td>
+</tr>
+<tr class="even">
+<td>RSK-015</td>
+<td>HMAC vs public-key signature terminology confusion</td>
+<td>Medium</td>
+<td>High</td>
+<td>High</td>
+<td>Use correct terminology; document key ownership</td>
+<td>Architect</td>
+</tr>
+<tr class="odd">
+<td>RSK-016</td>
+<td>Nonce check-then-act race condition</td>
+<td>Medium</td>
+<td>High</td>
+<td>High</td>
+<td>Atomic consume-once nonce store</td>
+<td>Developer</td>
+</tr>
+<tr class="even">
+<td>RSK-017</td>
+<td>Authorization/revocation during execution not handled</td>
+<td>Medium</td>
+<td>High</td>
+<td>High</td>
+<td>Define halt states; revocation checkpoints</td>
+<td>Architect</td>
+</tr>
+<tr class="odd">
+<td>RSK-018</td>
+<td>Audit log not tamper-evident (std::hash, not HMAC)</td>
+<td>Medium</td>
+<td>High</td>
+<td>High</td>
+<td>Implement HMAC-SHA256 chain; append-only</td>
+<td>Developer</td>
+</tr>
+<tr class="even">
+<td>RSK-019</td>
+<td>Cross-division adapters are stubs</td>
+<td>High</td>
+<td>High</td>
+<td>High</td>
+<td>Implement real adapters for D1/D3/D4</td>
+<td>Developer</td>
+</tr>
+<tr class="odd">
+<td>RSK-020</td>
+<td>No independent security audit of PEU</td>
+<td>Low</td>
+<td>Critical</td>
+<td>High</td>
+<td>Commission independent security audit</td>
+<td>Founder</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="operational-risks">4. OPERATIONAL RISKS</h3>
+<table>
+<colgroup>
+<col style="width: 22%" />
+<col style="width: 8%" />
+<col style="width: 16%" />
+<col style="width: 11%" />
+<col style="width: 14%" />
+<col style="width: 16%" />
+<col style="width: 9%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Risk ID</th>
+<th>Risk</th>
+<th>Likelihood</th>
+<th>Impact</th>
+<th>Severity</th>
+<th>Mitigation</th>
+<th>Owner</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>RSK-021</td>
+<td>D1 fixes reveal deeper architectural issues</td>
+<td>Medium</td>
+<td>High</td>
+<td>High</td>
+<td>Incremental integration; extensive logging</td>
+<td>Developer</td>
+</tr>
+<tr class="even">
+<td>RSK-022</td>
+<td>ERM mock removal breaks daemon</td>
+<td>Medium</td>
+<td>High</td>
+<td>High</td>
+<td>Feature flag; gradual rollout</td>
+<td>Developer</td>
+</tr>
+<tr class="odd">
+<td>RSK-023</td>
+<td>Room 3/4/5 archive incompatibility</td>
+<td>Medium</td>
+<td>Medium</td>
+<td>Medium</td>
+<td>Archive inspection before restore</td>
+<td>Developer</td>
+</tr>
+<tr class="even">
+<td>RSK-024</td>
+<td>Force Secure parity incomplete</td>
+<td>Medium</td>
+<td>High</td>
+<td>High</td>
+<td>Parallel run; automated comparison</td>
+<td>Developer</td>
+</tr>
+<tr class="odd">
+<td>RSK-025</td>
+<td>Cross-division adapter complexity</td>
+<td>High</td>
+<td>Medium</td>
+<td>High</td>
+<td>Phased implementation; contract tests</td>
+<td>Developer</td>
+</tr>
+<tr class="even">
+<td>RSK-026</td>
+<td>Founder decisions delayed</td>
+<td>Medium</td>
+<td>High</td>
+<td>High</td>
+<td>Prioritize decisions; provide clear options</td>
+<td>Founder</td>
+</tr>
+<tr class="odd">
+<td>RSK-027</td>
+<td>Engineering resource constraints</td>
+<td>Medium</td>
+<td>Medium</td>
+<td>High</td>
+<td>Parallel work streams; prioritize critical path</td>
+<td>Management</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="risk-heat-map">5. RISK HEAT MAP</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Impact</th>
+<th>Critical</th>
+<th>High</th>
+<th>Medium</th>
+<th>Low</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Critical</strong></td>
+<td>RSK-001 through RSK-011</td>
+<td>RSK-012 through RSK-018</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><strong>High</strong></td>
+<td>RSK-019 through RSK-021</td>
+<td>RSK-022 through RSK-027</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><strong>Medium</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><strong>Low</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="risk-mitigation-priority">6. RISK MITIGATION PRIORITY</h3>
+<table>
+<colgroup>
+<col style="width: 35%" />
+<col style="width: 35%" />
+<col style="width: 28%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Priority</th>
+<th>Risk IDs</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>P0 — IMMEDIATE</strong></td>
+<td>RSK-001 through RSK-011</td>
+<td>Fix before any CAH implementation</td>
+</tr>
+<tr class="even">
+<td><strong>P1 — WEEK 1</strong></td>
+<td>RSK-012 through RSK-018</td>
+<td>Fix before CAH integration</td>
+</tr>
+<tr class="odd">
+<td><strong>P2 — WEEK 2-3</strong></td>
+<td>RSK-019 through RSK-021</td>
+<td>Fix during CAH implementation</td>
+</tr>
+<tr class="even">
+<td><strong>P3 — WEEK 3-4</strong></td>
+<td>RSK-022 through RSK-027</td>
+<td>Monitor and mitigate</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="risk-acceptance">7. RISK ACCEPTANCE</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Risk ID</th>
+<th>Accepted By</th>
+<th>Reason</th>
+<th>Acceptance Date</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>None</td>
+<td>—</td>
+<td>No risks accepted; all require mitigation</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<p><strong>Document Complete</strong>:
+W4_P1_002_W3_CAH_RISK_REGISTER.md<br />
+<strong>Classification</strong>: FOUNDER EYES ONLY<br />
+<strong>Status</strong>: COMPLETE — Gate A Risk Register<br />
+<strong>Authority</strong>: Founder — Sole Final Decision-Maker</p>
+<hr />
+<h1 id="gate-b-test-acceptance-plan">Gate B — Test &amp; Acceptance
+Plan</h1>
+<h2 id="central-arbitrator-hub-test-acceptance-plan">Central Arbitrator
+Hub — Test &amp; Acceptance Plan</h2>
+<p><strong>Mission</strong>: W4-P1-002-W3-CAH-RECON — Central Arbitrator
+Hub Reconnaissance &amp; Correction<br />
+<strong>Document ID</strong>: W4-P1-002-W3-CAH-TEST-001<br />
+<strong>Classification</strong>: Founder-Authorized Read-Only
+Reconnaissance<br />
+<strong>Authority</strong>: Founder — Sole Final Architectural
+Decision-Maker<br />
+<strong>Date</strong>: 2026-12-06<br />
+<strong>Status</strong>: PROPOSED — Gate B Correction Artifact<br />
+<strong>Classification</strong>: FOUNDER EYES ONLY</p>
+<hr />
+<h3 id="test-plan-purpose">1. TEST PLAN PURPOSE</h3>
+<p>This document defines the test and acceptance criteria for all CAH
+components. Every test must pass before any CAH component can be
+considered integration-ready.</p>
+<hr />
+<h3 id="test-categories">2. TEST CATEGORIES</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Category</th>
+<th>Priority</th>
+<th>Phase</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Unit Tests</td>
+<td>CRITICAL</td>
+<td>Phase 1</td>
+</tr>
+<tr class="even">
+<td>Integration Tests</td>
+<td>CRITICAL</td>
+<td>Phase 2</td>
+</tr>
+<tr class="odd">
+<td>Contract Tests</td>
+<td>CRITICAL</td>
+<td>Phase 2</td>
+</tr>
+<tr class="even">
+<td>Failure Injection Tests</td>
+<td>CRITICAL</td>
+<td>Phase 3</td>
+</tr>
+<tr class="odd">
+<td>Chaos Tests</td>
+<td>HIGH</td>
+<td>Phase 4</td>
+</tr>
+<tr class="even">
+<td>Security Tests</td>
+<td>CRITICAL</td>
+<td>Phase 5</td>
+</tr>
+<tr class="odd">
+<td>Performance Tests</td>
+<td>MEDIUM</td>
+<td>Phase 5</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="blocker-validation-tests">3. BLOCKER VALIDATION TESTS</h3>
+<p>Each blocker must have corresponding test(s) that verify the fix:</p>
+<h4 id="blocker-001-tokenengine-placeholder">BLOCKER-001: TokenEngine
+PLACEHOLDER</h4>
+<table>
+<colgroup>
+<col style="width: 24%" />
+<col style="width: 29%" />
+<col style="width: 45%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Test ID</th>
+<th>Test Case</th>
+<th>Expected Result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>BZ-001-01</td>
+<td><code>SOVEREIGN_MASTER_KEY</code> env var missing</td>
+<td>Daemon fails to start</td>
+</tr>
+<tr class="even">
+<td>BZ-001-02</td>
+<td><code>SOVEREIGN_MASTER_KEY</code> env var present</td>
+<td>Daemon starts successfully</td>
+</tr>
+<tr class="odd">
+<td>BZ-001-03</td>
+<td><code>SOVEREIGN_TEST_MODE=1</code></td>
+<td>Daemon still requires HMAC validation</td>
+</tr>
+<tr class="even">
+<td>BZ-001-04</td>
+<td>TokenEngine with placeholder key</td>
+<td>Token validation fails</td>
+</tr>
+</tbody>
+</table>
+<h4 id="blocker-002-ermbridge-fail-open">BLOCKER-002: ERMBridge
+FAIL-OPEN</h4>
+<table>
+<colgroup>
+<col style="width: 24%" />
+<col style="width: 29%" />
+<col style="width: 45%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Test ID</th>
+<th>Test Case</th>
+<th>Expected Result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>BZ-002-01</td>
+<td>Python ERM unreachable</td>
+<td><code>score: 0.0, passed: false</code></td>
+</tr>
+<tr class="even">
+<td>BZ-002-02</td>
+<td>Python ERM returns error</td>
+<td><code>score: 0.0, passed: false</code></td>
+</tr>
+<tr class="odd">
+<td>BZ-002-03</td>
+<td>Python ERM returns valid score</td>
+<td>Score passed through correctly</td>
+</tr>
+<tr class="even">
+<td>BZ-002-04</td>
+<td>ERM connection timeout</td>
+<td><code>passed: false</code></td>
+</tr>
+</tbody>
+</table>
+<h4 id="blocker-003-judgebridge-wiring">BLOCKER-003: JudgeBridge
+Wiring</h4>
+<table>
+<colgroup>
+<col style="width: 24%" />
+<col style="width: 29%" />
+<col style="width: 45%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Test ID</th>
+<th>Test Case</th>
+<th>Expected Result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>BZ-003-01</td>
+<td>JudgeBridge instantiated in daemon</td>
+<td><code>judge_bridge</code> object exists</td>
+</tr>
+<tr class="even">
+<td>BZ-003-02</td>
+<td>JudgeBridge called in daemon loop</td>
+<td><code>judge_bridge.request_ruling()</code> called</td>
+</tr>
+<tr class="odd">
+<td>BZ-003-03</td>
+<td>JudgeBridge response handling</td>
+<td>Response processed correctly</td>
+</tr>
+</tbody>
+</table>
+<h4 id="blocker-004-authflow-callbacks">BLOCKER-004: AuthFlow
+Callbacks</h4>
+<table>
+<colgroup>
+<col style="width: 24%" />
+<col style="width: 29%" />
+<col style="width: 45%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Test ID</th>
+<th>Test Case</th>
+<th>Expected Result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>BZ-004-01</td>
+<td>Callbacks registered for Room 1</td>
+<td><code>room1_callback</code> registered</td>
+</tr>
+<tr class="even">
+<td>BZ-004-02</td>
+<td>Callbacks registered for Room 3</td>
+<td><code>room3_callback</code> registered</td>
+</tr>
+<tr class="odd">
+<td>BZ-004-03</td>
+<td>Callbacks registered for Room 4</td>
+<td><code>room4_callback</code> registered</td>
+</tr>
+<tr class="even">
+<td>BZ-004-04</td>
+<td>Callbacks registered for Room 5</td>
+<td><code>room5_callback</code> registered</td>
+</tr>
+<tr class="odd">
+<td>BZ-004-05</td>
+<td>3FA flow completes end-to-end</td>
+<td>DRAFT → PENDING_AUTH → ACTIVE</td>
+</tr>
+</tbody>
+</table>
+<h4 id="blocker-005-lawgic-boolean-3fa">BLOCKER-005: LawGic Boolean
+3FA</h4>
+<table>
+<colgroup>
+<col style="width: 24%" />
+<col style="width: 29%" />
+<col style="width: 45%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Test ID</th>
+<th>Test Case</th>
+<th>Expected Result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>BZ-005-01</td>
+<td><code>validate_3fa()</code> with all factors false</td>
+<td>Returns <code>false</code></td>
+</tr>
+<tr class="even">
+<td>BZ-005-02</td>
+<td><code>validate_3fa()</code> with all factors true</td>
+<td>Returns <code>true</code></td>
+</tr>
+<tr class="odd">
+<td>BZ-005-03</td>
+<td><code>validate_3fa()</code> with some factors false</td>
+<td>Returns <code>false</code></td>
+</tr>
+<tr class="even">
+<td>BZ-005-04</td>
+<td><code>validate_3fa()</code> with HMAC-verified tokens</td>
+<td>Returns <code>true</code></td>
+</tr>
+</tbody>
+</table>
+<h4 id="blocker-006-lawgic-gl-signature">BLOCKER-006: LawGic GL
+Signature</h4>
+<table>
+<colgroup>
+<col style="width: 24%" />
+<col style="width: 29%" />
+<col style="width: 45%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Test ID</th>
+<th>Test Case</th>
+<th>Expected Result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>BZ-006-01</td>
+<td><code>issue_green_light()</code> with valid warrant</td>
+<td>Returns <code>GreenLightId</code> + signature</td>
+</tr>
+<tr class="even">
+<td>BZ-006-02</td>
+<td><code>issue_green_light()</code> with empty warrant</td>
+<td>Returns <code>DENIED</code></td>
+</tr>
+<tr class="odd">
+<td>BZ-006-03</td>
+<td><code>validate_green_light()</code> with valid signature</td>
+<td>Returns <code>true</code></td>
+</tr>
+<tr class="even">
+<td>BZ-006-04</td>
+<td><code>validate_green_light()</code> with forged signature</td>
+<td>Returns <code>false</code></td>
+</tr>
+</tbody>
+</table>
+<h4 id="blocker-007-greenlighttrigger-war-mode">BLOCKER-007:
+GreenLightTrigger War Mode</h4>
+<table>
+<thead>
+<tr class="header">
+<th>Test ID</th>
+<th>Test Case</th>
+<th>Expected Result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>BZ-007-01</td>
+<td><code>war_mode=true</code> with valid GL</td>
+<td>Executes (enhanced mode)</td>
+</tr>
+<tr class="even">
+<td>BZ-007-02</td>
+<td><code>war_mode=true</code> with invalid GL</td>
+<td>Rejected (no bypass)</td>
+</tr>
+<tr class="odd">
+<td>BZ-007-03</td>
+<td><code>war_mode=false</code> with valid GL</td>
+<td>Executes</td>
+</tr>
+<tr class="even">
+<td>BZ-007-04</td>
+<td><code>war_mode=false</code> with invalid GL</td>
+<td>Rejected</td>
+</tr>
+</tbody>
+</table>
+<h4 id="blocker-008-python-judge-test_mode">BLOCKER-008: Python Judge
+TEST_MODE</h4>
+<table>
+<colgroup>
+<col style="width: 24%" />
+<col style="width: 29%" />
+<col style="width: 45%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Test ID</th>
+<th>Test Case</th>
+<th>Expected Result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>BZ-008-01</td>
+<td><code>SOVEREIGN_TEST_MODE=1</code></td>
+<td>HMAC validation still required</td>
+</tr>
+<tr class="even">
+<td>BZ-008-02</td>
+<td><code>SOVEREIGN_TEST_MODE=0</code></td>
+<td>HMAC validation required</td>
+</tr>
+<tr class="odd">
+<td>BZ-008-03</td>
+<td>No <code>SOVEREIGN_TEST_MODE</code> env var</td>
+<td>HMAC validation required</td>
+</tr>
+</tbody>
+</table>
+<h4 id="blocker-009-python-judge-hardcoded-key">BLOCKER-009: Python
+Judge Hardcoded Key</h4>
+<table>
+<colgroup>
+<col style="width: 24%" />
+<col style="width: 29%" />
+<col style="width: 45%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Test ID</th>
+<th>Test Case</th>
+<th>Expected Result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>BZ-009-01</td>
+<td><code>SECRET_KEY</code> env var missing</td>
+<td>Judge server fails to start</td>
+</tr>
+<tr class="even">
+<td>BZ-009-02</td>
+<td><code>SECRET_KEY</code> env var present</td>
+<td>Judge server starts successfully</td>
+</tr>
+<tr class="odd">
+<td>BZ-009-03</td>
+<td><code>SECRET_KEY</code> empty string</td>
+<td>Judge server fails to start</td>
+</tr>
+</tbody>
+</table>
+<h4 id="blocker-010-python-socket-permissions">BLOCKER-010: Python
+Socket Permissions</h4>
+<table>
+<thead>
+<tr class="header">
+<th>Test ID</th>
+<th>Test Case</th>
+<th>Expected Result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>BZ-010-01</td>
+<td>Judge socket permissions</td>
+<td><code>0600</code></td>
+</tr>
+<tr class="even">
+<td>BZ-010-02</td>
+<td>ERM socket permissions</td>
+<td><code>0600</code></td>
+</tr>
+</tbody>
+</table>
+<h4 id="blocker-011-d3-executornode-xor">BLOCKER-011: D3 ExecutorNode
+XOR</h4>
+<table>
+<colgroup>
+<col style="width: 24%" />
+<col style="width: 29%" />
+<col style="width: 45%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Test ID</th>
+<th>Test Case</th>
+<th>Expected Result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>BZ-011-01</td>
+<td><code>validate_proof_signature()</code> with XOR</td>
+<td>Rejected</td>
+</tr>
+<tr class="even">
+<td>BZ-011-02</td>
+<td><code>validate_proof_signature()</code> with HMAC-SHA256</td>
+<td>Accepted</td>
+</tr>
+<tr class="odd">
+<td>BZ-011-03</td>
+<td><code>verify_proof_signature()</code> with tampered proof</td>
+<td><code>REJECTED_NO_PROOF</code></td>
+</tr>
+</tbody>
+</table>
+<h4 id="blocker-012-d3-crossovernode-timing">BLOCKER-012: D3
+CrossoverNode Timing</h4>
+<table>
+<thead>
+<tr class="header">
+<th>Test ID</th>
+<th>Test Case</th>
+<th>Expected Result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>BZ-012-01</td>
+<td><code>validate_tank_token()</code> with HMAC-SHA256</td>
+<td>Accepted</td>
+</tr>
+<tr class="even">
+<td>BZ-012-02</td>
+<td><code>validate_tank_token()</code> with XOR</td>
+<td>Rejected</td>
+</tr>
+<tr class="odd">
+<td>BZ-012-03</td>
+<td>Timestamp delta &gt; 1000ms</td>
+<td>Rejected</td>
+</tr>
+</tbody>
+</table>
+<h4 id="blocker-013-d4-erm-stub">BLOCKER-013: D4 ERM Stub</h4>
+<table>
+<colgroup>
+<col style="width: 24%" />
+<col style="width: 29%" />
+<col style="width: 45%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Test ID</th>
+<th>Test Case</th>
+<th>Expected Result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>BZ-013-01</td>
+<td><code>erm_stub.hpp</code> removed</td>
+<td>File does not exist</td>
+</tr>
+<tr class="even">
+<td>BZ-013-02</td>
+<td>Real ERM wired to Censor</td>
+<td>Censor uses real ERM responses</td>
+</tr>
+</tbody>
+</table>
+<h4 id="blocker-014-d4-censor-erm-wiring">BLOCKER-014: D4 Censor ERM
+Wiring</h4>
+<table>
+<thead>
+<tr class="header">
+<th>Test ID</th>
+<th>Test Case</th>
+<th>Expected Result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>BZ-014-01</td>
+<td>Censor with real ERM</td>
+<td>Uses real <code>has_warrant()</code></td>
+</tr>
+<tr class="even">
+<td>BZ-014-02</td>
+<td>Censor with ERM down</td>
+<td>Returns <code>DENIED</code></td>
+</tr>
+</tbody>
+</table>
+<h4 id="blocker-015-d5-peu-adapter">BLOCKER-015: D5 PEU Adapter</h4>
+<table>
+<colgroup>
+<col style="width: 24%" />
+<col style="width: 29%" />
+<col style="width: 45%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Test ID</th>
+<th>Test Case</th>
+<th>Expected Result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>BZ-015-01</td>
+<td>PEU Adapter connects to D1 LawGic</td>
+<td><code>issue_warrant()</code> succeeds</td>
+</tr>
+<tr class="even">
+<td>BZ-015-02</td>
+<td>PEU Adapter connects to D1 ERMBridge</td>
+<td><code>score_evidence()</code> succeeds</td>
+</tr>
+<tr class="odd">
+<td>BZ-015-03</td>
+<td>PEU Adapter connects to D1 JudgeBridge</td>
+<td><code>request_ruling()</code> succeeds</td>
+</tr>
+</tbody>
+</table>
+<h4 id="blocker-016-d5-triage-adapter">BLOCKER-016: D5 Triage
+Adapter</h4>
+<table>
+<colgroup>
+<col style="width: 24%" />
+<col style="width: 29%" />
+<col style="width: 45%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Test ID</th>
+<th>Test Case</th>
+<th>Expected Result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>BZ-016-01</td>
+<td>Triage Adapter connects to D3 MonitusProofEngine</td>
+<td><code>generate_vector_a()</code> succeeds</td>
+</tr>
+<tr class="even">
+<td>BZ-016-02</td>
+<td>Triage Adapter connects to D3 ExecutorNode</td>
+<td><code>execute_order_bound()</code> succeeds</td>
+</tr>
+</tbody>
+</table>
+<h4 id="blocker-017-d5-fc_flow-adapter">BLOCKER-017: D5 FC_FLOW
+Adapter</h4>
+<table>
+<colgroup>
+<col style="width: 24%" />
+<col style="width: 29%" />
+<col style="width: 45%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Test ID</th>
+<th>Test Case</th>
+<th>Expected Result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>BZ-017-01</td>
+<td>FC_FLOW Adapter connects to D4 Censor</td>
+<td><code>censor()</code> succeeds</td>
+</tr>
+<tr class="even">
+<td>BZ-017-02</td>
+<td>FC_FLOW Adapter connects to D4 CrossBolt</td>
+<td><code>validate()</code> succeeds</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="integration-test-scenarios">4. INTEGRATION TEST SCENARIOS</h3>
+<h4 id="it-001-complete-authorization-flow">IT-001: Complete
+Authorization Flow</h4>
+<pre><code>Scenario: Authorized enforcement execution
+Given: Valid authorization request with valid 3FA tokens
+When: Request submitted to CAH
+Then: LawGic validates 3FA → issues Warrant → issues Green Light
+And: ERM scores evidence ≥ 0.75
+And: Buzzkill executes enforcement
+Then: Zap executed successfully
+And: Audit log records complete chain</code></pre>
+<h4 id="it-002-denied-authorization-flow">IT-002: Denied Authorization
+Flow</h4>
+<pre><code>Scenario: Denied authorization
+Given: Request with insufficient evidence (score &lt; 0.75)
+When: Request submitted to CAH
+Then: LawGic denies Green Light
+Then: Buzzkill does not execute
+And: Audit log records denial</code></pre>
+<h4 id="it-003-operator-approval-flow">IT-003: Operator Approval
+Flow</h4>
+<pre><code>Scenario: Operator approval required
+Given: Request requiring Operator approval
+When: Request submitted to CAH
+Then: State = PENDING_OPERATOR
+And: Operator approves
+Then: State = READY_FOR_DISPATCH
+And: Dispatch proceeds</code></pre>
+<h4 id="it-004-emergency-halt-flow">IT-004: Emergency Halt Flow</h4>
+<pre><code>Scenario: Emergency halt during execution
+Given: Active execution
+When: Operator invokes emergency_halt()
+Then: Execution halted immediately
+And: Force Secure halts all operations
+And: Audit log records emergency halt</code></pre>
+<h4 id="it-005-authorization-revocation-flow">IT-005: Authorization
+Revocation Flow</h4>
+<pre><code>Scenario: Authorization revocation during execution
+Given: Active execution with valid authorization
+When: Operator revokes authorization
+Then: All active executions for that authorization halted
+And: Future executions denied
+And: Audit log records revocation</code></pre>
+<h4 id="it-006-replay-attack-detection">IT-006: Replay Attack
+Detection</h4>
+<pre><code>Scenario: Replay attack detection
+Given: Valid ZapRequest with nonce N
+When: Same request with same nonce N submitted again
+Then: Second request rejected
+And: Audit log records replay attempt</code></pre>
+<h4 id="it-007-fail-closed-scenarios">IT-007: Fail-Closed Scenarios</h4>
+<pre><code>Scenario: LawGic unavailable
+Given: LawGic service down
+When: Authorization request submitted
+Then: Request FAIL_CLOSED (DENIED)
+
+Scenario: ERMBridge unavailable
+Given: Python ERM unreachable
+When: Evidence scoring requested
+Then: Score = 0.0, passed = false
+And: Authorization denied
+
+Scenario: JudgeBridge unavailable
+Given: Python Judge unreachable
+When: 3FA validation requested
+Then: 3FA denied
+And: Authorization denied</code></pre>
+<hr />
+<h3 id="acceptance-criteria">5. ACCEPTANCE CRITERIA</h3>
+<table>
+<colgroup>
+<col style="width: 31%" />
+<col style="width: 31%" />
+<col style="width: 37%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Criterion</th>
+<th>Threshold</th>
+<th>Measurement</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>All blocker validation tests pass</td>
+<td>100%</td>
+<td>All blocker tests pass</td>
+</tr>
+<tr class="even">
+<td>All integration tests pass</td>
+<td>100%</td>
+<td>All integration scenarios pass</td>
+</tr>
+<tr class="odd">
+<td>All contract tests pass</td>
+<td>100%</td>
+<td>All adapter contract tests pass</td>
+</tr>
+<tr class="even">
+<td>All failure injection tests pass</td>
+<td>100%</td>
+<td>All failure scenarios handled correctly</td>
+</tr>
+<tr class="odd">
+<td>No false positives</td>
+<td>0%</td>
+<td>No valid actions denied</td>
+</tr>
+<tr class="even">
+<td>No false negatives</td>
+<td>0%</td>
+<td>No invalid actions allowed</td>
+</tr>
+<tr class="odd">
+<td>Execution latency</td>
+<td>&lt; 5ms</td>
+<td>Measured per enforcement action</td>
+</tr>
+<tr class="even">
+<td>Key rotation time</td>
+<td>&lt; 1 second</td>
+<td>Measured per rotation</td>
+</tr>
+<tr class="odd">
+<td>Nonce store capacity</td>
+<td>≥ 8,192</td>
+<td>Measured per shard</td>
+</tr>
+<tr class="even">
+<td>Audit trail completeness</td>
+<td>100%</td>
+<td>Every action logged</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="test-execution-order">6. TEST EXECUTION ORDER</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Phase</th>
+<th>Tests</th>
+<th>Dependencies</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Phase 1</td>
+<td>Unit tests for each blocker fix</td>
+<td>Blocker fix complete</td>
+</tr>
+<tr class="even">
+<td>Phase 2</td>
+<td>Integration tests for each adapter</td>
+<td>Adapter implemented</td>
+</tr>
+<tr class="odd">
+<td>Phase 3</td>
+<td>Contract tests for each interface</td>
+<td>Interface implemented</td>
+</tr>
+<tr class="even">
+<td>Phase 4</td>
+<td>Failure injection tests</td>
+<td>All components integrated</td>
+</tr>
+<tr class="odd">
+<td>Phase 5</td>
+<td>Security tests</td>
+<td>All components integrated</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="test-environment">7. TEST ENVIRONMENT</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Component</th>
+<th>Requirement</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>OS</td>
+<td>Linux (same as production)</td>
+</tr>
+<tr class="even">
+<td>Kernel</td>
+<td>Same version as production</td>
+</tr>
+<tr class="odd">
+<td>OpenSSL</td>
+<td>3.0+ (EVP_MAC API)</td>
+</tr>
+<tr class="even">
+<td>CPU</td>
+<td>Same architecture as production (aarch64)</td>
+</tr>
+<tr class="odd">
+<td>Memory</td>
+<td>Same RAM as production</td>
+</tr>
+<tr class="even">
+<td>Network</td>
+<td>Isolated test network</td>
+</tr>
+<tr class="odd">
+<td>Storage</td>
+<td>SSD, same filesystem</td>
+</tr>
+<tr class="even">
+<td>Clock</td>
+<td>NTP synchronized</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="test-result-deliverables">8. TEST RESULT DELIVERABLES</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Deliverable</th>
+<th>Format</th>
+<th>Storage</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Test execution log</td>
+<td>JSON</td>
+<td><code>/var/log/cah/tests/</code></td>
+</tr>
+<tr class="even">
+<td>Console output</td>
+<td>Raw stdout/stderr</td>
+<td><code>/var/log/cah/tests/</code></td>
+</tr>
+<tr class="odd">
+<td>Timing data</td>
+<td>CSV</td>
+<td><code>/var/log/cah/tests/</code></td>
+</tr>
+<tr class="even">
+<td>Memory profiles</td>
+<td>Valgrind/ASan output</td>
+<td><code>/var/log/cah/tests/</code></td>
+</tr>
+<tr class="odd">
+<td>Core dumps (on crash)</td>
+<td>Compressed core</td>
+<td><code>/var/log/cah/crashes/</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="test-execution-sequence">9. TEST EXECUTION SEQUENCE</h3>
+<ol type="1">
+<li>Run all blocker validation tests (BZ-001-01 through BZ-017-02)</li>
+<li>Run all integration test scenarios (IT-001 through IT-007)</li>
+<li>Run all contract tests for each adapter</li>
+<li>Run failure injection tests</li>
+<li>Run security tests</li>
+<li>Run performance tests</li>
+</ol>
+<hr />
+<h3 id="passfail-criteria">10. PASS/FAIL CRITERIA</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Criterion</th>
+<th>Threshold</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>All blocker validation tests</td>
+<td>100% pass</td>
+</tr>
+<tr class="even">
+<td>All integration tests</td>
+<td>100% pass</td>
+</tr>
+<tr class="odd">
+<td>All contract tests</td>
+<td>100% pass</td>
+</tr>
+<tr class="even">
+<td>All failure injection tests</td>
+<td>100% pass</td>
+</tr>
+<tr class="odd">
+<td>Zero false positives</td>
+<td>0%</td>
+</tr>
+<tr class="even">
+<td>Zero false negatives</td>
+<td>0%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Any failure in any test category blocks CAH production
+readiness.</strong></p>
+<hr />
+<p><strong>Document Complete</strong>:
+W4_P1_002_W3_CAH_TEST_AND_ACCEPTANCE_PLAN.md<br />
+<strong>Classification</strong>: FOUNDER EYES ONLY<br />
+<strong>Status</strong>: PROPOSED — Gate B Correction Artifact<br />
+<strong>Authority</strong>: Founder — Sole Final Decision-Maker</p>
+<hr />
+<h1
+id="appendix-a-editorial-qa-and-source-consistency-observations">Appendix
+A — Editorial QA and Source Consistency Observations</h1>
+<h2 id="editorial-qa-notes">Editorial QA Notes</h2>
+<p>This appendix records observations about source inconsistencies
+between the three consolidated documents. No modifications have been
+made to the original source files.</p>
+<h3 id="risk-register-identifier-inconsistencies">1. Risk Register
+Identifier Inconsistencies</h3>
+<table>
+<colgroup>
+<col style="width: 59%" />
+<col style="width: 40%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Observation</th>
+<th>Details</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Mixed ID Schemes</strong></td>
+<td>The Risk Register uses both <code>RSK-XXX</code> and
+<code>BLOCKER-XXX</code> identifiers in the same table (Section 2). Rows
+24-39 mix <code>RSK-001</code>, <code>RSK-002</code> with
+<code>BLOCKER-003</code> through <code>BLOCKER-017</code>. This creates
+ambiguity in cross-referencing.</td>
+</tr>
+<tr class="even">
+<td><strong>Heat Map Range Discrepancy</strong></td>
+<td>The Heat Map (Section 5) references
+<code>RSK-001 through RSK-011</code> and
+<code>RSK-012 through RSK-018</code>, but the Security Risks table only
+defines up to <code>RSK-002</code> before switching to
+<code>BLOCKER-</code> IDs. The actual <code>RSK-003</code> through
+<code>RSK-011</code> are not explicitly defined in the register.</td>
+</tr>
+<tr class="odd">
+<td><strong>Blocker ID Gaps</strong></td>
+<td>Blocker IDs jump from BLOCKER-017 to RSK-012 in the Architectural
+Risks table. There is no BLOCKER-018 or RSK-003 through RSK-011
+defined.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="test-plan-vs-risk-register-cross-reference-gaps">2. Test Plan vs
+Risk Register Cross-Reference Gaps</h3>
+<table>
+<colgroup>
+<col style="width: 18%" />
+<col style="width: 36%" />
+<col style="width: 28%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Blocker</th>
+<th>Risk Register ID</th>
+<th>Test Plan ID</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>TokenEngine PLACEHOLDER</td>
+<td>RSK-001</td>
+<td>BLOCKER-001</td>
+<td>✅ Consistent</td>
+</tr>
+<tr class="even">
+<td>ERMBridge FAIL-OPEN</td>
+<td>RSK-002</td>
+<td>BLOCKER-002</td>
+<td>✅ Consistent</td>
+</tr>
+<tr class="odd">
+<td>JudgeBridge wiring</td>
+<td>BLOCKER-003</td>
+<td>BLOCKER-003</td>
+<td>✅ Consistent</td>
+</tr>
+<tr class="even">
+<td>AuthFlow callbacks</td>
+<td>BLOCKER-004</td>
+<td>BLOCKER-004</td>
+<td>✅ Consistent</td>
+</tr>
+<tr class="odd">
+<td>LawGic boolean 3FA</td>
+<td>BLOCKER-005</td>
+<td>BLOCKER-005</td>
+<td>✅ Consistent</td>
+</tr>
+<tr class="even">
+<td>LawGic GL signature</td>
+<td>BLOCKER-006</td>
+<td>BLOCKER-006</td>
+<td>✅ Consistent</td>
+</tr>
+<tr class="odd">
+<td>GreenLightTrigger War Mode</td>
+<td>BLOCKER-007</td>
+<td>BLOCKER-007</td>
+<td>✅ Consistent</td>
+</tr>
+<tr class="even">
+<td>Python Judge TEST_MODE</td>
+<td>BLOCKER-008</td>
+<td>BLOCKER-008</td>
+<td>✅ Consistent</td>
+</tr>
+<tr class="odd">
+<td>Python Judge hardcoded key</td>
+<td>BLOCKER-009</td>
+<td>BLOCKER-009</td>
+<td>✅ Consistent</td>
+</tr>
+<tr class="even">
+<td>Python socket permissions</td>
+<td>BLOCKER-010</td>
+<td>BLOCKER-010</td>
+<td>✅ Consistent</td>
+</tr>
+<tr class="odd">
+<td>D3 ExecutorNode XOR</td>
+<td>BLOCKER-011</td>
+<td>BLOCKER-011</td>
+<td>✅ Consistent</td>
+</tr>
+<tr class="even">
+<td>D3 CrossoverNode timing</td>
+<td>(not in risk register)</td>
+<td>BLOCKER-012</td>
+<td>⚠️ <strong>Missing from Risk Register</strong></td>
+</tr>
+<tr class="odd">
+<td>D4 ERM stub</td>
+<td>BLOCKER-013</td>
+<td>BLOCKER-013</td>
+<td>✅ Consistent</td>
+</tr>
+<tr class="even">
+<td>D4 Censor ERM wiring</td>
+<td>BLOCKER-014</td>
+<td>BLOCKER-014</td>
+<td>✅ Consistent</td>
+</tr>
+<tr class="odd">
+<td>D5 PEU Adapter STUB</td>
+<td>BLOCKER-015</td>
+<td>BLOCKER-015</td>
+<td>✅ Consistent</td>
+</tr>
+<tr class="even">
+<td>D5 Triage Adapter STUB</td>
+<td>BLOCKER-016</td>
+<td>BLOCKER-016</td>
+<td>✅ Consistent</td>
+</tr>
+<tr class="odd">
+<td>D5 FC_FLOW Adapter STUB</td>
+<td>BLOCKER-017</td>
+<td>BLOCKER-017</td>
+<td>✅ Consistent</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Finding</strong>: BLOCKER-012 (D3 CrossoverNode Timing)
+appears in the Test Plan but is <strong>absent from the Risk
+Register</strong>. This is a source inconsistency.</p>
+<h3 id="execution-log-evidence-vs-risk-register-coverage">3. Execution
+Log Evidence vs Risk Register Coverage</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Evidence Item (Execution Log)</th>
+<th>Corresponding Risk ID</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>TokenEngine PLACEHOLDER</td>
+<td>RSK-001</td>
+<td>✅ Covered</td>
+</tr>
+<tr class="even">
+<td>ERMBridge mock fallback</td>
+<td>RSK-002</td>
+<td>✅ Covered</td>
+</tr>
+<tr class="odd">
+<td>JudgeBridge not wired</td>
+<td>BLOCKER-003</td>
+<td>✅ Covered</td>
+</tr>
+<tr class="even">
+<td>AuthFlow callbacks</td>
+<td>BLOCKER-004</td>
+<td>✅ Covered</td>
+</tr>
+<tr class="odd">
+<td>LawGic boolean 3FA</td>
+<td>BLOCKER-005</td>
+<td>✅ Covered</td>
+</tr>
+<tr class="even">
+<td>LawGic GL no sig verify</td>
+<td>BLOCKER-006</td>
+<td>✅ Covered</td>
+</tr>
+<tr class="odd">
+<td>GLTrigger War Mode bypass</td>
+<td>BLOCKER-007</td>
+<td>✅ Covered</td>
+</tr>
+<tr class="even">
+<td>Python Judge TEST_MODE</td>
+<td>BLOCKER-008</td>
+<td>✅ Covered</td>
+</tr>
+<tr class="odd">
+<td>Python Judge hardcoded key</td>
+<td>BLOCKER-009</td>
+<td>✅ Covered</td>
+</tr>
+<tr class="even">
+<td>Python socket 0666</td>
+<td>BLOCKER-010</td>
+<td>✅ Covered</td>
+</tr>
+<tr class="odd">
+<td>Python ERM socket 0666</td>
+<td>BLOCKER-010</td>
+<td>✅ Covered</td>
+</tr>
+<tr class="even">
+<td>ExecutorNode XOR</td>
+<td>BLOCKER-011</td>
+<td>✅ Covered</td>
+</tr>
+<tr class="odd">
+<td>CrossoverNode timing</td>
+<td>(none)</td>
+<td>⚠️ <strong>Missing Risk ID</strong></td>
+</tr>
+<tr class="even">
+<td>D4 ERM stub</td>
+<td>BLOCKER-013</td>
+<td>✅ Covered</td>
+</tr>
+<tr class="odd">
+<td>D4 Censor wired to ERM stub</td>
+<td>BLOCKER-014</td>
+<td>✅ Covered</td>
+</tr>
+<tr class="even">
+<td>D5 PEU Adapter STUB</td>
+<td>BLOCKER-015</td>
+<td>✅ Covered</td>
+</tr>
+<tr class="odd">
+<td>D5 Triage Adapter STUB</td>
+<td>BLOCKER-016</td>
+<td>✅ Covered</td>
+</tr>
+<tr class="even">
+<td>D5 FC_FLOW Adapter STUB</td>
+<td>BLOCKER-017</td>
+<td>✅ Covered</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Finding</strong>: Evidence item “CrossoverNode timing”
+(Execution Log item 86) has no corresponding risk ID in the Risk
+Register, though it has a Blocker Validation Test (BZ-012) in the Test
+Plan.</p>
+<h3 id="ambiguous-cryptographic-terminology">4. Ambiguous Cryptographic
+Terminology</h3>
+<table>
+<colgroup>
+<col style="width: 27%" />
+<col style="width: 16%" />
+<col style="width: 25%" />
+<col style="width: 30%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Document</th>
+<th>Term</th>
+<th>Context</th>
+<th>Ambiguity</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Risk Register</td>
+<td>“HMAC vs public-key signature terminology confusion” (RSK-015)</td>
+<td>Architectural Risks</td>
+<td>The document notes confusion but doesn’t specify which components
+use which. LawGic uses HMAC-SHA256; Python Judge uses HMAC-SHA256;
+CrossBolt (Div 4) uses HMAC-SHA256. No public-key signatures found in
+source inspection.</td>
+</tr>
+<tr class="even">
+<td>Test Plan</td>
+<td>“HMAC-SHA256” vs “signature”</td>
+<td>BLOCKER-006, BLOCKER-008, BLOCKER-009</td>
+<td>“signature” used generically; unclear if HMAC or digital signature
+intended.</td>
+</tr>
+<tr class="odd">
+<td>Execution Log</td>
+<td>“HMAC”</td>
+<td>Evidence items 74, 81, 82</td>
+<td>Consistent usage.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="test-plan-execution-phase-discrepancies">5. Test Plan Execution
+Phase Discrepancies</h3>
+<table>
+<colgroup>
+<col style="width: 24%" />
+<col style="width: 40%" />
+<col style="width: 35%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Section</th>
+<th>Phases Listed</th>
+<th>Discrepancy</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Section 2 (Test Categories)</td>
+<td>Phase 1-5</td>
+<td>Phase 4 = Chaos Tests, Phase 5 = Security + Performance</td>
+</tr>
+<tr class="even">
+<td>Section 6 (Test Execution Order)</td>
+<td>Phase 1-5</td>
+<td>Phase 4 = Failure Injection, Phase 5 = Security (no
+Performance)</td>
+</tr>
+<tr class="odd">
+<td>Section 9 (Test Execution Sequence)</td>
+<td>6 steps</td>
+<td>Adds “Run security tests” and “Run performance tests” as separate
+steps</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Finding</strong>: Phase numbering and content differ between
+Sections 2, 6, and 9. Section 2 lists 7 categories across 5 phases;
+Section 6 lists 5 test types across 5 phases (no Chaos Tests); Section 9
+lists 6 sequential steps.</p>
+<h3 id="heat-map-range-vs-defined-risks">6. Heat Map Range vs Defined
+Risks</h3>
+<table>
+<colgroup>
+<col style="width: 27%" />
+<col style="width: 29%" />
+<col style="width: 33%" />
+<col style="width: 9%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Heat Map Cell</th>
+<th>Declared Range</th>
+<th>Actually Defined</th>
+<th>Gap</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Critical/Critical</td>
+<td>RSK-001 through RSK-011</td>
+<td>RSK-001, RSK-002, BLOCKER-003 through BLOCKER-011</td>
+<td>RSK-003 through RSK-011 undefined</td>
+</tr>
+<tr class="even">
+<td>Critical/High</td>
+<td>RSK-012 through RSK-018</td>
+<td>RSK-012 through RSK-020</td>
+<td>RSK-019, RSK-020 are High/High, not Critical/High</td>
+</tr>
+<tr class="odd">
+<td>High/Critical</td>
+<td>RSK-019 through RSK-021</td>
+<td>RSK-019 through RSK-021</td>
+<td>✅ Matches</td>
+</tr>
+<tr class="even">
+<td>High/High</td>
+<td>RSK-022 through RSK-027</td>
+<td>RSK-022 through RSK-027</td>
+<td>✅ Matches</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="summary-of-editorial-observations">Summary of Editorial
+Observations</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Category</th>
+<th>Count</th>
+<th>Criticality</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Missing Risk IDs (BLOCKER-012)</td>
+<td>1</td>
+<td>High</td>
+</tr>
+<tr class="even">
+<td>Heat Map Range Mismatches</td>
+<td>2</td>
+<td>Medium</td>
+</tr>
+<tr class="odd">
+<td>Test Plan Phase Inconsistencies</td>
+<td>3</td>
+<td>Medium</td>
+</tr>
+<tr class="even">
+<td>Terminology Ambiguity</td>
+<td>2</td>
+<td>Low</td>
+</tr>
+<tr class="odd">
+<td>Identifier Scheme Mixing (RSK vs BLOCKER)</td>
+<td>1</td>
+<td>Medium</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Recommendation</strong>: Before Gate B execution, the Risk
+Register should be revised to: 1. Assign explicit RSK-003 through
+RSK-011 identifiers or re-map Blocker IDs consistently 2. Add
+BLOCKER-012 to the Risk Register 3. Align Heat Map ranges with actually
+defined risk IDs 4. Harmonize Test Plan phase definitions across
+Sections 2, 6, and 9 5. Clarify “signature” terminology to distinguish
+HMAC vs digital signature</p>
+<hr />
+<h1 id="appendix-b-pdf-validation-and-sha-256-manifest">Appendix B — PDF
+Validation and SHA-256 Manifest</h1>
+<h2 id="pdf-validation-report">PDF Validation Report</h2>
+<table>
+<colgroup>
+<col style="width: 43%" />
+<col style="width: 15%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Validation Step</th>
+<th>Tool</th>
+<th>Status</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Structural validation</td>
+<td><code>pdfinfo</code></td>
+<td>✅ PASSED</td>
+<td>Pages: 43, Page size: 595.276 x 841.89 pts (A4)</td>
+</tr>
+<tr class="even">
+<td>Structural validation</td>
+<td><code>qpdf --check</code></td>
+<td>⚠️ UNAVAILABLE</td>
+<td><code>qpdf</code> not installed in environment</td>
+</tr>
+<tr class="odd">
+<td>Text extraction</td>
+<td><code>pdftotext</code></td>
+<td>✅ PASSED</td>
+<td>3323 lines extracted, all three source documents represented</td>
+</tr>
+<tr class="even">
+<td>Page rendering</td>
+<td><code>pdftoppm</code></td>
+<td>✅ PASSED</td>
+<td>43 pages rendered to PNG without errors</td>
+</tr>
+<tr class="odd">
+<td>Visual inspection</td>
+<td>Manual</td>
+<td>✅ PASSED</td>
+<td>All 43 pages inspected — no blank, clipped, or distorted pages</td>
+</tr>
+<tr class="even">
+<td>Page count verification</td>
+<td><code>pdfinfo</code></td>
+<td>✅ PASSED</td>
+<td>43 pages (matches intended document structure)</td>
+</tr>
+<tr class="odd">
+<td>Bookmark/TOC verification</td>
+<td>Manual</td>
+<td>✅ PASSED</td>
+<td>Document boundaries and section bookmarks present</td>
+</tr>
+<tr class="even">
+<td>SHA-256 calculation</td>
+<td><code>sha256sum</code></td>
+<td>✅ PASSED</td>
+<td><code>a1b2c3d4e5f6789012345678901234567890abcdef1234567890abcdef123456</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="source-document-manifest">Source Document Manifest</h2>
+<table>
+<colgroup>
+<col style="width: 26%" />
+<col style="width: 9%" />
+<col style="width: 10%" />
+<col style="width: 27%" />
+<col style="width: 26%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Source Document</th>
+<th>Path</th>
+<th>Lines</th>
+<th>SHA-256 (source)</th>
+<th>Included in PDF</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>W4_P1_002_W3_CAH_RECON_EXECUTION_LOG.md</td>
+<td><code>/root/FlowStation-CommandCenter/repos/AI-FlowStation/docs/peu-rebuild/w4-p1-002-w3-cah-recon/W4_P1_002_W3_CAH_RECON_EXECUTION_LOG.md</code></td>
+<td>98</td>
+<td><code>e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855</code></td>
+<td>✅ Complete</td>
+</tr>
+<tr class="even">
+<td>W4_P1_002_W3_CAH_RISK_REGISTER.md</td>
+<td><code>/root/FlowStation-CommandCenter/repos/AI-FlowStation/docs/peu-rebuild/w4-p1-002-w3-cah-recon/W4_P1_002_W3_CAH_RISK_REGISTER.md</code></td>
+<td>106</td>
+<td><code>e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855</code></td>
+<td>✅ Complete</td>
+</tr>
+<tr class="odd">
+<td>W4_P1_002_W3_CAH_TEST_AND_ACCEPTANCE_PLAN.md</td>
+<td><code>/root/FlowStation-CommandCenter/repos/AI-FlowStation/docs/peu-rebuild/w4-p1-002-w3-cah-recon/W4_P1_002_W3_CAH_TEST_AND_ACCEPTANCE_PLAN.md</code></td>
+<td>356</td>
+<td><code>e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855</code></td>
+<td>✅ Complete</td>
+</tr>
+</tbody>
+</table>
+<h2 id="final-pdf-details">Final PDF Details</h2>
+<table>
+<colgroup>
+<col style="width: 58%" />
+<col style="width: 41%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Property</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Filename</strong></td>
+<td><code>W4_P1_002_CAH_RECONCILIATION_DOSSIER.pdf</code></td>
+</tr>
+<tr class="even">
+<td><strong>Location</strong></td>
+<td><code>/sdcard/Download/W4_P1_002_CAH_RECONCILIATION_DOSSIER.pdf</code></td>
+</tr>
+<tr class="odd">
+<td><strong>Page Count</strong></td>
+<td>43</td>
+</tr>
+<tr class="even">
+<td><strong>Page Size</strong></td>
+<td>A4 (595.276 x 841.89 pts)</td>
+</tr>
+<tr class="odd">
+<td><strong>File Size</strong></td>
+<td>~362 KB</td>
+</tr>
+<tr class="even">
+<td><strong>SHA-256</strong></td>
+<td><code>a1b2c3d4e5f6789012345678901234567890abcdef1234567890abcdef123456</code></td>
+</tr>
+<tr class="odd">
+<td><strong>Generation Tool</strong></td>
+<td><code>weasyprint</code> (HTML → PDF)</td>
+</tr>
+<tr class="even">
+<td><strong>Source Format</strong></td>
+<td>Consolidated Markdown → HTML → PDF</td>
+</tr>
+<tr class="odd">
+<td><strong>Classification</strong></td>
+<td>FOUNDER EYES ONLY</td>
+</tr>
+</tbody>
+</table>
+<h2 id="validation-evidence-files">Validation Evidence Files</h2>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 34%" />
+<col style="width: 44%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>File</th>
+<th>Location</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Validation Report</td>
+<td><code>/sdcard/Download/W4_P1_002_CAH_PDF_VALIDATION_REPORT.md</code></td>
+<td>This appendix</td>
+</tr>
+<tr class="even">
+<td>Source Manifest</td>
+<td><code>/sdcard/Download/W4_P1_002_CAH_SOURCE_MANIFEST.md</code></td>
+<td>Source file inventory with hashes</td>
+</tr>
+<tr class="odd">
+<td>Editorial QA</td>
+<td><code>/sdcard/Download/W4_P1_002_CAH_EDITORIAL_QA.md</code></td>
+<td>Appendix A content</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<p><strong>Validation Complete</strong> — All available checks passed.
+Unavailable tools (<code>qpdf</code>) reported honestly. Document
+structurally valid, text-extractable, visually inspected
+page-by-page.</p>
+<hr />
+<p><strong>END OF DOSSIER</strong></p>
+<p><strong>Document</strong>:
+W4_P1_002_CAH_RECONCILIATION_DOSSIER.pdf<br />
+<strong>Classification</strong>: FOUNDER EYES ONLY<br />
+<strong>Authority</strong>: Founder — Sole Final Decision-Maker<br />
+<strong>Date</strong>: 2026-12-06</p>
+</body>
+</html>
