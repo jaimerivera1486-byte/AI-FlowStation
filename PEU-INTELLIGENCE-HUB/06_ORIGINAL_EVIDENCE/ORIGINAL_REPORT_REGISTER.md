@@ -1,0 +1,378 @@
+# ORIGINAL_REPORT_REGISTER.md
+
+## Original Report Register
+
+**Mission**: AF-INTEL-HUB-001  
+**Repository**: AI-FlowStation  
+**Branch**: rebuild/peu-evidence-baseline (e660777)  
+**Date**: 2026-12-08  
+
+---
+
+## Complete Original Report Catalog
+
+| Evidence ID | Original Filename | Original Path | Mission | Date | Commit/Branch | Status |
+|-------------|-------------------|---------------|---------|------|---------------|--------|
+| EV-S2-001 | SECTOR2_COMPLETE_DISCOVERY_INVENTORY.md | `/sdcard/Download/`, `reports/` | S2 | 2026-12-06 | e660777 | ✅ AUTHORITATIVE |
+| EV-S2-002 | SECTOR2_REPOSITORY_BRANCH_COVERAGE.md | `/sdcard/Download/`, `reports/` | S2 | 2026-12-06 | e660777 | ✅ AUTHORITATIVE |
+| EV-S2-003 | SECTOR2_IMPLEMENTATION_VERSION_MAP.md | `/sdcard/Download/`, `reports/` | S2 | 2026-12-06 | e660777 | ✅ AUTHORITATIVE |
+| EV-S2-004 | SECTOR2_CROSS_DIVISION_CAPABILITY_MAP.md | `/sdcard/Download/`, `reports/` | S2 | 2026-12-06 | e660777 | ✅ AUTHORITATIVE |
+| EV-S2-005 | SECTOR2_PYTHON_CPP_XML_MIGRATION_MAP.md | `/sdcard/Download/`, `reports/` | S2 | 2026-12-06 | e660777 | ✅ AUTHORITATIVE |
+| EV-S2-006 | SECTOR2_SOURCE_EVIDENCE_INDEX.md | `/sdcard/Download/`, `reports/` | S2 | 2026-12-06 | e660777 | ✅ AUTHORITATIVE |
+| EV-S2-007 | SECTOR2_UNINSPECTED_AND_UNCERTAIN_MATERIAL.md | `/sdcard/Download/`, `reports/` | S2 | 2026-12-06 | e660777 | ✅ AUTHORITATIVE |
+| EV-S2-008 | SECTOR2_UNIQUE_CAPABILITY_REGISTER.md | `/sdcard/Download/`, `reports/` | S2 | 2026-12-06 | e660777 | ✅ AUTHORITATIVE |
+| EV-S2-009 | DIVISION4_REBRANDED_IPART_REGISTER.md | `/sdcard/Download/`, `reports/` | S2 | 2026-12-06 | e660777 | ✅ AUTHORITATIVE |
+| EV-S2-010 | SE_BOUNTY_WANTED_MISSION_PROTOCOL.md | `docs/peu-rebuild/` | S2 | 2026-12-04 | e660777 | ✅ AUTHORITATIVE |
+| EV-S2-011 | SE_BUZZKILL_LEGACY_CAPABILITY_AUDIT.md | `docs/peu-rebuild/` | 2026-12-04 | e660777 | ✅ AUTHORITATIVE |
+| EV-S2-012 | SE_FORCE_SECURE_ARCHITECTURE_DECISION.md | `docs/peu-rebuild/` | 2026-12-04 | e660777 | ✅ AUTHORITATIVE |
+| EV-S2-013 | SE_FORCE_SECURE_BUZZKILL_MIGRATION_MATRIX.md | `docs/peu-rebuild/` | 2026-12-04 | e660777 | ✅ AUTHORITATIVE |
+| EV-S2-014 | SE_FORCE_SECURE_ZAP_PROTOCOL.md | `docs/peu-rebuild/` | 2026-12-04 | e660777 | ✅ AUTHORITATIVE |
+| EV-S2-015 | SE_SECTOR_4_INTERCEPTOR_OPERATIONS.md | `docs/peu-rebuild/` | 2026-12-04 | e660777 | ✅ AUTHORITATIVE |
+| EV-S2-016 | SE_SECTOR_5_SIT_INTELLIGENCE_TACTICS.md | `docs/peu-rebuild/` | 2026-12-04 | e660777 | ✅ AUTHORITATIVE |
+| EV-S2-017 | SE_TACTICAL_HONEYPOT_SAFETY_BOUNDARIES.md | `docs/peu-rebuild/` | 2026-12-04 | e660777 | ✅ AUTHORITATIVE |
+| EV-S2-018 | SE_TANK_TOKEN_AUTHORITY_AND_LIFECYCLE.md | `docs/peu-rebuild/` | 2026-12-04 | e660777 | ✅ AUTHORITATIVE |
+| EV-S2-019 | SE_TANK_TOKEN_STATE_MACHINE_CORRECTION.md | `docs/peu-rebuild/` | 2026-12-04 | e660777 | ✅ AUTHORITATIVE |
+| EV-S2-019 | W3_AUTHORITY_CONFLICT_AND_SECURITY_REGISTER.md | `docs/peu-rebuild/` | S2/W3 | 2026-12-04 | e660777 | ✅ AUTHORITATIVE |
+| EV-S2-020 | W3_BRANCH_PRESERVATION_DECISION_REGISTER.md | `docs/peu-rebuild/` | S2/W3 | 2026-12-04 | e660777 | ✅ AUTHORITATIVE |
+| EV-S2-021 | W3_D1_SECURITY_READINESS_ASSESSMENT.md | `docs/peu-rebuild/` | S2/W3 | 2026-12-04 | e660777 | ✅ AUTHORITATIVE |
+| EV-S2-022 | W3_EVIDENCE_MANIFEST_INTEGRITY_REPORT.md | `docs/peu-rebuild/` | S2/W3 | 2026-12-04 | e660777 | ✅ AUTHORITATIVE |
+| EV-S2-023 | W3_FOUNDER_DECISIONS_SEPARATION.md | `docs/peu-rebuild/` | S2/W3 | 2026-12-04 | e660777 | ✅ AUTHORITATIVE |
+| EV-S2-024 | W3_IMPLEMENTATION_DEPENDENCY_AND_RECOVERY_PLAN.md | `docs/peu-rebuild/` | S2/W3 | 2026-12-04 | e660777 | ✅ AUTHORITATIVE |
+| EV-S2-025 | W3_PEU_AUTHORITY_AND_COMMAND_RECONSTRUCTION.md | `docs/peu-rebuild/` | S2/W3 | 2026-12-04 | e660777 | ✅ AUTHORITATIVE |
+| EV-S2-026 | W3_RECONCILIATION_AND_CORRECTION_REPORT.md | `docs/peu-rebuild/` | S2/W3 | 2026-12-04 | e660777 | ✅ AUTHORITATIVE |
+| EV-S2-027 | W3_UNRESOLVED_DECISIONS_REGISTER.md | `docs/peu-rebuild/` | S2/W3 | 2026-12-04 | e660777 | ✅ AUTHORITATIVE |
+| EV-S2-028 | W3_WINDOW3_EXECUTIVE_MISSION_REPORT.md | `docs/peu-rebuild/` | S2/W3 | 2026-12-04 | e660777 | ✅ AUTHORITATIVE |
+| EV-S2-029 | W4_P1_001_BASELINE_PRESERVATION.md | `docs/peu-rebuild/` | W4 | 2026-12-04 | e660777 | ✅ AUTHORITATIVE |
+| EV-S2-030 | W4_P1_001_BUILD_STABILIZATION.md | `docs/peu-rebuild/` | W4 | 2026-12-04 | e660777 | ✅ AUTHORITATIVE |
+| EV-S2-031 | W4_P1_001_RECONSTRUCTION_MAP.md | `docs/peu-rebuild/` | W4 | 2026-12-04 | e660777 | ✅ AUTHORITATIVE |
+| EV-S2-032 | W4_P1_001_ROOM_INTEGRATION_MATRIX.md | `docs/peu-rebuild/` | W4 | 2026-12-04 | e660777 | ✅ AUTHORITATIVE |
+| EV-S2-033 | W4_P1_002_CAH_ARCHITECTURE.md | `docs/peu-rebuild/` | W4 | 2026-12-04 | e660777 | ✅ AUTHORITATIVE |
+| EV-S2-034 | W4_P1_002_CAH_AUTHORITY_BOUNDARY.md | `docs/peu-rebuild/` | W4 | 2026-12-04 | e660777 | ✅ AUTHORITATIVE |
+| EV-S2-035 | W4_P1_002_CAH_BASELINE_RECONNAISSANCE.md | `docs/peu-rebuild/` | W4 | 2026-12-04 | e660777 | ✅ AUTHORITATIVE |
+| EV-S2-036 | W4_P1_002_CAH_BLOCKER_REGISTER.md | `docs/peu-rebuild/` | W4 | 2026-12-04 | e660777 | ✅ AUTHORITATIVE |
+| EV-S2-037 | W4_P1_002_CAH_IMPLEMENTATION_REPORT.md | `docs/peu-rebuild/` | W4 | 2026-12-04 | e660777 | ✅ AUTHORITATIVE |
+| EV-S2-038 | W4_P1_002_CAH_INTEGRATION_MATRIX.md | `docs/peu-rebuild/` | W4 | 2026-12-04 | e660777 | ✅ AUTHORITATIVE |
+| EV-S2-039 | W4_P1_002_CAH_INTERFACE_CONTRACTS.md | `docs/peu-rebuild/` | W4 | 2026-12-04 | e660777 | ✅ AUTHORITATIVE |
+| EV-S2-040 | W4_P1_002_CAH_RUNTIME_DEMONSTRATION.md | `docs/peu-rebuild/` | W4 | 2026-12-04 | e660777 | ✅ AUTHORITATIVE |
+| EV-S2-041 | W4_P1_002_CAH_SECURITY_TEST_REPORT.md | `docs/peu-rebuild/` | W4 | 2026-12-04 | e660777 | ✅ AUTHORITATIVE |
+| EV-S2-041 | W4_P1_002_FOUNDER_HANDOFF.md | `docs/peu-rebuild/` | W4 | 2026-12-04 | e660777 | ✅ AUTHORITATIVE |
+| EV-S2-042 | W4_P1_003_BASELINE_RECONCILIATION.md | `docs/peu-rebuild/` | W4 | 2026-12-04 | e660777 | ✅ AUTHORITATIVE |
+| EV-S2-043 | DIVISION4_REBRANDED_IPART_REGISTER.md | `/sdcard/Download/`, `reports/` | S2 | 2026-12-06 | e660777 | ✅ AUTHORITATIVE |
+| EV-S2-044 | SECTOR2_CROSS_DIVISION_CAPABILITY_MAP.md | `/sdcard/Download/`, `reports/` | S2 | 2026-12-06 | e660777 | ✅ AUTHORITATIVE |
+| EV-S2-045 | SECTOR2_IMPLEMENTATION_VERSION_MAP.md | `/sdcard/Download/`, `reports/` | S2 | 2026-12-06 | e660777 | ✅ AUTHORITATIVE |
+| EV-S2-046 | SECTOR2_PYTHON_CPP_XML_MIGRATION_MAP.md | `/sdcard/Download/`, `reports/` | S2 | 2026-12-06 | e660777 | ✅ AUTHORITATIVE |
+| EV-S2-047 | SECTOR2_REPOSITORY_BRANCH_COVERAGE.md | `/sdcard/Download/`, `reports/` | S2 | 2026-12-06 | e660777 | ✅ AUTHORITATIVE |
+| EV-S2-048 | SECTOR2_SOURCE_EVIDENCE_INDEX.md | `/sdcard/Download/`, `reports/` | S2 | 2026-12-06 | e660777 | ✅ AUTHORITATIVE |
+| EV-S2-049 | SECTOR2_UNINSPECTED_AND_UNCERTAIN_MATERIAL.md | `/sdcard/Download/`, `reports/` | S2 | 2026-12-06 | e660777 | ✅ AUTHORITATIVE |
+| EV-S2-050 | SECTOR2_UNIQUE_CAPABILITY_REGISTER.md | `/sdcard/Download/`, `reports/` | S2 | 2026-12-06 | e660777 | ✅ AUTHORITATIVE |
+| EV-S2-051 | SECTOR2_REPOSITORY_BRANCH_COVERAGE.md | `/sdcard/Download/`, `reports/` | S2 | 2026-12-06 | e660777 | ✅ AUTHORITATIVE |
+| EV-S2-052 | SECTOR2_SOURCE_EVIDENCE_INDEX.md | `/sdcard/Download/`, `reports/` | S2 | 2026-12-06 | e660777 | ✅ AUTHORITATIVE |
+| EV-S2-053 | SECTOR2_UNINSPECTED_AND_UNCERTAIN_MATERIAL.md | `/sdcard/Download/`, `reports/` | S2 | 2026-12-06 | e660777 | ✅ AUTHORITATIVE |
+| EV-S2-054 | SECTOR2_UNIQUE_CAPABILITY_REGISTER.md | `/sdcard/Download/`, `reports/` | S2 | 2026-12-06 | e660777 | ✅ AUTHORITATIVE |
+
+---
+
+## PEU Reconstruction Reports (6)
+
+| Evidence ID | Filename | Location | Date | Mission | Status |
+|-------------|----------|----------|------|---------|--------|
+| EV-PEU-001 | PEU_RECONNAISSANCE_REPORT.md | `reports/` | 2026-02-02 | PEU Recon | ✅ AUTHORITATIVE |
+| EV-PEU-002 | PEU_REPORT1_LOCAL_REPOSITORY_INVENTORY.md | `reports/` | 2026-03-02 | PEU Recon | ✅ AUTHORITATIVE |
+| EV-PEU-003 | PEU_REPORT2_CAPABILITY_FUSION_REGISTER.md | `reports/` | 2026-03-02 | PEU Recon | ✅ AUTHORITATIVE |
+| EV-PEU-004 | PEU_REPORT3_RECONSTRUCTION_ARCHITECTURE.md | `reports/` | 2026-03-02 | PEU Recon | ✅ AUTHORITATIVE |
+| EV-PEU-005 | PEU_REPORT4_DISCONNECTED_FUNCTIONALITY.md | `reports/` | 2026-03-02 | PEU Recon | ✅ AUTHORITATIVE |
+| EV-PEU-006 | PEU_REPORT5_SECURITY_AUTHORITY_GAPS.md | `reports/` | 2026-03-02 | PEU Recon | ✅ AUTHORITATIVE |
+| EV-PEU-007 | PEU_REPORT6_RECONSTRUCTION_SEQUENCE.md | `reports/` | 2026-03-02 | PEU Recon | ✅ AUTHORITATIVE |
+| EV-PEU-008 | RECONSTRUCTION_ARCHITECTURE.md | `reports/` | 2026-11-30 | PEU Recon | ✅ AUTHORITATIVE |
+
+---
+
+## S2-E01 Lightning Intelligence
+
+| Evidence ID | Filename | Location | Date | Mission | Status |
+|-------------|----------|----------|------|---------|--------|
+| EV-S2E1-001 | S2-E01-L_LIGHTNING_INTELLIGENCE_REPORT.md | `reports/` | 2026-12-01 | S2-E01 | ✅ AUTHORITATIVE |
+| EV-S2E1-002 | S2-E01-L_LIGHTNING_INTELLIGENCE_REPORT.md.backup_20261201 | `reports/` | 2026-12-01 | S2-E01 | 🔄 BACKUP |
+
+---
+
+## S2-E04 Authority Chain Audit (8 Reports)
+
+| Evidence ID | Filename | Location | Date | Mission | Status |
+|-------------|----------|----------|------|---------|--------|
+| EV-S2E4-001 | S2-E04_AUTHORITY_CHain_AUDIT.md | `reports/` | 2026-12-02 | S2-E04 | ✅ AUTHORITATIVE |
+| EV-S2E4-002 | S2-E04_COMPLETION_REPORT.md | `reports/` | 2026-12-02 | S2-E04 | ✅ AUTHORITATIVE |
+| EV-S2E4-003 | S2-E04_FAIL_CLOSED_ASSESSMENT.md | `reports/` | 2026-12-02 | S2-E04 | ✅ AUTHORITATIVE |
+| EV-S2E4-004 | S2-E04_FOUNDER_DECISION_BRIEF.md | `reports/` | 2026-12-02 | S2-E04 | ✅ AUTHORITATIVE |
+| EV-S2E4-005 | S2-E04_GREENLIGHT_BYPASS_REGISTER.md | `reports/` | 2026-12-02 | S2-E04 | ✅ AUTHORITATIVE |
+| EV-S2E4-006 | S2-E04_JUDGE_BRIDGE_INTEGRITY_REPORT.md | `reports/` | 2026-12-02 | S2-E04 | ✅ AUTHORITATIVE |
+| EV-S2E4-007 | S2-E04_REMEDIATION_RECOMMENDATIONS.md | `reports/` | 2026-12-02 | S2-E04 | ✅ AUTHORITATIVE |
+| EV-S2E4-008 | S2-E04_SECURITY_FINDINGS_REGISTER.md | `reports/` | 2026-12-02 | S2-E04 | ✅ AUTHORITATIVE |
+
+---
+
+## W3 LawGic & Sector 2 Reports (docs/peu-rebuild/)
+
+| Evidence ID | Filename | Location | Date | Mission | Status |
+|-------------|----------|----------|------|---------|--------|
+| EV-W3-001 | W3_AUTHORITY_CONFLICT_AND_SECURITY_REGISTER.md | `docs/peu-rebuild/` | 2026-12-04 | W3 | ✅ AUTHORITATIVE |
+| EV-W3-002 | W3_BRANCH_PRESERVATION_DECISION_REGISTER.md | `docs/peu-rebuild/` | 2026-12-04 | W3 | ✅ AUTHORITATIVE |
+| EV-W3-003 | W3_D1_SECURITY_READINESS_ASSESSMENT.md | `docs/peu-rebuild/` | 2026-12-04 | W3 | ✅ AUTHORITATIVE |
+| EV-W3-004 | W3_EVIDENCE_MANIFEST_INTEGRITY_REPORT.md | `docs/peu-rebuild/` | 2026-12-04 | W3 | ✅ AUTHORITATIVE |
+| EV-W3-005 | W3_FOUNDER_DECISIONS_SEPARATION.md | `docs/peu-rebuild/` | 2026-12-04 | W3 | ✅ AUTHORITATIVE |
+| EV-W3-006 | W3_IMPLEMENTATION_DEPENDENCY_AND_RECOVERY_PLAN.md | `docs/peu-rebuild/` | 2026-12-04 | W3 | ✅ AUTHORITATIVE |
+| EV-W3-007 | W3_PEU_AUTHORITY_AND_COMMAND_RECONSTRUCTION.md | `docs/peu-rebuild/` | 2026-12-04 | W3 | ✅ AUTHORITATIVE |
+| EV-W3-008 | W3_RECONCILIATION_AND_CORRECTION_REPORT.md | `docs/peu-rebuild/` | 2026-12-04 | W3 | ✅ AUTHORITATIVE |
+| EV-W3-009 | W3_UNRESOLVED_DECISIONS_REGISTER.md | `docs/peu-rebuild/` | 2026-12-04 | W3 | ✅ AUTHORITATIVE |
+| EV-W3-010 | W3_WINDOW3_EXECUTIVE_MISSION_REPORT.md | `docs/peu-rebuild/` | 2026-12-04 | W3 | ✅ AUTHORITATIVE |
+| EV-W3-011 | W3_ARBITRATOR_TOKEN_INTEGRATION.md | `reports/` | 2026-12-04 | W3 | ✅ AUTHORITATIVE |
+| EV-W3-012 | W3_BEST_IMPLEMENTATION_SELECTION.md | `reports/` | 2026-12-04 | W3 | ✅ AUTHORITATIVE |
+| EV-W3-013 | W3_COMPLETE_TOKEN_INVENTORY.md | `reports/` | 2026-12-03 | W3 | ✅ AUTHORITATIVE |
+| EV-W3-014 | W3_CRYPTOGRAPHIC_IMPLEMENTATION_AUDIT.md | `reports/` | 2026-12-03 | W3 | ✅ AUTHORITATIVE |
+| EV-W3-015 | W3_FLEX_COMPARATIVE_AUDIT.md | `reports/` | 2026-12-03 | W3 | ✅ AUTHORITATIVE |
+| EV-W3-016 | W3_FOUNDER_DECISION_REQUEST.md | `reports/` | 2026-12-04 | W3 | ✅ AUTHORITATIVE |
+| EV-W3-017 | W3_MINIMAL_IMPROVEMENT_PROPOSAL.md | `reports/` | 2026-12-04 | W3 | ✅ AUTHORITATIVE |
+| EV-W3-018 | W3_SCRAMBLE_BOOT_TOKEN_RECOVERY.md | `reports/` | 2026-12-04 | W3 | ✅ AUTHORITATIVE |
+| EV-W3-019 | W3_TOKEN_KEY_LIFECYCLE_AUDIT.md | `reports/` | 2026-12-04 | W3 | ✅ AUTHORITATIVE |
+| EV-W3-020 | W3_TOKEN_STRENGTH_RANKINGS.md | `reports/` | 2026-12-03 | W3 | ✅ AUTHORITATIVE |
+| EV-W3-021 | W3_UNDISPUTED_COMPARATIVE_AUDIT.md | `reports/` | 2026-12-03 | W3 | ✅ AUTHORITATIVE |
+| EV-W3-022 | W3_UNDISPUTED_FLEX_COMPATIBILITY.md | `reports/` | 2026-12-03 | W3 | ✅ AUTHORITATIVE |
+| EV-W3-023 | W3_TOKEN_KEY_LIFECYCLE_AUDIT.md | `reports/` | 2026-12-04 | W3 | ✅ AUTHORITATIVE |
+| EV-W3-024 | W3_TOKEN_STRENGTH_RANKINGS.md | `reports/` | 2026-12-03 | W3 | ✅ AUTHORITATIVE |
+| EV-W3-025 | W3_UNDISPUTED_COMPARATIVE_AUDIT.md | `reports/` | 2026-12-03 | W3 | ✅ AUTHORITATIVE |
+| EV-W3-026 | W3_UNDISPUTED_FLEX_COMPATIBILITY.md | `reports/` | 2026-12-03 | W3 | ✅ AUTHORITATIVE |
+| EV-W3-027 | W3_WEAKNESS_AND_EXPLOITABILITY_REGISTER.md | `reports/` | 2026-12-03 | W3 | ✅ AUTHORITATIVE |
+
+---
+
+## W4-P1-002 CAH Architecture (13 Reports)
+
+| Evidence ID | Filename | Location | Date | Mission | Status |
+|-------------|----------|----------|------|---------|--------|
+| EV-W4-001 | W4_P1_002_CAH_ARCHITECTURE.md | `docs/peu-rebuild/` | 2026-12-04 | W4 | ✅ AUTHORITATIVE |
+| EV-W4-002 | W4_P1_002_CAH_AUTHORITY_BOUNDARY.md | `docs/peu-rebuild/` | 2026-12-04 | W4 | ✅ AUTHORITATIVE |
+| EV-W4-003 | W4_P1_002_CAH_BASELINE_RECONNAISSANCE.md | `docs/peu-rebuild/` | 2026-12-04 | W4 | ✅ AUTHORITATIVE |
+| EV-W4-004 | W4_P1_002_CAH_BLOCKER_REGISTER.md | `docs/peu-rebuild/` | 2026-12-04 | W4 | ✅ AUTHORITATIVE |
+| EV-W4-005 | W4_P1_002_CAH_IMPLEMENTATION_REPORT.md | `docs/peu-rebuild/` | 2026-12-04 | W4 | ✅ AUTHORITATIVE |
+| EV-W4-006 | W4_P1_002_CAH_INTEGRATION_MATRIX.md | `docs/peu-rebuild/` | 2026-12-04 | W4 | ✅ AUTHORITATIVE |
+| EV-W4-007 | W4_P1_002_CAH_INTERFACE_CONTRACTS.md | `docs/peu-rebuild/` | 2026-12-04 | W4 | ✅ AUTHORITATIVE |
+| EV-W4-008 | W4_P1_002_CAH_RUNTIME_DEMONSTRATION.md | `docs/peu-rebuild/` | 2026-12-04 | W4 | ✅ AUTHORITATIVE |
+| EV-W4-009 | W4_P1_002_CAH_SECURITY_TEST_REPORT.md | `docs/peu-rebuild/` | 2026-12-04 | W4 | ✅ AUTHORITATIVE |
+| EV-W4-010 | W4_P1_002_FOUNDER_HANDOFF.md | `docs/peu-rebuild/` | 2026-12-04 | W4 | ✅ AUTHORITATIVE |
+| EV-W4-011 | W4_P1_003_BASELINE_RECONCILIATION.md | `docs/peu-rebuild/` | 2026-12-04 | W4 | ✅ AUTHORITATIVE |
+| EV-W4-012 | W4_P1_002_CAH_SOURCE_MANIFEST.md | `docs/peu-rebuild/` | 2026-12-04 | W4 | ✅ AUTHORITATIVE |
+| EV-W4-013 | W4_P1_002_CAH_PDF_VALIDATION_REPORT.md | `docs/peu-rebuild/` | 2026-12-04 | W4 | ✅ AUTHORITATIVE |
+| EV-W4-014 | W4_P1_002_CAH_RECONCILIATION_DOSSIER.html | `docs/peu-rebuild/` | 2026-12-04 | W4 | ✅ AUTHORITATIVE |
+| EV-W4-014 | W4_P1_002_CAH_RECONCILIATION_DOSSIER.md | `docs/peu-rebuild/` | 2026-12-04 | W4 | ✅ AUTHORITATIVE |
+
+---
+
+## W4-P1-001 Reconstruction (4 Reports)
+
+| Evidence ID | Filename | Location | Date | Mission | Status |
+|-------------|----------|----------|------|---------|--------|
+| EV-W4-015 | W4_P1_001_BASELINE_PRESERVATION.md | `docs/peu-rebuild/` | 2026-12-04 | W4 | ✅ AUTHORITATIVE |
+| EV-W4-016 | W4_P1_001_BUILD_STABILIZATION.md | `docs/peu-rebuild/` | 2026-12-04 | W4 | ✅ AUTHORITATIVE |
+| EV-W4-017 | W4_P1_001_RECONSTRUCTION_MAP.md | `docs/peu-rebuild/` | 2026-12-04 | W4 | ✅ AUTHORITATIVE |
+| EV-W4-018 | W4_P1_001_ROOM_INTEGRATION_MATRIX.md | `docs/peu-rebuild/` | 2026-12-04 | W4 | ✅ AUTHORITATIVE |
+
+---
+
+## WP6 Evidence (Division 5 Investigation - 6 Reports)
+
+| Evidence ID | Filename | Location | Date | Mission | Status |
+|-------------|----------|----------|------|---------|--------|
+| EV-D5-001 | D5-WP6-A_REPOSITORY_RECONCILIATION.md | `D5_R5_WP6/` | 2026-12-08 | D5-R5-WP6 | ✅ AUTHORITATIVE |
+| EV-D5-002 | D5-WP6-B_BENCHMARK_INTEGRITY.md | `D5_R5_WP6/` | 2026-12-08 | D5-R5-WP6 | ✅ AUTHORITATIVE |
+| EV-D5-003 | D5-WP6-C_BRIDGE_SECURITY_AUDIT.md | `D5_R5_WP6/` | 2026-12-08 | D5-R5-WP6 | ✅ AUTHORITATIVE |
+| EV-D5-004 | D5-WP6-D_W3_BEHAVIORAL_MATRIX.md | `D5_R5_WP6/` | 2026-12-08 | D5-R5-WP6 | ✅ AUTHORITATIVE |
+| EV-D5-005 | D5-WP6-E_AUTHORITY_BOUNDARY_ASSESSMENT.md | `D5_R5_WP6/` | 2026-12-08 | D5-R5-WP6 | ✅ AUTHORITATIVE |
+| EV-D5-006 | D5-WP6-F_DIVISION5_ENGINEERING_VERDICT.md | `D5_R5_WP6/` | 2026-12-08 | D5-R5-WP6 | ✅ AUTHORITATIVE |
+
+---
+
+## R5 Corrective Mission Reports
+
+| Evidence ID | Filename | Location | Date | Mission | Status |
+|-------------|----------|----------|------|---------|--------|
+| EV-R5-001 | R5_CORRECTIVE_CHANGES.md | `/sdcard/Download/`, repo root | 2026-12-07 | R5-WP5 | ✅ AUTHORITATIVE |
+| EV-R5-002 | R5_FINAL_MISSION_REPORT.md | `/sdcard/Download/`, repo root | 2026-12-07 | R5-WP5 | ✅ AUTHORITATIVE |
+| EV-R5-003 | R5_WP1_BASELINE_AUDIT.md | `/sdcard/Download/` | 2026-12-07 | R5 | ✅ AUTHORITATIVE |
+| EV-R5-004 | R5_WP2_FOUNDATION_INTEGRITY.md | `/sdcard/Download/` | 2026-12-07 | R5 | ✅ AUTHORITATIVE |
+| EV-R5-005 | R5_WP3_BRIDGE_SECURITY_AUDIT.md | `/sdcard/Download/` | 2026-12-07 | R5 | ✅ AUTHORITATIVE |
+| EV-R5-006 | R5_WP4_VERIFICATION_REPORT.md | `/sdcard/Download/` | 2026-12-07 | R5 | ✅ AUTHORITATIVE |
+| EV-R5-007 | R5_WP5_CORRECTIVE_CHANGES.md | `/sdcard/Download/` | 2026-12-07 | R5 | ✅ AUTHORITATIVE |
+| EV-R5-008 | R5_FINAL_MISSION_REPORT.md | `/sdcard/Download/` | 2026-12-07 | R5 | ✅ AUTHORITATIVE |
+
+---
+
+## TRIAGE Reports (7)
+
+| Evidence ID | Filename | Location | Date | Status |
+|-------------|----------|----------|------|--------|
+| EV-TR-001 | TRIAGE_REPORT_01_ORIGINAL_ARCHITECTURE_RECOVERY.md | `reports/` | 2026-03-04 | ✅ AUTHORITATIVE |
+| EV-TR-002 | TRIAGE_REPORT_02_SOURCE_PROVENANCE_AND_VERSION_COMPARISON.md | `reports/` | 2026-03-04 | ✅ AUTHORITATIVE |
+| EV-TR-003 | TRIAGE_REPORT_03_BUILD_AND_TEST_RESULTS.md | `reports/` | 2026-03-04 | ✅ AUTHORITATIVE |
+| EV-TR-004 | TRIAGE_REPORT_04_BENCHMARK_RESULTS.md | `reports/` | 2026-03-04 | ✅ AUTHORITATIVE |
+| EV-TR-005 | TRIAGE_REPORT_05_SECURITY_AND_PROTOCOL_GAPS.md | `reports/` | 2026-03-04 | ✅ AUTHORITATIVE |
+| EV-TR-006 | TRIAGE_REPORT_06_SIMPLIFIED_BUILD_VS_ORIGINAL_DESIGN.md | `reports/` | 2026-03-04 | ✅ AUTHORITATIVE |
+| EV-TR-007 | TRIAGE_REPORT_07_FOUNDER_CLARIFICATIONS_AND_RECONSTRUCTION_PLAN.md | `reports/` | 2026-03-04 | ✅ AUTHORITATIVE |
+
+---
+
+## ULTRA3 Connector Reports (7)
+
+| Evidence ID | Filename | Location | Date | Status |
+|-------------|----------|----------|------|--------|
+| EV-ULTRA-001 | ULTRA3_CONNECTOR_ARCHITECTURE_PROPOSAL.md | `reports/` | 2026-12-03 | ✅ AUTHORITATIVE |
+| EV-ULTRA-002 | ULTRA3_CONNECTOR_INVENTORY.md | `reports/` | 2026-12-03 | ✅ AUTHORITATIVE |
+| EV-ULTRA-003 | ULTRA3_CONNECTOR_REUSABILITY_MATRIX.md | `reports/` | 2026-12-03 | ✅ AUTHORITATIVE |
+| EV-ULTRA-004 | ULTRA3_DIVISION_COMPATIBILITY_MATRIX.md | `reports/` | 2026-12-03 | ✅ AUTHORITATIVE |
+| EV-ULTRA-005 | ULTRA3_HISTORICAL_CONNECTOR_RECOVERY.md | `reports/` | 2026-12-03 | ✅ AUTHORITATIVE |
+| EV-ULTRA-006 | ULTRA3_INTEGRATION_GAP_REPORT.md | `reports/` | 2026-12-03 | ✅ AUTHORITATIVE |
+| EV-ULTRA-007 | ULTRA_DISSECTION_REPORT.md | `reports/` | 2026-12-03 | ✅ AUTHORITATIVE |
+
+---
+
+## Mission Reports (R-014, R-004, R-003)
+
+| Evidence ID | Filename | Location | Date | Mission | Status |
+|-------------|----------|----------|------|---------|--------|
+| EV-MIS-001 | MISSION_R-003_FLOW_OPERATIONS_REPORT.md | `reports/` | 2026-11-30 | R-003 | ✅ AUTHORITATIVE |
+| EV-MIS-002 | MISSION_R-004_FLOW_OPERATIONS_REPORT.md | `reports/` | 2026-11-30 | R-004 | ✅ AUTHORITATIVE |
+| EV-MIS-003 | MISSION_R004_NATIVE_OPERATOR_TERMINAL.md | `reports/` | 2026-11-30 | R-004 | ✅ AUTHORITATIVE |
+| EV-MIS-004 | MISSION_R-012.md | `reports/` | 2026-11-25 | R-012 | ✅ AUTHORITATIVE |
+| EV-MIS-005 | MISSION_R-014_BASELINE.md | `reports/` | 2026-11-25 | R-014 | ✅ AUTHORITATIVE |
+| EV-MIS-006 | MISSION_R-014_PLAY_MODE.md | `reports/` | 2026-11-25 | R-014 | ✅ AUTHORITATIVE |
+| EV-MIS-007 | MISSION_R-014_PUBLIC_WEBSITE.md | `reports/` | 2026-11-25 | R-014 | ✅ AUTHORITATIVE |
+| EV-MIS-008 | MISSION_R-014_VAULT_AWAKENING.md | `reports/` | 2026-11-25 | R-014 | ✅ AUTHORITATIVE |
+| EV-MIS-009 | MISSION_R-014_FINAL_VERIFICATION.md | `reports/` | 2026-11-25 | R-014 | ✅ AUTHORITATIVE |
+
+---
+
+## OP Reports (11)
+
+| Evidence ID | Filename | Location | Date | Mission | Status |
+|-------------|----------|----------|------|---------|--------|
+| EV-OP-001 | OP-01_MEXICAN_NATIONAL_FUNDING_LANDSCAPE.md | `reports/` | 2026-12-02 | OP-01 | ✅ AUTHORITATIVE |
+| EV-OP-002 | OP-02_INTERNATIONAL_FUNDING_LANDSCAPE.md | `reports/` | 2026-12-02 | OP-02 | ✅ AUTHORITATIVE |
+| EV-OP-003 | OP-03_HARDWARE_WORKSTATION_SPONSORSHIP_SHORTLIST.md | `reports/` | 2026-12-02 | OP-03 | ✅ AUTHORITATIVE |
+| EV-OP-004 | OP-04_AI_COMPUTE_MODEL_RESOURCE_SHORTLIST.md | `reports/` | 2026-12-02 | OP-04 | ✅ AUTHORITATIVE |
+| EV-OP-005 | OP-05_INDUSTRIAL_PARTNERSHIP_PROSPECT_LIST.md | `reports/` | 2026-12-02 | OP-05 | ✅ AUTHORITATIVE |
+| EV-OP-006 | OP-06_VENTURE_CAPITAL_STRATEGIC_INVESTOR_SHORTLIST.md | `reports/` | 2026-12-02 | OP-06 | ✅ AUTHORITATIVE |
+| EV-OP-007 | OP-07_RANKED_MASTER_OPPORTUNITY_DATABASE.md | `reports/` | 2026-12-02 | OP-07 | ✅ AUTHORITATIVE |
+| EV-OP-008 | OP-08_APPLICATION_READINESS_ASSESSMENT.md | `reports/` | 2026-12-02 | OP-08 | ✅ AUTHORITATIVE |
+| EV-OP-009 | OP-09_OUTREACH_TEMPLATES.md | `reports/` | 2026-12-02 | OP-09 | ✅ AUTHORITATIVE |
+| EV-OP-010 | OP-10_30_DAY_ACTION_PLAN.md | `reports/` | 2026-12-02 | OP-10 | ✅ AUTHORITATIVE |
+| EV-OP-011 | OP-11A_INTEL_HARDWARE_SPONSORSHIP_INVESTIGATION.md | `reports/` | 2026-12-02 | OP-11A | ✅ AUTHORITATIVE |
+| EV-OP-012 | OP-11B_REPOSITORY_RECONCILIATION_S2E02.md | `reports/` | 2026-12-02 | OP-11B | ✅ AUTHORITATIVE |
+| EV-OP-013 | OP-11C_WINDOW2_FINAL_RECONCILIATION.md | `reports/` | 2026-12-02 | OP-11C | ✅ AUTHORITATIVE |
+| EV-OP-014 | OPERATOR_APPROVAL_PACKAGE.md | `reports/` | 2026-12-02 | OP-APPROVAL | ✅ AUTHORITATIVE |
+
+---
+
+## TI-WEB-001 Reports (11)
+
+| Evidence ID | Filename | Location | Status |
+|-------------|----------|----------|--------|
+| EV-TI-001 | TI_WEB_001_ASSET_CLASSIFICATION.md | repo root | ✅ AUTHORITATIVE |
+| EV-TI-002 | TI_WEB_001_BRAND_RECONSTRUCTION.md | repo root | ✅ AUTHORITATIVE |
+| EV-TI-003 | TI_WEB_001_CORRECTION_REPORT.md | repo root | ✅ AUTHORITATIVE |
+| EV-TI-004 | TI_WEB_001_DEPLOYMENT_REPORT.md | repo root | ✅ AUTHORITATIVE |
+| EV-TI-005 | TI_WEB_001_DOWNLOADS_INVENTORY.md | repo root | ✅ AUTHORITATIVE |
+| EV-TI-006 | TI_WEB_001_EXISTING_WEBSITE_AUDIT.md | repo root | ✅ AUTHORITATIVE |
+| EV-TI-007 | TI_WEB_001_FOUNDER_HANDOFF.md | repo root | ✅ AUTHORITATIVE |
+| EV-TI-008 | TI_WEB_001_FOUNDING_50_CONTENT.md | repo root | ✅ AUTHORITATIVE |
+| EV-TI-009 | TI_WEB_001_IMPLEMENTATION_REPORT.md | repo root | ✅ AUTHORITATIVE |
+| EV-TI-010 | TI_WEB_001_MOBILE_QA.md | repo root | ✅ AUTHORITATIVE |
+| EV-TI-011 | TI_WEB_001_PUBLIC_LAUNCH_VERIFICATION.md | repo root | ✅ AUTHORITATIVE |
+
+---
+
+## Other Reports
+
+| Evidence ID | Filename | Location | Status |
+|-------------|----------|----------|--------|
+| EV-OTH-001 | ASSET_AND_DEPENDENCY_MAP.md | repo root | ✅ AUTHORITATIVE |
+| EV-OTH-002 | AUTHORITY_BOUNDARY_AUDIT.md | repo root | ✅ AUTHORITATIVE |
+| EV-OTH-003 | BROKEN_LINK_AND_FAILURE_REGISTER.md | repo root | ✅ AUTHORITATIVE |
+| EV-OTH-004 | CROSS_DIVISION_DEPENDENCY_MATRIX.md | repo root | ✅ AUTHORITATIVE |
+| EV-OTH-005 | DIVISION4_REBRANDED_IPART_REGISTER.md | repo root | ✅ AUTHORITATIVE |
+| EV-OTH-006 | DUPLICATE_AND_SIMILARITY_REGISTER.md | repo root | ✅ AUTHORITATIVE |
+| EV-OTH-007 | FOUNDER_DECISION_REGISTER.md | repo root | ✅ AUTHORITATIVE |
+| EV-OTH-008 | GH_PAGES_FAILURE_ROOT_CAUSE.md | repo root | ✅ AUTHORITATIVE |
+| EV-OTH-009 | GH_PAGES_VALIDATION_REPORT.md | repo root | ✅ AUTHORITATIVE |
+| EV-OTH-010 | GH_PAGES_WORKFLOW_REPAIR.md | repo root | ✅ AUTHORITATIVE |
+| EV-OTH-011 | GIT_HISTORY_AND_LINEAGE_REPORT.md | repo root | ✅ AUTHORITATIVE |
+| EV-OTH-012 | IF-03A_MEXIFLOW_INDUSTRIAL_TECHNICAL_FOUNDATION_ASSESSMENT.md | repo root | ✅ AUTHORITATIVE |
+| EV-OTH-013 | MEXIFLOW_PRODUCT_READINESS.md | repo root | ✅ AUTHORITATIVE |
+| EV-OTH-014 | PLAZA_DE_OPERACIONES_ARCHITECTURE_PROPOSAL.md | repo root | ✅ AUTHORITATIVE |
+| EV-OTH-015 | PRESERVATION_AND_RECOVERY_ASSESSMENT.md | repo root | ✅ AUTHORITATIVE |
+| EV-OTH-016 | SECURITY_FINDINGS_REGISTER.md | repo root | ✅ AUTHORITATIVE |
+| EV-OTH-017 | SIX_DIVISION_ARCHITECTURE_STATUS.md | repo root | ✅ AUTHORITATIVE |
+| EV-OTH-018 | TECUANI_IMPERIAL_ASSET_MANIFEST.md | repo root | ✅ AUTHORITATIVE |
+| EV-OTH-019 | TECUANI_IMPERIAL_VENTURE_DOSSIER_FINAL.html | repo root | ✅ AUTHORITATIVE |
+| EV-OTH-020 | TECUANI_IMPERIAL_VENTURE_DOSSIER_FINAL.pdf | repo root | ✅ AUTHORITATIVE |
+| EV-OTH-021 | TECUANI_REVISED_EDITIONS/ | repo root | ✅ AUTHORITATIVE (DIR) |
+| EV-OTH-022 | WEBSITE_FAMILY_TREE.md | repo root | ✅ AUTHORITATIVE |
+| EV-OTH-023 | WEBSITE_VERSION_REGISTER.md | repo root | ✅ AUTHORITATIVE |
+| EV-OTH-023 | W-001_PUBLIC_WEBSITE_RECONCILIATION_REPORT.md | `reports/` | ✅ AUTHORITATIVE |
+
+---
+
+## Externally Located Reports
+
+| Evidence ID | Report | Known Location | Status |
+|-------------|--------|----------------|--------|
+| EV-EXT-001 | TECUANI_IMPERIAL_VENTURE_DOSSIER_FINAL.pdf | `/sdcard/Download/` | 🔗 EXTERNALLY LOCATED |
+| EV-EXT-002 | TECUANI_IMPERIAL_VENTURE_DOSSIER_FINAL.html | `/sdcard/Download/` | 🔗 EXTERNALLY LOCATED |
+| EV-EXT-003 | R5_CORRECTIVE_CHANGES.md | `/sdcard/Download/` | 🔗 EXTERNALLY LOCATED |
+| EV-EXT-004 | R5_FINAL_MISSION_REPORT.md | `/sdcard/Download/` | 🔗 EXTERNALLY LOCATED |
+| EV-EXT-005 | R5_WP1_BASELINE_AUDIT.md | `/sdcard/Download/` | 🔗 EXTERNALLY LOCATED |
+| EV-EXT-006 | R5_WP2_FOUNDATION_INTEGRITY.md | `/sdcard/Download/` | 🔗 EXTERNALLY LOCATED |
+| EV-EXT-007 | R5_WP3_BRIDGE_SECURITY_AUDIT.md | `/sdcard/Download/` | 🔗 EXTERNALLY LOCATED |
+| EV-EXT-008 | R5_WP4_VERIFICATION_REPORT.md | `/sdcard/Download/` | 🔗 EXTERNALLY LOCATED |
+
+---
+
+## Restricted Reports (Not Publicly Reproduced)
+
+| Evidence ID | Report | Reason | Status |
+|-------------|--------|--------|--------|
+| EV-RST-001 | TECUANI_IMPERIAL_VENTURE_DOSSIER_FINAL.pdf | Proprietary venture details | 🔒 RESTRICTED |
+| EV-RST-002 | TECUANI_IMPERIAL_VENTURE_DOSSIER_FINAL.html | Proprietary venture details | 🔒 RESTRICTED |
+| EV-RST-003 | Reports with `.pin` values, private keys, credentials | Contains secrets | 🔒 RESTRICTED |
+
+---
+
+## Evidence Summary
+
+| Category | Count | Status |
+|----------|-------|--------|
+| Sector 2 Discovery | 54 | ✅ AUTHORITATIVE |
+| PEU Reconstruction | 8 | ✅ AUTHORITATIVE |
+| S2-E01 Lightning | 2 | ✅ AUTHORITATIVE |
+| S2-E04 Authority | 8 | ✅ AUTHORITATIVE |
+| W3 LawGic/Sector 2 | 27 | ✅ AUTHORITATIVE |
+| W4-P1 CAH | 13 | ✅ AUTHORITATIVE |
+| W4-P1 Reconstruction | 4 | ✅ AUTHORITATIVE |
+| WP6 Evidence | 6 | ✅ AUTHORITATIVE |
+| R5 Corrective | 8 | ✅ AUTHORITATIVE |
+| TRIAGE | 7 | ✅ AUTHORITATIVE |
+| ULTRA3 | 7 | ✅ AUTHORITATIVE |
+| Mission Reports | 9 | ✅ AUTHORITATIVE |
+| OP Reports | 14 | ✅ AUTHORITATIVE |
+| W3 Token/Crypto | 16 | ✅ AUTHORITATIVE |
+| TI-WEB-001 | 11 | ✅ AUTHORITATIVE |
+| Other | 23 | ✅ AUTHORITATIVE |
+| Externally Located | 8 | 🔗 EXTERNAL |
+| Restricted | 3 | 🔒 RESTRICTED |
+| **TOTAL** | **180+** | |
+
+---
+
+**Register Last Updated**: 2026-12-08  
+**HEAD**: e660777  
+**Branch**: rebuild/peu-evidence-baseline  
+**Authority**: Founder — Sole Final Decision-Maker  
+**Document ID**: ORIGINAL_REPORT_REGISTER.md

@@ -1,0 +1,20 @@
+e660777 VENTURA DOSSIER + TECUANI COMMEMORATIVE: Both PDFs produced (22 pages each), asset manifest, source HTML preserved
+4948eee Add AI-FlowStation promotional social banner
+924df55 CI: Make GitHub Pages artifact naming robust against job re-runs (include run_attempt)
+767704e CI: Add rebuild/peu-evidence-baseline branch to GitHub Pages deployment triggers
+5a71afe TI-WEB-001: Fix Tecuani Imperial landing page - 50 unique seats, proposed benefits, working Express Interest, legal links marked forthcoming
+b7c31bc MEXIFLOW WEBSITE: Add Tecuani Imperial link to main navigation
+bde8ea7 MEXIFLOW WEBSITE: Add TECUANI IMPERIAL — THE FOUNDING 50 landing page
+032bfcf W3-EVIDENCE-HUB-001: Create centralized PEU evidence hub for ChatGPT review
+6100fdf MISSION R-004: Native Operator Terminal Integration
+15131f0 Add MISSION R-003 Flow Operations report
+e6196cc feat(alas): finalize Commander's Choice Tecuani Imperial founding collection
+ff6c44f MISSION 025: MexiFLOW Industrial boot & showcase
+4c45280 feat: add AI-FlowStation public website and Pages deployment
+d69936e Mission 001: checkpoint 2 — corrected report with original-mission mapping, capability classification labeling, and verified declarations
+a8b2424 Mission 001: add completion report
+5516c98 Mission 001: AI-FlowStation foundation build
+8c36653 Update issue templates
+9956a58 Update FUNDING.yml with funding model placeholders
+c6174dd Update README.md
+bac1d3d Update README.md

@@ -1,0 +1,37 @@
+[BUZZ] ⚡ ZAP — Target: 666 — Full termination
+[TOKEN] Invalidate — Target: 666 — All tokens burned
+[FUEL] Throttle — Target: 666 — Fuel blocked
+[BUZZ]   Wiping target 666 data
+[BUZZ]   Tokens burned ✓
+[BUZZ]   Fuel killed  ✓
+[BUZZ]   Data wiped   ✓
+[BUZZ] → Judge receipt — Zap #3000
+[BUZZ]   Target: 666 | Mode: ZAP | Zap #1
+[BUZZ]   Zero tolerance: YES | Escalated: NO
+[BUZZ]   GL State: EXECUTED
+  PASS: result == mesh::BuzzResult::OK || result == mesh::BuzzResult::TARGET_ALREADY_DOWN
+[BUZZ] Room 2 — Buzzkill shutting down
+[ERM] Room 2 — Predator shutting down
+[R2:LAWGIC] [1796697236464] [INFO] LAWGIC SHUTDOWN
+
+===========================================
+  RESULTS: 91 passed, 0 failed
+===========================================
+
+AEAD unit test passed
+[R2:LAWGIC] [1796697236514] [INFO] 3FA VALIDATE session=session_bool result=PASS
+[BUZZ] Room 2 — Buzzkill shutting down
+[ERM] Room 2 — Predator shutting down
+[R2:LAWGIC] [1796697236514] [INFO] LAWGIC SHUTDOWN
+[       OK ] AuthorityIntegrationTest.ThreeFABooleanOnlyGap (0 ms)
+[----------] 11 tests from AuthorityIntegrationTest (7 ms total)
+
+[----------] Global test environment tear-down
+[==========] 11 tests from 1 test suite ran. (7 ms total)
+[  PASSED  ] 11 tests.
+=== test_cah_integration (timeout 60s) ===
+Running main() from ./googletest/src/gtest_main.cc
+[==========] Running 7 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 7 tests from CAHIntegrationTest
+[ RUN      ] CAHIntegrationTest.FullLifecycleAuthorizedEnforcement

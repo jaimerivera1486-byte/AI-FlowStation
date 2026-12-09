@@ -1,0 +1,14 @@
+-- Configuring done (0.2s)
+-- Generating done (0.4s)
+-- Build files have been written to: /root/FlowStation-CommandCenter/repos/AI-FlowStation/build
+[  3%] Built target test_transfer_token
+[  7%] Built target test_decoy_token
+[ 11%] Built target test_nonce_store
+[ 72%] Built target burners
+[ 76%] Built target test_stress_bench
+[ 80%] Built target test_room2
+[ 84%] Built target decoy_adapter
+[ 88%] Built target test_cah_integration
+[ 92%] Built target test_aead
+[ 96%] Built target test_integration_authority
+[100%] Built target peu_bridge

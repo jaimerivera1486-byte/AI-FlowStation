@@ -1,0 +1,1726 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SOVEREIGN PEU — TECUANI IMPERIAL COMMEMORATIVE EDITION (REVISED)</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Space+Grotesk:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap');
+
+@page {
+  size: A4;
+  margin: 0;
+  @top-left { content: element(running-header-left); }
+  @top-center { content: element(running-header-center); }
+  @top-right { content: element(running-header-right); }
+  @bottom-left { content: element(running-footer-left); }
+  @bottom-center { content: element(running-footer-center); }
+  @bottom-right { content: element(running-footer-right); }
+}
+
+:root {
+  --obsidian: #030303;
+  --obsidian-deep: #000000;
+  --obsidian-card: #0a0a0a;
+  --obsidian-border: #1a1a1a;
+  --gold: #d4af37;
+  --gold-light: #e8d4a8;
+  --gold-dim: #b8962e;
+  --gold-glow: rgba(212,175,55,0.4);
+  --turquoise: #00d4aa;
+  --turquoise-light: #40e8c8;
+  --turquoise-dim: #00b896;
+  --turquoise-glow: rgba(0,212,170,0.4);
+  --magenta: #f472b6;
+  --magenta-light: #f8a8d4;
+  --magenta-dim: #d45aa5;
+  --magenta-glow: rgba(244,114,182,0.4);
+  --electric-blue: #00bfff;
+  --electric-blue-glow: rgba(0,191,255,0.4);
+  --text: #faf8f5;
+  --text-dim: #c8c0b8;
+  --text-muted: #8a8580;
+  --provenance-gold: #d4af37;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { font-size: 10pt; }
+
+body {
+  font-family: "Outfit", sans-serif;
+  background: var(--obsidian);
+  color: var(--text);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image:
+    radial-gradient(ellipse at 15% 15%, rgba(212,175,55,0.03) 0%, transparent 50%),
+    radial-gradient(ellipse at 85% 85%, rgba(0,212,170,0.02) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 50%, rgba(244,114,182,0.015) 0%, transparent 50%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200' fill='none' stroke='%23d4af37' stroke-width='0.3' opacity='0.02'%3E%3Cpath d='M100 10 Q80 30 60 50 Q40 80 60 100 Q80 140 100 180 Q120 140 140 100 Q160 80 140 50 Q160 20 100 0 Q120 20 140 10 Q160 20 100 0 Z'/%3E%3Cellipse cx='50' cy='50' rx='15' ry='15'/%3E%3Cellipse cx='150' cy='50' rx='15' ry='15'/%3E%3Cellipse cx='100' cy='100' rx='25' ry='15'/%3E%3C/svg%3E");
+  background-size: 250px;
+  background-repeat: repeat;
+  pointer-events: none;
+  z-index: -1;
+}
+
+header { position: running(header); }
+footer { position: running(footer); }
+
+.running-header-left { position: running(running-header-left); font-family: "Space Grotesk", sans-serif; font-size: 5.5pt; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gold); }
+.running-header-center { position: running(running-header-center); font-family: "Cinzel", serif; font-size: 6pt; font-weight: 600; color: var(--gold); }
+.running-header-right { position: running(running-header-right); font-family: "Outfit", sans-serif; font-size: 5.5pt; color: var(--text-muted); }
+.running-footer-left { position: running(running-footer-left); font-family: "Outfit", sans-serif; font-size: 5.5pt; color: var(--text-muted); }
+.running-footer-center { position: running(running-footer-center); font-family: "Outfit", sans-serif; font-size: 6pt; color: var(--gold); }
+.running-footer-right { position: running(running-footer-right); font-family: "Outfit", sans-serif; font-size: 5.5pt; color: var(--text-muted); }
+
+.page {
+  min-height: 100vh;
+  page-break-after: always;
+  position: relative;
+  padding: 0;
+}
+
+.page:last-child { page-break-after: auto; }
+
+.deco-corner {
+  position: absolute;
+  width: 50px;
+  height: 50px;
+  border: 2px solid var(--gold);
+  opacity: 0.3;
+}
+.deco-corner.tl { top: 15mm; left: 15mm; border-right: none; border-bottom: none; border-radius: 8px 0 0 0; }
+.deco-corner.tr { top: 15mm; right: 15mm; border-left: none; border-bottom: none; border-radius: 0 8px 0 0; }
+.deco-corner.bl { bottom: 15mm; left: 15mm; border-right: none; border-top: none; border-radius: 0 0 0 8px; }
+.deco-corner.br { bottom: 15mm; right: 15mm; border-left: none; border-top: none; border-radius: 0 0 8px 0; }
+
+.gold-line { height: 2px; background: linear-gradient(90deg, transparent, var(--gold), transparent); margin: 20px 0; }
+.turquoise-line { height: 1px; background: linear-gradient(90deg, transparent, var(--turquoise), transparent); margin: 16px 0; }
+.magenta-line { height: 1px; background: linear-gradient(90deg, transparent, var(--magenta), transparent); margin: 16px 0; }
+.electric-line { height: 1px; background: linear-gradient(90deg, transparent, var(--electric-blue), transparent); margin: 16px 0; }
+
+.content { max-width: 180mm; margin: 0 auto; padding: 20mm 15mm 25mm; position: relative; z-index: 1; }
+.content-narrow { max-width: 140mm; margin: 0 auto; padding: 18mm 15mm 22mm; position: relative; z-index: 1; }
+
+h1 { font-family: "Cinzel", serif; font-weight: 900; color: var(--text); line-height: 1.1; margin: 0 0 12px; }
+h2 { font-family: "Cinzel", serif; font-weight: 700; color: var(--gold); line-height: 1.2; margin: 24px 0 10px; }
+h3 { font-family: "Space Grotesk", sans-serif; font-weight: 600; color: var(--turquoise); text-transform: uppercase; letter-spacing: 0.08em; margin: 16px 0 8px; font-size: 10pt; }
+h4 { font-family: "Space Grotesk", sans-serif; font-weight: 500; color: var(--magenta); text-transform: uppercase; letter-spacing: 0.05em; margin: 12px 0 6px; font-size: 9pt; }
+p { color: var(--text-dim); margin: 8px 0; line-height: 1.7; font-size: 9.5pt; }
+.gold { color: var(--gold); }
+.turquoise { color: var(--turquoise); }
+.magenta { color: var(--magenta); }
+.electric { color: var(--electric-blue); }
+strong { color: var(--text); }
+
+.section-block { text-align: center; margin: 40px 0 24px; padding: 20px 0; position: relative; }
+.section-block::before { content: ""; position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 80px; height: 3px; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+.section-number { font-family: "Space Grotesk", sans-serif; font-size: 6.5pt; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; display: block; }
+.section-main-title { font-family: "Cinzel", serif; font-weight: 700; font-size: 28pt; line-height: 1.15; letter-spacing: -0.02em; color: var(--text); margin: 6px 0 12px; }
+.section-main-title .gold { color: var(--gold); }
+.section-main-title .turquoise { color: var(--turquoise); }
+.section-main-title .magenta { color: var(--magenta); }
+.section-main-title .electric { color: var(--electric-blue); }
+.section-subtitle-text { font-family: "Outfit", sans-serif; font-size: 11pt; font-weight: 300; line-height: 1.7; color: var(--text-dim); max-width: 600px; margin: 0 auto; }
+
+.cover-page { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; min-height: 100vh; position: relative; background: radial-gradient(ellipse at 50% 30%, rgba(212,175,55,0.18) 0%, transparent 60%), radial-gradient(ellipse at 50% 80%, rgba(244,114,182,0.1) 0%, transparent 50%), radial-gradient(ellipse at 20% 20%, rgba(0,191,255,0.08) 0%, transparent 40%), var(--obsidian); }
+.cover-page .deco-corner { opacity: 0.4; }
+.cover-title { font-family: "Cinzel", serif; font-weight: 900; font-size: clamp(44pt, 8vw, 64pt); line-height: 1.0; letter-spacing: -0.03em; color: var(--text); margin: 0 0 6px; text-shadow: 0 0 40px var(--gold-glow), 0 0 80px var(--gold-glow); }
+.cover-title .gold { color: var(--gold); text-shadow: 0 0 30px var(--gold-glow); }
+.cover-title .turquoise { color: var(--turquoise); text-shadow: 0 0 30px var(--turquoise-glow); }
+.cover-title .magenta { color: var(--magenta); text-shadow: 0 0 30px var(--magenta-glow); }
+.cover-title .electric { color: var(--electric-blue); text-shadow: 0 0 30px var(--electric-blue-glow); }
+.cover-subtitle { font-family: "Outfit", sans-serif; font-size: clamp(14pt, 2.5vw, 20pt); font-weight: 300; line-height: 1.6; color: var(--text-dim); max-width: 700px; margin: 12px auto 24px; letter-spacing: 0.01em; }
+.cover-tagline { font-family: "Cinzel", serif; font-weight: 600; font-size: clamp(16pt, 3vw, 26pt); letter-spacing: 0.03em; color: var(--gold); margin-bottom: 32px; text-shadow: 0 0 20px var(--gold-glow); }
+.cover-meta { display: flex; flex-wrap: wrap; gap: 16px 32px; justify-content: center; font-family: "Outfit", sans-serif; font-size: 9.5pt; color: var(--text-dim); margin-bottom: 32px; }
+.cover-meta div { display: flex; flex-direction: column; gap: 3px; align-items: center; }
+.cover-meta .label { font-size: 7pt; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold); }
+.cover-meta .value { font-weight: 400; color: var(--text); }
+.cover-quote { font-family: "Cinzel", serif; font-style: italic; font-weight: 400; font-size: 14pt; color: var(--turquoise); max-width: 600px; margin: 0 auto; line-height: 1.7; border-left: 4px solid var(--turquoise); padding-left: 24px; }
+
+.deco-corner { position: absolute; width: 60px; height: 60px; border: 2px solid var(--gold); opacity: 0.3; }
+.deco-corner.tl { top: 15mm; left: 15mm; border-right: none; border-bottom: none; border-radius: 10px 0 0 0; }
+.deco-corner.tr { top: 15mm; right: 15mm; border-left: none; border-bottom: none; border-radius: 0 10px 0 0; }
+.deco-corner.bl { bottom: 15mm; left: 15mm; border-right: none; border-top: none; border-radius: 0 0 0 10px; }
+.deco-corner.br { bottom: 15mm; right: 15mm; border-left: none; border-top: none; border-radius: 0 0 10px 0; }
+
+.gold-line { height: 2px; background: linear-gradient(90deg, transparent, var(--gold), transparent); margin: 20px 0; }
+.turquoise-line { height: 1px; background: linear-gradient(90deg, transparent, var(--turquoise), transparent); margin: 16px 0; }
+.magenta-line { height: 1px; background: linear-gradient(90deg, transparent, var(--magenta), transparent); margin: 16px 0; }
+.electric-line { height: 1px; background: linear-gradient(90deg, transparent, var(--electric-blue), transparent); margin: 16px 0; }
+
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin: 24px 0; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin: 24px 0; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 24px 0; }
+
+.art-card { background: linear-gradient(145deg, var(--obsidian-card), var(--obsidian-deep)); border: 1px solid var(--obsidian-border); border-radius: 16px; padding: 28px; position: relative; overflow: hidden; }
+.art-card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+.art-card.gold-border { border-color: var(--gold); }
+.art-card.turquoise-border { border-color: var(--turquoise); }
+.art-card.magenta-border { border-color: var(--magenta); }
+.art-card.electric-border { border-color: var(--electric-blue); }
+.art-card h3 { font-family: "Cinzel", serif; font-weight: 700; font-size: 14pt; color: var(--gold); margin-bottom: 12px; }
+.art-card p { font-size: 9.5pt; line-height: 1.7; }
+
+ul.art-list { list-style: none; padding: 0; margin: 12px 0; }
+ul.art-list li { position: relative; padding-left: 24px; margin: 10px 0; color: var(--text-dim); font-size: 9.5pt; line-height: 1.6; }
+ul.art-list li::before { content: "◆"; position: absolute; left: 0; color: var(--gold); font-size: 8pt; }
+
+.art-table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 8.5pt; font-family: "Outfit", sans-serif; page-break-inside: avoid; }
+.art-table th, .art-table td { padding: 10px 12px; text-align: left; border: 1px solid var(--obsidian-border); }
+.art-table th { background: var(--obsidian-card); font-family: "Space Grotesk", sans-serif; font-weight: 600; font-size: 7.5pt; letter-spacing: 0.05em; text-transform: uppercase; color: var(--gold); }
+.art-table td { color: var(--text-dim); background: var(--obsidian-card); }
+.art-table tr:nth-child(even) td { background: var(--obsidian-deep); }
+.art-table tr:hover td { background: rgba(212,175,55,0.05); }
+
+.art-callout { border-left: 4px solid var(--gold); background: linear-gradient(90deg, rgba(212,175,55,0.08), transparent); padding: 18px 22px; margin: 20px 0; border-radius: 0 12px 12px 0; position: relative; }
+.art-callout.turquoise { border-color: var(--turquoise); background: linear-gradient(90deg, rgba(0,212,170,0.08), transparent); }
+.art-callout.magenta { border-color: var(--magenta); background: linear-gradient(90deg, rgba(244,114,182,0.08), transparent); }
+.art-callout.electric { border-color: var(--electric-blue); background: linear-gradient(90deg, rgba(0,191,255,0.08), transparent); }
+.art-callout.warning { border-color: var(--magenta); background: linear-gradient(90deg, rgba(244,114,182,0.1), transparent); }
+.art-callout.success { border-color: var(--turquoise); background: linear-gradient(90deg, rgba(0,212,170,0.1), transparent); }
+.art-callout-title { font-family: "Space Grotesk", sans-serif; font-weight: 600; font-size: 8pt; text-transform: uppercase; letter-spacing: 0.08em; color: var(--gold); margin-bottom: 8px; }
+.art-callout.turquoise .art-callout-title { color: var(--turquoise); }
+.art-callout.magenta .art-callout-title { color: var(--magenta); }
+.art-callout.electric .art-callout-title { color: var(--electric-blue); }
+.art-callout.warning .art-callout-title { color: var(--magenta); }
+.art-callout.success .art-callout-title { color: var(--turquoise); }
+
+.art-quote { font-family: "Cinzel", serif; font-style: italic; font-weight: 400; font-size: 13pt; line-height: 1.7; color: var(--turquoise); margin: 24px 0; padding: 18px 24px; border-left: 4px solid var(--turquoise); background: rgba(0,212,170,0.04); border-radius: 0 8px 8px 0; }
+
+.provenance { font-size: 5.5pt; color: var(--gold); font-family: "Space Grotesk", sans-serif; text-transform: uppercase; letter-spacing: 0.05em; }
+.provenance.ai { color: var(--magenta); }
+.provenance.pe { color: var(--turquoise); }
+.provenance.rn { color: var(--electric-blue); }
+
+.badge { display: inline-flex; align-items: center; gap: 3px; padding: 2px 8px; border-radius: 4px; font-size: 6pt; font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em; font-family: "Outfit", sans-serif; }
+.badge-verified { background: rgba(0,212,170,0.15); color: var(--turquoise); border: 1px solid var(--turquoise); }
+.badge-tested { background: rgba(0,212,170,0.1); color: var(--turquoise); border: 1px solid var(--turquoise-dim); }
+.badge-built { background: rgba(212,175,55,0.15); color: var(--gold); border: 1px solid var(--gold); }
+.badge-partial { background: rgba(244,114,182,0.15); color: var(--magenta); border: 1px solid var(--magenta); }
+.badge-simulated { background: var(--obsidian-border); color: var(--text-muted); border: 1px solid var(--obsidian-border); }
+.badge-proposed { background: rgba(212,175,55,0.1); color: var(--gold); border: 1px solid var(--gold-dim); }
+.badge-experimental { background: rgba(0,191,255,0.15); color: var(--electric-blue); border: 1px solid var(--electric-blue); }
+.historical { background: var(--obsidian-border); color: var(--text-muted); border: 1px solid var(--obsidian-border); }
+.badge-unverified { background: rgba(244,114,182,0.1); color: var(--magenta); border: 1px solid var(--magenta-dim); }
+.badge-blocked { background: var(--obsidian); color: var(--text-muted); border: 1px solid var(--obsidian-border); }
+.badge-projected { background: var(--obsidian-border); color: var(--text-muted); border: 1px solid var(--obsidian-border); }
+
+.footnote { font-size: 7pt; color: var(--text-muted); margin-top: 24px; padding-top: 12px; border-top: 1px solid var(--obsidian-border); }
+.footnote sup { font-size: 5.5pt; vertical-align: super; color: var(--gold); }
+
+.ascii-diagram { font-family: "Space Grotesk", monospace; font-size: 6.5pt; line-height: 1.3; background: var(--obsidian-card); border: 1px solid var(--obsidian-border); border-radius: 8px; padding: 12px; overflow-x: auto; color: var(--text-dim); white-space: pre-wrap; word-wrap: break-word; margin: 16px 0; page-break-inside: avoid; }
+
+.cover-page { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; min-height: 100vh; position: relative; background: radial-gradient(ellipse at 50% 25%, rgba(212,175,55,0.2) 0%, transparent 55%), radial-gradient(ellipse at 50% 75%, rgba(244,114,182,0.12) 0%, transparent 45%), radial-gradient(ellipse at 15% 15%, rgba(0,191,255,0.1) 0%, transparent 35%), var(--obsidian); }
+.cover-page .deco-corner { opacity: 0.4; }
+.cover-page::before { content: ""; position: absolute; inset: 0; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300' fill='none' stroke='%23d4af37' stroke-width='0.4' opacity='0.03'%3E%3Cpath d='M150 20 Q100 60 60 100 Q40 150 80 190 Q100 220 150 260 Q200 220 240 190 Q260 150 240 100 Q260 60 200 30 Q200 30 150 10 Q100 30 60 30 Q40 60 40 110 Q40 180 80 220 Q80 260 150 280 Q220 260 260 220 Q260 120 220 80 Q220 40 180 20 Q180 10 150 0 Q120 10 90 20 Q50 40 50 90 Q50 150 90 210 Q90 280 150 290 Q210 280 240 210 Q260 180 260 90 Q260 40 220 10 Q180 10 120 30 Z'/%3E%3Cellipse cx='75' cy='75' rx='20' ry='20'/%3E%3Cellipse cx='225' cy='75' rx='20' ry='20'/%3E%3Cellipse cx='150' cy='150' rx='35' ry='25'/%3E%3C/svg%3E"); background-size: 400px; background-repeat: no-repeat; background-position: center; opacity: 0.04; pointer-events: none; z-index: 0; }
+.cover-page .deco-corner { opacity: 0.4; }
+.cover-title { font-family: "Cinzel", serif; font-weight: 900; font-size: clamp(48pt, 9vw, 72pt); line-height: 1.0; letter-spacing: -0.03em; color: var(--text); margin: 0 0 8px; text-shadow: 0 0 50px var(--gold-glow), 0 0 100px var(--gold-glow); }
+.cover-title .gold { color: var(--gold); text-shadow: 0 0 40px var(--gold-glow); }
+.cover-title .turquoise { color: var(--turquoise); text-shadow: 0 0 40px var(--turquoise-glow); }
+.cover-title .magenta { color: var(--magenta); text-shadow: 0 0 40px var(--magenta-glow); }
+.cover-title .electric { color: var(--electric-blue); text-shadow: 0 0 40px var(--electric-blue-glow); }
+.cover-subtitle { font-family: "Outfit", sans-serif; font-size: clamp(16pt, 3vw, 24pt); font-weight: 300; line-height: 1.6; color: var(--text-dim); max-width: 750px; margin: 16px auto 28px; letter-spacing: 0.01em; }
+.cover-tagline { font-family: "Cinzel", serif; font-weight: 600; font-size: clamp(18pt, 3.5vw, 30pt); letter-spacing: 0.03em; color: var(--gold); margin-bottom: 40px; text-shadow: 0 0 25px var(--gold-glow); }
+.cover-meta { display: flex; flex-wrap: wrap; gap: 20px 40px; justify-content: center; font-family: "Outfit", sans-serif; font-size: 10pt; color: var(--text-dim); margin-bottom: 40px; }
+.cover-meta div { display: flex; flex-direction: column; gap: 4px; align-items: center; }
+.cover-meta .label { font-size: 7.5pt; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); }
+.cover-meta .value { font-weight: 400; color: var(--text); }
+.cover-quote { font-family: "Cinzel", serif; font-style: italic; font-weight: 400; font-size: 16pt; color: var(--turquoise); max-width: 650px; margin: 0 auto; line-height: 1.8; border-left: 5px solid var(--turquoise); padding-left: 28px; }
+
+.deco-corner { position: absolute; width: 70px; height: 70px; border: 3px solid var(--gold); opacity: 0.35; }
+.deco-corner.tl { top: 15mm; left: 15mm; border-right: none; border-bottom: none; border-radius: 12px 0 0 0; }
+.deco-corner.tr { top: 15mm; right: 15mm; border-left: none; border-bottom: none; border-radius: 0 12px 0 0; }
+.deco-corner.bl { bottom: 15mm; left: 15mm; border-right: none; border-top: none; border-radius: 0 0 0 12px; }
+.deco-corner.br { bottom: 15mm; right: 15mm; border-left: none; border-top: none; border-radius: 0 0 12px 0; }
+
+.gold-line { height: 3px; background: linear-gradient(90deg, transparent, var(--gold), transparent); margin: 24px 0; }
+.turquoise-line { height: 2px; background: linear-gradient(90deg, transparent, var(--turquoise), transparent); margin: 20px 0; }
+.magenta-line { height: 1px; background: linear-gradient(90deg, transparent, var(--magenta), transparent); margin: 16px 0; }
+.electric-line { height: 1px; background: linear-gradient(90deg, transparent, var(--electric-blue), transparent); margin: 16px 0; }
+
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin: 28px 0; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin: 28px 0; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin: 28px 0; }
+
+.art-card { background: linear-gradient(145deg, var(--obsidian-card), var(--obsidian-deep)); border: 1px solid var(--obsidian-border); border-radius: 20px; padding: 32px; position: relative; overflow: hidden; transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease; }
+.art-card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+.art-card.gold-border { border-color: var(--gold); }
+.art-card.turquoise-border { border-color: var(--turquoise); }
+.art-card.magenta-border { border-color: var(--magenta); }
+.art-card.electric-border { border-color: var(--electric-blue); }
+.art-card:hover { transform: translateY(-4px); box-shadow: 0 24px 48px rgba(0,0,0,0.4), 0 0 0 1px var(--gold); border-color: var(--gold); }
+.art-card h3 { font-family: "Cinzel", serif; font-weight: 700; font-size: 15pt; color: var(--gold); margin-bottom: 14px; }
+.art-card p { font-size: 10pt; line-height: 1.75; }
+
+ul.art-list { list-style: none; padding: 0; margin: 16px 0; }
+ul.art-list li { position: relative; padding-left: 28px; margin: 12px 0; color: var(--text-dim); font-size: 10pt; line-height: 1.7; }
+ul.art-list li::before { content: "◆"; position: absolute; left: 0; color: var(--gold); font-size: 9pt; }
+
+.art-table { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: 9pt; font-family: "Outfit", sans-serif; page-break-inside: avoid; }
+.art-table th, .art-table td { padding: 12px 14px; text-align: left; border: 1px solid var(--obsidian-border); }
+.art-table th { background: var(--obsidian-card); font-family: "Space Grotesk", sans-serif; font-weight: 600; font-size: 8pt; letter-spacing: 0.05em; text-transform: uppercase; color: var(--gold); }
+.art-table td { color: var(--text-dim); background: var(--obsidian-card); }
+.art-table tr:nth-child(even) td { background: var(--obsidian-deep); }
+.art-table tr:hover td { background: rgba(212,175,55,0.08); }
+
+.art-callout { border-left: 5px solid var(--gold); background: linear-gradient(90deg, rgba(212,175,55,0.1), transparent); padding: 20px 24px; margin: 24px 0; border-radius: 0 16px 16px 0; position: relative; }
+.art-callout.turquoise { border-color: var(--turquoise); background: linear-gradient(90deg, rgba(0,212,170,0.1), transparent); }
+.art-callout.magenta { border-color: var(--magenta); background: linear-gradient(90deg, rgba(244,114,182,0.1), transparent); }
+.art-callout.electric { border-color: var(--electric-blue); background: linear-gradient(90deg, rgba(0,191,255,0.1), transparent); }
+.art-callout.warning { border-color: var(--magenta); background: linear-gradient(90deg, rgba(244,114,182,0.12), transparent); }
+.art-callout.success { border-color: var(--turquoise); background: linear-gradient(90deg, rgba(0,212,170,0.12), transparent); }
+.art-callout-title { font-family: "Space Grotesk", sans-serif; font-weight: 600; font-size: 8.5pt; text-transform: uppercase; letter-spacing: 0.08em; color: var(--gold); margin-bottom: 10px; }
+.art-callout.turquoise .art-callout-title { color: var(--turquoise); }
+.art-callout.magenta .art-callout-title { color: var(--magenta); }
+.art-callout.electric .art-callout-title { color: var(--electric-blue); }
+.art-callout.warning .art-callout-title { color: var(--magenta); }
+.art-callout.success .art-callout-title { color: var(--turquoise); }
+
+.art-quote { font-family: "Cinzel", serif; font-style: italic; font-weight: 400; font-size: 14pt; line-height: 1.8; color: var(--turquoise); margin: 28px 0; padding: 20px 28px; border-left: 5px solid var(--turquoise); background: rgba(0,212,170,0.05); border-radius: 0 10px 10px 0; }
+
+.provenance { font-size: 6pt; color: var(--gold); font-family: "Space Grotesk", sans-serif; text-transform: uppercase; letter-spacing: 0.05em; }
+.provenance.ai { color: var(--magenta); }
+.provenance.pe { color: var(--turquoise); }
+.provenance.rn { color: var(--electric-blue); }
+
+.badge { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: 4px; font-size: 6.5pt; font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em; font-family: "Outfit", sans-serif; }
+.badge-verified { background: rgba(0,212,170,0.15); color: var(--turquoise); border: 1px solid var(--turquoise); }
+.badge-tested { background: rgba(0,212,170,0.1); color: var(--turquoise); border: 1px solid var(--turquoise-dim); }
+.badge-built { background: rgba(212,175,55,0.15); color: var(--gold); border: 1px solid var(--gold); }
+.badge-partial { background: rgba(244,114,182,0.15); color: var(--magenta); border: 1px solid var(--magenta); }
+.badge-simulated { background: var(--obsidian-border); color: var(--text-muted); border: 1px solid var(--obsidian-border); }
+.badge-proposed { background: rgba(212,175,55,0.1); color: var(--gold); border: 1px solid var(--gold-dim); }
+.badge-experimental { background: rgba(0,191,255,0.15); color: var(--electric-blue); border: 1px solid var(--electric-blue); }
+.historical { background: var(--obsidian-border); color: var(--text-muted); border: 1px solid var(--obsidian-border); }
+.badge-unverified { background: rgba(244,114,182,0.1); color: var(--magenta); border: 1px solid var(--magenta-dim); }
+.badge-blocked { background: var(--obsidian); color: var(--text-muted); border: 1px solid var(--obsidian-border); }
+.badge-projected { background: var(--obsidian-border); color: var(--text-muted); border: 1px solid var(--obsidian-border); }
+.badge-planned { background: rgba(212,175,55,0.1); color: var(--gold); border: 1px solid var(--gold-dim); }
+
+.footnote { font-size: 7.5pt; color: var(--text-muted); margin-top: 28px; padding-top: 14px; border-top: 1px solid var(--obsidian-border); }
+.footnote sup { font-size: 6pt; vertical-align: super; color: var(--gold); }
+
+.ascii-diagram { font-family: "Space Grotesk", monospace; font-size: 7pt; line-height: 1.35; background: var(--obsidian-card); border: 1px solid var(--obsidian-border); border-radius: 10px; padding: 14px; overflow-x: auto; color: var(--text-dim); white-space: pre-wrap; word-wrap: break-word; margin: 18px 0; page-break-inside: avoid; }
+
+/* Cover page */
+.cover-page { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; min-height: 100vh; position: relative; background: radial-gradient(ellipse at 50% 25%, rgba(212,175,55,0.22) 0%, transparent 55%), radial-gradient(ellipse at 50% 75%, rgba(244,114,182,0.14) 0%, transparent 45%), radial-gradient(ellipse at 20% 20%, rgba(0,191,255,0.12) 0%, transparent 40%), var(--obsidian); }
+.cover-page .deco-corner { opacity: 0.45; }
+.cover-page::before { content: ""; position: absolute; inset: 0; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400' fill='none' stroke='%23d4af37' stroke-width='0.5' opacity='0.04'%3E%3Cpath d='M200 30 Q120 80 60 150 Q30 240 80 280 Q100 340 200 370 Q260 340 300 280 Q340 240 300 120 Q340 40 260 60 Q200 30 200 30 Q140 30 80 60 Q40 80 40 140 Q40 220 80 260 Q80 340 140 310 Q200 370 200 370 Q260 340 340 220 Q360 120 360 40 Q360 10 300 10 Q240 10 180 40 Q80 80 40 120 Q10 180 40 240 Q10 300 60 360 Q60 390 200 390 Q340 390 380 360 Q390 300 390 220 Q390 100 380 40 Q340 10 260 10 Q200 10 140 30 Z'/%3E%3Cellipse cx='100' cy='100' rx='25' ry='25'/%3E%3Cellipse cx='300' cy='100' rx='25' ry='25'/%3E%3Cellipse cx='200' cy='200' rx='45' ry='35'/%3E%3C/svg%3E"); background-size: 500px; background-repeat: no-repeat; background-position: center; opacity: 0.05; pointer-events: none; z-index: 0; }
+.cover-page .deco-corner { opacity: 0.45; }
+.cover-title { font-family: "Cinzel", serif; font-weight: 900; font-size: clamp(52pt, 10vw, 80pt); line-height: 1.0; letter-spacing: -0.03em; color: var(--text); margin: 0 0 10px; text-shadow: 0 0 60px var(--gold-glow), 0 0 120px var(--gold-glow); }
+.cover-title .gold { color: var(--gold); text-shadow: 0 0 50px var(--gold-glow); }
+.cover-title .turquoise { color: var(--turquoise); text-shadow: 0 0 50px var(--turquoise-glow); }
+.cover-title .magenta { color: var(--magenta); text-shadow: 0 0 50px var(--magenta-glow); }
+.cover-title .electric { color: var(--electric-blue); text-shadow: 0 0 50px var(--electric-blue-glow); }
+.cover-subtitle { font-family: "Outfit", sans-serif; font-size: clamp(18pt, 3.5vw, 28pt); font-weight: 300; line-height: 1.65; color: var(--text-dim); max-width: 800px; margin: 16px auto 32px; letter-spacing: 0.01em; }
+.cover-tagline { font-family: "Cinzel", serif; font-weight: 600; font-size: clamp(20pt, 4vw, 34pt); letter-spacing: 0.03em; color: var(--gold); margin-bottom: 48px; text-shadow: 0 0 30px var(--gold-glow); }
+.cover-meta { display: flex; flex-wrap: wrap; gap: 24px 48px; justify-content: center; font-family: "Outfit", sans-serif; font-size: 11pt; color: var(--text-dim); margin-bottom: 48px; }
+.cover-meta div { display: flex; flex-direction: column; gap: 5px; align-items: center; }
+.cover-meta .label { font-size: 8pt; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); }
+.cover-meta .value { font-weight: 400; color: var(--text); }
+.cover-quote { font-family: "Cinzel", serif; font-style: italic; font-weight: 400; font-size: 18pt; color: var(--turquoise); max-width: 700px; margin: 0 auto; line-height: 1.8; border-left: 6px solid var(--turquoise); padding-left: 32px; }
+
+.deco-corner { position: absolute; width: 80px; height: 80px; border: 3px solid var(--gold); opacity: 0.4; }
+.deco-corner.tl { top: 15mm; left: 15mm; border-right: none; border-bottom: none; border-radius: 14px 0 0 0; }
+.deco-corner.tr { top: 15mm; right: 15mm; border-left: none; border-bottom: none; border-radius: 0 14px 0 0; }
+.deco-corner.bl { bottom: 15mm; left: 15mm; border-right: none; border-top: none; border-radius: 0 0 0 14px; }
+.deco-corner.br { bottom: 15mm; right: 15mm; border-left: none; border-top: none; border-radius: 0 0 14px 0; }
+
+.gold-line { height: 4px; background: linear-gradient(90deg, transparent, var(--gold), transparent); margin: 28px 0; }
+.turquoise-line { height: 2px; background: linear-gradient(90deg, transparent, var(--turquoise), transparent); margin: 20px 0; }
+.magenta-line { height: 1.5px; background: linear-gradient(90deg, transparent, var(--magenta), transparent); margin: 18px 0; }
+.electric-line { height: 1.5px; background: linear-gradient(90deg, transparent, var(--electric-blue), transparent); margin: 18px 0; }
+
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin: 32px 0; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin: 28px 0; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin: 28px 0; }
+
+.art-card { background: linear-gradient(145deg, var(--obsidian-card), var(--obsidian-deep)); border: 1px solid var(--obsidian-border); border-radius: 24px; padding: 36px; position: relative; overflow: hidden; transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease; }
+.art-card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 5px; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+.art-card.gold-border { border-color: var(--gold); }
+.art-card.turquoise-border { border-color: var(--turquoise); }
+.art-card.magenta-border { border-color: var(--magenta); }
+.art-card.electric-border { border-color: var(--electric-blue); }
+.art-card:hover { transform: translateY(-6px); box-shadow: 0 32px 64px rgba(0,0,0,0.5), 0 0 0 1px var(--gold); border-color: var(--gold); }
+.art-card h3 { font-family: "Cinzel", serif; font-weight: 700; font-size: 16pt; color: var(--gold); margin-bottom: 16px; }
+.art-card p { font-size: 10.5pt; line-height: 1.8; }
+
+ul.art-list { list-style: none; padding: 0; margin: 18px 0; }
+ul.art-list li { position: relative; padding-left: 32px; margin: 14px 0; color: var(--text-dim); font-size: 10.5pt; line-height: 1.75; }
+ul.art-list li::before { content: "◆"; position: absolute; left: 0; color: var(--gold); font-size: 10pt; }
+
+.art-table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 9.5pt; font-family: "Outfit", sans-serif; page-break-inside: avoid; }
+.art-table th, .art-table td { padding: 14px 16px; text-align: left; border: 1px solid var(--obsidian-border); }
+.art-table th { background: var(--obsidian-card); font-family: "Space Grotesk", sans-serif; font-weight: 600; font-size: 8.5pt; letter-spacing: 0.05em; text-transform: uppercase; color: var(--gold); }
+.art-table td { color: var(--text-dim); background: var(--obsidian-card); }
+.art-table tr:nth-child(even) td { background: var(--obsidian-deep); }
+.art-table tr:hover td { background: rgba(212,175,55,0.1); }
+
+.art-callout { border-left: 6px solid var(--gold); background: linear-gradient(90deg, rgba(212,175,55,0.12), transparent); padding: 24px 28px; margin: 28px 0; border-radius: 0 20px 20px 0; position: relative; }
+.art-callout.turquoise { border-color: var(--turquoise); background: linear-gradient(90deg, rgba(0,212,170,0.12), transparent); }
+.art-callout.magenta { border-color: var(--magenta); background: linear-gradient(90deg, rgba(244,114,182,0.12), transparent); }
+.art-callout.electric { border-color: var(--electric-blue); background: linear-gradient(90deg, rgba(0,191,255,0.12), transparent); }
+.art-callout.warning { border-color: var(--magenta); background: linear-gradient(90deg, rgba(244,114,182,0.15), transparent); }
+.art-callout.success { border-color: var(--turquoise); background: linear-gradient(90deg, rgba(0,212,170,0.15), transparent); }
+.art-callout-title { font-family: "Space Grotesk", sans-serif; font-weight: 600; font-size: 9pt; text-transform: uppercase; letter-spacing: 0.08em; color: var(--gold); margin-bottom: 12px; }
+.art-callout.turquoise .art-callout-title { color: var(--turquoise); }
+.art-callout.magenta .art-callout-title { color: var(--magenta); }
+.art-callout.electric .art-callout-title { color: var(--electric-blue); }
+.art-callout.warning .art-callout-title { color: var(--magenta); }
+.art-callout.success .art-callout-title { color: var(--turquoise); }
+
+.art-quote { font-family: "Cinzel", serif; font-style: italic; font-weight: 400; font-size: 16pt; line-height: 1.85; color: var(--turquoise); margin: 32px 0; padding: 24px 32px; border-left: 6px solid var(--turquoise); background: rgba(0,212,170,0.06); border-radius: 0 12px 12px 0; }
+
+.provenance { font-size: 6.5pt; color: var(--gold); font-family: "Space Grotesk", sans-serif; text-transform: uppercase; letter-spacing: 0.05em; }
+.provenance.ai { color: var(--magenta); }
+.provenance.pe { color: var(--turquoise); }
+.provenance.rn { color: var(--electric-blue); }
+
+.badge { display: inline-flex; align-items: center; gap: 5px; padding: 4px 12px; border-radius: 5px; font-size: 7pt; font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em; font-family: "Outfit", sans-serif; }
+.badge-verified { background: rgba(0,212,170,0.15); color: var(--turquoise); border: 1px solid var(--turquoise); }
+.badge-tested { background: rgba(0,212,170,0.1); color: var(--turquoise); border: 1px solid var(--turquoise-dim); }
+.badge-built { background: rgba(212,175,55,0.15); color: var(--gold); border: 1px solid var(--gold); }
+.badge-partial { background: rgba(244,114,182,0.15); color: var(--magenta); border: 1px solid var(--magenta); }
+.badge-simulated { background: var(--obsidian-border); color: var(--text-muted); border: 1px solid var(--obsidian-border); }
+.badge-proposed { background: rgba(212,175,55,0.1); color: var(--gold); border: 1px solid var(--gold-dim); }
+.badge-experimental { background: rgba(0,191,255,0.15); color: var(--electric-blue); border: 1px solid var(--electric-blue); }
+.historical { background: var(--obsidian-border); color: var(--text-muted); border: 1px solid var(--obsidian-border); }
+.badge-unverified { background: rgba(244,114,182,0.1); color: var(--magenta); border: 1px solid var(--magenta-dim); }
+.badge-blocked { background: var(--obsidian); color: var(--text-muted); border: 1px solid var(--obsidian-border); }
+.badge-projected { background: var(--obsidian-border); color: var(--text-muted); border: 1px solid var(--obsidian-border); }
+.badge-planned { background: rgba(212,175,55,0.1); color: var(--gold); border: 1px solid var(--gold-dim); }
+
+.footnote { font-size: 8pt; color: var(--text-muted); margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--obsidian-border); }
+.footnote sup { font-size: 6.5pt; vertical-align: super; color: var(--gold); }
+
+.ascii-diagram { font-family: "Space Grotesk", monospace; font-size: 7.5pt; line-height: 1.4; background: var(--obsidian-card); border: 1px solid var(--obsidian-border); border-radius: 12px; padding: 16px; overflow-x: auto; color: var(--text-dim); white-space: pre-wrap; word-wrap: break-word; margin: 20px 0; page-break-inside: avoid; }
+
+/* Cover page */
+.cover-page { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; min-height: 100vh; position: relative; background: radial-gradient(ellipse at 50% 20%, rgba(212,175,55,0.25) 0%, transparent 55%), radial-gradient(ellipse at 50% 75%, rgba(244,114,182,0.16) 0%, transparent 45%), radial-gradient(ellipse at 15% 15%, rgba(0,191,255,0.15) 0%, transparent 40%), var(--obsidian); }
+.cover-page .deco-corner { opacity: 0.5; }
+.cover-page::before { content: ""; position: absolute; inset: 0; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 500 500' fill='none' stroke='%23d4af37' stroke-width='0.6' opacity='0.05'%3E%3Cpath d='M250 40 Q150 100 60 200 Q40 350 100 400 Q150 440 250 460 Q350 440 400 400 Q440 350 400 300 Q440 200 380 140 Q440 100 340 70 Q320 30 250 20 Q180 20 100 70 Q40 100 40 180 Q40 280 80 320 Q80 380 150 400 Q250 440 250 460 Q350 440 400 400 Q460 350 400 300 Q460 150 400 100 Q460 50 380 40 Q320 10 180 40 Q100 30 60 50 Q20 80 20 140 Q20 300 40 360 Q20 440 60 410 Q60 490 250 490 Q440 490 440 300 Q490 200 490 100 Q490 10 440 20 Q400 10 340 40 Q300 10 200 30 Q140 10 80 40 Q10 50 20 120 Q10 280 40 340 Q20 420 80 410 Q80 480 250 490 Z'/%3E%3Cellipse cx='125' cy='125' rx='30' ry='30'/%3E%3Cellipse cx='375' cy='125' rx='30' ry='30'/%3E%3Cellipse cx='250' cy='250' rx='55' ry='40'/%3E%3C/svg%3E"); background-size: 600px; background-repeat: no-repeat; background-position: center; opacity: 0.06; pointer-events: none; z-index: 0; }
+.cover-page .deco-corner { opacity: 0.5; }
+.cover-title { font-family: "Cinzel", serif; font-weight: 900; font-size: clamp(56pt, 11vw, 90pt); line-height: 1.0; letter-spacing: -0.03em; color: var(--text); margin: 0 0 12px; text-shadow: 0 0 70px var(--gold-glow), 0 0 140px var(--gold-glow); }
+.cover-title .gold { color: var(--gold); text-shadow: 0 0 60px var(--gold-glow); }
+.cover-title .turquoise { color: var(--turquoise); text-shadow: 0 0 60px var(--turquoise-glow); }
+.cover-title .magenta { color: var(--magenta); text-shadow: 0 0 60px var(--magenta-glow); }
+.cover-title .electric { color: var(--electric-blue); text-shadow: 0 0 60px var(--electric-blue-glow); }
+.cover-subtitle { font-family: "Outfit", sans-serif; font-size: clamp(20pt, 4vw, 32pt); font-weight: 300; line-height: 1.7; color: var(--text-dim); max-width: 850px; margin: 16px auto 36px; letter-spacing: 0.01em; }
+.cover-tagline { font-family: "Cinzel", serif; font-weight: 600; font-size: clamp(22pt, 4.5vw, 38pt); letter-spacing: 0.03em; color: var(--gold); margin-bottom: 56px; text-shadow: 0 0 40px var(--gold-glow); }
+.cover-meta { display: flex; flex-wrap: wrap; gap: 28px 56px; justify-content: center; font-family: "Outfit", sans-serif; font-size: 12pt; color: var(--text-dim); margin-bottom: 56px; }
+.cover-meta div { display: flex; flex-direction: column; gap: 6px; align-items: center; }
+.cover-meta .label { font-size: 9pt; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); }
+.cover-meta .value { font-weight: 400; color: var(--text); }
+.cover-quote { font-family: "Cinzel", serif; font-style: italic; font-weight: 400; font-size: 20pt; color: var(--turquoise); max-width: 750px; margin: 0 auto; line-height: 1.85; border-left: 7px solid var(--turquoise); padding-left: 36px; }
+
+.deco-corner { position: absolute; width: 90px; height: 90px; border: 4px solid var(--gold); opacity: 0.45; }
+.deco-corner.tl { top: 15mm; left: 15mm; border-right: none; border-bottom: none; border-radius: 16px 0 0 0; }
+.deco-corner.tr { top: 15mm; right: 15mm; border-left: none; border-bottom: none; border-radius: 0 16px 0 0; }
+.deco-corner.bl { bottom: 15mm; left: 15mm; border-right: none; border-top: none; border-radius: 0 0 0 16px; }
+.deco-corner.br { bottom: 15mm; right: 15mm; border-left: none; border-top: none; border-radius: 0 0 16px 0; }
+
+.gold-line { height: 5px; background: linear-gradient(90deg, transparent, var(--gold), var(--gold-light), var(--gold), transparent); margin: 32px 0; }
+.turquoise-line { height: 2px; background: linear-gradient(90deg, transparent, var(--turquoise), transparent); margin: 20px 0; }
+.magenta-line { height: 2px; background: linear-gradient(90deg, transparent, var(--magenta), transparent); margin: 18px 0; }
+.electric-line { height: 2px; background: linear-gradient(90deg, transparent, var(--electric-blue), transparent); margin: 18px 0; }
+
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; margin: 36px 0; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin: 32px 0; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; margin: 32px 0; }
+
+.art-card { background: linear-gradient(145deg, var(--obsidian-card), var(--obsidian-deep)); border: 1px solid var(--obsidian-border); border-radius: 28px; padding: 40px; position: relative; overflow: hidden; transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease; }
+.art-card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 6px; background: linear-gradient(90deg, transparent, var(--gold), var(--gold-light), var(--gold), transparent); }
+.art-card.gold-border { border-color: var(--gold); }
+.art-card.turquoise-border { border-color: var(--turquoise); }
+.art-card.magenta-border { border-color: var(--magenta); }
+.art-card.electric-border { border-color: var(--electric-blue); }
+.art-card:hover { transform: translateY(-8px); box-shadow: 0 40px 80px rgba(0,0,0,0.6), 0 0 0 2px var(--gold); border-color: var(--gold); }
+.art-card h3 { font-family: "Cinzel", serif; font-weight: 700; font-size: 17pt; color: var(--gold); margin-bottom: 18px; }
+.art-card p { font-size: 11pt; line-height: 1.85; }
+
+ul.art-list { list-style: none; padding: 0; margin: 20px 0; }
+ul.art-list li { position: relative; padding-left: 36px; margin: 16px 0; color: var(--text-dim); font-size: 11pt; line-height: 1.8; }
+ul.art-list li::before { content: "◆"; position: absolute; left: 0; color: var(--gold); font-size: 11pt; }
+
+.art-table { width: 100%; border-collapse: collapse; margin: 24px 0; font-size: 10pt; font-family: "Outfit", sans-serif; page-break-inside: avoid; }
+.art-table th, .art-table td { padding: 16px 18px; text-align: left; border: 1px solid var(--obsidian-border); }
+.art-table th { background: var(--obsidian-card); font-family: "Space Grotesk", sans-serif; font-weight: 600; font-size: 9pt; letter-spacing: 0.05em; text-transform: uppercase; color: var(--gold); }
+.art-table td { color: var(--text-dim); background: var(--obsidian-card); }
+.art-table tr:nth-child(even) td { background: var(--obsidian-deep); }
+.art-table tr:hover td { background: rgba(212,175,55,0.12); }
+
+.art-callout { border-left: 7px solid var(--gold); background: linear-gradient(90deg, rgba(212,175,55,0.14), transparent); padding: 28px 32px; margin: 32px 0; border-radius: 0 24px 24px 0; position: relative; }
+.art-callout.turquoise { border-color: var(--turquoise); background: linear-gradient(90deg, rgba(0,212,170,0.14), transparent); }
+.art-callout.magenta { border-color: var(--magenta); background: linear-gradient(90deg, rgba(244,114,182,0.14), transparent); }
+.art-callout.electric { border-color: var(--electric-blue); background: linear-gradient(90deg, rgba(0,191,255,0.14), transparent); }
+.art-callout.warning { border-color: var(--magenta); background: linear-gradient(90deg, rgba(244,114,182,0.18), transparent); }
+.art-callout.success { border-color: var(--turquoise); background: linear-gradient(90deg, rgba(0,212,170,0.18), transparent); }
+.art-callout-title { font-family: "Space Grotesk", sans-serif; font-weight: 600; font-size: 10pt; text-transform: uppercase; letter-spacing: 0.08em; color: var(--gold); margin-bottom: 14px; }
+.art-callout.turquoise .art-callout-title { color: var(--turquoise); }
+.art-callout.magenta .art-callout-title { color: var(--magenta); }
+.art-callout.electric .art-callout-title { color: var(--electric-blue); }
+.art-callout.warning .art-callout-title { color: var(--magenta); }
+.art-callout.success .art-callout-title { color: var(--turquoise); }
+
+.art-quote { font-family: "Cinzel", serif; font-style: italic; font-weight: 400; font-size: 18pt; line-height: 1.9; color: var(--turquoise); margin: 36px 0; padding: 28px 36px; border-left: 8px solid var(--turquoise); background: rgba(0,212,170,0.07); border-radius: 0 14px 14px 0; }
+
+.provenance { font-size: 7pt; color: var(--gold); font-family: "Space Grotesk", sans-serif; text-transform: uppercase; letter-spacing: 0.05em; }
+.provenance.ai { color: var(--magenta); }
+.provenance.pe { color: var(--turquoise); }
+.provenance.rn { color: var(--electric-blue); }
+
+.badge { display: inline-flex; align-items: center; gap: 6px; padding: 5px 14px; border-radius: 6px; font-size: 7.5pt; font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em; font-family: "Outfit", sans-serif; }
+.badge-verified { background: rgba(0,212,170,0.15); color: var(--turquoise); border: 1px solid var(--turquoise); }
+.badge-tested { background: rgba(0,212,170,0.1); color: var(--turquoise); border: 1px solid var(--turquoise-dim); }
+.badge-built { background: rgba(212,175,55,0.15); color: var(--gold); border: 1px solid var(--gold); }
+.badge-partial { background: rgba(244,114,182,0.15); color: var(--magenta); border: 1px solid var(--magenta); }
+.badge-simulated { background: var(--obsidian-border); color: var(--text-muted); border: 1px solid var(--obsidian-border); }
+.badge-proposed { background: rgba(212,175,55,0.1); color: var(--gold); border: 1px solid var(--gold-dim); }
+.badge-experimental { background: rgba(0,191,255,0.15); color: var(--electric-blue); border: 1px solid var(--electric-blue); }
+.historical { background: var(--obsidian-border); color: var(--text-muted); border: 1px solid var(--obsidian-border); }
+.badge-unverified { background: rgba(244,114,182,0.1); color: var(--magenta); border: 1px solid var(--magenta-dim); }
+.badge-blocked { background: var(--obsidian); color: var(--text-muted); border: 1px solid var(--obsidian-border); }
+.badge-projected { background: var(--obsidian-border); color: var(--text-muted); border: 1px solid var(--obsidian-border); }
+.badge-planned { background: rgba(212,175,55,0.1); color: var(--gold); border: 1px solid var(--gold-dim); }
+
+.footnote { font-size: 8.5pt; color: var(--text-muted); margin-top: 36px; padding-top: 18px; border-top: 1px solid var(--obsidian-border); }
+.footnote sup { font-size: 7pt; vertical-align: super; color: var(--gold); }
+
+.ascii-diagram { font-family: "Space Grotesk", monospace; font-size: 8pt; line-height: 1.45; background: var(--obsidian-card); border: 1px solid var(--obsidian-border); border-radius: 14px; padding: 18px; overflow-x: auto; color: var(--text-dim); white-space: pre-wrap; word-wrap: break-word; margin: 24px 0; page-break-inside: avoid; }
+
+/* Cover page */
+.cover-page { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; min-height: 100vh; position: relative; background: radial-gradient(ellipse at 50% 18%, rgba(212,175,55,0.28) 0%, transparent 55%), radial-gradient(ellipse at 50% 78%, rgba(244,114,182,0.18) 0%, transparent 45%), radial-gradient(ellipse at 12% 12%, rgba(0,191,255,0.18) 0%, transparent 40%), var(--obsidian); }
+.cover-page .deco-corner { opacity: 0.5; }
+.cover-page::before { content: ""; position: absolute; inset: 0; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 600' fill='none' stroke='%23d4af37' stroke-width='0.7' opacity='0.06'%3E%3Cpath d='M300 50 Q180 120 60 250 Q40 420 120 480 Q180 520 300 500 Q420 520 480 480 Q540 420 480 350 Q540 180 540 100 Q540 20 420 60 Q300 30 200 80 Q80 140 40 220 Q20 300 80 360 Q80 440 140 430 Q180 470 300 480 Q420 470 500 420 Q560 420 560 280 Q560 120 500 60 Q500 10 420 20 Q380 10 260 40 Q140 40 60 80 Q10 160 20 260 Q10 380 40 440 Q20 520 100 470 Q140 510 300 510 Q460 510 580 320 Q590 280 590 150 Q590 30 580 20 Q500 10 420 20 Q340 10 220 40 Q100 40 40 100 Q10 220 40 300 Q20 380 60 420 Q60 500 200 530 Q400 530 550 380 Q590 380 590 220 Q590 60 580 20 Q500 10 420 20 Q340 10 220 40 Q100 40 40 100 Q10 280 40 340 Q20 460 60 500 Z'/%3E%3Cellipse cx='150' cy='150' rx='35' ry='35'/%3E%3Cellipse cx='450' cy='150' rx='35' ry='35'/%3E%3Cellipse cx='300' cy='300' rx='65' ry='50'/%3E%3C/svg%3E"); background-size: 700px; background-repeat: no-repeat; background-position: center; opacity: 0.07; pointer-events: none; z-index: 0; }
+.cover-page .deco-corner { opacity: 0.5; }
+.cover-title { font-family: "Cinzel", serif; font-weight: 900; font-size: clamp(60pt, 12vw, 100pt); line-height: 1.0; letter-spacing: -0.03em; color: var(--text); margin: 0 0 14px; text-shadow: 0 0 80px var(--gold-glow), 0 0 160px var(--gold-glow); }
+.cover-title .gold { color: var(--gold); text-shadow: 0 0 70px var(--gold-glow); }
+.cover-title .turquoise { color: var(--turquoise); text-shadow: 0 0 70px var(--turquoise-glow); }
+.cover-title .magenta { color: var(--magenta); text-shadow: 0 0 70px var(--magenta-glow); }
+.cover-title .electric { color: var(--electric-blue); text-shadow: 0 0 70px var(--electric-blue-glow); }
+.cover-subtitle { font-family: "Outfit", sans-serif; font-size: clamp(22pt, 5vw, 36pt); font-weight: 300; line-height: 1.75; color: var(--text-dim); max-width: 900px; margin: 18px auto 40px; letter-spacing: 0.01em; }
+.cover-tagline { font-family: "Cinzel", serif; font-weight: 600; font-size: clamp(24pt, 5vw, 42pt); letter-spacing: 0.03em; color: var(--gold); margin-bottom: 64px; text-shadow: 0 0 50px var(--gold-glow); }
+.cover-meta { display: flex; flex-wrap: wrap; gap: 32px 64px; justify-content: center; font-family: "Outfit", sans-serif; font-size: 13pt; color: var(--text-dim); margin-bottom: 64px; }
+.cover-meta div { display: flex; flex-direction: column; gap: 7px; align-items: center; }
+.cover-meta .label { font-size: 10pt; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); }
+.cover-meta .value { font-weight: 400; color: var(--text); }
+.cover-quote { font-family: "Cinzel", serif; font-style: italic; font-weight: 400; font-size: 22pt; color: var(--turquoise); max-width: 800px; margin: 0 auto; line-height: 1.9; border-left: 8px solid var(--turquoise); padding-left: 40px; }
+
+.deco-corner { position: absolute; width: 100px; height: 100px; border: 5px solid var(--gold); opacity: 0.5; }
+.deco-corner.tl { top: 15mm; left: 15mm; border-right: none; border-bottom: none; border-radius: 18px 0 0 0; }
+.deco-corner.tr { top: 15mm; right: 15mm; border-left: none; border-bottom: none; border-radius: 0 18px 0 0; }
+.deco-corner.bl { bottom: 15mm; left: 15mm; border-right: none; border-top: none; border-radius: 0 0 0 18px; }
+.deco-corner.br { bottom: 15mm; right: 15mm; border-left: none; border-top: none; border-radius: 0 0 18px 0; }
+
+.gold-line { height: 6px; background: linear-gradient(90deg, transparent, var(--gold), var(--gold-light), var(--gold), transparent); margin: 36px 0; }
+.turquoise-line { height: 3px; background: linear-gradient(90deg, transparent, var(--turquoise), var(--turquoise-light), var(--turquoise), transparent); margin: 24px 0; }
+.magenta-line { height: 2px; background: linear-gradient(90deg, transparent, var(--magenta), var(--magenta-light), var(--magenta), transparent); margin: 20px 0; }
+.electric-line { height: 2px; background: linear-gradient(90deg, transparent, var(--electric-blue), transparent); margin: 20px 0; }
+
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin: 40px 0; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; margin: 36px 0; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; margin: 32px 0; }
+
+.art-card { background: linear-gradient(145deg, var(--obsidian-card), var(--obsidian-deep)); border: 1px solid var(--obsidian-border); border-radius: 32px; padding: 44px; position: relative; overflow: hidden; transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease; }
+.art-card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 7px; background: linear-gradient(90deg, transparent, var(--gold), var(--gold-light), var(--gold), transparent); }
+.art-card.gold-border { border-color: var(--gold); }
+.art-card.turquoise-border { border-color: var(--turquoise); }
+.art-card.magenta-border { border-color: var(--magenta); }
+.art-card.electric-border { border-color: var(--electric-blue); }
+.art-card:hover { transform: translateY(-10px); box-shadow: 0 48px 96px rgba(0,0,0,0.7), 0 0 0 2px var(--gold); border-color: var(--gold); }
+.art-card h3 { font-family: "Cinzel", serif; font-weight: 700; font-size: 18pt; color: var(--gold); margin-bottom: 20px; }
+.art-card p { font-size: 11.5pt; line-height: 1.9; }
+
+ul.art-list { list-style: none; padding: 0; margin: 22px 0; }
+ul.art-list li { position: relative; padding-left: 40px; margin: 18px 0; color: var(--text-dim); font-size: 11.5pt; line-height: 1.85; }
+ul.art-list li::before { content: "◆"; position: absolute; left: 0; color: var(--gold); font-size: 12pt; }
+
+.art-table { width: 100%; border-collapse: collapse; margin: 28px 0; font-size: 10.5pt; font-family: "Outfit", sans-serif; page-break-inside: avoid; }
+.art-table th, .art-table td { padding: 18px 20px; text-align: left; border: 1px solid var(--obsidian-border); }
+.art-table th { background: var(--obsidian-card); font-family: "Space Grotesk", sans-serif; font-weight: 600; font-size: 9.5pt; letter-spacing: 0.05em; text-transform: uppercase; color: var(--gold); }
+.art-table td { color: var(--text-dim); background: var(--obsidian-card); }
+.art-table tr:nth-child(even) td { background: var(--obsidian-deep); }
+.art-table tr:hover td { background: rgba(212,175,55,0.15); }
+
+.art-callout { border-left: 8px solid var(--gold); background: linear-gradient(90deg, rgba(212,175,55,0.16), transparent); padding: 32px 36px; margin: 36px 0; border-radius: 0 28px 28px 0; position: relative; }
+.art-callout.turquoise { border-color: var(--turquoise); background: linear-gradient(90deg, rgba(0,212,170,0.16), transparent); }
+.art-callout.magenta { border-color: var(--magenta); background: linear-gradient(90deg, rgba(244,114,182,0.16), transparent); }
+.art-callout.electric { border-color: var(--electric-blue); background: linear-gradient(90deg, rgba(0,191,255,0.16), transparent); }
+.art-callout.warning { border-color: var(--magenta); background: linear-gradient(90deg, rgba(244,114,182,0.2), transparent); }
+.art-callout.success { border-color: var(--turquoise); background: linear-gradient(90deg, rgba(0,212,170,0.2), transparent); }
+.art-callout-title { font-family: "Space Grotesk", sans-serif; font-weight: 600; font-size: 11pt; text-transform: uppercase; letter-spacing: 0.08em; color: var(--gold); margin-bottom: 16px; }
+.art-callout.turquoise .art-callout-title { color: var(--turquoise); }
+.art-callout.magenta .art-callout-title { color: var(--magenta); }
+.art-callout.electric .art-callout-title { color: var(--electric-blue); }
+.art-callout.warning .art-callout-title { color: var(--magenta); }
+.art-callout.success .art-callout-title { color: var(--turquoise); }
+
+.art-quote { font-family: "Cinzel", serif; font-style: italic; font-weight: 400; font-size: 20pt; line-height: 1.95; color: var(--turquoise); margin: 40px 0; padding: 32px 40px; border-left: 10px solid var(--turquoise); background: rgba(0,212,170,0.08); border-radius: 0 16px 16px 0; }
+
+.provenance { font-size: 8pt; color: var(--gold); font-family: "Space Grotesk", sans-serif; text-transform: uppercase; letter-spacing: 0.05em; }
+.provenance.ai { color: var(--magenta); }
+.provenance.pe { color: var(--turquoise); }
+.provenance.rn { color: var(--electric-blue); }
+
+.badge { display: inline-flex; align-items: center; gap: 7px; padding: 6px 16px; border-radius: 7px; font-size: 8.5pt; font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em; font-family: "Outfit", sans-serif; }
+.badge-verified { background: rgba(0,212,170,0.15); color: var(--turquoise); border: 1px solid var(--turquoise); }
+.badge-tested { background: rgba(0,212,170,0.1); color: var(--turquoise); border: 1px solid var(--turquoise-dim); }
+.badge-built { background: rgba(212,175,55,0.15); color: var(--gold); border: 1px solid var(--gold); }
+.badge-partial { background: rgba(244,114,182,0.15); color: var(--magenta); border: 1px solid var(--magenta); }
+.badge-simulated { background: var(--obsidian-border); color: var(--text-muted); border: 1px solid var(--obsidian-border); }
+.badge-proposed { background: rgba(212,175,55,0.1); color: var(--gold); border: 1px solid var(--gold-dim); }
+.badge-experimental { background: rgba(0,191,255,0.15); color: var(--electric-blue); border: 1px solid var(--electric-blue); }
+.historical { background: var(--obsidian-border); color: var(--text-muted); border: 1px solid var(--obsidian-border); }
+.badge-unverified { background: rgba(244,114,182,0.1); color: var(--magenta); border: 1px solid var(--magenta-dim); }
+.badge-blocked { background: var(--obsidian); color: var(--text-muted); border: 1px solid var(--obsidian-border); }
+.badge-projected { background: var(--obsidian-border); color: var(--text-muted); border: 1px solid var(--obsidian-border); }
+.badge-planned { background: rgba(212,175,55,0.1); color: var(--gold); border: 1px solid var(--gold-dim); }
+
+.footnote { font-size: 9pt; color: var(--text-muted); margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--obsidian-border); }
+.footnote sup { font-size: 7.5pt; vertical-align: super; color: var(--gold); }
+
+.ascii-diagram { font-family: "Space Grotesk", monospace; font-size: 9pt; line-height: 1.5; background: var(--obsidian-card); border: 1px solid var(--obsidian-border); border-radius: 16px; padding: 20px; overflow-x: auto; color: var(--text-dim); white-space: pre-wrap; word-wrap: break-word; margin: 28px 0; page-break-inside: avoid; }
+
+/* Print optimizations */
+@media print {
+  body { font-size: 11pt; }
+  .page { min-height: auto; }
+  .content { padding: 18mm 14mm 24mm; }
+  .content-narrow { padding: 16mm 14mm 22mm; }
+  .cover-page { min-height: auto; }
+  h1 { font-size: 24pt; }
+  h2 { font-size: 18pt; }
+  .section-main-title { font-size: 30pt; }
+  .cover-title { font-size: 56pt; }
+  .cover-subtitle { font-size: 18pt; }
+  .cover-tagline { font-size: 20pt; }
+  .art-table { font-size: 9pt; }
+  .ascii-diagram { font-size: 8pt; }
+}
+</style>
+</head>
+<body>
+
+<div class="running-header-left">SOVEREIGN PEU — TECUANI IMPERIAL COMMEMORATIVE EDITION</div>
+<div class="running-header-center">Una inspiración nacional, sembrada en código</div>
+<div class="running-header-right">Collector's Edition · 2026</div>
+<div class="running-footer-left">CONFIDENTIAL — Collector's Edition</div>
+<div class="running-footer-center">Proudly from Mexico to the world</div>
+<div class="running-footer-right"><span class="page-counter"></span> / {{TOTAL_PAGES}}</div>
+
+<!-- ============ COVER PAGE ============ -->
+<div class="page cover-page">
+  <div class="deco-corner tl"></div>
+  <div class="deco-corner tr"></div>
+  <div class="deco-corner bl"></div>
+  <div class="deco-corner br"></div>
+  
+  <div class="content">
+    <h1 class="cover-title">SOVEREIGN PEU<br><span class="gold">PRIVACY</span> <span class="turquoise">ENFORCEMENT</span> <span class="magenta">UNIT</span></h1>
+    <p class="cover-subtitle">TECUANI IMPERIAL — COMMEMORATIVE EDITION</p>
+    <p class="cover-tagline">Una inspiración nacional, sembrada en código</p>
+    <div class="cover-meta">
+      <div><span class="label">Edición</span><span class="value">Primera / Limitada / 2026</span></div>
+      <div><span class="label">Origen</span><span class="value">Piedras Negras, Coahuila</span></div>
+      <div><span class="label">Arquitecto</span><span class="value">Jaime Rivera Zamorano</span></div>
+      <div><span class="label">Clasificación</span><span class="value">Coleccionista / Limitada</span></div>
+    </div>
+    <p class="cover-quote">"Tres oportunidades independientes. Una visión tecnológica conectada. El operador manda; la IA asiste."</p>
+  </div>
+</div>
+
+<!-- ============ CAPÍTULO I: SOVEREIGN PEU ============ -->
+<div class="page">
+  <div class="deco-corner tl"></div>
+  <div class="deco-corner tr"></div>
+  <div class="deco-corner bl"></div>
+  <div class="deco-corner br"></div>
+  <div class="content-narrow">
+    <div class="section-block">
+      <span class="section-number">Capítulo I</span>
+      <h1 class="section-main-title"><span class="gold">SOVEREIGN PEU</span></h1>
+      <p class="section-subtitle-text">Privacy Enforcement Unit — La unidad fundacional. Principios morales sembrados en código.</p>
+    </div>
+
+    <div class="art-quote">
+      "La privacidad por arquitectura. La autoridad como código. El mando humano como primitiva."
+    </div>
+
+    <h2>El Manifiesto</h2>
+    <p>Sovereign PEU no nació de un requisito de mercado. Nació de una convicción moral: la privacidad es un derecho constitucional, no una opción de configuración. La autoridad pertenece al ser humano, no al algoritmo. La ejecución sin supervisión es una traición a la responsabilidad.</p>
+
+    <h2>Cuatro Pilares</h2>
+    <div class="grid-2">
+      <div class="art-card gold-border">
+        <h3>PROTECCIÓN</h3>
+        <p>Privacidad como derecho constitucional (Art. 16). Ejecución local-first. Zero cloud dependencies. Los datos nunca salen del dominio del operador sin consentimiento explícito.</p>
+      </div>
+      <div class="art-card gold-border">
+        <h3>DISCIPLINA</h3>
+        <p>Zero-tolerance enforcement. Warrant + Green Light requeridos para cada acción privilegiada. Tres strikes = token quemado. Escalación a SIT en 3.</p>
+      </div>
+      <div class="art-card gold-border">
+        <h3>JUSTICIA</h3>
+        <p>LawGic Judge — única autoridad Green Light. 3FA autenticación. Warrants L1–L5. Override máximo 2. Justice log. Verdict archive. Room Fall fail-closed.</p>
+      </div>
+      <div class="art-card gold-border">
+        <h3>RESPONSABILIDAD HUMANA</h3>
+        <p>Operador retiene autoridad suprema. IA propone; operador decide. No ejecución industrial autónoma. Rank 5 = operador humano. IA asiste; operador manda.</p>
+      </div>
+    </div>
+
+    <h2>Inspiración Constitucional</h2>
+    <p>Artículo 16 de la Constitución Política de los Estados Unidos Mexicanos: derecho a la privacidad y protección de datos personales. Esto no es cumplimiento — es restricción arquitectónica que da forma a cada capa de Sovereign PEU. <strong>Inspiración, no certificación.</strong> Sin afiliación militar, endorsement gubernamental, o certificación constitucional implícita.</p>
+
+    <div class="art-callout warning">
+      <div class="art-callout-title">Disclaimer</div>
+      <p>La inspiración en estructuras de comando del Marine Corps y el Artículo 16 constitucional son referencias de diseño. No implican afiliación militar, endorsement gubernamental, ni certificación constitucional.</p>
+    </div>
+
+    <div class="gold-line"></div>
+    <p class="footnote"><sup>1</sup> Inspiración, no certificación. Sin afiliación militar, endorsement gubernamental, o certificación constitucional implícita.</p>
+  </div>
+</div>
+
+<!-- ============ CAPÍTULO II: ARQUITECTURA DE CONFIANZA ============ -->
+<div class="page">
+  <div class="deco-corner tl"></div>
+  <div class="deco-corner tr"></div>
+  <div class="deco-corner bl"></div>
+  <div class="deco-corner br"></div>
+  <div class="content-narrow">
+    <div class="section-block">
+      <span class="section-number">Capítulo II</span>
+      <h1 class="section-main-title"><span class="gold">Arquitectura</span> <span class="turquoise">de Confianza</span></h1>
+      <p class="section-subtitle-text">Six-room zero-trust mesh. 0.27s tick. Human authority as architectural primitive.</p>
+    </div>
+
+    <h2>El Mesh de Seis Salas</h2>
+    <table class="art-table">
+      <thead><tr><th>Sala</th><th>Rol</th><th>Capacidad Clave</th><th>Estado</th></tr></thead>
+      <tbody>
+        <tr><td>Room 0 — APEX SOC</td><td>Coordinación suprema</td><td>Cross-room intel, GL consensus, threat radar, verdict feed</td><td><span class="badge-built">BUILT</span></td></tr>
+        <tr><td>Room 1 — CYPHER REIGN</td><td>Autenticación trigger</td><td>3FA workflow, token validation, identity verification</td><td><span class="badge-built">BUILT</span></td></tr>
+        <tr><td>Room 2 — LAWGIC JUDGE</td><td>Autoridad Green Light</td><td>3FA, warrants L1–L5, Room Fall, override (2 max), justice log</td><td><span class="badge-built">BUILT</span></td></tr>
+        <tr><td>Room 3 — RETRIBUTION</td><td>Evaluación/Respuesta</td><td>Warrant evaluation, authorized response, SIT escalation</td><td><span class="badge-built">BUILT</span></td></tr>
+        <tr><td>Room 4 — AIZONE</td><td>Inteligencia de zona</td><td>Interceptor, Tank Token request, zone intelligence</td><td><span class="badge-built">BUILT</span></td></tr>
+        <tr><td>Room 5 — SIT</td><td>Inteligencia especial</td><td>Special intel, tactical reporting, authorized mission protocols</td><td><span class="badge-built">BUILT</span></td></tr>
+      </tbody>
+    </table>
+
+    <h2>8CV Engine — El Corazón</h2>
+    <p>El 8CV (8-Cycle Validation) Engine sincroniza las seis salas a través de un ciclo determinista de 0.27 segundos.</p>
+
+    <div class="ascii-diagram">
+8CV TICK (0.27s)
+┌─────┬─────┬─────┬─────┬─────┬─────┬─────┬─────┐
+│ C1  │ C2  │ C3  │ C4  │ C5  │ C6  │ C7  │ C8  │
+│Validate│Energy │Sync  │Route │Check │Flow  │Commit│Tick │
+│Token  │Flow   │Rooms │Cmd   │GL    │Energy│State │End  │
+└─────┴─────┴─────┴─────┴─────┴─────┴─────┴─────┘
+    </div>
+
+    <div class="grid-2">
+      <div class="art-card turquoise-border">
+        <h3>Especificaciones 8CV</h3>
+        <ul class="art-list">
+          <li>Tick rate: 0.27s (determinista)</li>
+          <li>6-room mesh synchronization</li>
+          <li>Token validation: 222K/sec/core <span class="badge-unverified">UNVERIFIED</span></li>
+          <li>FlexToken verification: 523K/sec/core <span class="badge-unverified">UNVERIFIED</span></li>
+          <li>Energy flow synchronization</li>
+          <li>Deterministic scheduling</li>
+        </ul>
+      </div>
+      <div class="art-card turquoise-border">
+        <h3>Evidencia de Benchmarks</h3>
+        <ul class="art-list">
+          <li>Fuente: <code>bench_sovereign.cpp</code></li>
+          <li>Token validation: 222K+/sec/core <span class="badge-unverified">UNVERIFIED</span></li>
+          <li>FlexToken: 523K+/sec/core <span class="badge-unverified">UNVERIFIED</span></li>
+          <li>HMAC derivations: 222K+/sec <span class="badge-unverified">UNVERIFIED</span></li>
+          <li>Suite existe, no corrida independientemente</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2>Autoridad de Tokens: 3FA</h2>
+    <div class="grid-2">
+      <div class="art-card">
+        <h3>UNDISPUTED Tokens</h3>
+        <p>Operaciones de alto valor. Hardware-bound. Requieren tres factores. Uso: Green Light issuance, War Mode, Room Fall, key ceremonies.</p>
+      </div>
+      <div class="art-card">
+        <h3>FLEX Tokens</h3>
+        <p>Workflows operacionales. Subordinados a UNDISPUTED. Requieren 2 de 3 factores. Uso: operaciones rutinarias, development workflows, testing.</p>
+      </div>
+    </div>
+
+    <h2>Factores 3FA</h2>
+    <table class="art-table">
+      <thead><tr><th>Factor</th><th>Descripción</th><th>Implementación</th></tr></thead>
+      <tbody>
+        <tr><td>Something You Have</td><td>Token físico / hardware key</td><td>UNDISPUTED/FLEX token</td></tr>
+        <tr><td>Something You Know</td><td>PIN / passphrase</td><td>CrossBolt PIN A/B</td></tr>
+        <tr><td>Something You Are</td><td>Hardware DNA / biometric</td><td>Monitus hardware binding</td></tr>
+      </tbody>
+    </table>
+
+    <div class="gold-line"></div>
+    <p class="footnote"><sup>1</sup> Cifras de benchmarks de comentarios en código fuente; suite existe pero no corrida independientemente.</p>
+  </div>
+</div>
+
+<!-- ============ CAPÍTULO III: COMPONENTES NUCLEARES ============ -->
+<div class="page">
+  <div class="deco-corner tl"></div>
+  <div class="deco-corner tr"></div>
+  <div class="deco-corner bl"></div>
+  <div class="deco-corner br"></div>
+  <div class="content-narrow">
+    <div class="section-block">
+      <span class="section-number">Capítulo III</span>
+      <h1 class="section-main-title"><span class="gold">Componentes</span> <span class="turquoise">Nucleares</span></h1>
+      <p class="section-subtitle-text">Implementaciones autoritativas — LawGic, 8CV, Buzzkill, PredatorGate, Python Servers</p>
+    </div>
+
+    <h2>Componentes de Seguridad Core</h2>
+    <table class="art-table">
+      <thead><tr><th>Componente</th><th>Líneas</th><th>Capacidad Clave</th><th>Estado</th></tr></thead>
+      <tbody>
+        <tr><td>LawGic Judge</td><td>1,060</td><td>3FA, warrants L1–L5, Green Light, Room Fall, override (2 max), justice log</td><td><span class="badge-built">BUILT</span></td></tr>
+        <tr><td>8CV Engine</td><td>~2,000</td><td>6-room mesh, 0.27s tick, 222K validaciones/sec/core</td><td><span class="badge-built">BUILT</span></td></tr>
+        <tr><td>Buzzkill</td><td>~800</td><td>Warrant+GL requeridos, zero-tolerance, SIT escalation at 3</td><td><span class="badge-built">BUILT</span></td></tr>
+        <tr><td>PredatorGate</td><td>~600</td><td>HMAC token birth/admit, replay, rate-limit, strike/burn, mlock</td><td><span class="badge-built">BUILT</span></td></tr>
+        <tr><td>Python Judge Server</td><td>~200</td><td><strong>Único emisor Green Light</strong> — HMAC-SHA256 ruling signatures</td><td><span class="badge-built">BUILT</span></td></tr>
+        <tr><td>Python ERM Server</td><td>~150</td><td>Evidence scoring (threshold 0.75 cumulative)</td><td><span class="badge-built">BUILT</span></td></tr>
+        <tr><td>Room 0 SOC/Apex</td><td>~1,200</td><td>Cross-room intel, GL consensus, threat radar, verdict feed</td><td><span class="badge-built">BUILT</span></td></tr>
+        <tr><td>ScrambleBoot</td><td>~400</td><td>Hardening, key distribution, MDM detection, rotation</td><td><span class="badge-built">BUILT</span></td></tr>
+      </tbody>
+    </table>
+
+    <h2>LawGic Judge — Room 2 Core</h2>
+    <div class="art-card gold-border">
+      <h3>LawGic Judge — Room 2 Core</h3>
+      <p><strong>Archivo:</strong> <code>Sovereign_PEU/src/rooms/room2_lawgic/room_core.cpp</code> (1,060 líneas C++20)<br>
+      <strong>Commit:</strong> <code>6957962</code></p>
+      <ul class="art-list">
+        <li>3FA authentication workflow</li>
+        <li>Warrant levels L1–L5 (autoridad graduada)</li>
+        <li>Green Light issuance (HMAC-SHA256 signatures)</li>
+        <li>Room Fall fail-closed behavior</li>
+        <li>Override limit enforcement (max 2)</li>
+        <li>Justice log (audit trail)</li>
+        <li>Verdict archive (persistente)</li>
+      </ul>
+    </div>
+
+    <h2>8CV Engine — El Latido</h2>
+    <div class="art-card turquoise-border">
+      <h3>8CV Engine — El Latido</h3>
+      <p><strong>Archivo:</strong> <code>Sovereign_PEU/src/core/eight_cv.hpp</code> (~2,000 líneas C++20)<br>
+      <strong>Commit:</strong> <code>6957962</code></p>
+      <ul class="art-list">
+        <li>6-room mesh synchronization</li>
+        <li>0.27s deterministic tick cycle</li>
+        <li>8-cycle phases: Validate → Energy → Sync → Route → Check → Flow → Commit → Tick</li>
+        <li>Token validation: 222K/sec/core <span class="badge-unverified">UNVERIFIED</span></li>
+        <li>FlexToken verification: 523K/sec/core <span class="badge-unverified">UNVERIFIED</span></li>
+        <li>Energy flow synchronization across mesh</li>
+      </ul>
+    </div>
+
+    <h2>Buzzkill — Zero-Tolerance Enforcement</h2>
+    <div class="art-card gold-border">
+      <h3>Buzzkill — Zero-Tolerance Enforcement</h3>
+      <p><strong>Archivo:</strong> <code>Sovereign_PEU/src/burners/buzzkill.cpp</code> (~800 líneas C++20)<br>
+      <strong>Commit:</strong> <code>6957962</code></p>
+      <table class="art-table">
+        <thead><tr><th>Regla</th><th>Acción</th><th>Escalación</th></tr></thead>
+        <tbody>
+          <tr><td>Warrant present + GL present</td><td>Execute</td><td>—</td></tr>
+          <tr><td>Warrant missing OR GL missing</td><td>Token ZAPPED</td><td>Count +1</td></tr>
+          <tr><td>3 zaps accumulated</td><td>Token BURNED</td><td>SIT escalation</td></tr>
+          <tr><td>SIT escalation (3+)</td><td>Room Fall</td><td>System lockdown</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>PredatorGate — Token Lifecycle</h2>
+    <div class="art-card turquoise-border">
+      <h3>PredatorGate — Token Lifecycle Gateway</h3>
+      <p><strong>Archivo:</strong> <code>Sovereign_PEU/src/burners/predator_gate.cpp</code> (~600 líneas C++20)<br>
+      <strong>Commit:</strong> <code>6957962</code></p>
+      <ul class="art-list">
+        <li>Token birth: HMAC-SHA256 generation with hardware binding</li>
+        <li>Token admit: CrossBolt PIN A/B verification</li>
+        <li>Replay protection: Nonce + timestamp validation</li>
+        <li>Rate limiting: Per-token, per-room, per-window</li>
+        <li>Strike/burn: 3 strikes = token burned (mlock memory protection)</li>
+      </ul>
+    </div>
+
+    <div class="gold-line"></div>
+    <p class="footnote"><sup>2</sup> Todas las rutas de componentes verificadas contra commit <code>6957962</code>.</p>
+  </div>
+</div>
+
+<!-- ============ CAPÍTULO IV: PYTHON SERVICES ============ -->
+<div class="page">
+  <div class="deco-corner tl"></div>
+  <div class="deco-corner tr"></div>
+  <<div class="deco-corner bl"></div>
+  <div class="deco-corner br"></div>
+  <div class="content-narrow">
+    <div class="section-block">
+      <span class="section-number">Capítulo IV</span>
+      <h1 class="section-main-title"><span class="gold">Python</span> <span class="turquoise">Services</span></h1>
+      <p class="section-subtitle-text">Sole Green Light issuer & Evidence scoring</p>
+    </div>
+
+    <h2>Python Judge Server — Sole Green Light Issuer</h2>
+    <div class="art-card gold-border">
+      <h3>Python Judge Server</h3>
+      <p><strong>Archivo:</strong> <code>Sovereign_PEU/python/sovereign/judge_server.py</code> (~200 líneas Python)<br>
+      <strong>Commit:</strong> <code>6957962</code><br>
+      <strong>Rol:</strong> <strong>Único emisor Green Light</strong> — HMAC-SHA256 ruling signatures</p>
+      <ul class="art-list">
+        <li>Recibe warrant requests del LawGic Judge</li>
+        <li>Evalúa evidencia via ERM Server</li>
+        <li>Emite Green Light con firma HMAC-SHA256</li>
+        <li>Única autoridad — ningún otro componente emite Green Light</li>
+        <li>Unix socket: <code>/tmp/sovereign/judge_python.sock</code></li>
+      </ul>
+    </div>
+
+    <h2>Python ERM Server — Evidence Scoring</h2>
+    <div class="art-card turquoise-border">
+      <h3>Python ERM Server</h3>
+      <p><strong>Archivo:</strong> <code>Sovereign_PEU/python/sovereign/erm_server.py</code> (~150 líneas Python)<br>
+      <strong>Commit:</strong> <code>6957962</code><br>
+      <strong>Rol:</strong> Evidence scoring y risk evaluation</p>
+      <ul class="art-list">
+        <li>Evalúa evidencia submitted con warrant requests</li>
+        <li>Cumulative scoring (threshold 0.75 para Green Light)</li>
+        <li>Alimenta score al Python Judge Server para decisión GL</li>
+        <li>Unix socket: <code>/tmp/sovereign/erm_python.sock</code></li>
+      </ul>
+    </div>
+
+    <div class="art-callout warning">
+      <div class="art-callout-title">Critical: TEST_MODE Bypass</div>
+      <p><code>SOVEREIGN_TEST_MODE=1</code> bypassa TODAS las firmas en ambos servidores Python. Gap de severidad HIGH documentado. Debe removerse antes de producción.</p>
+    </div>
+
+    <h2>Python → C++ Migration Status</h2>
+    <p>Ambos servidores Python son implementaciones de producción pero reemplazos C++ están planeados/en curso:</p>
+    <table class="art-table">
+      <thead><tr><th>Capacidad</th><th>Python Origin</th><th>C++ Migration</th><th>Estado</th></tr></thead>
+      <tbody>
+        <tr><td>Judge Server</td><td><code>judge_server.py</code> (Sole GL)</td><td>LawGic Judge (Room 2 C++)</td><td><span class="badge-built">BUILT</span> C++ authoritative</td></tr>
+        <tr><td>ERM Server</td><td><code>erm_server.py</code></td><td>ERM (Room 2 support C++)</td><td><span class="badge-built">BUILT</span> C++ authoritative</td></tr>
+        <tr><td>8CV Engine</td><td>Prototype</td><td>Full C++20 implementation</td><td><span class="badge-built">BUILT</span> C++ authoritative</td></tr>
+        <tr><td>Buzzkill</td><td>Prototype</td><td>Full C++20 implementation</td><td><span class="badge-built">BUILT</span> C++ authoritative</td></tr>
+        <tr><td>PredatorGate</td><td>Prototype</td><td>Full C++20 implementation</td><td><span class="badge-built">BUILT</span> C++ authoritative</td></tr>
+        <tr><td>Logic Lock</td><td>Python <code>flow_lock.py</code></td><td>C++ <code>flow_lock.cpp</code></td><td><span class="badge-built">BUILT</span> Both maintained</td></tr>
+        <tr><td>Memory Depot</td><td>Python + SQLite</td><td>C++ (XChaCha20 + Argon2id)</td><td><span class="badge-built">BUILT</span> Both maintained</td></tr>
+      </tbody>
+    </table>
+
+    <div class="art-callout warning">
+      <div class="art-callout-title">Documented Security Gaps</div>
+      <p><code>SOVEREIGN_TEST_MODE=1</code> bypassa TODAS las firmas. Hardcoded <code>SECRET_KEY</code>. Socket permissions <code>chmod 0666</code>. Relay unauthenticated. Justice log usa <code>std::hash</code> no HMAC. Todos documentados en <code>CRITICAL_WEAKNESS_AND_RECOVERY_REGISTER.md</code>.</p>
+    </div>
+
+    <div class="gold-line"></div>
+    <p class="footnote"><sup>3</sup> Servidores Python son implementaciones de producción; reemplazos C++ son el path autoritativo forward.</p>
+  </div>
+</div>
+
+<!-- ============ CAPÍTULO V: ENFORCEMENT ============ -->
+<div class="page">
+  <div class="deco-corner tl"></div>
+  <div class="deco-corner tr"></div>
+  <div class="deco-corner bl"></div>
+  <div class="deco-corner br"></div>
+  <div class="content-narrow">
+    <div class="section-block">
+      <span class="section-number">Capítulo V</span>
+      <h1 class="section-main-title"><span class="gold">Buzzkill</span> & <span class="magenta">PredatorGate</span></h1>
+      <p class="section-subtitle-text">Zero-tolerance enforcement & token lifecycle gateway</p>
+    </div>
+
+    <h2>Buzzkill — Zero-Tolerance Enforcement</h2>
+    <div class="art-card gold-border">
+      <h3>Buzzkill Enforcement Logic</h3>
+      <p><strong>Archivo:</strong> <code>Sovereign_PEU/src/burners/buzzkill.cpp</code> (~800 líneas C++20)<br>
+      <strong>Commit:</strong> <code>6957962</code></p>
+    </div>
+
+    <h2>Reglas de Enforcement</h2>
+    <table class="art-table">
+      <thead><tr><th>Condición</th><th>Acción</th><th>Escalación</th></tr></thead>
+      <tbody>
+        <tr><td>Warrant present + GL present</td><td>Execute</td><td>—</td></tr>
+        <tr><td>Warrant missing OR GL missing</td><td>Token ZAPPED</td><td>Count +1</td></tr>
+        <tr><td>3 zaps accumulated</td><td>Token BURNED</td><td>SIT escalation</td></tr>
+        <tr><td>SIT escalation (3+)</td><td>Room Fall</td><td>System lockdown</td></tr>
+      </tbody>
+    </table>
+
+    <h2>SIT Escalation</h2>
+    <p>Special Intelligence Team (Room 5) escalation triggered at 3 zaps. SIT evalúa contexto, puede autorizar Room Fall (system lockdown) o respuesta dirigida.</p>
+
+    <h2>PredatorGate — Token Lifecycle Gateway</h2>
+    <div class="art-card turquoise-border">
+      <h3>PredatorGate — Token Lifecycle Gateway</h3>
+      <p><strong>Archivo:</strong> <code>Sovereign_PEU/src/burners/predator_gate.cpp</code> (~600 líneas C++20)<br>
+      <strong>Commit:</strong> <code>6957962</code></p>
+    </div>
+
+    <h2>Capacidades Token Lifecycle</h2>
+    <ul class="art-list">
+      <li><strong>Birth:</strong> HMAC-SHA256 token generation with hardware binding</li>
+      <li><strong>Admit:</strong> CrossBolt PIN A/B verification, replay/stale protection</li>
+      <li><strong>Replay Protection:</strong> Nonce + timestamp validation</li>
+      <li><strong>Rate Limiting:</strong> Per-token, per-room, per-window</li>
+      <li><strong>Strike/Burn:</strong> 3 strikes = token burned (mlock memory protection)</li>
+    </ul>
+
+    <h2>CrossBolt Integration (Division 4)</h2>
+    <p>PredatorGate integra con Division 4's CrossBolt (libsodium) para PIN A/B dual authorization:</p>
+    <ul class="art-list">
+      <li>PIN A: User-provided secret</li>
+      <li>PIN B: Hardware-derived secret</li>
+      <li>Both required para high-value operations (UNDISPUTED tokens)</li>
+      <li>Replay protection via libsodium nonce</li>
+      <li>Stale detection via timestamp validation</li>
+    </ul>
+
+    <h2>Room Fall — Fail-Closed Behavior</h2>
+    <div class="art-card gold-border">
+      <h3>Room Fall — Fail-Closed Behavior</h3>
+      <p>Cuando la cadena de autoridad se rompe (LawGic unreachable, ERM unavailable, consensus lost), el sistema entra automáticamente en Room Fall:</p>
+      <ul class="art-list">
+        <li>All tokens frozen</li>
+        <li>All privileged actions blocked</li>
+        <li>Audit trail sealed</li>
+        <li>Operator alert issued</li>
+      </ul>
+      <p>Recovery requiere Operator Rank 5 authorization. No automatic recovery.</p>
+    </div>
+
+    <h2>Justice Log & Verdict Archive</h2>
+    <p>Cada Green Light issuance, warrant evaluation, override, y Room Fall event se registra en el Justice Log y se archiva en el Verdict Archive.</p>
+    <div class="art-callout warning">
+      <div class="art-callout-title">Gap: Justice Log Usa std::hash</div>
+      <p>Justice log actualmente usa <code>std::hash</code> no HMAC-SHA256. Non-crypto tamper evidence. Debe reemplazarse con HMAC-SHA256 para integridad criptográfica.</p>
+    </div>
+
+    <div class="gold-line"></div>
+    <p class="footnote"><sup>4</sup> Toda lógica de enforcement documentada en <code>SECTOR2_COMPLETE_DISCOVERY_INVENTORY.md</code>.</p>
+  </div>
+</div>
+
+<!-- ============ CAPÍTULO VI: SECURITY GAPS ============ -->
+<div class="page">
+  <div class="deco-corner tl"></div>
+  <div class="deco-corner tr"></div>
+  <div class="deco-corner bl"></div>
+  <div class="deco-corner br"></div>
+  <div class="content-narrow">
+    <div class="section-block">
+      <span class="section-number">Capítulo VI</span>
+      <h1 class="section-main-title"><span class="magenta">Documented</span> <span class="gold">Security Gaps</span></h1>
+      <p class="section-subtitle-text">Honest disclosure of all known vulnerabilities and remediation status</p>
+    </div>
+
+    <h2>Critical Security Gaps (Phase 0 Priority)</h2>
+    <table class="art-table">
+      <thead><tr><th>Gap</th><th>Severity</th><th>Impact</th><th>Mitigation</th><th>Timeline</th></tr></thead>
+      <tbody>
+        <tr><td><code>SOVEREIGN_TEST_MODE=1</code> bypassa all signatures</td><td>HIGH</td><td>All signatures bypassed in test mode</td><td>Remove TEST_MODE, rotate keys, enforce production config</td><td>Week 1</td></tr>
+        <tr><td>Hardcoded <code>SECRET_KEY</code></td><td>HIGH</td><td>No key rotation, no HSM</td><td>Implement key management, HSM integration</td><td>Weeks 1–2</td></tr>
+        <tr><td>Socket permissions <code>chmod 0666</code></td><td>MEDIUM</td><td>World-writable IPC</td><td>Restrict to 0600, user/group isolation</td><td>Week 1</td></tr>
+        <tr><td>Relay unauthenticated</td><td>MEDIUM</td><td>IPC spoofing possible</td><td>Add HMAC/message auth to relay</td><td>Week 2</td></tr>
+        <tr><td>Justice log uses <code>std::hash</code> not HMAC</td><td>MEDIUM</td><td>Non-crypto tamper evidence</td><td>Replace with HMAC-SHA256</td><td>Week 1</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Architectural Gaps</h2>
+    <table class="art-table">
+      <thead><tr><th>Gap</th><th>Severity</th><th>Impact</th><th>Mitigation</th><th>Timeline</th></tr></thead>
+      <tbody>
+        <tr><td>D4 ERM stub makes Censor non-functional</td><td>HIGH</td><td>Censor (rebranded Buzzkill) non-functional</td><td>Wire real ERM or Censor-native warrant check</td><td>Weeks 3–4</td></tr>
+        <tr><td>D4 sectors S0–S6 STUB</td><td>MEDIUM</td><td>No room implementations</td><td>Implement S0–S6 or deprecate</td><td>Weeks 6–8</td></tr>
+        <tr><td>Cross-repo adapters STUB (PEU/FC_FLOW/Triage)</td><td>MEDIUM</td><td>No live mesh integration</td><td>Build PEU/FC_FLOW/Triage adapters</td><td>Weeks 6–8</td></tr>
+        <tr><td>Native AI providers STUB</td><td>MEDIUM</td><td>No local inference</td><td>Integrate llama.cpp / ONNX Runtime</td><td>Weeks 4–6</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Remediation Plan (Phase 0 — Weeks 1–4)</h2>
+    <ul class="art-list">
+      <li><strong>Week 1:</strong> Remove TEST_MODE, rotate keys, restrict sockets 0600, justice log HMAC-SHA256</li>
+      <li><strong>Week 2:</strong> Relay HMAC auth, HSM integration design, D3 HMAC→XOR fix design</li>
+      <li><strong>Weeks 3–4:</strong> D3 HMAC→XOR fix implementation, D4 ERM wiring, adapter scaffolding</li>
+    </ul>
+
+    <h2>Phase 1 — Foundation (Months 2–6)</h2>
+    <ul class="art-list">
+      <li>Full key rotation + HSM operational</li>
+      <li>Division 4 sectors S0–S6 implementation</li>
+      <li>Mesh socket layer integration into 8CV tick</li>
+      <li>C++ Judge replacement (replace Python)</li>
+      <li>C++ ERM Server implementation</li>
+      <li>CrossBolt/BlackSeal/Reflex wiring</li>
+      <li>Historical recovery: HKDF, Transfer Tokens, Decoy, FDA compliance, Modular burners</li>
+    </ul>
+
+    <h2>Resource Requirements</h2>
+    <table class="art-table">
+      <thead><tr><th>Role</th><th>Phase 0</th><th>Phase 1</th><th>Total</th></tr></thead>
+      <tbody>
+        <tr><td>C++ Engineer</td><td>1</td><td>2</td><td>6 eng-weeks</td></tr>
+        <tr><td>Python Engineer</td><td>1</td><td>1</td><td>2 eng-weeks</td></tr>
+        <tr><td>Security Engineer</td><td>1</td><td>0.5</td><td>1.5 eng-weeks</td></tr>
+        <tr><td>Test Engineer</td><td>1</td><td>1</td><td>2 eng-weeks</td></tr>
+        <tr><td><strong>Total</strong></td><td><strong>4</strong></td><td><strong>4.5</strong></td><td><strong>11.5 eng-weeks</strong></td></tr>
+      </tbody>
+    </table>
+
+    <div class="art-callout success">
+      <div class="art-callout-title">All Gaps Documented</div>
+      <p>Every gap is tracked in <code>CRITICAL_WEAKNESS_AND_RECOVERY_REGISTER.md</code> with severity, evidence, dependency, and resolution plan. No gaps concealed.</p>
+    </div>
+
+    <div class="gold-line"></div>
+    <p class="footnote"><sup>5</sup> All gaps tracked in <code>CRITICAL_WEAKNESS_AND_RECOVERY_REGISTER.md</code> with severity, evidence, dependency, and resolution plan.</p>
+  </div>
+</div>
+
+<!-- ============ CAPÍTULO VII: EVOLUTION & EVIDENCE ============ -->
+<div class="page">
+  <div class="deco-corner tl"></div>
+  <div class="deco-corner tr"></div>
+  <div class="deco-corner bl"></div>
+  <div class="deco-corner br"></div>
+  <div class="content-narrow">
+    <div class="section-block">
+      <span class="section-number">Capítulo VII</span>
+      <h1 class="section-main-title"><span class="gold">Evolution</span> <span class="turquoise">Evidence</span></h1>
+      <p class="section-subtitle-text">Branch archaeology, migration maps, and evidence registry</p>
+    </div>
+
+    <h2>Branch Archaeology</h2>
+    <p>La arquitectura evolucionó a través de múltiples repositorios y branches. Key branches preservando implementaciones históricas:</p>
+    <table class="art-table">
+      <thead><tr><th>Repository</th><th>Branch</th><th>Commit</th><th>Significance</th></tr></thead>
+      <tbody>
+        <tr><td>Sovereign_PEU</td><td>main</td><td><code>6957962</code></td><td>Authoritative PEU implementation</td></tr>
+        <tr><td>Sovereign_PEU</td><td>feature/rebrand</td><td><code>f83c5e0</code></td><td>Rebranding to FC_FLOW naming</td></tr>
+        <tr><td>Sovereign_PEU</td><td>fix/restore-core-build</td><td><code>pending</code></td><td>Core build restoration</td></tr>
+        <tr><td>Sovereign_PEU</td><td>mesh/socket-layer</td><td><code>pending</code></td><td>Unix socket mesh layer</td></tr>
+        <tr><td>Sovereign_FC_FLOWStation</td><td>main</td><td><code>b29ef02</code></td><td>FlowStation core</td></tr>
+        <tr><td>Triage_Monitus-</td><td>main</td><td><code>b43483d</code></td><td>Dual Lock implementation</td></tr>
+        <tr><td>Triage_Monitus-</td><td>v1.0.0</td><td><code>e284ce6</code></td><td>Tagged release</td></tr>
+        <tr><td>FC_FLOW-</td><td>main</td><td><code>31a6b68</code></td><td>Rebranded mesh implementation</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Python → C++ Migration Map</h2>
+    <table class="art-table">
+      <thead><tr><th>Capability</th><th>Python Origin</th><th>C++ Migration</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>Judge Server</td><td><code>judge_server.py</code> (Sole GL)</td><td>LawGic Judge (Room 2 C++)</td><td><span class="badge-built">BUILT</span> C++ authoritative</td></tr>
+        <tr><td>ERM Server</td><td><code>erm_server.py</code></td><td>ERM (Room 2 support C++)</td><td><span class="badge-built">BUILT</span> C++ authoritative</td></tr>
+        <tr><td>8CV Engine</td><td>Prototype</td><td>Full C++20 implementation</td><td><span class="badge-built">BUILT</span> C++ authoritative</td></tr>
+        <tr><td>Buzzkill</td><td>Prototype</td><td>Full C++20 implementation</td><td><span class="badge-built">BUILT</span> C++ authoritative</td></tr>
+        <tr><td>PredatorGate</td><td>Prototype</td><td>Full C++20 implementation</td><td><span class="badge-built">BUILT</span> C++ authoritative</td></tr>
+        <tr><td>Logic Lock</td><td>Python <code>flow_lock.py</code></td><td>C++ <code>flow_lock.cpp</code></td><td><span class="badge-built">BUILT</span> Both maintained</td></tr>
+        <tr><td>Memory Depot</td><td>Python + SQLite</td><td>C++ (XChaCha20 + Argon2id)</td><td><span class="badge-built">BUILT</span> Both maintained</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Evidence Registry</h2>
+    <p>Todos los claims técnicos respaldados por documentos en el evidence hub (<code>docs/peu-rebuild/evidence/</code>) conteniendo 101 markdown files across 6 divisions:</p>
+    <ul class="art-list">
+      <li><code>SECTOR2_COMPLETE_DISCOVERY_INVENTORY.md</code> — Exhaustive capability inventory</li>
+      <li><code>CRITICAL_WEAKNESS_AND_RECOVERY_REGISTER.md</code> — 27 weaknesses tracked</li>
+      <li><code>TACTICAL_EVALUATION_MASTER_REPORT.md</code> — Overall tactical assessment</li>
+      <li><code>UNIFIED_RECONSTRUCTION_RECOMMENDATION.md</code> — 4-phase/16-week plan</li>
+      <li><code>FOUNDER_DECISION_REGISTER.md</code> — 15 decisions requiring approval</li>
+      <li><code>DIVISION4_REBRANDED_IPART_REGISTER.md</code> — Renamed component map</li>
+      <li><code>SECTOR2_PYTHON_CPP_XML_MIGRATION_MAP.md</code> — Migration evidence</li>
+    </ul>
+
+    <h2>Key Repository Paths</h2>
+    <table class="art-table">
+      <thead><tr><th>Capability</th><th>File Path</th><th>Commit</th></tr></thead>
+      <tbody>
+        <tr><td>LawGic Judge</td><td><code>Sovereign_PEU/src/rooms/room2_lawgic/room_core.cpp</code></td><td><code>6957962</code></td></tr>
+        <tr><td>Python Judge Server</td><td><code>Sovereign_PEU/python/sovereign/judge_server.py</code></td><td><code>6957962</code></td></tr>
+        <tr><td>Buzzkill</td><td><code>Sovereign_PEU/src/burners/buzzkill.cpp</code></td><td><code>6957962</code></td></tr>
+        <tr><td>PredatorGate</td><td><code>Sovereign_PEU/src/burners/predator_gate.cpp</code></td><td><code>6957962</code></td></tr>
+        <tr><td>8CV Engine</td><td><code>Sovereign_PEU/src/core/eight_cv.hpp</code></td><td><code>6957962</code></td></tr>
+        <tr><td>Python Judge Server</td><td><code>Sovereign_PEU/python/sovereign/judge_server.py</code></td><td><code>6957962</code></td></tr>
+        <tr><td>Python ERM Server</td><td><code>Sovereign_PEU/python/sovereign/erm_server.py</code></td><td><code>6957962</code></td></tr>
+        <tr><td>Buzzkill</td><td><code>Sovereign_PEU/src/burners/buzzkill.cpp</code></td><td><code>6957962</code></td></tr>
+        <tr><td>PredatorGate</td><td><code>Sovereign_PEU/src/burners/predator_gate.cpp</code></td><td><code>6957962</code></td></tr>
+        <tr><td>8CV Engine</td><td><code>Sovereign_PEU/src/core/eight_cv.hpp</code></td><td><code>6957962</code></td></tr>
+      </tbody>
+    </table>
+
+    <h2>Benchmark Evidence</h2>
+    <table class="art-table">
+      <thead><tr><th>Figure</th><th>Claimed</th><th>Source</th><th>Verification</th></tr></thead>
+      <tbody>
+        <tr><td>222,000+ validations/sec/core</td><td>8CV token validation</td><td><code>eight_cv.hpp</code> comment, <code>bench_sovereign.cpp</code></td><td><span class="badge-unverified">SOURCE DOCUMENTED</span></td></tr>
+        <tr><td>523,000+ verifications/sec/core</td><td>FlexToken</td><td><code>FlowStation-v1.1.0-FC_FLOW.py</code> comment</td><td><span class="badge-unverified">SOURCE DOCUMENTED</span></td></tr>
+        <tr><td>222,000+ HMAC derivations/sec</td><td>Monitus ProofEngine</td><td><code>CRYPTO_SPEC.MD</code>, README (Div 3)</td><td><span class="badge-unverified">SOURCE DOCUMENTED</span></td></tr>
+      </tbody>
+    </table>
+
+    <div class="art-callout">
+      <div class="art-callout-title">Verification Standard</div>
+      <p>Every metric traced to source. <span class="badge-unverified">SOURCE DOCUMENTED</span> = source code comment or README claim, bench suite exists but not independently run. <span class="badge-verified">VERIFIED</span> = test suite passes. <span class="badge-built">BUILT</span> = code exists and compiles.</p>
+    </div>
+
+    <div class="gold-line"></div>
+    <p class="footnote"><sup>6</sup> All evidence paths verified against repository state as of December 2026.</p>
+  </div>
+</div>
+
+<!-- ============ CAPÍTULO VIII: EVOLUTION ECOSYSTEM ============ -->
+<div class="page">
+  <div class="deco-corner tl"></div>
+  <div class="deco-corner tr"></div>
+  <div class="deco-corner bl"></div>
+  <div class="deco-corner br"></div>
+  <div class="content-narrow">
+    <div class="section-block">
+      <span class="section-number">Capítulo VIII</span>
+      <h1 class="section-main-title"><span class="gold">Evolution</span> <span class="turquoise">Ecosystem</span></h1>
+      <p class="section-subtitle-text">Tres iniciativas. Una visión conectada. Capital deployment progresivo.</p>
+    </div>
+
+    <h2>La Evolución en Tres Fases</h2>
+
+    <div class="art-card gold-border">
+      <h3>FASE 1: SOVEREIGN PEU — LA FUNDACIÓN</h3>
+      <p>Arquitectura C++20 de zero-trust mesh, token authority, human-in-the-loop governance. LawGic Judge, 8CV Engine, Buzzkill, PredatorGate, Python Judge/ERM, Room 0 Apex, ScrambleBoot. <strong>Status: AUTHORITATIVE IMPLEMENTATION</strong></p>
+    </div>
+
+    <div class="art-card turquoise-border">
+      <h3>FASE 2: AI-FLOWSTATION — LA FÁBRICA DE DESARROLLO</h3>
+      <p>Plataforma operator-controlled, local-first. 4-room dashboard, 6-phase pipeline (FORGE→LOCK→SPLIT→SORT→INTEGRATE→VERIFY), Logic Lock (SHA-256), PTY Terminal C++ real, Memory Depot (XChaCha20+Argon2id), Governance Model. Adapters PEU/FC_FLOW/Triage en STUB. <strong>Status: CORE IMPLEMENTED</strong></p>
+    </div>
+
+    <div class="art-card magenta-border">
+      <h3>FASE 3: MEXIFLOW INDUSTRIAL — LA CAPA INDUSTRIAL</h3>
+      <p>Iniciativa proyectada de orquestación AI industrial. Monitoring, diagnostics, digital twins, predictive maintenance, energy optimization, quality inspection. <strong>NO controla PLCs, machinery, SIL systems.</strong> Provee governance, validation, evidence, authorization layer. Execution layer remains in certified systems. <strong>Status: PROJECTED / PLANNED</strong></p>
+    </div>
+
+    <h2>Integración: Trust Foundation → Dev Velocity → Evidence Chain → Operator Control</h2>
+
+    <div class="grid-2">
+      <div class="art-card">
+        <h3>TRUST<br>FOUNDATION</h3>
+        <p>Sovereign PEU provee warrant/GL para cada acción MexiFLOW.</p>
+      </div>
+      <div class="art-card">
+        <h3>DEV<br>VELOCITY</h3>
+        <p>AI-FlowStation construye módulos MexiFLOW con Logic Lock integrity.</p>
+      </div>
+      <div class="art-card">
+        <h3>EVIDENCE<br>CHAIN</h3>
+        <p>Triage Dual Lock prueba integridad de dispositivo para deployment industrial.</p>
+      </div>
+      <div class="art-card">
+        <h3>OPERATOR<br>CONTROL</h3>
+        <p>Human authority primitive fluye a través de todo el stack.</p>
+      </div>
+    </div>
+
+    <h2>Tres Oportunidades Independientes</h2>
+    <p>Cada una puede abrir su propio mercado. Cada una tiene camino de comercialización independiente. Integración crea valor compuesto. Capital deployed progresivamente. Inversores evalúan entry points individuales entendiendo el portfolio completo.</p>
+
+    <div class="art-callout">
+      <div class="art-callout-title">Portfolio Strategy</div>
+      <p>Tres oportunidades independientes. Una visión tecnológica conectada. Cada una puede abrir su propio mercado. Cada una tiene camino de comercialización independiente. Integración crea valor compuesto. Capital deployed progresivamente.</p>
+    </div>
+
+    <div class="gold-line"></div>
+    <p class="footnote"><sup>4</sup> All status claims reflect evidence as of December 2026.</p>
+  </div>
+</div>
+
+<!-- ============ CAPÍTULO IX: AI-FLOWSTATION ============ -->
+<div class="page">
+  <div class="deco-corner tl"></div>
+  <div class="deco-corner tr"></div>
+  <div class="deco-corner bl"></div>
+  <div class="deco-corner br"></div>
+  <div class="content-narrow">
+    <div class="section-block">
+      <span class="section-number">Capítulo IX</span>
+      <h1 class="section-main-title"><span class="turquoise">AI-FLOWSTATION</span></h1>
+      <p class="section-subtitle-text">Operator-controlled development factory. Local-first. Real PTY terminal. Modular workflows.</p>
+    </div>
+
+    <div class="art-quote">
+      "El operador manda. La IA asiste. Logic Lock sella. Memory Depot recuerda."
+    </div>
+
+    <h2>4-Room Command Center</h2>
+    <div class="grid-2">
+      <div class="art-card turquoise-border"><h3>ROOM 1 — FORGE</h3><p>AI-assisted code generation, spec parsing, scaffold creation. Local llama.cpp integration + external providers (STUB).</p></div>
+      <div class="art-card turquoise-border"><h3>ROOM 2 — LOCK</h3><p>Logic Lock — SHA-256 content hashing, tamper detection, immutable build artifacts. 17/17 tests passing.</p></div>
+      <div class="art-card turquoise-border"><h3>ROOM 3 — SPLIT/SORT</h3><p>Code partitioning, dependency analysis, topological sorting para parallel builds.</p></div>
+      <div class="art-card turquoise-border"><h3>ROOM 4 — INTEGRATE/VERIFY</h3><p>Cross-repo integration, automated testing, E2E validation. 53/53 Python pipeline tests.</p></div>
+    </div>
+
+    <h2>6-Phase Sovereign Pipeline</h2>
+    <div class="ascii-diagram">
+FORGE → LOCK → SPLIT → SORT → INTEGRATE → VERIFY
+  │       │       │        │         │         │
+  ▼       ▼       ▼        ▼         ▼         ▼
+ AI Gen  SHA-256  Partition  Topo     Cross-    E2E
+         Lock    & Deps    Sort     Repo      Tests
+    </div>
+
+    <h2>Core Capabilities</h2>
+    <table class="art-table">
+      <thead><tr><th>Capability</th><th>Classification</th><th>Evidence</th></tr></thead>
+      <tbody>
+        <tr><td>Four-Room Dashboard</td><td><span class="badge-built">BUILT</span></td><td>15+ API endpoints, HTTP 8080, mobile-responsive</td></tr>
+        <tr><td>Pipeline FORGE→VERIFY</td><td><span class="badge-built">BUILT</span></td><td>E2E test passes, 53/53 Python tests</td></tr>
+        <tr><td>Logic Lock (SHA-256)</td><td><span class="badge-built">BUILT</span></td><td>17/17 lock tests pass</td></tr>
+        <tr><td>PTY Terminal (C++)</td><td><span class="badge-built">BUILT</span></td><td>20/20 C++ tests, 11/11 pybind11 bindings</td></tr>
+        <tr><td>Memory Depot + Bank</td><td><span class="badge-built">BUILT</span></td><td>Python + C++ (SQLite + XChaCha20 + Argon2id)</td></tr>
+        <tr><td>Governance/Authority</td><td><span class="badge-built">BUILT</span></td><td>14/14 tests, Green Light workflow coded</td></tr>
+        <tr><td>PEU Adapter</td><td><span class="badge-simulated">STUB</span></td><td>JudgeServer not deployed</td></tr>
+        <tr><td>FC_FLOW Adapter</td><td><span class="badge-simulated">STUB</span></td><td><code>FC_FLOW_CORE_AVAILABLE=FALSE</code></td></tr>
+        <tr><td>Triage Adapter</td><td><span class="badge-simulated">STUB</span></td><td>Simulated witnesses only</td></tr>
+        <tr><td>Native AI Providers</td><td><span class="badge-simulated">STUB</span></td><td>llama.cpp, OpenAI, Anthropic — all STUB</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Key Innovations</h2>
+    <div class="grid-2">
+      <div class="art-card turquoise-border">
+        <h3>Logic Lock</h3>
+        <p>SHA-256 content hashing with tamper detection. Builds are immutable. 17/17 tests passing. Operator reviews AI-generated code; Logic Lock seals approved artifacts.</p>
+      </div>
+      <div class="art-card turquoise-border">
+        <h3>Real PTY Terminal</h3>
+        <p>C++ operator shell with pybind11 bindings — not a simulated terminal. 31/31 tests passing. Real process control, real I/O, real signal handling.</p>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="art-card turquoise-border">
+        <h3>Memory Depot</h3>
+        <p>Encrypted knowledge base (XChaCha20 + Argon2id) with SQLite indexing. Memory Bank for persistent context. Local-first, zero cloud dependencies.</p>
+      </div>
+      <div class="art-card turquoise-border">
+        <h3>Governance Model</h3>
+        <p>Operator Rank 5, Green Light workflow, warrant-based authorization. 14/14 tests passing. Operator retains ultimate authority over all AI-generated output.</p>
+      </div>
+    </div>
+
+    <h2>Cross-Division Integration (Current Status)</h2>
+    <table class="art-table">
+      <thead><tr><th>Adapter</th><th>Target</th><th>Status</th><th>Roadmap</th></tr></thead>
+      <tbody>
+        <tr><td>PEU Adapter</td><td>Sovereign PEU (Div 1)</td><td><span class="badge-simulated">STUB</span></td><td>Deploy Python Judge/ERM; wire HMAC auth</td></tr>
+        <tr><td>FC_FLOW Adapter</td><td>FC_FLOW- (Div 4)</td><td><span class="badge-simulated">STUB</span></td><td>Enable CMake flag; wire Censor/CrossBolt</td></tr>
+        <tr><td>Triage Adapter</td><td>Triage Monitus (Div 3)</td><td><span class="badge-simulated">STUB</span></td><td>Connect real Monitus ProofEngine</td></tr>
+        <tr><td>AI Provider Adapter</td><td>llama.cpp, OpenAI, Anthropic</td><td><span class="badge-simulated">STUB</span></td><td>Integrate llama.cpp local; API abstraction</td></tr>
+      </tbody>
+    </table>
+
+    <div class="art-callout">
+      <div class="art-callout-title">Distinction</div>
+      <p>AI-FlowStation is the <strong>development platform</strong>, not the parent company. MexiFLOW Industrial is a separate projected product that consumes the stack. They are distinct opportunities with a shared technological foundation.</p>
+    </div>
+
+    <div class="gold-line"></div>
+    <p class="footnote"><sup>7</sup> Adapter status as of December 2026. All STUB — not live mesh integration.</p>
+  </div>
+</div>
+
+<!-- ============ CAPÍTULO X: TRIAGE MONITUS ============ -->
+<div class="page">
+  <div class="deco-corner tl"></div>
+  <div class="deco-corner tr"></div>
+  <div class="deco-corner bl"></div>
+  <div class="deco-corner br"></div>
+  <div class="content-narrow">
+    <div class="section-block">
+      <span class="section-number">Capítulo X</span>
+      <h1 class="section-main-title"><span class="magenta">TRIAGE MONITUS</span></h1>
+      <p class="section-subtitle-text">Dual Lock Proof Engine. HMAC + SHA-256 orthogonal witnesses. Hardware DNA binding.</p>
+    </div>
+
+    <h2>Arquitectura Dual Lock</h2>
+    <p>Division 3 implementa una arquitectura criptográfica de doble testigo para integridad de dispositivos médicos/industriales. Dos testigos ortogonales sin claves compartidas.</p>
+
+    <div class="grid-2">
+      <div class="art-card magenta-border">
+        <h3>Monitus Proof Engine</h3>
+        <p>HMAC-SHA256 (6 componentes). Hardware DNA binding. Flow-cycle temporal binding. <span class="badge-built">BUILT</span></p>
+      </div>
+      <div class="art-card magenta-border">
+        <h3>Crossover Node</h3>
+        <p>SHA-256. Testigo ortogonal (no shared keys). Verificación independiente. <span class="badge-built">BUILT</span></p>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="art-card magenta-border">
+        <h3>Executor Node</h3>
+        <p>XOR verify. <span class="badge-warning">MISMATCH</span> — Proof engine genera HMAC, executor verifica XOR. <span class="badge-blocked">BLOCKED</span></p>
+      </div>
+      <div class="art-card magenta-border">
+        <h3>Sector 4 Interceptor</h3>
+        <p>Honeypot/Buzzkill tokens. Proof rotation (3hr). No en CMake. <span class="badge-proposed">PROPOSED</span></p>
+      </div>
+    </div>
+
+    <div class="art-callout warning">
+      <div class="art-callout-title">Critical Gap: HMAC → XOR Mismatch</div>
+      <p>Proof engine genera HMAC-SHA256 pero executor verifica con XOR. Dual Lock proof path roto. Fix: executor verifica HMAC o proof engine emite XOR. Timeline: 2–4 semanas.</p>
+    </div>
+
+    <h2>Aplicaciones</h2>
+    <ul class="art-list">
+      <li>Medical device integrity verification — hardware DNA binding + temporal flow-cycle</li>
+      <li>Industrial device integrity — orthogonal witness (no shared keys) prevents single-point compromise</li>
+      <li>Order-bound execution — executor node ensures commands execute only with valid dual-witness proof</li>
+      <li>Honeypot/Buzzkill integration — Sector 4 Interceptor con proof rotation 3hr (planeado)</li>
+    </ul>
+
+    <div class="gold-line"></div>
+    <p class="footnote"><sup>6</sup> ERM stub makes Censor non-functional. Fix: wire real ERM or Censor-native warrant check (3–4 weeks).</p>
+  </div>
+</div>
+
+<!-- ============ CAPÍTULO XI: FC_FLOW MESH ============ -->
+<div class="page">
+  <div class="deco-corner tl"></div>
+  <div class="deco-corner tr"></div>
+  <div class="deco-corner bl"></div>
+  <div class="deco-corner br"></div>
+  <div class="content-narrow">
+    <div class="section-block">
+      <span class="section-number">Capítulo XI</span>
+      <h1 class="section-main-title"><span class="gold">FC_FLOW</span> <span class="magenta">MESH</span></h1>
+      <p class="section-subtitle-text">Rebranded mesh. Real implementations, unwired. libsodium crypto. Sub-ms response.</p>
+    </div>
+
+    <h2>Componentes Rebrandeds + Nuevos</h2>
+    <table class="art-table">
+      <thead><tr><th>Componente</th><th>Origen</th><th>Status</th><th>Notas</th></tr></thead>
+      <tbody>
+        <tr><td>Censor</td><td>Div 1 Buzzkill</td><td><span class="badge-partial">REAL, UNWIRED</span></td><td>ERM stub hace non-functional</td></tr>
+        <tr><td>CrossBolt / CrossBoltLock</td><td>Nuevo (libsodium)</td><td><span class="badge-partial">REAL, UNWIRED</span></td><td>PIN A/B, replay/stale protection</td></tr>
+        <tr><td>BlackSeal / React / Reflex</td><td>Nuevo</td><td><span class="badge-partial">REAL, UNWIRED</span></td><td>Isolation, escalation, sub-ms response</td></tr>
+        <tr><td>Monitus (port Div 3)</td><td>Div 3 Monitus</td><td><span class="badge-partial">REAL, UNWIRED</span></td><td>Ring buffer de bolt events</td></tr>
+        <tr><td>PredatorGate / CrossValidator</td><td>Div 1/2 pattern</td><td><span class="badge-partial">REAL, UNWIRED</span></td><td>Token ecosystem</td></tr>
+        <tr><td>Sectors S0–S6</td><td>Rebranded rooms</td><td><span class="badge-proposed">STUB</span></td><td>23-line boot/shutdown/is_live only</td></tr>
+      </tbody>
+    </table>
+
+    <div class="art-callout gold-border">
+      <div class="art-callout-title">Innovación Criptográfica: libsodium</div>
+      <p>CrossBolt usa libsodium para PIN A/B dual, replay protection, stale detection. BlackSeal/React/Reflex: isolation layers, escalation engine, sub-millisecond response. Token ecosystem unificado con PredatorGate patterns.</p>
+    </div>
+
+    <h2>Gap Principal: ERM Stub</h2>
+    <p>Censor (rebranded Buzzkill) requiere ERM para warrant check. ERM stub hace Censor non-functional. Fix: wire real ERM o implement Censor-native warrant check. Timeline: 3–4 semanas.</p>
+
+    <div class="gold-line"></div>
+    <p class="footnote"><sup>6</sup> ERM stub makes Censor non-functional. Fix: wire real ERM or Censor-native warrant check (3–4 weeks).</p>
+  </div>
+</div>
+
+<!-- ============ CAPÍTULO XII: MEXIFLOW INDUSTRIAL ============ -->
+<div class="page">
+  <div class="deco-corner tl"></div>
+  <div class="deco-corner tr"></div>
+  <div class="deco-corner bl"></div>
+  <div class="deco-corner br"></div>
+  <div class="content-narrow">
+    <div class="section-block">
+      <span class="section-number">Capítulo XII</span>
+      <h1 class="section-main-title"><span class="magenta">MEXIFLOW</span> <span class="gold">INDUSTRIAL</span></h1>
+      <p class="section-subtitle-text">Iniciativa proyectada. Industrial AI orchestration. Operator-supervised only. NO PLC control.</p>
+    </div>
+
+    <div class="art-callout warning">
+      <div class="art-callout-title">Distinción Crítica</div>
+      <p><strong>MexiFLOW Industrial NO controla PLCs, machinery, SIL systems, o emergency stops.</strong> Execution layer remains in certified systems under responsible operators. MexiFLOW provides governance, validation, evidence, authorization layer only.</p>
+    </div>
+
+    <h2>Módulos Proyectados</h2>
+    <div class="grid-2">
+      <div class="art-card magenta-border"><h3>Predictive Maintenance</h3><p>Vibration analysis, ML para OT, predictive algorithms. SaaS per asset/month.</p></div>
+      <div class="art-card magenta-border"><h3>Visual Inspection AI</h3><p>Computer vision defect detection, quality gates. SaaS per camera/month.</p></div>
+      <div class="art-card magenta-border"><h3>Digital Twins</h3><p>Physics-based simulation, real-time sync, scenario modeling. Enterprise license.</p></div>
+      <div class="art-card magenta-border"><h3>Energy Optimization</h3><p>Carbon footprint, efficiency analytics, sustainability metrics. SaaS + outcome sharing.</p></div>
+      <div class="art-card magenta-border"><h3>Quality Intelligence</h3><p>AI-powered visual inspection, quality gates. Manufacturing computer vision.</p></div>
+      <div class="art-card magenta-border"><h3>Supply Chain Intelligence</h3><p>Logistics optimization, traceability, end-to-end visibility. SaaS per node/month.</p></div>
+    </div>
+
+    <h2>Governance: Operator Commands</h2>
+    <p>Cada acción MexiFLOW Industrial sigue la cadena de autoridad Sovereign PEU:</p>
+    <ol style="margin-left: 20px; color: var(--text-dim);">
+      <li>AI detects anomaly/opportunity</li>
+      <li>AI proposes action with evidence (ERM scoring ≥ 0.75)</li>
+      <li>LawGic Judge evaluates warrant request (L1–L5)</li>
+      <li>Green Light issued (HMAC-SHA256 signature)</li>
+      <li>Operator approves (Rank 5 authority)</li>
+      <li>Certified system executes — MexiFLOW never directly actuates</li>
+    </ol>
+
+    <h2>Market Context (Verified Data)</h2>
+    <table class="art-table">
+      <thead><tr><th>Métrica</th><th>Fuente</th><th>Año</th></tr></thead>
+      <tbody>
+        <tr><td>Mexican startups: $1.1B (53% YoY)</td><td>Crunchbase / Mexico Business News</td><td>2025</td></tr>
+        <tr><td>AI = ~1/3 VC en LatAm (up from 15%)</td><td>LinkedIn / Shizune</td><td>2025</td></tr>
+        <tr><td>Mexican AI startups: $600M</td><td>Alcor / Startup Genome</td><td>2024</td></tr>
+        <tr><td>México #1 LatAm VC recipient (vs Brazil)</td><td>Crunchbase</td><td>Q2 2025</td></tr>
+        <tr><td>38% negocios mexicanos usan AI (up from 29%)</td><td>AWS / Mexico Business News</td><td>2025</td></tr>
+        <tr><td>Microsoft investing in Mexico AI/cloud</td><td>Inter-American Dialogue</td><td>2025</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Industry Evolution: Model Access → Integrated Ecosystems</h2>
+    <p>Independent analysis from <strong>HyperFRAME Research</strong> (Steven Dickens, CEO & Principal Analyst) following the <strong>Dell Analyst Summit 2026</strong> documents shift toward <strong>integrated ecosystems</strong> spanning six layers. Nuestras tres iniciativas mapean a capas distintas:</p>
+    <table class="art-table">
+      <thead><tr><th>Iniciativa</th><th>Industry Layer</th><th>Role</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Sovereign PEU</strong></td><td>Security, Governance, Observability (Layer 5)</td><td>Foundational zero-trust mesh: token authority, 3FA, LawGic Judge, warrant/Green Light, zero-tolerance, audit trails. <em>Trust foundation</em>.</td><td><span class="badge-built">BUILT</span></td></tr>
+        <tr><td><strong>AI-FlowStation</strong></td><td>Orchestration, Automation, Integration (Layers 3–4)</td><td>Operator-controlled dev platform: 4-room command center, 6-phase pipeline, Logic Lock, PTY terminal, Memory Depot, cross-repo adapters. <em>Dev & orchestration layer</em>.</td><td><span class="badge-built">BUILT</span></td></tr>
+        <tr><td><strong>MexiFLOW Industrial</strong></td><td>Industrial Application Layer (Layer 6)</td><td>Projected industrial application: monitoring, diagnostics, operational intelligence, human-supervised decision support. <em>Industrial application layer</em> consuming the stack.</td><td><span class="badge-projected">PROJECTED</span></td></tr>
+      </tbody>
+    </table>
+
+    <div class="footnote"><sup>8</sup> HyperFRAME Research, "Dell Analyst Summit 2026 Analysis" (Steven Dickens, CEO & Principal Analyst). Independent context; does not imply endorsement/validation.</div>
+
+    <h2>Target Markets</h2>
+    <table class="art-table">
+      <thead><tr><th>Market</th><th>Rationale</th><th>Entry Path</th></tr></thead>
+      <tbody>
+        <tr><td>Mexican manufacturing (automotive, aerospace, electronics)</td><td>Nearshoring boom, $50B FDI, need for AI orchestration</td><td>Pilot with Tier 1/2 suppliers</td></tr>
+        <tr><td>Critical infrastructure (energy, water, logistics)</td><td>Sovereign PEU governance fits regulated environments</td><td>CONACYT/INADEM grant partnerships</td></tr>
+        <tr><td>Defense / national security</td><td>Command-structure inspiration, human authority primitive</td><td>Strategic conversations</td></tr>
+        <tr><td>LatAm expansion</td><td>Mexico as hub, Spanish-speaking alignment</td><td>Regional accelerator programs</td></tr>
+      </tbody>
+    </table>
+
+    <div class="art-callout warning">
+      <div class="art-callout-title">Status: PROJECTED</div>
+      <p>MexiFLOW Industrial es una <strong>iniciativa planificada</strong>, no un producto shipped. No industrial pilots ejecutados. No customers firmados. Describe arquitectura intencional y market opportunity basada en tecnologías fundacionales probadas (Sovereign PEU, AI-FlowStation).</p>
+    </div>
+
+    <div class="gold-line"></div>
+    <p class="footnote"><sup>9</sup> HyperFRAME Research reference provides independent industry context; does not imply endorsement.</p>
+  </div>
+</div>
+
+<!-- ============ CAPÍTULO XIII: ORIGIN ============ -->
+<div class="page">
+  <div class="deco-corner tl"></div>
+  <div class="deco-corner tr"></div>
+  <div class="deco-corner bl"></div>
+  <div class="deco-corner br"></div>
+  <div class="content-narrow">
+    <div class="section-block">
+      <span class="section-number">Capítulo XIII</span>
+      <h1 class="section-main-title"><span class="gold">ORIGEN</span>: <span class="turquoise">PIEDRAS NEGRAS</span></h1>
+      <p class="section-subtitle-text">Frontera norte. Manufactura industrial. Ingeniería mexicana soberana.</p>
+    </div>
+
+    <div class="art-quote">
+      "No es una historia de outsourcing. Es una historia de ingeniería mexicana construyendo tecnología soberana para inteligencia industrial."
+    </div>
+
+    <h2>Piedras Negras, Coahuila</h2>
+    <p>Región fronteriza en la intersección de manufactura industrial y transferencia tecnológica transfronteriza. Aquí nació MexiFLOW — no en Silicon Valley, no en Bangalore, no en Shenzhen. En el norte de México, donde la industria automotriz, aeroespacial y electrónica convergen.</p>
+
+    <h2>Inspiraciones Duales</h2>
+    <div class="grid-2">
+      <div class="art-card gold-border">
+        <h3>ESTRUCTURAS DE COMANDO</h3>
+        <p>Marine Corps-inspired organizational structure para operaciones de contención disciplinada. Rank-based authority. Warrant/Green Light workflow. Zero-tolerance enforcement. Human operator Rank 5 = final authority.</p>
+      </div>
+      <div class="art-card turquoise-border">
+        <h3>ARTÍCULO 16 CONSTITUCIONAL</h3>
+        <p>Constitución Política de los Estados Unidos Mexicanos — derecho a la privacidad y protección de datos personales. Privacy-by-architecture, no policy. Local-first execution. Zero cloud dependencies.</p>
+      </div>
+    </div>
+
+    <div class="art-callout warning">
+      <div class="art-callout-title">Disclaimer</div>
+      <p>Inspiración de diseño, no certificación. Sin afiliación militar, endorsement gubernamental, o certificación constitucional implícita. El fundador retiene autoridad final sobre todas las reclamaciones.</p>
+    </div>
+
+    <h2>El Fundador</h2>
+    <p><strong>Jaime Rivera Zamorano</strong> — Solo Founder / Lead Architect / Lead Engineer. Piedras Negras, Coahuila. "Ships whether funded or not" — capital efficiency proven. 18 implementation records. 32 unique capabilities. Zero external funding.</p>
+    <p>Contact: <code>founder@mexiflow-industrial.com</code> | <code>funding@mexiflow-industrial.com</code> | GitHub: <code>jaimerivera1486-byte</code></p>
+
+    <div class="gold-line"></div>
+    <p class="footnote"><sup>10</sup> Inspiración, no certificación. Sin afiliación militar, endorsement gubernamental, o certificación constitucional implícita.</p>
+  </div>
+</div>
+
+<!-- ============ CAPÍTULO XIV: TECUANI IMPERIAL ============ -->
+<div class="page">
+  <div class="deco-corner tl"></div>
+  <div class="deco-corner tr"></div>
+  <div class="deco-corner bl"></div>
+  <div class="deco-corner br"></div>
+  <div class="content-narrow">
+    <div class="section-block">
+      <span class="section-number">Capítulo XIV</span>
+      <h1 class="section-main-title"><span class="gold">TECUANI</span> <span class="turquoise">IMPERIAL</span></h1>
+      <p class="section-subtitle-text">The Founding 50. Una invitación a ser parte del comienzo. Exclusivo. Coleccionable. Histórico.</p>
+    </div>
+
+    <div class="art-card gold-border" style="text-align: center; padding: 40px 20px;">
+      <h2 style="font-size: 28pt; margin-bottom: 16px;">50 ASIENTOS</h2>
+      <p style="font-size: 14pt; color: var(--gold); margin-bottom: 24px;">NUNCA MÁS SE CREARÁN</p>
+      <p style="font-size: 11pt; color: var(--text-dim);">One-time. Exclusive. Historically meaningful.</p>
+    </div>
+
+    <h2>Estructura de Asientos</h2>
+    <table class="art-table">
+      <thead><tr><th>Asientos</th><th>Categoría</th><th>Descripción</th></tr></thead>
+      <tbody>
+        <tr><td>1–10</td><td>REVEALED</td><td>Visionary Architect, Chief Architect, Security Sovereign, Industrial Visionary, AI Sovereignty Steward, Governance Architect, Memory Keeper, Network Architect, Identity Sovereign, Community Steward</td></tr>
+        <tr><td>11–43</td><td>RESERVED</td><td>Announced roles pending fill (Phases 2–4, Q2–Q4 2027)</td></tr>
+        <tr><td>44–49</td><td>STRATEGIC RESERVE</td><td>Exceptional candidate / strategic pivot</td></tr>
+        <tr><td>50</td><td>OMEGA SEAT</td><td>The final seat. The omega. Completes the circle.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="art-callout warning">
+      <div class="art-callout-title">No Es Equity</div>
+      <p><strong>Un asiento fundacional NO es propiedad accionaria.</strong> Mecanismo de participación distinto. Cualquier arreglo de equity se negocia y documenta legalmente por separado. Un asiento designado puede ofrecerse vía equity arrangement — pendiente aprobación legal.</p>
+    </div>
+
+    <h2>Beneficios Propuestos (Pendientes Aprobación Fundador)</h2>
+    <p>Todos marcados <strong>*</strong> son propuestos pendientes aprobación Fundador (28+ total):</p>
+    <ul class="art-list">
+      <li>Lifetime advisory role*, Direct founder access*, Governance vote weight 2x*</li>
+      <li>Architecture review board*, Technical veto power*, Lifetime license*</li>
+      <li>Security audit access*, Key ceremony participant*, Veto on crypto changes*</li>
+      <li>Pilot program priority*, Industrial advisory board*, Factory visit access*</li>
+      <li>Model approval authority*, Training data veto*, Local-first veto*</li>
+      <li>Governance council seat*, Workflow veto*, Process design input*</li>
+      <li>Archive access*, Provenance authority*, Retention policy vote*</li>
+      <li>Topology design input*, Token economics vote*, Mesh parameter veto*</li>
+      <li>Token architecture veto*, Key ceremony lead*, Identity standard vote*</li>
+      <li>Community council seat*, Grant allocation vote*, Hackathon judge*... (28+ total)</li>
+    </ul>
+
+    <div class="art-callout">
+      <div class="art-callout-title">Exclusividad & Collectibilidad</div>
+      <p>El Founding 50 debe sentirse exclusivo, coleccionable, históricamente significativo — no como un producto de suscripción ordinario. Seats 1–10 revealed with archetypes (The Architect, The Guardian, The Industrialist, The Lawgiver, The Archivist, The Connector, The Steward). Phased reveal Q2–Q4 2027 with strategic reserves.</p>
+    </div>
+
+    <h2>Expresión de Interés</h2>
+    <p>Detalles oficiales coming soon. Waitlist discreta forthcoming. No personal data collected by website. Privacy notice pending Founder approval. Contact: <code>founder@tecuani.imperial</code></p>
+
+    <div class="gold-line"></div>
+    <p class="footnote"><sup>10</sup> All benefits marked * are proposed pending Founder approval.</p>
+  </div>
+</div>
+
+<!-- ============ EPILOGUE ============ -->
+<div class="page">
+  <div class="deco-corner tl"></div>
+  <div class="deco-corner tr"></div>
+  <div class="deco-corner bl"></div>
+  <div class="deco-corner br"></div>
+  <div class="content-narrow">
+    <div class="section-block">
+      <span class="section-number">Epílogo</span>
+      <h1 class="section-main-title"><span class="gold">MISIÓN</span> <span class="turquoise">VISIÓN</span> <span class="magenta">CONTACTO</span></h1>
+      <p class="section-subtitle-text">Tres oportunidades independientes. Una visión tecnológica conectada.</p>
+    </div>
+
+    <div class="art-quote">
+      "Hopes and dreams are important, but they are not a business strategy. We remain focused on reality, evidence, execution and measurable results."
+    </div>
+
+    <h2>Investment Thesis Summary</h2>
+    <div class="art-callout success">
+      <div class="art-callout-title">Three Independent Opportunities. One Connected Technological Vision.</div>
+      <p><strong>Sovereign PEU</strong> — Foundational zero-trust mesh, human authority primitive, privacy-by-constitution. Authoritative implementation.</p>
+      <p><strong>AI-FlowStation</strong> — Operator-controlled development factory, Logic Lock, real PTY terminal, Memory Depot. Core implemented.</p>
+      <p><strong>MexiFLOW Industrial</strong> — Projected industrial intelligence layer. Consumes the stack. Operator-supervised only.</p>
+      <p>Each may open its own market. Each has potential independent commercialization. Integration creates compounding value. Capital deployed progressively.</p>
+    </div>
+
+    <h2>Nuestro Compromiso</h2>
+    <p>Somos un builder mexicano solitario en Piedras Negras, Coahuila. Hemos architected un ecosistema de 4 divisiones con 18 implementation records y 32 unique capabilities — todo con zero external funding. Ships whether funded or not.</p>
+    <p>Permanecemos enfocados en realidad, evidencia, ejecución, resultados medibles. No construimos proyecciones financieras alrededor de funding no asegurado, partnerships no firmados, o capacidades no demostradas.</p>
+    <p>Una vez asegurado funding through qualified programs, investors, o strategic partnerships, higher-level workstation infrastructure y relevant industrial technologies serán evaluadas e incorporadas basadas en: technical requirements, security, cost, measurable engineering productivity, demonstrable industrial results.</p>
+
+    <h2>Contacto</h2>
+    <div class="grid-2">
+      <div class="art-card gold-border">
+        <h3>Fundador</h3>
+        <p><strong>Jaime Rivera Zamorano</strong><br>
+        Solo Founder / Lead Architect / Lead Engineer<br>
+        Piedras Negras, Coahuila, México</p>
+      </div>
+      <div class="art-card gold-border">
+        <h3>Canales</h3>
+        <p><strong>Inversión:</strong> funding@mexiflow-industrial.com<br>
+        <strong>Founder Direct:</strong> founder@mexiflow-industrial.com<br>
+        <strong>Tecuani Imperial:</strong> founder@tecuani.imperial<br>
+        <strong>GitHub:</strong> github.com/jaimerivera1486-byte/AI-FlowStation</p>
+      </div>
+    </div>
+
+    <h2>Evidence Hub</h2>
+    <p>Full technical evidence hub (101 documents, cross-referenced):<br>
+    <code>https://github.com/jaimerivera1486-byte/AI-FlowStation/tree/rebuild/peu-evidence-baseline/docs/peu-rebuild/evidence/</code></p>
+
+    <div class="art-callout">
+      <div class="art-callout-title">Final Disclaimer</div>
+      <p>Informational only. Not an offer. Financial figures are projections. Technical claims categorized by implementation status. Industry references provide context, not endorsement. Founder retains final authority over all claims and publication.</p>
+    </div>
+
+    <div class="gold-line"></div>
+
+    <p style="text-align: center; margin-top: 48px; font-family: 'Cinzel', serif; font-weight: 900; font-size: 22pt; color: var(--gold); letter-spacing: 0.02em; text-shadow: 0 0 30px var(--gold-glow);">
+      Proudly from Mexico to the world.
+    </p>
+
+    <p style="text-align: center; margin-top: 16px; font-family: 'Cinzel', serif; font-style: italic; font-weight: 400; font-size: 11pt; color: var(--turquoise);">
+      "Una inspiración nacional, sembrada en código."
+    </p>
+
+    <p style="text-align: center; margin-top: 32px; font-family: 'Outfit', sans-serif; font-size: 7pt; color: var(--text-muted);">
+      TECUANI IMPERIAL COMMEMORATIVE EDITION — REVISED — 2026<br>
+      Documento confidencial — Solo para revisión autorizada — Founder retains final authority over all claims
+    </p>
+  </div>
+</div>
+
+</body>
+</html>
