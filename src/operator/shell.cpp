@@ -70,7 +70,10 @@ public:
 
             // Change to working directory
             if (!info_.working_directory.empty()) {
-                chdir(info_.working_directory.c_str());
+                if (chdir(info_.working_directory.c_str()) != 0) {
+                    std::fprintf(stderr, "[SHELL] chdir failed: %s\n", strerror(errno));
+                    _exit(126);
+                }
             }
 
             // Execute shell
@@ -502,7 +505,12 @@ private:
             // Parse and handle request
             std::string response = process_ipc_request(request);
 
-            write(client_fd, response.c_str(), response.size());
+            size_t sent = 0;
+            while (sent < response.size()) {
+                ssize_t n = write(client_fd, response.c_str() + sent, response.size() - sent);
+                if (n <= 0) break;
+                sent += static_cast<size_t>(n);
+            }
         }
 
         close(client_fd);

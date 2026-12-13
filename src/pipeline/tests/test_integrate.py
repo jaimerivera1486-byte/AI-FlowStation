@@ -4,6 +4,7 @@
 # ═══════════════════════════════════════════════════════════════
 
 import hashlib
+import ast
 import json
 import time
 from pathlib import Path
@@ -428,24 +429,24 @@ class TestDependencyGraph:
 
     def _toposort(self, graph: dict) -> list:
         """Kahn's algorithm for topological sort."""
-        in_degree = {n: 0 for n in graph}
+        in_degree = {node: len(deps) for node, deps in graph.items()}
+        dependents = {node: [] for node in graph}
         for node, deps in graph.items():
             for dep in deps:
-                if dep in in_degree:
-                    in_degree[dep] += 1
-        
-        queue = [n for n, d in in_degree.items() if d == 0]
+                if dep in dependents:
+                    dependents[dep].append(node)
+
+        queue = [node for node, degree in in_degree.items() if degree == 0]
         order = []
-        
+
         while queue:
             node = queue.pop(0)
             order.append(node)
-            for dep in graph.get(node, []):
-                if dep in in_degree:
-                    in_degree[dep] -= 1
-                    if in_degree[dep] == 0:
-                        queue.append(dep)
-        
+            for dependent in dependents[node]:
+                in_degree[dependent] -= 1
+                if in_degree[dependent] == 0:
+                    queue.append(dependent)
+
         return order
 
     def _has_cycle(self, graph: dict) -> bool:
@@ -566,7 +567,8 @@ class TestAuditLog:
         ]
         
         for entry in entries:
-            audit_file.write_text(json.dumps(entry) + "\n", mode="a")
+            with audit_file.open("a", encoding="utf-8") as handle:
+                handle.write(json.dumps(entry) + "\n")
         
         lines = audit_file.read_text().strip().split("\n")
         for line in lines:
@@ -594,7 +596,8 @@ class TestAuditLog:
         
         for action in actions:
             entry = json.dumps({"ts": "2024-01-01", "action": action, "room": "test"})
-            audit_file.write_text(entry + "\n", mode="a")
+            with audit_file.open("a", encoding="utf-8") as handle:
+                handle.write(entry + "\n")
         
         content = audit_file.read_text()
         for action in actions:

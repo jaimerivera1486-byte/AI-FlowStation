@@ -13,14 +13,14 @@ from pathlib import Path
 # ───────────────────────────────────────────────────────────────
 
 CATEGORIES = {
+    "tests":      ["test_", "spec_", "fixture"],
+    "auth":       ["auth", "login", "token", "session", "permission"],
     "core":       ["process", "engine", "pipeline", "run", "execute", "main"],
     "validation": ["validate", "check", "verify", "sanitize", "guard"],
     "config":     ["config", "setting", "option", "env", "load"],
     "utils":      ["util", "helper", "tool", "format", "parse"],
     "models":     ["model", "schema", "data", "entity", "struct"],
     "api":        ["api", "route", "endpoint", "handler", "view"],
-    "auth":       ["auth", "login", "token", "session", "permission"],
-    "tests":      ["test_", "spec_", "fixture"],
 }
 
 
