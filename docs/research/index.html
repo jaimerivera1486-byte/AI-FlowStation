@@ -1,0 +1,1052 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0a0a">
+  <meta name="description" content="AI-FlowStation Research Headquarters — Human-Authorized AI Orchestration for Secure, Observable Industrial Production Systems.">
+  <title>Research Headquarters — AI-FlowStation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --obsidian: #0a0a0a;
+      --obsidian-elevated: #111111;
+      --obsidian-card: #161616;
+      --border: #2a2a2a;
+      --border-bright: #3a3a3a;
+      --text: #f5f5f5;
+      --text-dim: #a0a0a0;
+      --text-muted: #707070;
+      --gold: #d4a843;
+      --gold-bright: #f0c85a;
+      --gold-dim: #b8923a;
+      --gold-faint: #d4a84333;
+      --gold-faint-strong: #d4a84355;
+      --neon-magenta: #FF2D9B;
+      --neon-magenta-dim: #ff2d9b22;
+      --neon-magenta-glow: #ff2d9b66;
+      --imperial-gold: #C9A34A;
+      --imperial-gold-bright: #E8C56D;
+      --imperial-gold-dim: #A8873D;
+      --turquoise: #28C7C0;
+      --turquoise-dim: #28c7c033;
+      --turquoise-glow: #28c7c066;
+      --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+      --font-display: 'Space Grotesk', system-ui, sans-serif;
+      --font-ui: 'Inter', system-ui, sans-serif;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 16px;
+      --transition: 0.2s ease;
+      --glow-gold: 0 0 20px #d4a84344, 0 0 40px #d4a84322;
+      --glow-gold-strong: 0 0 30px #f0c85a66, 0 0 60px #d4a84344;
+      --glow-magenta: 0 0 20px #ff2d9b44, 0 0 40px #ff2d9b22;
+      --glow-turquoise: 0 0 20px #28c7c044, 0 0 40px #28c7c022;
+    }
+
+    @media (prefers-color-scheme: light) {
+      :root {
+        --obsidian: #fafafa;
+        --obsidian-elevated: #ffffff;
+        --obsidian-card: #f5f5f5;
+        --border: #e0e0e0;
+        --border-bright: #d0d0d0;
+        --text: #1a1a1a;
+        --text-dim: #555555;
+        --text-muted: #888888;
+        --gold: #b8860b;
+        --gold-bright: #daa520;
+        --gold-dim: #9a7009;
+      }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--obsidian);
+      color: var(--text);
+      font: 16px/1.6 var(--font-ui);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    ::selection { background: var(--imperial-gold-faint-strong); color: var(--text); }
+
+    /* Background atmosphere */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 20% 0%, #1a1508 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 100%, #0d1a0f 0%, transparent 50%),
+        linear-gradient(180deg, var(--obsidian) 0%, #0d0d0d 100%);
+      z-index: -2;
+      pointer-events: none;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        radial-gradient(1px 1px at 20% 30%, var(--imperial-gold-faint) 50%, transparent),
+        radial-gradient(1px 1px at 80% 70%, var(--neon-magenta-dim) 50%, transparent),
+        radial-gradient(1.5px 1.5px at 40% 50%, var(--turquoise-dim) 50%, transparent);
+      background-size: 200px 200px, 300px 300px, 250px 250px;
+      animation: drift 60s linear infinite;
+      opacity: 0.15;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    @keyframes drift {
+      0% { transform: translate(0, 0); }
+      100% { transform: translate(-50px, -50px); }
+    }
+
+    /* Focus styles */
+    :focus-visible {
+      outline: 2px solid var(--imperial-gold-bright);
+      outline-offset: 2px;
+    }
+
+    /* Skip link */
+    .skip-link {
+      position: absolute;
+      top: -100%;
+      left: 16px;
+      padding: 12px 16px;
+      background: var(--imperial-gold);
+      color: var(--obsidian);
+      font-weight: 700;
+      border-radius: var(--radius-md);
+      z-index: 1000;
+      text-decoration: none;
+    }
+    .skip-link:focus { top: 16px; }
+
+    /* Layout */
+    .wrap { width: min(1200px, calc(100% - 32px)); margin: 0 auto; }
+
+    /* Header */
+    header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: linear-gradient(180deg, rgba(10,10,10,0.95) 0%, rgba(10,10,10,0.7) 100%);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 0; gap: 16px; flex-wrap: wrap;
+    }
+    .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text); }
+    .logo-mark {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--imperial-gold) 0%, var(--imperial-gold-bright) 100%);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-display); font-weight: 700; font-size: 16px;
+      color: var(--obsidian); letter-spacing: -0.02em;
+      box-shadow: var(--glow-gold);
+    }
+    .logo-text { display: flex; flex-direction: column; line-height: 1.1; }
+    .logo-text strong { font-family: var(--font-display); font-size: 14px; font-weight: 700; letter-spacing: 0.02em; }
+    .logo-text span { font-size: 10px; color: var(--imperial-gold); text-transform: uppercase; letter-spacing: 0.15em; font-weight: 600; font-family: var(--font-ui); }
+    nav { display: flex; gap: 8px; flex-wrap: wrap; }
+    nav a {
+      color: var(--text-dim); text-decoration: none; font-size: 12px; font-weight: 600;
+      padding: 8px 14px; border-radius: var(--radius-sm);
+      border: 1px solid transparent; transition: var(--transition);
+      text-transform: uppercase; letter-spacing: 0.05em; font-family: var(--font-ui);
+    }
+    nav a:hover, nav a:focus { color: var(--imperial-gold-bright); border-color: var(--imperial-gold-faint); background: var(--imperial-gold-faint); }
+    nav a.active { color: var(--imperial-gold-bright); border-color: var(--imperial-gold); background: var(--imperial-gold-faint); }
+
+    /* Mobile menu */
+    .menu-toggle { display: none; background: none; border: 1px solid var(--border); color: var(--text); padding: 8px 12px; border-radius: var(--radius-sm); cursor: pointer; font-family: var(--font-ui); }
+    .menu-toggle:hover { border-color: var(--imperial-gold); color: var(--imperial-gold); }
+
+    /* Sections */
+    section { padding: 100px 0 80px; position: relative; }
+    section:first-of-type { padding-top: 160px; }
+    .section-header { text-align: center; margin-bottom: 60px; }
+    .eyebrow {
+      display: inline-block; font-size: 11px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.2em; color: var(--imperial-gold); margin-bottom: 16px;
+      font-family: var(--font-display);
+    }
+    .section-header h2 {
+      font-family: var(--font-display); font-size: clamp(2.2rem, 5vw, 3.5rem);
+      font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; margin: 0 0 16px;
+      background: linear-gradient(135deg, var(--text) 0%, var(--imperial-gold-bright) 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .section-header p { color: var(--text-dim); font-size: clamp(1rem, 2vw, 1.15rem); max-width: 640px; margin: 0 auto; }
+
+    /* Divider */
+    .divider {
+      height: 1px; background: linear-gradient(90deg, transparent, var(--border), var(--imperial-gold-faint), var(--border), transparent);
+      margin: 40px 0; border: none;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      padding: 14px 28px; border-radius: var(--radius-md); font-family: var(--font-display);
+      font-size: 14px; font-weight: 700; text-decoration: none; letter-spacing: 0.02em;
+      transition: var(--transition); cursor: pointer; border: none; white-space: nowrap;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--imperial-gold) 0%, var(--imperial-gold-bright) 100%);
+      color: var(--obsidian); border: 1px solid var(--imperial-gold-dim);
+      box-shadow: var(--glow-gold);
+    }
+    .btn-primary:hover, .btn-primary:focus {
+      background: linear-gradient(135deg, var(--imperial-gold-bright) 0%, var(--imperial-gold) 100%);
+      box-shadow: var(--glow-gold-strong); transform: translateY(-2px);
+    }
+    .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; transform: none; box-shadow: var(--glow-gold); }
+    .btn-secondary {
+      background: transparent; color: var(--text); border: 1px solid var(--border-bright);
+    }
+    .btn-secondary:hover, .btn-secondary:focus { border-color: var(--imperial-gold); color: var(--imperial-gold-bright); background: var(--imperial-gold-faint); }
+    .btn-ghost { background: transparent; color: var(--text-dim); border: 1px solid transparent; padding: 10px 16px; }
+    .btn-ghost:hover, .btn-ghost:focus { color: var(--imperial-gold-bright); background: var(--imperial-gold-faint); }
+    .btn-magenta {
+      background: linear-gradient(135deg, var(--neon-magenta) 0%, #ff5db3 100%);
+      color: var(--obsidian); border: 1px solid #cc0070;
+      box-shadow: var(--glow-magenta);
+    }
+    .btn-magenta:hover, .btn-magenta:focus {
+      background: linear-gradient(135deg, #ff5db3 0%, var(--neon-magenta) 100%);
+      box-shadow: 0 0 30px #ff2d9b66, 0 0 60px #ff2d9b44; transform: translateY(-2px);
+    }
+    .btn-group { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin-top: 24px; }
+
+    /* Cards */
+    .card {
+      background: linear-gradient(145deg, var(--obsidian-card) 0%, var(--obsidian-elevated) 100%);
+      border: 1px solid var(--border); border-radius: var(--radius-lg);
+      padding: 28px; transition: var(--transition);
+    }
+    .card:hover { border-color: var(--imperial-gold-faint); box-shadow: 0 8px 32px rgba(0,0,0,0.3), 0 0 0 1px var(--imperial-gold-faint); }
+    .card-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; flex-wrap: wrap; gap: 8px; }
+    .card-title { font-family: var(--font-display); font-size: 14px; font-weight: 600; color: var(--imperial-gold); text-transform: uppercase; letter-spacing: 0.1em; }
+    .card-badge {
+      font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;
+      padding: 4px 10px; border-radius: 999px; border: 1px solid;
+    }
+    .badge-available { color: var(--turquoise); border-color: var(--turquoise); background: var(--turquoise-dim); }
+    .badge-planned { color: var(--imperial-gold); border-color: var(--imperial-gold); background: var(--imperial-gold-faint); }
+    .badge-notice { color: var(--text-dim); border-color: var(--border); background: transparent; }
+
+    /* Grid */
+    .grid { display: grid; gap: 20px; }
+    .grid-2 { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+
+    /* ===== HERO ===== */
+    #hero {
+      min-height: 100vh; display: flex; align-items: center; padding-top: 140px;
+      position: relative; overflow: hidden;
+    }
+    #hero::before {
+      content: ""; position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse at 50% -20%, #1a1508 0%, transparent 60%),
+        radial-gradient(circle at 50% 100%, transparent 40%, var(--obsidian) 100%);
+      pointer-events: none; z-index: -1;
+    }
+    .hero-content { text-align: center; max-width: 900px; margin: 0 auto; padding: 40px 0; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--imperial-gold-faint); border: 1px solid var(--imperial-gold-faint-strong);
+      color: var(--imperial-gold-bright); padding: 8px 16px; border-radius: 999px;
+      font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em;
+      margin-bottom: 32px; font-family: var(--font-display);
+    }
+    .hero-badge::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--imperial-gold-bright); animation: pulse 2s ease-in-out infinite; }
+    @keyframes pulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(0.8); } }
+
+    .tecuani-emblem {
+      width: min(280px, 40vw); height: min(280px, 40vw); margin: 0 auto 32px;
+      position: relative; filter: drop-shadow(0 0 40px var(--imperial-gold-faint-strong));
+    }
+    .tecuani-emblem svg { width: 100%; height: 100%; }
+    .tecuani-core { transform-origin: center; animation: emblemRotate 30s linear infinite; }
+    @keyframes emblemRotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    .tecuani-ring { animation: ringPulse 4s ease-in-out infinite; transform-origin: center; }
+    @keyframes ringPulse { 0%,100% { opacity: 0.4; stroke-width: 1; } 50% { opacity: 0.8; stroke-width: 1.5; } }
+
+    .hero-title {
+      font-family: var(--font-display); font-size: clamp(2.5rem, 6vw, 4.5rem);
+      font-weight: 700; line-height: 1.05; letter-spacing: -0.03em; margin: 0 0 16px;
+    }
+    .hero-title .gold { color: var(--imperial-gold-bright); }
+    .hero-title .magenta { color: var(--neon-magenta); }
+    .hero-title .glow { background: linear-gradient(135deg, var(--imperial-gold) 0%, var(--imperial-gold-bright) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+
+    .hero-statement {
+      font-family: var(--font-display); font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+      font-weight: 600; color: var(--text-dim); margin: 0 0 12px; letter-spacing: 0.01em;
+    }
+    .hero-tagline {
+      font-size: clamp(1rem, 2vw, 1.2rem); color: var(--neon-magenta); font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.15em; margin-bottom: 32px;
+      font-family: var(--font-display);
+    }
+    .hero-tagline.secondary { color: var(--turquoise); }
+
+    .hero-actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-bottom: 40px; }
+
+    .hero-stats { display: flex; justify-content: center; gap: 40px; flex-wrap: wrap; margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--border); }
+    .stat { text-align: center; }
+    .stat-value { font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; color: var(--imperial-gold-bright); line-height: 1; }
+    .stat-label { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 4px; font-family: var(--font-ui); }
+
+    /* ===== SECTIONS ===== */
+    .section { padding: 100px 0 80px; position: relative; }
+    .section-header { text-align: center; margin-bottom: 60px; }
+    .section-header h2 { font-family: var(--font-display); font-size: clamp(2.2rem, 5vw, 3.5rem); font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; margin: 0 0 16px; background: linear-gradient(135deg, var(--text) 0%, var(--imperial-gold-bright) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .section-header p { color: var(--text-dim); font-size: clamp(1rem, 2vw, 1.15rem); max-width: 640px; margin: 0 auto; }
+
+    .divider { height: 1px; background: linear-gradient(90deg, transparent, var(--border), var(--imperial-gold-faint), var(--border), transparent); margin: 40px 0; border: none; }
+
+    .card { background: linear-gradient(145deg, var(--obsidian-card) 0%, var(--obsidian-elevated) 100%); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 28px; transition: var(--transition); }
+    .card:hover { border-color: var(--imperial-gold-faint); box-shadow: 0 8px 32px rgba(0,0,0,0.3), 0 0 0 1px var(--imperial-gold-faint); }
+    .card-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; flex-wrap: wrap; gap: 8px; }
+    .card-title { font-family: var(--font-display); font-size: 14px; font-weight: 600; color: var(--imperial-gold); text-transform: uppercase; letter-spacing: 0.1em; }
+    .card-badge { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; padding: 4px 10px; border-radius: 999px; border: 1px solid; }
+    .badge-available { color: var(--turquoise); border-color: var(--turquoise); background: var(--turquoise-dim); }
+    .badge-planned { color: var(--imperial-gold); border-color: var(--imperial-gold); background: var(--imperial-gold-faint); }
+    .badge-notice { color: var(--text-dim); border-color: var(--border); background: transparent; }
+
+    .grid { display: grid; gap: 20px; }
+    .grid-2 { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+
+    .metric { display: flex; flex-direction: column; gap: 4px; }
+    .metric-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--imperial-gold); font-family: var(--font-display); }
+    .metric-value { font-family: var(--font-display); font-size: clamp(1.5rem, 3vw, 2.5rem); font-weight: 700; color: var(--imperial-gold-bright); }
+
+    .metric-card { background: var(--obsidian-card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 24px; text-align: center; }
+    .metric-card:hover { border-color: var(--imperial-gold-faint); box-shadow: 0 8px 32px rgba(0,0,0,0.3), 0 0 0 1px var(--imperial-gold-faint); }
+
+    .tag { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; padding: 4px 10px; border-radius: 999px; border: 1px solid; }
+    .tag-verified { color: var(--turquoise); border-color: var(--turquoise); background: var(--turquoise-dim); }
+    .tag-planned { color: var(--imperial-gold); border-color: var(--imperial-gold); background: var(--imperial-gold-faint); }
+    .tag-proposed { color: var(--text-muted); border-color: var(--border); background: transparent; }
+    .tag-concept { color: var(--neon-magenta); border-color: var(--neon-magenta); background: var(--neon-magenta-dim); }
+
+    .status-badge { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; font-family: var(--font-ui); }
+    .status-implemented { color: var(--turquoise); background: var(--turquoise-dim); border: 1px solid var(--turquoise); }
+    .status-in-development { color: var(--imperial-gold); background: var(--imperial-gold-faint); border: 1px solid var(--imperial-gold); }
+    .status-planned { color: var(--imperial-gold); background: var(--imperial-gold-faint); border: 1px solid var(--imperial-gold); }
+    .status-experimental { color: var(--neon-magenta); background: var(--neon-magenta-dim); border: 1px solid var(--neon-magenta); }
+
+    .footer {
+      padding: 48px 0 32px; border-top: 1px solid var(--border);
+      background: linear-gradient(180deg, #0d0d0f 0%, var(--obsidian) 100%);
+    }
+    .footer-grid { display: grid; grid-template-columns: 2fr repeat(3, 1fr); gap: 40px; margin-bottom: 40px; }
+    @media (max-width: 768px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 480px) { .footer-grid { grid-template-columns: 1fr; } }
+    .footer-brand .logo { margin-bottom: 16px; }
+    .footer-brand p { color: var(--text-dim); font-size: 13px; line-height: 1.7; max-width: 280px; }
+    .footer-brand .tagline { color: var(--neon-magenta); font-weight: 600; font-size: 11px; text-transform: uppercase; letter-spacing: 0.15em; margin-top: 16px; font-family: var(--font-display); }
+    .footer-col h4 { font-family: var(--font-display); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--imperial-gold); margin: 0 0 16px; }
+    .footer-col ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+    .footer-col a { color: var(--text-dim); text-decoration: none; font-size: 13px; transition: var(--transition); font-family: var(--font-ui); }
+    .footer-col a:hover { color: var(--imperial-gold-bright); }
+    .footer-bottom { text-align: center; padding-top: 24px; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 12px; font-family: var(--font-ui); }
+    .footer-bottom a { color: var(--text-muted); text-decoration: none; }
+    .footer-bottom a:hover { color: var(--imperial-gold); }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+      html { scroll-behavior: auto; }
+    }
+
+    @media (max-width: 768px) {
+      nav { display: none; position: absolute; top: 100%; left: 0; right: 0; background: var(--obsidian-elevated); border-bottom: 1px solid var(--border); padding: 16px; flex-direction: column; gap: 8px; }
+      nav.open { display: flex; }
+      .menu-toggle { display: block; }
+      .header-inner { position: relative; }
+      section { padding: 80px 0 60px; }
+      section:first-of-type { padding-top: 140px; }
+      .hero-stats { gap: 24px; }
+    }
+
+    @media (max-width: 480px) {
+      .wrap { width: min(100% - 24px, 1200px); }
+      .btn { padding: 12px 20px; font-size: 13px; }
+      .card { padding: 20px; }
+      .hero-stats { gap: 16px; }
+    }
+  </style>
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to main content</a>
+
+<header role="banner">
+  <div class="wrap header-inner">
+    <a href="../index.html" class="logo" aria-label="AI-FlowStation Home">
+      <div class="logo-mark">FS</div>
+      <div class="logo-text">
+        <strong>AI-FLOWSTATION</strong>
+        <span>Research Headquarters</span>
+      </div>
+    </a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Toggle navigation menu">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+    </button>
+    <nav id="main-nav" role="navigation" aria-label="Main navigation">
+      <a href="../index.html">Home</a>
+      <a href="#" class="active">Research HQ</a>
+      <a href="../founding-50/index.html">Founding 50</a>
+      <a href="../funding/index.html">Funding</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" role="main">
+  <!-- ===== HERO ===== -->
+  <section id="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-content">
+      <div class="hero-badge" aria-label="Research status">
+        <span></span> RESEARCH HEADQUARTERS
+      </div>
+
+      <div class="tecuani-emblem" aria-hidden="true" role="img" aria-label="TECUANI IMPERIAL jaguar emblem — geometric predator silhouette with concentric imperial rings">
+        <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="imperialGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#C9A34A"/>
+              <stop offset="50%" stop-color="#E8C56D"/>
+              <stop offset="100%" stop-color="#C9A34A"/>
+            </linearGradient>
+            <linearGradient id="magentaAccent" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#FF2D9B"/>
+              <stop offset="100%" stop-color="#FF5DB3"/>
+            </linearGradient>
+            <linearGradient id="turquoiseAccent" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#28C7C0"/>
+              <stop offset="100%" stop-color="#4DF0EB"/>
+            </linearGradient>
+            <filter id="emblemGlow" x="-50%" y="-50%" width="200%" height="200%">
+              <feGaussianBlur stdDeviation="3" result="blur"/>
+              <feMerge>
+                <feMergeNode in="blur"/>
+                <feMergeNode in="SourceGraphic"/>
+              </feMerge>
+            </filter>
+            <filter id="ringGlow" x="-50%" y="-50%" width="200%" height="200%">
+              <feGaussianBlur stdDeviation="2" result="blur"/>
+              <feMerge>
+                <feMergeNode in="blur"/>
+                <feMergeNode in="SourceGraphic"/>
+              </feMerge>
+            </filter>
+          </defs>
+
+          <!-- Outer imperial ring -->
+          <circle class="tecuani-ring" cx="150" cy="150" r="135" fill="none" stroke="url(#imperialGoldGrad)" stroke-width="1" opacity="0.3" filter="url(#ringGlow)"/>
+
+          <!-- Middle ring -->
+          <circle class="tecuani-ring" cx="150" cy="150" r="105" fill="none" stroke="url(#imperialGoldGrad)" stroke-width="0.5" opacity="0.2" style="animation-delay: -1.33s;" filter="url(#ringGlow)"/>
+
+          <!-- Inner ring -->
+          <circle class="tecuani-ring" cx="150" cy="150" r="75" fill="none" stroke="url(#imperialGoldGrad)" stroke-width="0.5" opacity="0.15" style="animation-delay: -2.66s;" filter="url(#ringGlow)"/>
+
+          <!-- Core emblem group -->
+          <g class="tecuani-core" filter="url(#emblemGlow)">
+            <!-- Jaguar silhouette - geometric predator form -->
+            <path fill="url(#imperialGoldGrad)" d="
+              M150 45
+              C165 45 178 52 188 65
+              C195 73 198 85 195 95
+              C192 102 185 108 175 110
+              C168 112 160 110 155 105
+              C150 100 145 95 142 88
+              C138 80 138 70 142 62
+              C146 54 152 45 150 45 Z
+            "/>
+
+            <!-- Jaw / lower face -->
+            <path fill="url(#imperialGoldGrad)" d="
+              M150 95
+              C140 95 132 102 128 112
+              C124 122 125 135 130 145
+              C135 155 142 162 150 165
+              C158 162 165 155 170 145
+              C175 135 176 122 172 112
+              C168 102 160 95 150 95 Z
+            "/>
+
+            <!-- Eyes - piercing gaze -->
+            <ellipse cx="138" cy="82" rx="6" ry="9" fill="#0a0a0a"/>
+            <ellipse cx="162" cy="82" rx="6" ry="9" fill="#0a0a0a"/>
+            <ellipse cx="136" cy="80" rx="2" ry="3" fill="url(#magentaAccent)"/>
+            <ellipse cx="164" cy="80" rx="2" ry="3" fill="url(#magentaAccent)"/>
+
+            <!-- Forehead marking -->
+            <path fill="url(#imperialGoldGrad)" d="
+              M150 55
+              C145 55 142 58 142 63
+              C142 68 145 71 150 71
+              C155 71 158 68 158 63
+              C158 58 155 55 150 55 Z
+            "/>
+
+            <!-- Side whisker marks -->
+            <g stroke="url(#imperialGoldGrad)" stroke-width="1.5" stroke-linecap="round" opacity="0.6">
+              <line x1="115" y1="95" x2="95" y2="105"/>
+              <line x1="115" y1="105" x2="92" y2="118"/>
+              <line x1="115" y1="115" x2="95" y2="130"/>
+              <line x1="185" y1="95" x2="205" y2="105"/>
+              <line x1="185" y1="105" x2="208" y2="118"/>
+              <line x1="185" y1="115" x2="205" y2="130"/>
+            </g>
+
+            <!-- Crown / headdress geometric elements -->
+            <g fill="url(#imperialGoldGrad)">
+              <polygon points="150,35 145,45 155,45"/>
+              <polygon points="130,50 125,58 135,55"/>
+              <polygon points="170,50 175,58 165,55"/>
+              <polygon points="115,65 110,72 120,70"/>
+              <polygon points="185,65 190,72 180,70"/>
+            </g>
+
+            <!-- Turquoise accent marks - cyberpunk circuitry -->
+            <g stroke="url(#turquoiseAccent)" stroke-width="1.5" stroke-linecap="round" opacity="0.8">
+              <line x1="150" y1="238" x2="150" y2="260"/>
+              <line x1="130" y1="245" x2="110" y2="245"/>
+              <line x1="170" y1="245" x2="190" y2="245"/>
+              <circle cx="150" cy="270" r="8" fill="none"/>
+              <line x1="130" y1="280" x2="110" y2="290"/>
+              <line x1="170" y1="280" x2="190" y2="290"/>
+            </g>
+          </g>
+
+          <!-- Center point -->
+          <circle cx="150" cy="150" r="3" fill="#E8C56D" opacity="0.8"/>
+        </svg>
+      </div>
+
+      <h1 id="hero-title" class="hero-title">
+        Human-Authorized AI Orchestration<br>
+        for Secure, Observable Industrial Production Systems
+      </h1>
+
+      <p class="hero-statement">AI-FlowStation Research Headquarters</p>
+      <p class="hero-tagline">Human-Authorized AI Orchestration for Secure, Observable Industrial Production Systems</p>
+      <p class="hero-tagline secondary">Principal Researcher: Juan Jaime Rivera Zamorano · ORCID: 0009-0003-4334-2844</p>
+
+      <div class="hero-actions">
+        <a href="../founding-50/index.html" class="btn btn-primary">Explore Founding 50</a>
+        <a href="../funding/index.html" class="btn btn-secondary">Funding & Collaboration</a>
+      </div>
+
+      <div class="hero-stats" role="list" aria-label="Research headquarters key metrics">
+        <div class="stat" role="listitem">
+          <div class="stat-value">5</div>
+          <div class="stat-label">Research Divisions</div>
+        </div>
+        <div class="stat" role="listitem">
+          <div class="stat-value">50</div>
+          <div class="stat-label">Founding Crown Seats</div>
+        </div>
+        <div class="stat" role="listitem">
+          <div class="stat-value">∞</div>
+          <div class="stat-label">Sovereign Legacy</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" aria-hidden="true">
+
+  <!-- ===== RESEARCH OVERVIEW ===== -->
+  <section aria-labelledby="overview-title">
+    <div class="wrap">
+      <div class="section-header">
+        <span class="eyebrow">Research Overview</span>
+        <h2 id="overview-title">Unified Architecture</h2>
+        <p>AI-FlowStation unifies industrial production observability, AI-assisted analysis and orchestration, sovereign PEU privacy enforcement, FC_FLOW security and coordination, human-authorized governance, and operator-controlled execution into a unified research architecture.</      </div>
+    </div>
+
+    <div class="grid grid-3">
+      <article class="card">
+        <div class="card-header">
+          <h3 class="card-title">Industrial Production Observability</h3>
+          <span class="card-badge badge-implemented">Implemented</span>
+        </div>
+        <p>Real-time production observability through connected sensors, telemetry ingestion pipelines, and anomaly detection. Operator-controlled dashboards with explicit authorization boundaries.</p>
+        <div class="tag tag-verified" style="margin-top: 12px;">Implemented / Evidenced</div>
+      </article>
+
+      <article class="card">
+        <div class="card-header">
+          <h3 class="card-title">AI-Assisted Analysis & Orchestration</h3>
+          <span class="card-badge badge-planned">In Development</span>
+        </div>
+        <p>Local and cloud AI providers for code analysis, pipeline optimization, and industrial telemetry interpretation. All AI output remains advisory — operator approval required for execution.</p>
+        <div class="tag tag-planned" style="margin-top: 12px;">In Development</div>
+      </article>
+
+      <article class="card">
+        <div class="card-header">
+          <h3 class="card-title">Sovereign PEU Privacy Enforcement</h3>
+          <span class="card-badge badge-verified">Implemented</span>
+        </div>
+        <p>Protected Execution Unit (PEU) provides cryptographic operator authentication, Green Light authorization gates, Undisputed/Flex token validation, and fail-closed security boundaries. Operator authority is explicit and non-delegable.</p>
+        <div class="tag tag-verified" style="margin-top: 12px;">Implemented / Evidenced</div>
+      </article>
+
+      <article class="card">
+        <div class="card-header">
+          <h3 class="card-title">FC_FLOW Security & Coordination</h3>
+          <span class="card-badge badge-verified">Implemented</span>
+        </div>
+        <p>CrossBolt dual-witness cryptographic integrity, Reflex autonomous surgical halt (<5ms), Censor warrant-based enforcement, Monitus dual-witness verification. All cryptographic operations verified through test suites.</p>
+        <div class="tag tag-verified" style="margin-top: 12px;">Implemented / Evidenced</div>
+      </article>
+
+      <article class="card">
+        <div class="card-header">
+          <h3 class="card-title">Human-Authorized Governance</h3>
+          <span class="card-badge badge-planned">Planned</span>
+        </div>
+        <p>Operator-controlled execution with explicit Green Light authorization from Room 2 (Judge). AI proposals require explicit operator approval. Green Light requires Warrant; Warrant requires 3FA (TOTP + Undisputed + Flex). No autonomous AI execution.</p>
+        <div class="tag tag-planned" style="margin-top: 12px;">Planned</div>
+      </article>
+
+      <article class="card">
+        <div class="card-header">
+          <h3 class="card-title">Operator-Controlled Execution</h3>
+          <span class="card-badge badge-verified">Implemented</span>
+        </div>
+        <p>Real PTY terminal sessions via native Operator Shell C++ bindings. Full session lifecycle: create, write, read, resize, list, destroy. Session isolation with operator ownership. PEU authentication required for session creation.</p>
+        <div class="tag tag-verified" style="margin-top: 12px;">Implemented / Evidenced</div>
+      </article>
+    </div>
+  </section>
+
+  <hr class="divider" aria-hidden="true">
+
+  <!-- ===== ARCHITECTURE LINEAGE ===== -->
+  <section aria-labelledby="lineage-title">
+    <div class="wrap">
+      <div class="section-header">
+        <span class="eyebrow">Historical Lineage</span>
+        <h2 id="lineage-title">AiZQuaD → BadMxBox → Sovereign PEU → FC_FLOW → FlowStation</h2>
+        <p>AI-FlowStation inherits a documented architectural lineage. Each evolution adds capabilities while preserving the foundational authority model: Operator commands, AI assists.</div>
+      </div>
+
+      <div class="grid grid-4">
+        <article class="metric-card">
+          <div class="metric-label">AiZQuaD</div>
+          <div class="metric-value">Origin</div>
+          <p style="margin-top: 12px; color: var(--text-dim); font-size: 13px; font-family: var(--font-ui);">Foundational architecture with 3FA authorization, Undisputed/Flex tokens, and JudgeBridge.</div>
+        </article>
+        <article class="metric-card">
+          <div class="metric-label">BadMxBox</div>
+          <div class="metric-value">Bridge</div>
+          <p style="margin-top: 12px; color: var(--text-dim); font-size: 13px; font-family: var(--font-ui);">Bridge layer connecting legacy industrial systems to sovereign architecture.</        </article>
+        <article class="metric-card">
+          <div class="metric-label">Sovereign PEU</div>
+          <div class="metric-value">Core</div>
+          <p style="margin-top: 12px; color: var(--text-dim); font-size: 13px; font-family: var(--font-ui);">Protected Execution Unit with ERM, Buzzkill, FuelFlow, GateStats, PEU Adapter, JudgeBridge, and native operator shell.</p>
+        </article>
+        <article class="metric-card">
+          <div class="metric-label">FC_FLOW</div>
+          <div class="metric-value">Engine</div>
+          <p style="margin-top: 12px; color: var(--text-dim); font-size: 13px; font-family: var(--font-ui);">CrossBolt, Reflex, Censor, Monitus, BlackSeal, EightCV, Fuel Line/Tank, UndisputedCoin, FlexToken.</p>
+        </article>
+      </div>
+
+      <div class="grid grid-4" style="margin-top: 24px;">
+        <article class="metric-card">
+          <div class="metric-label">FlowStation</div>
+          <div class="metric-value">Interface</div>
+          <p style="margin-top: 12px; color: var(--text-dim); font-size: 13px; font-family: var(--font-ui);">Operator-facing dashboard with 5 zones, 3 modes, 3 layouts, real PTY terminal, pipeline execution, governance display.</p>
+        </article>
+        <article class="metric-card">
+          <div class="metric-label">AI-FlowStation</div>
+          <div class="metric-value">Division 5</div>
+          <p style="margin-top: 12px; color: var(--text-dim); font-size: 13px; font-family: var(--font-ui);">Research headquarters unifying all divisions into unified operator-facing dashboard.</p>
+        </article>
+        <article class="metric-card">
+          <div class="metric-label">MexiFLOW Industrial</div>
+          <div class="metric-value">Division 4</div>
+          <p style="margin-top: 12px; color: var(--text-dim); font-size: 13px; font-family: var(--font-ui);">Separate industrial application (GitLab Project B) — separate industrial app.</p>
+        </article>
+        <article class="metric-card">
+          <div class="metric-label">FC_FLOW MESH</div>
+          <div class="metric-value">Division 4</div>
+          <p style="margin-top: 12px; color: var(--text-dim); font-size: 13px; font-family: var(--font-ui);">Governed orchestration backbone — Division 4 core engine.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" aria-hidden="true">
+
+  <!-- ===== IMPLEMENTATION STATUS ===== -->
+  <section aria-labelledby="status-title">
+    <div class="wrap">
+      <div class="section-header">
+        <span class="eyebrow">Implementation Status</span>
+        <h2 id="status-title">Transparent Development Status</h2>
+        <p>Clear classification prevents concepts from being mistaken for finished deployments. Every capability is classified by its current evidence level.</div>
+      </div>
+
+      <div class="grid grid-4">
+        <article class="metric-card status-implemented">
+          <div class="metric-label">Implemented / Evidenced</div>
+          <div class="metric-value">Implemented</div>
+          <p style="margin-top: 12px; color: var(--text-dim); font-size: 13px; font-family: var(--font-ui);">Repository code, prototypes, tests, and documented engineering work where supported by project records.</p>
+          <div style="margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px;">
+            <span class="tag tag-verified">Operator Shell (PTY)</span>
+            <span class="tag tag-verified">Execution Console</span>
+            <span class="tag tag-verified">CrossBolt</span>
+            <span class="tag tag-verified">Reflex</span>
+            <span class="tag tag-verified">Censor</span>
+            <span class="tag tag-verified">PEU Adapter</span>
+            <span class="tag tag-verified">8CV Engine</span>
+            <span class="tag tag-verified">UndisputedCoin</span>
+            <span class="tag tag-verified">FlexToken</span>
+            <span class="tag tag-verified">Memory Bank</span>
+            <span class="tag tag-verified">Operator Shell PTY</span>
+            <span class="tag tag-verified">Execution Console</span>
+          </div>
+        </article>
+
+        <article class="metric-card status-in-development">
+          <div class="metric-label">In Development</div>
+          <div class="metric-value">In Development</div>
+          <p style="margin-top: 12px; color: var(--text-dim); font-size: 13px; font-family: var(--font-ui);">Integration, hardening, governance wiring, testing, and consolidation across the ecosystem.</p>
+          <div style="margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px;">
+            <span class="tag tag-planned">Native AI Inference (llama.cpp)</span>
+            <span class="tag tag-planned">JudgeServer Deployment</span>
+            <span class="tag tag-planned">FC_FLOW Core Link</span>
+            <span class="tag tag-planned">Memory Bank Python Bindings</span>
+            <span class="tag tag-planned">Triage Python Bindings</span>
+            <span class="tag tag-planned">WebSocket Terminal</span>
+          </div>
+        </article>
+
+        <article class="metric-card status-planned">
+          <div class="metric-label">Planned / Experimental</div>
+          <div class="metric-value">Planned</div>
+          <p style="margin-top: 12px; color: var(--text-dim); font-size: 13px; font-family: var(--font-ui);">Future cooperative infrastructure, broader industrial pilots, advanced local AI compute, and machine integrations.</p>
+          <div style="margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px;">
+            <span class="tag tag-planned">llama.cpp Integration</span>
+            <span class="tag tag-planned">OpenAI/Anthropic Providers</span>
+            <span class="tag tag-planned">WebSocket Terminal</span>
+            <span class="tag tag-planned">SQLite Persistence</span>
+            <span class="tag tag-planned">ANSI Parser (xterm.js)</span>
+            <span class="tag tag-planned">Session Transfer API</span>
+          </div>
+        </article>
+
+        <article class="metric-card" style="border-color: var(--neon-magenta);">
+          <div class="metric-label" style="color: var(--neon-magenta);">Experimental</div>
+          <div class="metric-value" style="color: var(--neon-magenta);">Experimental</div>
+          <p style="margin-top: 12px; color: var(--text-dim); font-size: 13px; font-family: var(--font-ui);">Conceptual architectures, unvalidated hypotheses, and components requiring fundamental research.</p>
+          <div style="margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px;">
+            <span class="tag tag-concept">AI Autonomous Actuation</span>
+            <span class="tag tag-concept">Industrial PLC Integration</span>
+            <span class="tag tag-concept">Real-time Robotics Control</span>
+            <span class="tag tag-concept">Autonomous AI Authorization</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" aria-hidden="true">
+
+  <!-- ===== HISTORICAL LINEAGE ===== -->
+  <section aria-labelledby="lineage-title">
+    <div class="wrap">
+      <div class="section-header">
+        <span class="eyebrow">Historical Lineage</span>
+        <h2 id="lineage-title">AiZQuaD → BadMxBox → Sovereign PEU → FC_FLOW → FlowStation</h2>
+        <p>AI-FlowStation inherits a documented architectural lineage. Each evolution adds capabilities while preserving the foundational authority model: Operator commands, AI assists.</div>
+      </div>
+
+      <div class="grid grid-4">
+        <article class="metric-card">
+          <div class="metric-label">AiZQuaD</div>
+          <div class="metric-value">Origin</div>
+          <p style="margin-top: 12px; color: var(--text-dim); font-size: 13px; font-family: var(--font-ui);">Foundational architecture with 3FA authorization, Undisputed/Flex tokens, and JudgeBridge.</div>
+        </article>
+        <article class="metric-card">
+          <div class="metric-label">BadMxBox</div>
+          <div class="metric-value">Bridge</div>
+          <p style="margin-top: 12px; color: var(--text-dim); font-size: 13px; font-family: var(--font-ui);">Bridge layer connecting legacy industrial systems to sovereign architecture.</        </article>
+        <article class="metric-card">
+          <div class="metric-label">Sovereign PEU</div>
+          <div class="metric-value">Core</div>
+          <p style="margin-top: 12px; color: var(--text-dim); font-size: 13px; font-family: var(--font-ui);">Protected Execution Unit with ERM, Buzzkill, FuelFlow, GateStats, PEU Adapter, JudgeBridge, and native operator shell.</p>
+        </article>
+        <article class="metric-card">
+          <div class="metric-label">FC_FLOW</div>
+          <div class="metric-value">Engine</div>
+          <p style="margin-top: 12px; color: var(--text-dim); font-size: 13px; font-family: var(--font-ui);">CrossBolt, Reflex, Censor, Reflex Halt, EightCV, Fuel Line/Tank, UndisputedCoin, FlexToken, Monitus, BlackSeal.</p>
+        </article>
+      </div>
+
+      <div class="grid grid-4" style="margin-top: 24px;">
+        <article class="metric-card">
+          <div class="metric-label">FlowStation</div>
+          <div class="metric-value">Interface</div>
+          <p style="margin-top: 12px; color: var(--text-dim); font-size: 13px; font-family: var(--font-ui);">Operator-facing dashboard with 5 zones, 3 modes, 3 layouts, real PTY terminal, pipeline execution, governance display.</p>
+        </article>
+        <article class="metric-card">
+          <div class="metric-label">AI-FlowStation</div>
+          <div class="metric-value">Division 5</div>
+          <p style="margin-top: 12px; color: var(--text-dim); font-size: 13px; font-family: var(--font-ui);">Research headquarters unifying all divisions into unified operator-facing dashboard.</p>
+        </article>
+        <article class="metric-card">
+          <div class="metric-label">MexiFLOW Industrial</div>
+          <div class="metric-value">Division 4</div>
+          <p style="margin-top: 12px; color: var(--text-dim); font-size: 13px; font-family: var(--font-ui);">Separate industrial application (GitLab Project B) — separate industrial app.</p>
+        </article>
+        <article class="metric-card">
+          <div class="metric-label">FC_FLOW MESH</div>
+          <div class="metric-value">Division 4</div>
+          <p style="margin-top: 12px; color: var(--text-dim); font-size: 13px; font-family: var(--font-ui);">Governed orchestration backbone — Division 4 core engine.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" aria-hidden="true">
+
+  <!-- ===== KEY PERSONNEL ===== -->
+  <section aria-labelledby="personnel-title">
+    <div class="wrap">
+      <div class="section-header">
+        <span class="eyebrow">Leadership</span>
+        <h2 id="personnel-title">Principal Researcher & Founder</h2>
+        <p>Leadership and authorship of the AI-FlowStation research initiative.</div>
+      </div>
+
+      <div class="grid grid-3">
+        <article class="card">
+          <div class="card-header">
+            <h3 class="card-title">Juan Jaime Rivera Zamorano</h3>
+            <span class="card-badge badge-verified">Principal Researcher & Founder</span>
+        </div>
+        <p>Independent researcher and founder of Aizquad. ORCID: <a href="https://orcid.org/0009-0003-4334-2844" target="_blank" rel="noopener">0009-0003-4334-2844</a>. Principal researcher for AI-FlowStation research initiative.</p>
+        <div style="margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px;">
+          <span class="tag tag-verified">Principal Researcher</span>
+          <span class="tag tag-verified">Founder</span>
+          <span class="tag tag-verified">Aizquad Identity</span>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-header">
+          <h3 class="card-title">Aizquad Identity</h3>
+          <span class="card-badge badge-verified">Research Identity</span>
+        </div>
+        <p>Independent researcher identity for AI-FlowStation and MexiFLOW Industrial initiatives. ORCID: 0009-0003-4334-2844.</        </article>
+
+      <article class="card">
+        <div class="card-header">
+          <h3 class="card-title">Historical Identity</h3>
+          <span class="card-badge badge-verified">Historical</span>
+        </div>
+        <p>Historical lineage: AiZQuaD → BadMxBox → Sovereign PEU → FC_FLOW → FlowStation → AI-FlowStation.</p>
+      </article>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" aria-hidden="true">
+
+  <!-- ===== HONEST LIMITATIONS ===== -->
+  <section aria-labelledby="limitations-title">
+    <div class="wrap">
+      <div class="section-header">
+        <span class="eyebrow">Honest Limitations</span>
+        <h2 id="limitations-title">Honest Limitations & Current Boundaries</h2>
+        <p>Transparency about what is not yet implemented, what is simulated, and what requires external dependencies.</div>
+      </div>
+
+      <div class="grid grid-3">
+        <article class="card">
+          <div class="card-header">
+            <h3 class="card-title">Not Implemented</h3>
+            <span class="card-badge badge-planned">Planned</span>
+          </div>
+          <ul style="margin: 0; padding-left: 20px; color: var(--text-dim); font-size: 13px; line-height: 2; font-family: var(--font-ui);">
+            <li>Native AI inference (llama.cpp linkage pending)</li>
+            <li>Live model inference (OpenAI/Anthropic providers)</li>
+            <li>PEU cryptographic operations (STUB only)</li>
+            <li>FC_FLOW CrossBolt/REFLEX (fallback only)</li>
+            <li>Triage Monitus witnesses (simulated)</li>
+            <li>Memory Bank C++ integration</li>
+            <li>JudgeServer deployment</li>
+            <li>WebSocket terminal streaming</li>
+            <li>SQLite persistence</li>
+            <li>ANSI parser for terminal output</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <h3 class="card-title">Simulated / Stubbed</h3>
+            <span class="card-badge badge-planned">In Development</span>
+          </div>
+          <ul style="margin: 0; padding-left: 20px; color: var(--text-dim); font-size: 13px; line-height: 2; font-family: var(--font-ui);">
+            <li>Native AI providers (all STUB)</li>
+            <li>Judge/Green Light (simulated)</li>
+            <li>FC_FLOW CrossBolt/REFLEX (fallback only)</li>
+            <li>Triage Monitus witnesses (simulated)</li>
+            <li>Memory Bank (Python only, not C++ integrated)</li>
+            <li>Pipeline execution (Python in-memory)</li>
+            <li>Terminal PTY (real via Operator Shell, but dashboard uses polling)</li>
+            <li>Synthetic demo (deterministic, labeled SYNTHETIC)</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <h3 class="card-title">External Dependencies</h3>
+            <span class="card-badge badge-planned">Pending</span>
+          </div>
+          <ul style="margin: 0; padding-left: 20px; color: var(--text-dim); font-size: 13px; line-height: 2; font-family: var(--font-ui);">
+            <li>llama.cpp linkage for local inference</li>
+            <li>Division 1 JudgeServer deployment</li>
+            <li>Division 4 FC_FLOW core_engine link</li>
+            <li>Division 1 Judge socket connection</li>
+            <li>Division 4 core_engine link for CrossBolt/REFLEX</li>
+            <li>Memory Bank C++ integration</li>
+            <li>llama.cpp model weights</li>
+            <li>OpenAI/Anthropic API keys</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" aria-hidden="true">
+
+  <!-- ===== CTA ===== -->
+  <section id="cta" aria-labelledby="cta-title">
+    <div class="wrap">
+      <div class="cta-card">
+        <div class="cta-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+        </div>
+        <h2 id="cta-title">Join the Research Initiative</h2>
+        <p>We are building the sovereign AI workstation for industrial production systems. The research is real. The architecture is verified. The operator commands.</p>
+        <div class="cta-notice">
+          <strong>Transparency:</strong> This is a research initiative. No commercial product is offered. No investment is solicited. All capabilities are classified by evidence level.
+        </div>
+        <div class="btn-group">
+          <a href="../founding-50/index.html" class="btn btn-primary">Explore Founding 50</a>
+          <a href="../funding/index.html" class="btn btn-secondary">Funding & Collaboration</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" aria-hidden="true">
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer" role="contentinfo">
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <a href="../index.html" class="logo" aria-label="AI-FlowStation Home">
+          <div class="logo-mark">FS</div>
+          <div class="logo-text">
+            <strong>AI-FLOWSTATION</strong>
+            <span>Research Headquarters</span>
+          </div>
+        </a>
+        <p>Human-Authorized AI Orchestration for Secure, Observable Industrial Production Systems.</p>
+        <p class="tagline">NO ESPERAMOS EL FUTURO. LO COMANDAMOS.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Research</h4>
+        <ul>
+          <li><a href="#overview">Unified Architecture</a></li>
+          <li><a href="#lineage">Historical Lineage</a></li>
+          <li><a href="#status">Implementation Status</a></li>
+          <li><a href="#limitations">Honest Limitations</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Founding 50</h4>
+        <ul>
+          <li><a href="../founding-50/index.html">Crown Seats</a></li>
+          <li><a href="../founding-50/index.html#vault">Legacy Vault</a></li>
+          <li><a href="../founding-50/index.html#partnership">Partnership</a></li>
+          <li><a href="../founding-50/index.html#evolution">Evolution</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Funding & Collaboration</h4>
+        <ul>
+          <li><a href="../funding/index.html">Funding & Collaboration</a></li>
+          <li><a href="../funding/index.html#resources">Resource Needs</a></li>
+          <li><a href="../funding/index.html#partners">Partnership Types</a></li>
+          <li><a href="../funding/index.html#transparency">Funding Transparency</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-bottom">
+        <p>AI-FlowStation Research Headquarters · Division 5 · <a href="https://github.com/jaimerivera1486-byte/AI-FlowStation" target="_blank" rel="noopener">GitHub</a> · <a href="https://orcid.org/0009-0003-4334-2844" target="_blank" rel="noopener">ORCID</a></p>
+        <p>No sponsorship, certification, or deployment endorsement implied. <br>NO ESPERAMOS EL FUTURO. LO COMANDAMOS.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    const menuToggle = document.querySelector('.menu-toggle');
+    const mainNav = document.getElementById('main-nav');
+    if (menuToggle && mainNav) {
+      menuToggle.addEventListener('click', () => {
+        const expanded = menuToggle.getAttribute('aria-expanded') === 'true';
+        menuToggle.setAttribute('aria-expanded', !expanded);
+        mainNav.classList.toggle('open');
+      });
+    }
+
+    // Emblem rotation
+    const emblemCore = document.querySelector('.tecuani-core');
+    if (emblemCore) {
+      // Rotation is handled by CSS animation
+    }
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const targetId = this.getAttribute('href');
+        if (targetId === '#') return;
+        const target = document.querySelector(targetId);
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  </script>
+</body>
+</html>

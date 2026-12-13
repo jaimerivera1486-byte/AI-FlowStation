@@ -1,0 +1,2097 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0a0f1a">
+<meta name="description" content="AI-FlowStation — Flow Operations Control Center. Operator-controlled, governed AI development and orchestration workstation.">
+<title>AI-FlowStation — Flow Operations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════════════════════════
+   AI-FLOWSTATION FLOW OPERATIONS — DESIGN SYSTEM
+   ══════════════════════════════════════════════════════════════ */
+
+:root {
+  /* ── Core Surfaces ── */
+  --bg-primary: #0a0f1a;
+  --bg-elevated: #111827;
+  --bg-panel: #151d2e;
+  --bg-panel-hover: #1a2335;
+  --bg-input: #0d1421;
+  --border-primary: #1e293b;
+  --border-accent: #00d4aa33;
+  --border-focus: #00d4aa;
+  --border-warning: #fbbf2444;
+  --border-danger: #ef444444;
+
+  /* ── Text ── */
+  --text-primary: #e2e8f0;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --text-inverse: #0a0f1a;
+
+  /* ── Semantic Accents ── */
+  --accent-cyan: #00d4aa;       /* Active info, command activity */
+  --accent-cyan-dim: #00d4aa22;
+  --accent-cyan-glow: #00d4aa44;
+  --accent-amber: #fbbf24;      /* Execution, warnings */
+  --accent-amber-dim: #fbbf2422;
+  --accent-green: #22c55e;      /* Validated results */
+  --accent-green-dim: #22c55e22;
+  --accent-magenta: #ec4899;    /* Detection, investigation */
+  --accent-magenta-dim: #ec489922;
+  --accent-purple: #a855f7;     /* Intelligence, analysis */
+  --accent-purple-dim: #a855f722;
+  --accent-blue: #3b82f6;       /* System, configuration */
+  --accent-blue-dim: #3b82f622;
+
+  /* ── Typography ── */
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+  --font-ui: 'Space Grotesk', system-ui, sans-serif;
+
+  /* ── Spacing ── */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 12px;
+  --space-lg: 16px;
+  --space-xl: 24px;
+  --space-2xl: 32px;
+  --space-3xl: 48px;
+
+  /* ── Radius ── */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-pill: 999px;
+
+  /* ── Transitions ── */
+  --transition-fast: 120ms ease;
+  --transition-normal: 200ms ease;
+  --transition-slow: 300ms ease;
+
+  /* ── Shadows ── */
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.3);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.4);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.5);
+  --shadow-glow-cyan: 0 0 20px #00d4aa33, 0 0 40px #00d4aa11;
+  --shadow-glow-amber: 0 0 20px #fbbf2433, 0 0 40px #fbbf2411;
+  --shadow-glow-green: 0 0 20px #22c55e33;
+
+  /* ── Layout ── */
+  --header-height: 56px;
+  --rail-width: 280px;
+  --rail-collapsed: 64px;
+  --status-height: 36px;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   OPERATING MODES — Color Variants
+   ══════════════════════════════════════════════════════════════ */
+
+[data-mode="live"] {
+  --bg-primary: #0a0f1a;
+  --accent-primary: var(--accent-cyan);
+}
+
+[data-mode="elegant"] {
+  --bg-primary: #0b1220;
+  --bg-elevated: #121b2e;
+  --bg-panel: #172138;
+  --accent-primary: var(--accent-purple);
+  --border-primary: #253450;
+}
+
+[data-mode="hypemode"] {
+  --bg-primary: #0d0a00;
+  --bg-elevated: #1a1400;
+  --bg-panel: #221800;
+  --border-primary: #3d2e00;
+  --accent-primary: var(--accent-amber);
+  --text-primary: #fef3c7;
+  --text-secondary: #fde68a;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   BASE
+   ══════════════════════════════════════════════════════════════ */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 14px; -webkit-font-smoothing: antialiased; }
+body {
+  font-family: var(--font-ui);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.5;
+  min-height: 100vh;
+  overflow: hidden;
+  font-size: 0.875rem;
+}
+@media (max-width: 640px) { html { font-size: 13px; } }
+
+a { color: var(--accent-cyan); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+::selection { background: var(--accent-cyan-dim); color: var(--text-primary); }
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: var(--bg-primary); }
+::-webkit-scrollbar-thumb { background: var(--border-primary); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+/* ═══════════════════════════════════════════════════════════════
+   LAYOUT — APP SHELL
+   ══════════════════════════════════════════════════════════════ */
+
+.app-shell { display: grid; grid-template-rows: var(--header-height) 1fr var(--status-height); grid-template-columns: var(--rail-width) 1fr; height: 100vh; overflow: hidden; }
+
+.app-shell.rail-collapsed { grid-template-columns: var(--rail-collapsed) 1fr; }
+
+/* ═══════════════════════════════════════════════════════════════
+   ZONE 1 — COMMAND RAIL
+   ══════════════════════════════════════════════════════════════ */
+
+.command-rail {
+  background: var(--bg-elevated);
+  border-right: 1px solid var(--border-primary);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: width var(--transition-normal), grid-template-columns var(--transition-normal);
+  position: relative;
+  z-index: 10;
+}
+
+.rail-header {
+  padding: var(--space-md) var(--space-lg);
+  border-bottom: 1px solid var(--border-primary);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--header-height);
+}
+
+.rail-brand { display: flex; align-items: center; gap: var(--space-sm); }
+
+.rail-logo {
+  width: 32px; height: 32px; border-radius: var(--radius-md);
+  background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue));
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display); font-weight: 700; font-size: 12px; color: #000;
+  flex-shrink: 0;
+}
+
+.rail-title { font-family: var(--font-display); font-weight: 600; font-size: 13px; letter-spacing: 0.02em; white-space: nowrap; overflow: hidden; }
+
+.rail-toggle {
+  width: 28px; height: 28px; border-radius: var(--radius-sm);
+  background: var(--bg-input); border: 1px solid var(--border-primary);
+  color: var(--text-secondary); cursor: pointer; display: flex; align-items: center; justify-content: center;
+  transition: var(--transition-fast);
+  flex-shrink: 0;
+}
+
+.rail-toggle:hover { background: var(--bg-panel); border-color: var(--accent-cyan); color: var(--accent-cyan); }
+
+.rail-nav { flex: 1; overflow-y: auto; padding: var(--space-md); }
+
+.nav-section { margin-bottom: var(--space-lg); }
+
+.nav-section-title {
+  font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em;
+  color: var(--text-muted); padding: 0 var(--space-sm) var(--space-xs); font-family: var(--font-display);
+}
+
+.nav-item {
+  display: flex; align-items: center; gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-md);
+  color: var(--text-secondary); text-decoration: none; font-size: 13px;
+  transition: var(--transition-fast); cursor: pointer; border: none; background: none; width: 100%; text-align: left;
+  font-family: var(--font-ui);
+}
+
+.nav-item:hover, .nav-item:focus { background: var(--bg-panel); color: var(--text-primary); }
+.nav-item.active { background: var(--accent-cyan-dim); color: var(--accent-cyan); border: 1px solid var(--accent-cyan); }
+
+.nav-item svg { width: 18px; height: 18px; flex-shrink: 0; stroke-width: 2; }
+
+.nav-label { white-space: nowrap; overflow: hidden; flex: 1; }
+
+.rail-collapsed .nav-label, .rail-collapsed .rail-title, .rail-collapsed .nav-section-title { display: none; }
+
+.rail-collapsed .nav-item { justify-content: center; padding: var(--space-sm); }
+
+.rail-footer { padding: var(--space-md); border-top: 1px solid var(--border-primary); }
+
+.rail-mode-selector { display: flex; flex-direction: column; gap: var(--space-xs); }
+
+.mode-btn {
+  display: flex; align-items: center; gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-md);
+  background: var(--bg-input); border: 1px solid var(--border-primary);
+  color: var(--text-secondary); font-size: 12px; cursor: pointer;
+  transition: var(--transition-fast); text-align: left; width: 100%;
+}
+
+.mode-btn:hover { border-color: var(--accent-cyan); color: var(--text-primary); }
+.mode-btn.active { background: var(--accent-cyan-dim); border-color: var(--accent-cyan); color: var(--accent-cyan); }
+
+.mode-btn svg { width: 16px; height: 16px; flex-shrink: 0; }
+
+.rail-collapsed .mode-btn { justify-content: center; padding: var(--space-sm); }
+
+/* ═══════════════════════════════════════════════════════════════
+   HEADER — ZONE 1 EXTENSION
+   ══════════════════════════════════════════════════════════════ */
+
+.app-header {
+  grid-column: 2 / -1;
+  background: var(--bg-elevated);
+  border-bottom: 1px solid var(--border-primary);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 var(--space-xl);
+  height: var(--header-height);
+  position: sticky; top: 0; z-index: 5;
+}
+
+.header-left { display: flex; align-items: center; gap: var(--space-lg); }
+
+.breadcrumb { display: flex; align-items: center; gap: var(--space-sm); font-size: 13px; color: var(--text-muted); }
+
+.breadcrumb-sep { color: var(--text-muted); opacity: 0.5; }
+
+.breadcrumb-current { color: var(--text-primary); font-weight: 500; }
+
+.header-center { flex: 1; display: flex; justify-content: center; }
+
+.project-selector {
+  display: flex; align-items: center; gap: var(--space-sm);
+  padding: var(--space-xs) var(--space-md);
+  background: var(--bg-input); border: 1px solid var(--border-primary);
+  border-radius: var(--radius-md); font-size: 13px; color: var(--text-primary);
+  cursor: pointer; transition: var(--transition-fast);
+}
+
+.project-selector:hover { border-color: var(--accent-cyan); }
+
+.project-selector svg { width: 16px; height: 16px; color: var(--text-muted); }
+
+.header-right { display: flex; align-items: center; gap: var(--space-md); }
+
+.header-btn {
+  width: 36px; height: 36px; border-radius: var(--radius-md);
+  background: var(--bg-input); border: 1px solid var(--border-primary);
+  color: var(--text-secondary); cursor: pointer; display: flex; align-items: center; justify-content: center;
+  transition: var(--transition-fast);
+}
+
+.header-btn:hover { background: var(--bg-panel); border-color: var(--accent-cyan); color: var(--accent-cyan); }
+
+.header-btn svg { width: 18px; height: 18px; }
+
+.user-menu { position: relative; }
+
+.user-btn {
+  display: flex; align-items: center; gap: var(--space-sm);
+  padding: var(--space-xs) var(--space-sm);
+  background: var(--bg-input); border: 1px solid var(--border-primary);
+  border-radius: var(--radius-md); color: var(--text-primary); font-size: 12px; cursor: pointer;
+}
+
+.user-avatar {
+  width: 28px; height: 28px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue));
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 600; font-size: 11px; color: #000;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   MAIN WORKSPACE — FIVE ZONES
+   ══════════════════════════════════════════════════════════════ */
+
+.main-workspace {
+  grid-column: 2 / -1; grid-row: 2 / 3;
+  display: grid;
+  grid-template-rows: 1fr var(--status-height);
+  grid-template-columns: 1fr;
+  overflow: hidden;
+  background: var(--bg-primary);
+}
+
+/* ── Layout Variants ── */
+.layout-hybrid .workspace-grid { grid-template-columns: 320px 1fr 300px; grid-template-rows: 1fr 200px; }
+.layout-command .workspace-grid { grid-template-columns: 1fr 340px; grid-template-rows: 1fr; }
+.layout-modular .workspace-grid { grid-template-columns: 1fr; grid-template-rows: auto 1fr auto; }
+
+.workspace-grid {
+  display: grid; gap: var(--space-md); padding: var(--space-md);
+  height: 100%; overflow: hidden;
+}
+
+/* Panel Base */
+.panel {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-primary);
+  border-radius: var(--radius-lg);
+  display: flex; flex-direction: column;
+  overflow: hidden;
+  transition: var(--transition-normal);
+}
+
+.panel:hover { border-color: var(--border-accent); }
+
+.panel-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: var(--space-sm) var(--space-md);
+  border-bottom: 1px solid var(--border-primary);
+  background: var(--bg-elevated);
+}
+
+.panel-title { font-family: var(--font-display); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent-cyan); display: flex; align-items: center; gap: var(--space-xs); }
+
+.panel-title svg { width: 14px; height: 14px; }
+
+.panel-actions { display: flex; gap: var(--space-xs); }
+
+.panel-btn {
+  width: 28px; height: 28px; border-radius: var(--radius-sm);
+  background: transparent; border: 1px solid transparent;
+  color: var(--text-muted); cursor: pointer; display: flex; align-items: center; justify-content: center;
+  transition: var(--transition-fast);
+}
+
+.panel-btn:hover { background: var(--bg-input); border-color: var(--border-primary); color: var(--accent-cyan); }
+
+.panel-btn svg { width: 14px; height: 14px; }
+
+.panel-content { flex: 1; overflow: auto; padding: var(--space-md); }
+
+/* ═══════════════════════════════════════════════════════════════
+   ZONE 2 — MISSION WORKSPACE
+   ══════════════════════════════════════════════════════════════ */
+
+.mission-header { margin-bottom: var(--space-lg); }
+
+.mission-meta { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-bottom: var(--space-md); }
+
+.mission-badge {
+  display: inline-flex; align-items: center; gap: var(--space-xs);
+  padding: var(--space-xs) var(--space-sm);
+  background: var(--bg-input); border: 1px solid var(--border-primary);
+  border-radius: var(--radius-pill); font-size: 11px; font-family: var(--font-mono);
+}
+
+.mission-badge svg { width: 12px; height: 12px; }
+
+.mission-title { font-family: var(--font-display); font-size: 1.25rem; font-weight: 600; margin-bottom: var(--space-xs); }
+
+.mission-description { color: var(--text-secondary); font-size: 13px; line-height: 1.6; }
+
+.mission-progress { margin-top: var(--space-md); }
+
+.progress-bar {
+  height: 6px; background: var(--bg-input); border-radius: var(--radius-pill); overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%; border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, var(--accent-cyan), var(--accent-blue));
+  transition: width var(--transition-normal);
+}
+
+.progress-labels { display: flex; justify-content: space-between; margin-top: var(--space-xs); font-size: 11px; color: var(--text-muted); }
+
+.task-list { display: flex; flex-direction: column; gap: var(--space-sm); }
+
+.task-item {
+  display: flex; align-items: flex-start; gap: var(--space-sm);
+  padding: var(--space-md); background: var(--bg-input);
+  border: 1px solid var(--border-primary); border-radius: var(--radius-md);
+  transition: var(--transition-fast);
+}
+
+.task-item:hover { border-color: var(--border-accent); }
+
+.task-checkbox { width: 20px; height: 20px; border-radius: var(--radius-sm); border: 2px solid var(--border-primary); flex-shrink: 0; margin-top: 2px; cursor: pointer; appearance: none; background: var(--bg-primary); transition: var(--transition-fast); }
+
+.task-checkbox:checked { background: var(--accent-cyan); border-color: var(--accent-cyan); }
+
+.task-content { flex: 1; min-width: 0; }
+
+.task-title { font-weight: 500; margin-bottom: var(--space-xs); }
+
+.task-meta { display: flex; flex-wrap: wrap; gap: var(--space-sm); font-size: 11px; color: var(--text-muted); font-family: var(--font-mono); }
+
+.task-actions { display: flex; gap: var(--space-xs); opacity: 0; transition: var(--transition-fast); }
+
+.task-item:hover .task-actions { opacity: 1; }
+
+.task-btn { padding: var(--space-xs) var(--space-sm); background: var(--bg-primary); border: 1px solid var(--border-primary); border-radius: var(--radius-sm); color: var(--text-secondary); font-size: 11px; cursor: pointer; transition: var(--transition-fast); }
+
+.task-btn:hover { border-color: var(--accent-cyan); color: var(--accent-cyan); }
+
+/* ═══════════════════════════════════════════════════════════════
+   ZONE 3 — AI OPERATIONS
+   ══════════════════════════════════════════════════════════════ */
+
+.ai-provider-bar { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-bottom: var(--space-md); padding-bottom: var(--space-md); border-bottom: 1px solid var(--border-primary); }
+
+.provider-select { flex: 1; min-width: 180px; padding: var(--space-sm) var(--space-md); background: var(--bg-input); border: 1px solid var(--border-primary); border-radius: var(--radius-md); color: var(--text-primary); font-size: 12px; font-family: var(--font-ui); cursor: pointer; transition: var(--transition-fast); }
+
+.provider-select:focus { outline: none; border-color: var(--accent-cyan); }
+
+.provider-status { display: inline-flex; align-items: center; gap: var(--space-xs); padding: var(--space-xs) var(--space-sm); background: var(--bg-input); border: 1px solid var(--border-primary); border-radius: var(--radius-pill); font-size: 11px; font-family: var(--font-mono); }
+
+.provider-status svg { width: 8px; height: 8px; }
+
+.provider-status.connected { color: var(--accent-green); border-color: var(--accent-green); }
+.provider-status.connected svg { background: var(--accent-green); }
+.provider-status.available { color: var(--accent-blue); border-color: var(--accent-blue); }
+.provider-status.available svg { background: var(--accent-blue); }
+.provider-status.stub { color: var(--accent-amber); border-color: var(--accent-amber); }
+.provider-status.stub svg { background: var(--accent-amber); }
+.provider-status.disconnected { color: var(--text-muted); border-color: var(--border-primary); }
+.provider-status.disconnected svg { background: var(--text-muted); }
+
+.ai-activity { display: flex; flex-direction: column; gap: var(--space-sm); }
+
+.ai-agent { display: flex; align-items: flex-start; gap: var(--space-sm); padding: var(--space-md); background: var(--bg-input); border: 1px solid var(--border-primary); border-radius: var(--radius-md); transition: var(--transition-fast); }
+
+.ai-agent:hover { border-color: var(--border-accent); }
+
+.ai-agent-icon { width: 36px; height: 36px; border-radius: var(--radius-md); background: var(--accent-purple-dim); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+
+.ai-agent-icon svg { width: 18px; height: 18px; color: var(--accent-purple); }
+
+.ai-agent-content { flex: 1; min-width: 0; }
+
+.ai-agent-name { font-weight: 500; font-size: 13px; margin-bottom: var(--space-xs); }
+
+.ai-agent-status { font-size: 11px; color: var(--text-muted); font-family: var(--font-mono); display: flex; align-items: center; gap: var(--space-xs); }
+
+.ai-agent-output { margin-top: var(--space-sm); padding: var(--space-sm); background: var(--bg-primary); border: 1px solid var(--border-primary); border-radius: var(--radius-sm); font-size: 12px; font-family: var(--font-mono); color: var(--text-secondary); max-height: 120px; overflow: auto; }
+
+.ai-agent-output.error { border-color: var(--accent-magenta); color: var(--accent-magenta); }
+
+/* ═══════════════════════════════════════════════════════════════
+   ZONE 4 — LIVE EXECUTION (TERMINAL)
+   ══════════════════════════════════════════════════════════════ */
+
+.terminal-toolbar { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-bottom: var(--space-md); padding-bottom: var(--space-md); border-bottom: 1px solid var(--border-primary); }
+
+.session-list { flex: 1; min-width: 200px; padding: var(--space-sm) var(--space-md); background: var(--bg-input); border: 1px solid var(--border-primary); border-radius: var(--radius-md); color: var(--text-primary); font-size: 12px; font-family: var(--font-ui); }
+
+.terminal-actions { display: flex; gap: var(--space-xs); }
+
+.terminal-btn { display: flex; align-items: center; gap: var(--space-xs); padding: var(--space-sm) var(--space-md); background: var(--bg-input); border: 1px solid var(--border-primary); border-radius: var(--radius-md); color: var(--text-secondary); font-size: 12px; font-family: var(--font-ui); cursor: pointer; transition: var(--transition-fast); }
+
+.terminal-btn:hover { border-color: var(--accent-cyan); color: var(--accent-cyan); }
+.terminal-btn.primary { background: var(--accent-cyan-dim); border-color: var(--accent-cyan); color: var(--accent-cyan); }
+.terminal-btn.primary:hover { background: var(--accent-cyan); color: #000; }
+.terminal-btn.danger:hover { border-color: var(--accent-magenta); color: var(--accent-magenta); }
+
+.terminal-view { flex: 1; background: var(--bg-primary); border: 1px solid var(--border-primary); border-radius: var(--radius-md); overflow: hidden; display: flex; flex-direction: column; min-height: 200px; }
+
+.terminal-output { flex: 1; padding: var(--space-md); font-family: var(--font-mono); font-size: 12px; line-height 1.6; color: var(--text-primary); overflow: auto; white-space: pre-wrap; word-break: break-word; }
+
+.terminal-input-line { display: flex; gap: var(--space-sm); padding: var(--space-sm) var(--space-md); border-top: 1px solid var(--border-primary); background: var(--bg-input); }
+
+.terminal-prompt { color: var(--accent-cyan); font-family: var(--font-mono); white-space: nowrap; flex-shrink: 0; }
+
+.terminal-input { flex: 1; background: transparent; border: none; color: var(--text-primary); font-family: var(--font-mono); font-size: 12px; outline: none; }
+
+.terminal-input::placeholder { color: var(--text-muted); }
+
+/* ═══════════════════════════════════════════════════════════════
+   ZONE 5 — AUTHORITY & STATUS STRIP (Bottom Bar)
+   ══════════════════════════════════════════════════════════════ */
+
+.status-strip {
+  grid-column: 2 / -1; grid-row: 3 / 4;
+  background: var(--bg-elevated);
+  border-top: 1px solid var(--border-primary);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 var(--space-xl);
+  height: var(--status-height);
+  font-size: 12px;
+}
+
+.status-group { display: flex; align-items: center; gap: var(--space-lg); }
+
+.status-item { display: flex; align-items: center; gap: var(--space-sm); color: var(--text-secondary); }
+
+.status-item .status-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+
+.status-dot.ok { background: var(--accent-green); box-shadow: 0 0 8px var(--accent-green); }
+.status-dot.warn { background: var(--accent-amber); box-shadow: 0 0 8px var(--accent-amber); }
+.status-dot.error { background: var(--accent-magenta); box-shadow: 0 0 8px var(--accent-magenta); }
+.status-dot.stub { background: var(--text-muted); }
+.status-dot.pending { background: var(--accent-amber); animation: pulse 1.5s infinite; }
+
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+.status-label { font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; }
+
+.status-value { font-family: var(--font-mono); font-weight: 500; color: var(--text-primary); }
+
+/* ═══════════════════════════════════════════════════════════════
+   FLOW OPERATIONS VISUAL ENGINE — PIPELINE
+   ══════════════════════════════════════════════════════════════ */
+
+.flow-pipeline { display: flex; flex-direction: column; gap: var(--space-md); height: 100%; }
+
+.pipeline-stages { display: flex; flex-direction: column; gap: var(--space-sm); flex: 1; overflow-y: auto; }
+
+.pipeline-stage {
+  display: flex; align-items: center; gap: var(--space-md);
+  padding: var(--space-md); background: var(--bg-input);
+  border: 1px solid var(--border-primary); border-radius: var(--radius-md);
+  transition: var(--transition-normal); position: relative;
+}
+
+.pipeline-stage::before {
+  content: ''; position: absolute; left: -var(--space-md); top: 50%; transform: translateY(-50%);
+  width: 2px; height: calc(100% + var(--space-sm)); background: var(--border-primary);
+  z-index: 0;
+}
+
+.pipeline-stage:first-child::before { top: 50%; height: 50%; }
+.pipeline-stage:last-child::before { height: 50%; }
+
+.pipeline-stage.active { border-color: var(--accent-cyan); box-shadow: var(--shadow-glow-cyan); }
+.pipeline-stage.completed { border-color: var(--accent-green); }
+.pipeline-stage.failed { border-color: var(--accent-magenta); }
+.pipeline-stage.blocked { border-color: var(--accent-amber); }
+.pipeline-stage.waiting { border-color: var(--accent-blue); }
+
+.pipeline-stage-number {
+  width: 32px; height: 32px; border-radius: 50%;
+  background: var(--bg-primary); border: 2px solid var(--border-primary);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display); font-weight: 700; font-size: 14px; color: var(--text-muted);
+  flex-shrink: 0; z-index: 1; transition: var(--transition-normal);
+}
+
+.pipeline-stage.active .pipeline-stage-number { background: var(--accent-cyan); border-color: var(--accent-cyan); color: #000; }
+.pipeline-stage.completed .pipeline-stage-number { background: var(--accent-green); border-color: var(--accent-green); color: #000; }
+.pipeline-stage.failed .pipeline-stage-number { background: var(--accent-magenta); border-color: var(--accent-magenta); color: #fff; }
+.pipeline-stage.blocked .pipeline-stage-number { background: var(--accent-amber); border-color: var(--accent-amber); color: #000; }
+.pipeline-stage.waiting .pipeline-stage-number { background: var(--accent-blue); border-color: var(--accent-blue); color: #fff; }
+
+.pipeline-stage-info { flex: 1; min-width: 0; z-index: 1; }
+
+.pipeline-stage-name { font-family: var(--font-display); font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-primary); margin-bottom: var(--space-xs); }
+
+.pipeline-stage-meta { display: flex; flex-wrap: wrap; gap: var(--space-md); font-size: 11px; color: var(--text-muted); font-family: var(--font-mono); }
+
+.pipeline-stage-action { flex-shrink: 0; z-index: 1; }
+
+.stage-btn {
+  display: flex; align-items: center; gap: var(--space-xs);
+  padding: var(--space-sm) var(--space-md); background: var(--bg-primary);
+  border: 1px solid var(--border-primary); border-radius: var(--radius-sm);
+  color: var(--text-secondary); font-size: 11px; font-family: var(--font-ui); cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.stage-btn:hover { border-color: var(--accent-cyan); color: var(--accent-cyan); }
+.stage-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.stage-btn.primary { background: var(--accent-cyan-dim); border-color: var(--accent-cyan); color: var(--accent-cyan); }
+.stage-btn.primary:hover { background: var(--accent-cyan); color: #000; }
+
+.pipeline-timeline { margin-top: var(--space-md); padding-top: var(--space-md); border-top: 1px solid var(--border-primary); }
+
+.timeline-event { display: flex; gap: var(--space-sm); padding: var(--space-sm) 0; font-size: 11px; font-family: var(--font-mono); color: var(--text-secondary); border-left: 2px solid var(--border-primary); padding-left: var(--space-md); margin-left: 15px; }
+
+.timeline-event.error { border-color: var(--accent-magenta); color: var(--accent-magenta); }
+.timeline-event.success { border-color: var(--accent-green); color: var(--accent-green); }
+.timeline-event.warning { border-color: var(--accent-amber); color: var(--accent-amber); }
+
+.timeline-time { color: var(--text-muted); white-space: nowrap; min-width: 80px; }
+
+/* ═══════════════════════════════════════════════════════════════
+   SYNTHETIC DEMONSTRATION — PUMP MONITORING
+   ══════════════════════════════════════════════════════════════ */
+
+.demo-banner {
+  display: flex; align-items: center; gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  background: var(--accent-amber-dim); border: 1px solid var(--accent-amber);
+  border-radius: var(--radius-md); color: var(--accent-amber); font-size: 11px;
+  margin-bottom: var(--space-md);
+}
+
+.demo-banner svg { width: 14px; height: 14px; flex-shrink: 0; }
+
+.demo-pump-card {
+  background: var(--bg-input); border: 1px solid var(--border-primary);
+  border-radius: var(--radius-md); padding: var(--space-md);
+}
+
+.demo-pump-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-md); }
+
+.demo-pump-title { font-family: var(--font-display); font-weight: 600; font-size: 13px; }
+
+.demo-pump-status { display: flex; align-items: center; gap: var(--space-xs); padding: var(--space-xs) var(--space-sm); background: var(--bg-primary); border: 1px solid var(--border-primary); border-radius: var(--radius-pill); font-size: 11px; font-family: var(--font-mono); }
+
+.demo-pump-status.normal { color: var(--accent-green); border-color: var(--accent-green); }
+.demo-pump-status.anomaly { color: var(--accent-magenta); border-color: var(--accent-magenta); }
+.demo-pump-status.warning { color: var(--accent-amber); border-color: var(--accent-amber); }
+
+.demo-telemetry-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: var(--space-sm); margin-bottom: var(--space-md); }
+
+.telemetry-item { display: flex; flex-direction: column; gap: var(--space-xs); padding: var(--space-sm); background: var(--bg-primary); border: 1px solid var(--border-primary); border-radius: var(--radius-sm); }
+
+.telemetry-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); font-family: var(--font-display); }
+
+.telemetry-value { font-family: var(--font-mono); font-size: 16px; font-weight: 600; color: var(--text-primary); }
+
+.telemetry-unit { font-size: 10px; color: var(--text-muted); }
+
+.demo-analysis { padding: var(--space-md); background: var(--bg-primary); border: 1px solid var(--border-primary); border-radius: var(--radius-md); margin-bottom: var(--space-md); }
+
+.demo-analysis-title { font-family: var(--font-display); font-weight: 600; font-size: 12px; margin-bottom: var(--space-sm); color: var(--accent-purple); }
+
+.demo-analysis-text { font-size: 12px; color: var(--text-secondary); line-height: 1.6; }
+
+.demo-proposal { background: var(--accent-purple-dim); border: 1px solid var(--accent-purple); border-radius: var(--radius-md); padding: var(--space-md); }
+
+.demo-proposal-title { font-family: var(--font-display); font-weight: 600; font-size: 12px; color: var(--accent-purple); margin-bottom: var(--space-sm); }
+
+.demo-proposal-content { font-size: 12px; color: var(--text-primary); }
+
+.demo-proposal-actions { display: flex; gap: var(--space-sm); margin-top: var(--space-md); }
+
+/* ═══════════════════════════════════════════════════════════════
+   FILE EXPLORER
+   ══════════════════════════════════════════════════════════════ */
+
+.file-tree { display: flex; flex-direction: column; gap: 2px; }
+
+.file-node { display: flex; align-items: center; gap: var(--space-xs); padding: var(--space-xs) var(--space-sm); border-radius: var(--radius-sm); cursor: pointer; transition: var(--transition-fast); font-size: 12px; user-select: none; }
+
+.file-node:hover { background: var(--bg-input); }
+
+.file-node.selected { background: var(--accent-cyan-dim); color: var(--accent-cyan); }
+
+.file-node svg { width: 16px; height: 16px; flex-shrink: 0; color: var(--text-muted); }
+
+.file-node.expanded > .file-node-toggle svg { transform: rotate(90deg); }
+
+.file-children { padding-left: var(--space-lg); border-left: 1px solid var(--border-primary); margin-left: 10px; }
+
+.file-node-toggle { display: flex; align-items: center; justify-content: center; width: 20px; height: 20px; flex-shrink: 0; color: var(--text-muted); cursor: pointer; }
+
+/* ═══════════════════════════════════════════════════════════════
+   MEMORY DEPOT
+   ══════════════════════════════════════════════════════════════ */
+
+.memory-entry { padding: var(--space-md); background: var(--bg-input); border: 1px solid var(--border-primary); border-radius: var(--radius-md); margin-bottom: var(--space-sm); }
+
+.memory-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-sm); }
+
+.memory-type { display: inline-flex; align-items: center; gap: var(--space-xs); padding: var(--space-xs) var(--space-sm); background: var(--bg-primary); border: 1px solid var(--border-primary); border-radius: var(--radius-pill); font-size: 10px; text-transform: uppercase; letter-spacing: 0.05em; font-family: var(--font-display); }
+
+.memory-type.verified { color: var(--accent-green); border-color: var(--accent-green); }
+.memory-type.proposed { color: var(--accent-amber); border-color: var(--accent-amber); }
+.memory-type.historical { color: var(--accent-blue); border-color: var(--accent-blue); }
+.memory-type.unverified { color: var(--text-muted); border-color: var(--border-primary); }
+
+.memory-title { font-weight: 500; font-size: 13px; }
+
+.memory-content { font-size: 12px; color: var(--text-secondary); line-height: 1.6; font-family: var(--font-mono); max-height: 80px; overflow: auto; }
+
+/* ══════════════════════════════════════════════════════════════
+   PRODUCT OVERVIEW / MARKET PRESENTATION
+   ══════════════════════════════════════════════════════════════ */
+
+.product-overview { display: flex; flex-direction: column; gap: var(--space-xl); padding: var(--space-xl); }
+
+.product-hero { text-align: center; padding: var(--space-3xl) var(--space-xl); background: linear-gradient(180deg, var(--bg-elevated) 0%, var(--bg-panel) 100%); border: 1px solid var(--border-primary); border-radius: var(--radius-xl); }
+
+.product-logo { width: 80px; height: 80px; border-radius: var(--radius-xl); background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue)); margin: 0 auto var(--space-lg); display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-weight: 700; font-size: 24px; color: #000; }
+
+.product-title { font-family: var(--font-display); font-size: clamp(2rem, 5vw, 3rem); font-weight: 700; line-height: 1.1; margin-bottom: var(--space-md); background: linear-gradient(135deg, var(--text-primary), var(--accent-cyan)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+
+.product-tagline { font-size: 1.125rem; color: var(--text-secondary); max-width: 600px; margin: 0 auto var(--space-lg); }
+
+.product-statement { display: inline-flex; align-items: center; gap: var(--space-sm); padding: var(--space-md) var(--space-lg); background: var(--accent-cyan-dim); border: 1px solid var(--accent-cyan); border-radius: var(--radius-lg); font-family: var(--font-display); font-weight: 600; color: var(--accent-cyan); font-size: 1rem; }
+
+.capability-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--space-md); }
+
+.capability-card { padding: var(--space-lg); background: var(--bg-panel); border: 1px solid var(--border-primary); border-radius: var(--radius-lg); transition: var(--transition-normal); }
+
+.capability-card:hover { border-color: var(--border-accent); transform: translateY(-2px); box-shadow: var(--shadow-md); }
+
+.capability-icon { width: 48px; height: 48px; border-radius: var(--radius-md); background: var(--accent-cyan-dim); display: flex; align-items: center; justify-content: center; margin-bottom: var(--space-md); color: var(--accent-cyan); }
+
+.capability-icon svg { width: 24px; height: 24px; }
+
+.capability-title { font-family: var(--font-display); font-weight: 600; font-size: 1.125rem; margin-bottom: var(--space-sm); }
+
+.capability-desc { color: var(--text-secondary); line-height: 1.6; margin-bottom: var(--space-md); }
+
+.capability-status { display: inline-flex; align-items: center; gap: var(--space-xs); padding: var(--space-xs) var(--space-sm); background: var(--bg-input); border: 1px solid var(--border-primary); border-radius: var(--radius-pill); font-size: 10px; text-transform: uppercase; letter-spacing: 0.05em; font-family: var(--font-display); }
+
+.capability-status.implemented { color: var(--accent-green); border-color: var(--accent-green); }
+.capability-status.in-progress { color: var(--accent-amber); border-color: var(--accent-amber); }
+.capability-status.planned { color: var(--accent-blue); border-color: var(--accent-blue); }
+
+.architecture-divider { height: 1px; background: linear-gradient(90deg, transparent, var(--border-primary), transparent); margin: var(--space-lg) 0; }
+
+.architecture-diagram { display: flex; flex-direction: column; gap: var(--space-md); }
+
+.arch-layer { display: flex; align-items: center; gap: var(--space-md); padding: var(--space-md); background: var(--bg-panel); border: 1px solid var(--border-primary); border-radius: var(--radius-md); }
+
+.arch-layer-icon { width: 48px; height: 48px; border-radius: var(--radius-md); background: var(--accent-cyan-dim); display: flex; align-items: center; justify-content: center; color: var(--accent-cyan); flex-shrink: 0; }
+
+.arch-layer-icon svg { width: 24px; height: 24px; }
+
+.arch-layer-content { flex: 1; }
+
+.arch-layer-name { font-family: var(--font-display); font-weight: 600; font-size: 1rem; margin-bottom: var(--space-xs); }
+
+.arch-layer-desc { color: var(--text-secondary); font-size: 13px; }
+
+/* ═══════════════════════════════════════════════════════════════
+   MODALS & OVERLAYS
+   ══════════════════════════════════════════════════════════════ */
+
+.modal-overlay {
+  position: fixed; inset: 0; z-index: 100;
+  background: rgba(0,0,0,0.7); backdrop-filter: blur(4px);
+  display: flex; align-items: center; justify-content: center; padding: var(--space-xl);
+  opacity: 0; visibility: hidden; transition: var(--transition-normal);
+}
+
+.modal-overlay.open { opacity: 1; visibility: visible; }
+
+.modal { background: var(--bg-panel); border: 1px solid var(--border-primary); border-radius: var(--radius-xl); max-width: 640px; width: 100%; max-height: 90vh; overflow: hidden; transform: scale(0.95); transition: var(--transition-normal); }
+
+.modal-overlay.open .modal { transform: scale(1); }
+
+.modal-header { display: flex; align-items: center; justify-content: space-between; padding: var(--space-md) var(--space-lg); border-bottom: 1px solid var(--border-primary); }
+
+.modal-title { font-family: var(--font-display); font-weight: 600; font-size: 1.125rem; }
+
+.modal-close { width: 36px; height: 36px; border-radius: var(--radius-md); background: transparent; border: 1px solid var(--border-primary); color: var(--text-muted); cursor: pointer; display: flex; align-items: center; justify-content: center; transition: var(--transition-fast); }
+
+.modal-close:hover { border-color: var(--accent-magenta); color: var(--accent-magenta); }
+
+.modal-body { padding: var(--space-lg); overflow-y: auto; max-height: 60vh; }
+
+.modal-footer { display: flex; justify-content: flex-end; gap: var(--space-sm); padding: var(--space-md) var(--space-lg); border-top: 1px solid var(--border-primary); }
+
+/* ═══════════════════════════════════════════════════════════════
+   TOAST NOTIFICATIONS
+   ══════════════════════════════════════════════════════════════ */
+
+.toast-container { position: fixed; bottom: calc(var(--status-height) + var(--space-lg)); right: var(--space-lg); z-index: 200; display: flex; flex-direction: column; gap: var(--space-sm); }
+
+.toast { display: flex; align-items: flex-start; gap: var(--space-sm); padding: var(--space-md); background: var(--bg-panel); border: 1px solid var(--border-primary); border-radius: var(--radius-md); box-shadow: var(--shadow-lg); min-width: 280px; max-width: 400px; animation: slideIn 0.3s ease; }
+
+@keyframes slideIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+
+.toast.success { border-left: 3px solid var(--accent-green); }
+.toast.error { border-left: 3px solid var(--accent-magenta); }
+.toast.warning { border-left: 3px solid var(--accent-amber); }
+.toast.info { border-left: 3px solid var(--accent-cyan); }
+
+.toast-icon { width: 20px; height: 20px; flex-shrink: 0; margin-top: 2px; }
+
+.toast-content { flex: 1; }
+
+.toast-title { font-weight: 600; font-size: 13px; margin-bottom: var(--space-xs); }
+
+.toast-message { font-size: 12px; color: var(--text-secondary); line-height: 1.5; }
+
+/* ═══════════════════════════════════════════════════════════════
+   RESPONSIVE
+   ══════════════════════════════════════════════════════════════ */
+
+@media (max-width: 1024px) {
+  .app-shell { grid-template-columns: 1fr; grid-template-rows: var(--header-height) 1fr var(--status-height); }
+  .command-rail { position: fixed; left: 0; top: var(--header-height); bottom: var(--status-height); width: var(--rail-width); z-index: 20; transform: translateX(-100%); transition: transform var(--transition-normal); box-shadow: var(--shadow-lg); }
+  .command-rail.open { transform: translateX(0); }
+  .app-shell.rail-collapsed .command-rail { transform: translateX(-100%); }
+  .main-workspace { grid-column: 1; }
+  .status-strip { grid-column: 1; }
+  .layout-hybrid .workspace-grid { grid-template-columns: 1fr; grid-template-rows: auto 1fr auto 200px; }
+  .layout-command .workspace-grid { grid-template-columns: 1fr; grid-template-rows: 1fr auto; }
+}
+
+@media (max-width: 640px) {
+  .app-header { padding: 0 var(--space-md); }
+  .breadcrumb { display: none; }
+  .project-selector { max-width: 180px; }
+  .workspace-grid { padding: var(--space-sm); gap: var(--space-sm); }
+  .panel-header { padding: var(--space-xs) var(--space-sm); }
+  .panel-content { padding: var(--space-sm); }
+  .status-strip { padding: 0 var(--space-md); flex-wrap: wrap; height: auto; min-height: var(--status-height); gap: var(--space-sm); }
+  .product-title { font-size: 1.5rem; }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   UTILITIES
+   ══════════════════════════════════════════════════════════════ */
+
+.hidden { display: none !important; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+.text-mono { font-family: var(--font-mono); }
+.text-center { text-align: center; }
+.flex { display: flex; }
+.flex-1 { flex: 1; }
+.items-center { align-items: center; }
+.justify-between { justify-content: space-between; }
+.gap-sm { gap: var(--space-sm); }
+.gap-md { gap: var(--space-md); }
+.mt-md { margin-top: var(--space-md); }
+.mb-md { margin-bottom: var(--space-md); }
+
+/* ═══════════════════════════════════════════════════════════════
+   REDUCED MOTION
+   ══════════════════════════════════════════════════════════════ */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+</style>
+</head>
+<body>
+<div class="app-shell" id="appShell">
+  <!-- ZONE 1 — COMMAND RAIL -->
+  <aside class="command-rail" id="commandRail" role="navigation" aria-label="Command rail">
+    <div class="rail-header">
+      <div class="rail-brand">
+        <div class="rail-logo">AF</div>
+        <span class="rail-title">AI-FlowStation</span>
+      </div>
+      <button class="rail-toggle" id="railToggle" aria-label="Collapse rail" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>
+      </button>
+    </div>
+    <nav class="rail-nav" id="railNav">
+      <div class="nav-section">
+        <div class="nav-section-title">Workspace</div>
+        <button class="nav-item active" data-view="dashboard" aria-label="Dashboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg>
+          <span class="nav-label">Dashboard</span>
+        </button>
+        <button class="nav-item" data-view="flow-ops" aria-label="Flow Operations">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"></path><circle cx="12" cy="12" r="3"></circle></svg>
+          <span class="nav-label">Flow Operations</span>
+        </button>
+        <button class="nav-item" data-view="demo" aria-label="Synthetic Demo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>
+          <span class="nav-label">Synthetic Demo</span>
+        </button>
+      </div>
+      <div class="nav-section">
+        <div class="nav-section-title">Tools</div>
+        <button class="nav-item" data-view="files" aria-label="File Explorer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+          <span class="nav-label">File Explorer</span>
+        </button>
+        <button class="nav-item" data-view="terminal" aria-label="Terminal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" y1="19" x2="20" y2="19"></line></svg>
+          <span class="nav-label">Terminal</span>
+        </button>
+        <button class="nav-item" data-view="memory" aria-label="Memory Depot">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+          <span class="nav-label">Memory Depot</span>
+        </button>
+      </div>
+      <div class="nav-section">
+        <div class="nav-section-title">Views</div>
+        <button class="nav-item" data-view="product" aria-label="Product Overview">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+          <span class="nav-label">Product Overview</span>
+        </button>
+      </div>
+    </nav>
+    <div class="rail-footer">
+      <div class="rail-mode-selector" role="radiogroup" aria-label="Operating mode">
+        <button class="mode-btn active" data-mode="live" role="radio" aria-checked="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>
+          <span>LIVE — Regular Operations</span>
+        </button>
+        <button class="mode-btn" data-mode="elegant" role="radio" aria-checked="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+          <span>ELEGANT — Presentation</span>
+        </button>
+        <button class="mode-btn" data-mode="hypemode" role="radio" aria-checked="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path></svg>
+          <span>HYPEMODE — Debug</span>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- HEADER -->
+  <header class="app-header" role="banner">
+    <div class="header-left">
+      <button class="header-btn" id="mobileMenuBtn" aria-label="Open menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      </button>
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <span class="breadcrumb-current" id="breadcrumbCurrent">Dashboard</span>
+      </nav>
+    </div>
+    <div class="header-center">
+      <div class="project-selector" id="projectSelector" role="combobox" aria-label="Select project">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 13.5A8.38 8.38 0 0 1 16.63 20M21 13.5A8.38 8.38 0 0 1 25.37 7M21 13.5a8.38 8.38 0 0 0-8.37-8.37"></path></svg>
+        <span id="currentProject">ALAS 2027 — Mission R-003</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="18 15 12 9 6 15"></polyline></svg>
+      </div>
+    </div>
+    <div class="header-right">
+      <button class="header-btn" id="layoutBtn" aria-label="Change layout" title="Layout: Hybrid">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg>
+      </button>
+      <button class="header-btn" id="settingsBtn" aria-label="Settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+      </button>
+      <div class="user-menu">
+        <button class="user-btn" id="userBtn">
+          <div class="user-avatar">J</div>
+          <span>J. Rivera</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px"><polyline points="18 15 12 9 6 15"></polyline></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN WORKSPACE -->
+  <main class="main-workspace" id="mainWorkspace" role="main">
+    <div class="workspace-grid" id="workspaceGrid">
+      <!-- ZONE 2 — MISSION WORKSPACE -->
+      <section class="panel" id="zoneMission" aria-labelledby="zoneMissionTitle">
+        <header class="panel-header">
+          <h2 class="panel-title" id="zoneMissionTitle">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+            Mission Workspace
+          </h2>
+          <div class="panel-actions">
+            <button class="panel-btn" title="Refresh" aria-label="Refresh mission"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg></button>
+          </div>
+        </header>
+        <div class="panel-content">
+          <div class="mission-header">
+            <div class="mission-meta">
+              <span class="mission-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg> Mission R-003</span>
+              <span class="mission-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg> ALAS 2027</span>
+              <span class="mission-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path></svg> Phase A</span>
+            </div>
+            <h3 class="mission-title">Flow Operations & Visual Prestige</h3>
+            <p class="mission-description">Transform AI-FlowStation into a coherent, working Flow Operations experience with governed workflow, operator authority, and industrial-grade visual identity.</p>
+            <div class="mission-progress">
+              <div class="progress-bar"><div class="progress-fill" id="missionProgress" style="width: 25%"></div></div>
+              <div class="progress-labels"><span>Phase A: Inventory</span><span>25% Complete</span></div>
+            </div>
+          </div>
+          <div class="task-list" id="taskList">
+            <div class="task-item">
+              <input type="checkbox" class="task-checkbox" checked>
+              <div class="task-content">
+                <div class="task-title">Source inventory & component reuse map</div>
+                <div class="task-meta"><span>PHASE A</span><span>COMPLETED</span><span>Verified</span></div>
+              </div>
+              <div class="task-actions"><button class="task-btn">View</button></div>
+            </div>
+            <div class="task-item">
+              <input type="checkbox" class="task-checkbox" checked>
+              <div class="task-content">
+                <div class="task-title">Visual design system & tokens</div>
+                <div class="task-meta"><span>PHASE B</span><span>IN PROGRESS</span></div>
+              </div>
+              <div class="task-actions"><button class="task-btn">Continue</button></div>
+            </div>
+            <div class="task-item">
+              <input type="checkbox" class="task-checkbox">
+              <div class="task-content">
+                <div class="task-title">Five-zone operator workspace</div>
+                <div class="task-meta"><span>PHASE C</span><span>PENDING</span></div>
+              </div>
+              <div class="task-actions"><button class="task-btn">Start</button></div>
+            </div>
+            <div class="task-item">
+              <input type="checkbox" class="task-checkbox">
+              <div class="task-content">
+                <div class="task-title">Flow Operations visual engine (6-stage pipeline)</div>
+                <div class="task-meta"><span>PHASE D</span><span>PENDING</span></div>
+              </div>
+              <div class="task-actions"><button class="task-btn" disabled>Blocked</button></div>
+            </div>
+            <div class="task-item">
+              <input type="checkbox" class="task-checkbox">
+              <div class="task-content">
+                <div class="task-title">Synthetic pump-monitoring demonstration</div>
+                <div class="task-meta"><span>PHASE E</span><span>PENDING</span></div>
+              </div>
+              <div class="task-actions"><button class="task-btn" disabled>Blocked</button></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ZONE 3 — AI OPERATIONS -->
+      <section class="panel" id="zoneAI" aria-labelledby="zoneAITitle">
+        <header class="panel-header">
+          <h2 class="panel-title" id="zoneAITitle">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 18a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2"></path><path d="M9 12h6"></path><path d="M12 9v6"></path></svg>
+            AI Operations
+          </h2>
+          <div class="panel-actions">
+            <button class="panel-btn" title="Configure providers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></button>
+          </div>
+        </header>
+        <div class="panel-content">
+          <div class="ai-provider-bar">
+            <select class="provider-select" id="providerSelect" aria-label="Select AI provider">
+              <option value="mock" selected>Mock Provider (STUB)</option>
+              <option value="ollama">Ollama (LOCAL — NOT CONNECTED)</option>
+              <option value="openai">OpenAI (NOT CONFIGURED)</option>
+            </select>
+            <span class="provider-status stub" id="providerStatus">
+              <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="6"></circle></svg>
+              <span>STUB</span>
+            </span>
+          </div>
+          <div class="ai-activity" id="aiActivity">
+            <div class="ai-agent">
+              <div class="ai-agent-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+              </div>
+              <div class="ai-agent-content">
+                <div class="ai-agent-name">Orchestrator Agent</div>
+                <div class="ai-agent-status"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="4"></circle></svg> STUB — Simulated orchestration</div>
+                <div class="ai-agent-output">Awaiting operator task assignment. All providers currently in STUB mode.</div>
+              </div>
+            </div>
+            <div class="ai-agent">
+              <div class="ai-agent-icon" style="background: var(--accent-blue-dim);">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--accent-blue);"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="M12 6v6l4 2"></path></svg>
+              </div>
+              <div class="ai-agent-content">
+                <div class="ai-agent-name">Industrial Analysis Specialist</div>
+                <div class="ai-agent-status"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="4"></circle></svg> STUB — Simulated analysis</div>
+                <div class="ai-agent-output">Demo: Synthetic pump telemetry analysis available in Synthetic Demo view.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ZONE 4 — LIVE EXECUTION -->
+      <section class="panel" id="zoneExecution" aria-labelledby="zoneExecutionTitle">
+        <header class="panel-header">
+          <h2 class="panel-title" id="zoneExecutionTitle">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" y1="19" x2="20" y2="19"></line></svg>
+            Live Execution
+          </h2>
+          <div class="panel-actions">
+            <button class="panel-btn" title="New session"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></button>
+          </div>
+        </header>
+        <div class="panel-content" style="display: flex; flex-direction: column; height: 100%;">
+          <div class="terminal-toolbar">
+            <select class="session-list" id="sessionList" aria-label="Terminal session">
+              <option value="main">main — bash (IDLE)</option>
+              <option value="build">build — make (COMPLETED)</option>
+              <option value="test">test — ctest (PASSED)</option>
+            </select>
+            <div class="terminal-actions">
+              <button class="terminal-btn primary" id="newSessionBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg> New Session</button>
+              <button class="terminal-btn" id="clearTermBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg> Clear</button>
+            </div>
+          </div>
+          <div class="terminal-view" style="flex: 1; min-height: 0;">
+            <div class="terminal-output" id="terminalOutput">
+<span style="color: var(--accent-green);">[SUCCESS]</span> Build completed — 11 libraries, 19 test executables
+<span style="color: var(--accent-cyan);">[INFO]</span> Running test suite...
+<span style="color: var(--accent-green);">[PASS]</span> test_peu_governance — 13/13 tests
+<span style="color: var(--accent-green);">[PASS]</span> test_turf_control — 12/12 tests
+<span style="color: var(--accent-green);">[PASS]</span> test_crossbolt_adapter — 5/5 tests
+<span style="color: var(--accent-green);">[PASS]</span> test_reflex_adapter — 8/8 tests
+<span style="color: var(--accent-green);">[PASS]</span> test_triage_adapter — 16/16 tests
+<span style="color: var(--accent-green);">[PASS]</span> test_native_ai_model_provider — 13/13 tests
+<span style="color: var(--accent-green);">[PASS]</span> test_operator_shell — 20/20 tests
+<span style="color: var(--accent-green);">[PASS]</span> test_execution_console — 14/14 tests
+<span style="color: var(--accent-green);">[PASS]</span> test_operator_auth — 25/25 tests
+<span style="color: var(--accent-green);">[PASS]</span> test_memory_bank — 25/25 tests
+<span style="color: var(--accent-green);">[PASS]</span> test_ai_access_control — 16/16 tests
+<span style="color: var(--accent-green);">[PASS]</span> test_pipeline_auth — 14/14 tests
+<span style="color: var(--accent-green);">[PASS]</span> test_peu_adapter_real — 10/10 tests
+<span style="color: var(--accent-amber);">[WARN]</span> test_integration — executable not found (CMake issue)
+<span style="color: var(--accent-amber);">[WARN]</span> test_compute_resource — monitoring loop timeout (known issue)
+<span style="color: var(--accent-cyan);">[INFO]</span> Overall: 17/19 suites PASS (89%)
+<span style="color: var(--accent-cyan);">[PROMPT]</span> operator@aiflowstation:~$
+            </div>
+            <div class="terminal-input-line">
+              <span class="terminal-prompt">operator@aiflowstation:~$</span>
+              <input type="text" class="terminal-input" id="terminalInput" placeholder="Type command... (demo only)" autocomplete="off" spellcheck="false">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FLOW OPERATIONS PIPELINE — Full width in hybrid layout -->
+      <section class="panel" id="zonePipeline" aria-labelledby="zonePipelineTitle" style="grid-column: 1 / -1; min-height: 300px;">
+        <header class="panel-header">
+          <h2 class="panel-title" id="zonePipelineTitle">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"></path><circle cx="12" cy="12" r="3"></circle></svg>
+            Flow Operations Pipeline
+          </h2>
+          <div class="panel-actions">
+            <select class="provider-select" id="pipelineMode" style="width: auto; min-width: 160px;" aria-label="Pipeline mode">
+              <option value="live" selected>LIVE</option>
+              <option value="demo">SYNTHETIC DEMO</option>
+            </select>
+          </div>
+        </header>
+        <div class="panel-content">
+          <div class="demo-banner" id="demoBanner" style="display: none;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+            <strong>SYNTHETIC DEMONSTRATION</strong> — Pump telemetry monitoring with deterministic 15% flow reduction scenario. No real equipment controlled.
+          </div>
+          <div class="flow-pipeline">
+            <div class="pipeline-stages" id="pipelineStages">
+              <!-- Stages populated by JS -->
+            </div>
+            <div class="pipeline-timeline">
+              <div style="font-family: var(--font-display); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent-cyan); margin-bottom: var(--space-sm);">Execution Timeline</div>
+              <div class="timeline-event" id="timelineEvents"><span class="timeline-time">—</span> <span>Select a pipeline run to view timeline</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ZONE 5 — SYNTHETIC DEMO (detailed view) -->
+      <section class="panel" id="zoneDemo" aria-labelledby="zoneDemoTitle" style="display: none;">
+        <header class="panel-header">
+          <h2 class="panel-title" id="zoneDemoTitle">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>
+            Synthetic Demo — Pump P-101 Monitoring
+          </h2>
+          <div class="panel-actions">
+            <button class="panel-btn primary" id="runDemoBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg> Run Scenario</button>
+          </div>
+        </header>
+        <div class="panel-content">
+          <div class="demo-banner">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+            <strong>SYNTHETIC DEMONSTRATION</strong> — Deterministic pump telemetry with 15% flow reduction. No real equipment controlled. Results for demonstration only.
+          </div>
+          <div class="demo-pump-card">
+            <div class="demo-pump-header">
+              <h3 class="demo-pump-title">Centrifugal Pump P-101 — Cooling Water System</h3>
+              <span class="demo-pump-status normal" id="pumpStatus"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="4"></circle></svg> NORMAL</span>
+            </div>
+            <div class="demo-telemetry-grid" id="telemetryGrid">
+              <div class="telemetry-item"><span class="telemetry-label">Flow Rate</span><span class="telemetry-value" id="telFlow">450.0</span><span class="telemetry-unit">m³/h</span></div>
+              <div class="telemetry-item"><span class="telemetry-label">Pressure</span><span class="telemetry-value" id="telPressure">6.2</span><span class="telemetry-unit">bar</span></div>
+              <div class="telemetry-item"><span class="telemetry-label">Temperature</span><span class="telemetry-value" id="telTemp">32.5</span><span class="telemetry-unit">°C</span></div>
+              <div class="telemetry-item"><span class="telemetry-label">Vibration</span><span class="telemetry-value" id="telVib">1.8</span><span class="telemetry-unit">mm/s</span></div>
+              <div class="telemetry-item"><span class="telemetry-label">Power</span><span class="telemetry-value" id="telPower">185</span><span class="telemetry-unit">kW</span></div>
+              <div class="telemetry-item"><span class="telemetry-label">Efficiency</span><span class="telemetry-value" id="telEff">87.3</span><span class="telemetry-unit">%</span></div>
+            </div>
+            <div class="demo-analysis" id="demoAnalysis" style="display: none;">
+              <div class="demo-analysis-title">Anomaly Analysis</div>
+              <div class="demo-analysis-text" id="analysisText"></div>
+            </div>
+            <div class="demo-proposal" id="demoProposal" style="display: none;">
+              <div class="demo-proposal-title">TECUANI Investigation Proposal</div>
+              <div class="demo-proposal-content" id="proposalText"></div>
+              <div class="demo-proposal-actions">
+                <button class="btn primary" id="acknowledgeBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px"><polyline points="20 6 9 17 4 12"></polyline></svg> Acknowledge & Record in Memory Depot</button>
+                <button class="btn" id="dismissBtn">Dismiss</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FILE EXPLORER -->
+      <section class="panel" id="zoneFiles" aria-labelledby="zoneFilesTitle" style="display: none;">
+        <header class="panel-header">
+          <h2 class="panel-title" id="zoneFilesTitle">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+            File Explorer
+          </h2>
+          <div class="panel-actions">
+            <button class="panel-btn" title="Refresh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg></button>
+          </div>
+        </header>
+        <div class="panel-content">
+          <div class="file-tree" id="fileTree"></div>
+        </div>
+      </section>
+
+      <!-- MEMORY DEPOT -->
+      <section class="panel" id="zoneMemory" aria-labelledby="zoneMemoryTitle" style="display: none;">
+        <header class="panel-header">
+          <h2 class="panel-title" id="zoneMemoryTitle">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+            Memory Depot
+          </h2>
+          <div class="panel-actions">
+            <button class="panel-btn" title="Refresh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg></button>
+          </div>
+        </header>
+        <div class="panel-content">
+          <div class="memory-entry">
+            <div class="memory-header">
+              <span class="memory-type verified">VERIFIED</span>
+              <span style="font-size: 11px; color: var(--text-muted); font-family: var(--font-mono);">2026-11-27 18:15:22</span>
+            </div>
+            <div class="memory-title">Build Verification — 17/19 Test Suites PASS</div>
+            <div class="memory-content">Clean build completed. CrossBolt (Division 4 wrapper), REFLEX, BlackSeal, Censor, Monitus adapters verified. PEU Governance, Turf Control, Operator Shell, Execution Console, Memory Bank, AI Access Control, Pipeline Auth all PASS. Known: test_compute_resource timeout, test_integration missing executable.</div>
+          </div>
+          <div class="memory-entry">
+            <div class="memory-header">
+              <span class="memory-type proposed">PROPOSED</span>
+              <span style="font-size: 11px; color: var(--text-muted); font-family: var(--font-mono);">2026-11-27</span>
+            </div>
+            <div class="memory-title">Mission R-003 Phase B — Visual Design System</div>
+            <div class="memory-content">Design tokens defined: obsidian surfaces, cyan/amber/green/magenta/purple semantic accents, JetBrains Mono + Space Grotesk typography. Three operating modes (LIVE/ELEGANT/HYPEMODE), three layouts (HYBRID/COMMAND/MODULAR). Awaiting implementation.</div>
+          </div>
+          <div class="memory-entry">
+            <div class="memory-header">
+              <span class="memory-type historical">HISTORICAL</span>
+              <span style="font-size: 11px; color: var(--text-muted); font-family: var(--font-mono);">2026-11-26</span>
+            </div>
+            <div class="memory-title">Mission 030A Complete — CrossBolt Audit, PEU Adapter Audit, Build Validation</div>
+            <div class="memory-content">CrossBolt buffer defects (145→146, 73→74) already fixed in fallback. Division 4 primary path active. PEU Real Adapter partial — missing Ed25519, payload binding, replay protection, revocation. 17/19 test suites PASS.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PRODUCT OVERVIEW -->
+      <section class="panel" id="zoneProduct" aria-labelledby="zoneProductTitle" style="display: none; grid-column: 1 / -1;">
+        <div class="panel-content" style="padding: 0; overflow: auto;">
+          <div class="product-overview">
+            <div class="product-hero">
+              <div class="product-logo">AF</div>
+              <h1 class="product-title">AI-FlowStation</h1>
+              <p class="product-tagline">Operator-controlled, local-first AI engineering and orchestration workstation. Governed workflows. Traceable decisions. Human authority.</p>
+              <div class="product-statement">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:18px;height:18px"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                AI ASSISTS. THE OPERATOR COMMANDS.
+              </div>
+            </div>
+
+            <div class="architecture-divider"></div>
+
+            <div style="padding: 0 var(--space-xl);">
+              <h2 style="font-family: var(--font-display); font-weight: 600; font-size: 1.5rem; margin-bottom: var(--space-lg); color: var(--accent-cyan);">Core Capabilities</h2>
+              <div class="capability-grid">
+                <article class="capability-card">
+                  <div class="capability-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div>
+                  <h3 class="capability-title">Governed AI Orchestration</h3>
+                  <p class="capability-desc">Multi-agent AI assistance with explicit operator approval gates. Proposals, validation, and authorization are distinct stages.</p>
+                  <span class="capability-status in-progress">IN PROGRESS</span>
+                </article>
+                <article class="capability-card">
+                  <div class="capability-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" y1="19" x2="20" y2="19"></line></svg></div>
+                  <h3 class="capability-title">Real Terminal & PTY</h3>
+                  <p class="capability-desc">MF Operator Shell with real PTY sessions, IPC, reconnect, scrollback. 20/20 tests passing.</p>
+                  <span class="capability-status implemented">IMPLEMENTED</span>
+                </article>
+                <article class="capability-card">
+                  <div class="capability-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"></path><circle cx="12" cy="12" r="3"></circle></svg></div>
+                  <h3 class="capability-title">Execution Pipeline</h3>
+                  <p class="capability-desc">FORGE → LOCK → SPLIT → SORT → INTEGRATE → VERIFY workflow with progress tracking. 14/14 tests passing.</p>
+                  <span class="capability-status implemented">IMPLEMENTED</span>
+                </article>
+                <article class="capability-card">
+                  <div class="capability-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="M12 6v6l4 2"></path></svg></div>
+                  <h3 class="capability-title">Sovereign PEU Integration</h3>
+                  <p class="capability-desc">Adapter layer for Division 1 PEU. Governance, Turf Control, Green Light workflows. Real adapter connects to Judge socket.</p>
+                  <span class="capability-status in-progress">IN PROGRESS</span>
+                </article>
+                <article class="capability-card">
+                  <div class="capability-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg></div>
+                  <h3 class="capability-title">FC_FLOW MESH (Div 4)</h3>
+                  <p class="capability-desc">CrossBolt dual-witness, REFLEX sub-5ms halt, BlackSeal, Censor, Monitus. Division 4 core engine linked.</p>
+                  <span class="capability-status implemented">IMPLEMENTED</span>
+                </article>
+                <article class="capability-card">
+                  <div class="capability-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg></div>
+                  <h3 class="capability-title">Memory Depot (WP2)</h3>
+                  <p class="capability-desc">SQLite + XChaCha20-Poly1305 + Argon2id. Trusted/untrusted separation, integrity verification. 25/25 tests passing.</p>
+                  <span class="capability-status implemented">IMPLEMENTED</span>
+                </article>
+                <article class="capability-card">
+                  <div class="capability-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 18a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2"></path><path d="M9 12h6"></path><path d="M12 9v6"></path></svg></div>
+                  <h3 class="capability-title">Native AI Runtime (WP3)</h3>
+                  <p class="capability-desc">Provider abstraction ready (llama.cpp, OpenAI, Ollama). All providers STUB. No libcurl/llama.cpp linkage yet.</p>
+                  <span class="capability-status planned">PLANNED</span>
+                </article>
+                <article class="capability-card">
+                  <div class="capability-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="M12 6v6l4 2"></path></svg></div>
+                  <h3 class="capability-title">MexiFLOW Industrial</h3>
+                  <p class="capability-desc">Separate industrial application. Telemetry, assets, events, incidents, AI desk. Python/FastAPI + dashboard.</p>
+                  <span class="capability-status in-progress">IN PROGRESS</span>
+                </article>
+                <article class="capability-card">
+                  <div class="capability-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div>
+                  <h3 class="capability-title">TECUANI Founding Campaign</h3>
+                  <p class="capability-desc">50 Crown Seats ceremony. US$1,000 (001-040), bidding (041-050), MXN $500 public membership. Separate commercial track.</p>
+                  <span class="capability-status implemented">IMPLEMENTED</span>
+                </article>
+              </div>
+            </div>
+
+            <div class="architecture-divider"></div>
+
+            <div style="padding: 0 var(--space-xl) var(--space-xl);">
+              <h2 style="font-family: var(--font-display); font-weight: 600; font-size: 1.5rem; margin-bottom: var(--space-lg); color: var(--accent-cyan);">Architecture Layers</h2>
+              <div class="architecture-diagram">
+                <div class="arch-layer">
+                  <div class="arch-layer-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div>
+                  <div class="arch-layer-content">
+                    <div class="arch-layer-name">Division 1 — Sovereign PEU</div>
+                    <div class="arch-layer-desc">Protected Execution Unit. Room 0 (Auth/SOC/APEX), Room 2 (Judge/Green Light), 3FA auth, Undisputed Coin, Flex Token, War Mode, Scramble Boot. C++ with Python Judge bridge.</div>
+                  </div>
+                </div>
+                <div class="arch-layer">
+                  <div class="arch-layer-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"></path><circle cx="12" cy="12" r="3"></circle></svg></div>
+                  <div class="arch-layer-content">
+                    <div class="arch-layer-name">Division 4 — FC_FLOW MESH</div>
+                    <div class="arch-layer-desc">Fuel Command Flow. CrossBolt (HMAC-SHA256 + SHA-256), REFLEX (sub-5ms), BlackSeal, Censor, Monitus, 8CV (8 cores, 3.7Hz), 6 Sectors (S0-S6). C++23 core engine.</div>
+                  </div>
+                </div>
+                <div class="arch-layer">
+                  <div class="arch-layer-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" y1="19" x2="20" y2="19"></line></svg></div>
+                  <div class="arch-layer-content">
+                    <div class="arch-layer-name">Division 5 — AI-FlowStation (This)</div>
+                    <div class="arch-layer-desc">Operator workstation. Adapters for PEU (Div 1) and FC_FLOW (Div 4). Native AI (WP3), Memory Bank (WP2), Operator Shell, Execution Console, Pipeline Auth. C++23 + Python dashboards.</div>
+                  </div>
+                </div>
+                <div class="arch-layer">
+                  <div class="arch-layer-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg></div>
+                  <div class="arch-layer-content">
+                    <div class="arch-layer-name">MexiFLOW Industrial (Separate App)</div>
+                    <div class="arch-layer-desc">Industrial intelligence hub. Telemetry ingestion, asset registry, event correlation, incident management, AI specialist desk. Python/FastAPI + SQLAlchemy + Dashboard. GitLab Project B.</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="architecture-divider"></div>
+
+            <div style="padding: 0 var(--space-xl) var(--space-xl);">
+              <h2 style="font-family: var(--font-display); font-weight: 600; font-size: 1.5rem; margin-bottom: var(--space-lg); color: var(--accent-cyan);">Authority Boundaries</h2>
+              <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--space-md);">
+                <div style="padding: var(--space-lg); background: var(--bg-panel); border: 1px solid var(--border-primary); border-radius: var(--radius-lg); border-left: 3px solid var(--accent-magenta);">
+                  <div style="font-family: var(--font-display); font-weight: 600; font-size: 1.125rem; margin-bottom: var(--space-sm); color: var(--accent-magenta);">Room 0 — Auth / SOC / APEX</div>
+                  <div style="color: var(--text-secondary); font-size: 13px; line-height: 1.6;">Authentication, SOC alarms, APEX Predator. <strong>NOT the Judge.</strong> Issues TOTP + patrol tokens. Scramble Boot, War Mode.</div>
+                </div>
+                <div style="padding: var(--space-lg); background: var(--bg-panel); border: 1px solid var(--border-primary); border-radius: var(--radius-lg); border-left: 3px solid var(--accent-cyan);">
+                  <div style="font-family: var(--font-display); font-weight: 600; font-size: 1.125rem; margin-bottom: var(--space-sm); color: var(--accent-cyan);">Room 2 — Judge</div>
+                  <div style="color: var(--text-secondary); font-size: 13px; line-height: 1.6;"><strong>Sole Green Light issuer.</strong> Warrant validation. LawGic arbiter. Python Judge via Unix socket.</div>
+                </div>
+                <div style="padding: var(--space-lg); background: var(--bg-panel); border: 1px solid var(--border-primary); border-radius: var(--radius-lg); border-left: 3px solid var(--accent-amber);">
+                  <div style="font-family: var(--font-display); font-weight: 600; font-size: 1.125rem; margin-bottom: var(--space-sm); color: var(--accent-amber);">FLEX — Subordinate</div>
+                  <div style="color: var(--text-secondary); font-size: 13px; line-height: 1.6;">Cross-room/sector validation. Div 1: HMAC-SHA256 keyed. Div 4: SHA-256 unkeyed Pin B. Heterogeneous by design.</div>
+                </div>
+                <div style="padding: var(--space-lg); background: var(--bg-panel); border: 1px solid var(--border-primary); border-radius: var(--radius-lg); border-left: 3px solid var(--accent-green);">
+                  <div style="font-family: var(--font-display); font-weight: 600; font-size: 1.125rem; margin-bottom: var(--space-sm); color: var(--accent-green);">Undisputed — Single Boss</div>
+                  <div style="color: var(--text-secondary); font-size: 13px; line-height: 1.6;">Div 1: 6-component hidden derivation + decoy master key (0.27s tick). Div 4: Pin A HMAC-SHA256. Different wire formats.</div>
+                </div>
+                <div style="padding: var(--space-lg); background: var(--bg-panel); border: 1px solid var(--border-primary); border-radius: var(--radius-lg); border-left: 3px solid var(--accent-blue);">
+                  <div style="font-family: var(--font-display); font-weight: 600; font-size: 1.125rem; margin-bottom: var(--space-sm); color: var(--accent-blue);">PEU — Protected Root</div>
+                  <div style="color: var(--text-secondary); font-size: 13px; line-height: 1.6;">Common security authority. Governance, Turf Control, Green Light, Buzzkill, ERM. Div 5 wraps via adapter.</div>
+                </div>
+                <div style="padding: var(--space-lg); background: var(--bg-panel); border: 1px solid var(--border-primary); border-radius: var(--radius-lg); border-left: 3px solid var(--accent-purple);">
+                  <div style="font-family: var(--font-display); font-weight: 600; font-size: 1.125rem; margin-bottom: var(--space-sm); color: var(--accent-purple);">AI — Assists Only</div>
+                  <div style="color: var(--text-secondary); font-size: 13px; line-height: 1.6;">Proposes, analyzes, recommends. <strong>Never authorizes.</strong> Stub providers in Div 5. Fail-closed on protected entrypoints.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- STATUS STRIP — ZONE 5 -->
+  <footer class="status-strip" id="statusStrip" role="status" aria-live="polite">
+    <div class="status-group">
+      <div class="status-item">
+        <span class="status-dot ok" id="dotApp"></span>
+        <span class="status-label">App</span>
+        <span class="status-value">LIVE</span>
+      </div>
+      <div class="status-item">
+        <span class="status-dot stub" id="dotPEU"></span>
+        <span class="status-label">PEU</span>
+        <span class="status-value">STUB</span>
+      </div>
+      <div class="status-item">
+        <span class="status-dot ok" id="dotFCFlow"></span>
+        <span class="status-label">FC_FLOW</span>
+        <span class="status-value">DIV 4</span>
+      </div>
+      <div class="status-item">
+        <span class="status-dot stub" id="dotAI"></span>
+        <span class="status-label">AI</span>
+        <span class="status-value">STUB</span>
+      </div>
+      <div class="status-item">
+        <span class="status-dot ok" id="dotShell"></span>
+        <span class="status-label">Shell</span>
+        <span class="status-value">VERIFIED</span>
+      </div>
+      <div class="status-item">
+        <span class="status-dot ok" id="dotConsole"></span>
+        <span class="status-label">Console</span>
+        <span class="status-value">VERIFIED</span>
+      </div>
+      <div class="status-item">
+        <span class="status-dot ok" id="dotMemory"></span>
+        <span class="status-label">Memory</span>
+        <span class="status-value">VERIFIED</span>
+      </div>
+    </div>
+    <div class="status-group">
+      <div class="status-item">
+        <span class="status-label">Mode</span>
+        <span class="status-value" id="statusMode">LIVE</span>
+      </div>
+      <div class="status-item">
+        <span class="status-label">Layout</span>
+        <span class="status-value" id="statusLayout">HYBRID</span>
+      </div>
+      <div class="status-item">
+        <span class="status-dot" id="dotJudge"></span>
+        <span class="status-label">Judge</span>
+        <span class="status-value">OFFLINE</span>
+      </div>
+      <div class="status-item">
+        <span class="status-label">Branch</span>
+        <span class="status-value" style="font-family: var(--font-mono);">mission/001-foundation</span>
+      </div>
+      <div class="status-item">
+        <span class="status-label">Commit</span>
+        <span class="status-value" style="font-family: var(--font-mono);">e6196cc</span>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- MOBILE RAIL OVERLAY -->
+<div class="modal-overlay" id="railOverlay" aria-hidden="true"></div>
+
+<!-- TOAST CONTAINER -->
+<div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+<script>
+/* ═══════════════════════════════════════════════════════════════
+   AI-FLOWSTATION FLOW OPERATIONS — APPLICATION LOGIC
+   ══════════════════════════════════════════════════════════════ */
+
+(function() {
+  'use strict';
+
+  // ── STATE ────────────────────────────────────────────────────
+  const state = {
+    currentView: 'dashboard',
+    operatingMode: 'live',
+    layout: 'hybrid',
+    railOpen: false,
+    pipelineMode: 'live',
+    demoRunning: false,
+    demoPhase: 0,
+  };
+
+  // ── DOM ELEMENTS ─────────────────────────────────────────────
+  const els = {
+    appShell: document.getElementById('appShell'),
+    commandRail: document.getElementById('commandRail'),
+    railToggle: document.getElementById('railToggle'),
+    railOverlay: document.getElementById('railOverlay'),
+    mobileMenuBtn: document.getElementById('mobileMenuBtn'),
+    railNav: document.getElementById('railNav'),
+    workspaceGrid: document.getElementById('workspaceGrid'),
+    statusStrip: document.getElementById('statusStrip'),
+    breadcrumbCurrent: document.getElementById('breadcrumbCurrent'),
+    currentProject: document.getElementById('currentProject'),
+    layoutBtn: document.getElementById('layoutBtn'),
+    providerSelect: document.getElementById('providerSelect'),
+    providerStatus: document.getElementById('providerStatus'),
+    pipelineMode: document.getElementById('pipelineMode'),
+    demoBanner: document.getElementById('demoBanner'),
+    pipelineStages: document.getElementById('pipelineStages'),
+    timelineEvents: document.getElementById('timelineEvents'),
+    missionProgress: document.getElementById('missionProgress'),
+    taskList: document.getElementById('taskList'),
+    terminalOutput: document.getElementById('terminalOutput'),
+    terminalInput: document.getElementById('terminalInput'),
+    sessionList: document.getElementById('sessionList'),
+    newSessionBtn: document.getElementById('newSessionBtn'),
+    clearTermBtn: document.getElementById('clearTermBtn'),
+    runDemoBtn: document.getElementById('runDemoBtn'),
+    acknowledgeBtn: document.getElementById('acknowledgeBtn'),
+    dismissBtn: document.getElementById('dismissBtn'),
+    telemetryGrid: document.getElementById('telemetryGrid'),
+    demoAnalysis: document.getElementById('demoAnalysis'),
+    analysisText: document.getElementById('analysisText'),
+    demoProposal: document.getElementById('demoProposal'),
+    proposalText: document.getElementById('proposalText'),
+    pumpStatus: document.getElementById('pumpStatus'),
+    fileTree: document.getElementById('fileTree'),
+    statusMode: document.getElementById('statusMode'),
+    statusLayout: document.getElementById('statusLayout'),
+  };
+
+  // ── PIPELINE STAGES CONFIG ───────────────────────────────────
+  const PIPELINE_STAGES = [
+    { id: 'analyze', name: 'ANALYZE', purpose: 'Input validation, context gathering, requirement parsing', icon: 'search', color: 'var(--accent-blue)' },
+    { id: 'dispatch', name: 'DISPATCH', purpose: 'Task routing, agent assignment, resource allocation', icon: 'send', color: 'var(--accent-purple)' },
+    { id: 'execute', name: 'EXECUTE', purpose: 'Code generation, command execution, build, test', icon: 'play', color: 'var(--accent-cyan)' },
+    { id: 'validate', name: 'VALIDATE', purpose: 'Test results, static analysis, security scan, compliance', icon: 'shield', color: 'var(--accent-green)' },
+    { id: 'review', name: 'REVIEW', purpose: 'Operator review, evidence inspection, approval decision', icon: 'eye', color: 'var(--accent-amber)' },
+    { id: 'deliver', name: 'DELIVER', purpose: 'Artifact packaging, deployment prep, evidence archival', icon: 'package', color: 'var(--accent-cyan)' },
+  ];
+
+  const STAGE_ICONS = {
+    search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>',
+    send: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>',
+    play: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>',
+    shield: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>',
+    eye: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>',
+    package: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>',
+  };
+
+  // ── DEMO DATA ────────────────────────────────────────────────
+  const DEMO_PHASES = [
+    { name: 'Normal Operation', flow: 450, pressure: 6.2, temp: 32.5, vib: 1.8, power: 185, eff: 87.3, status: 'normal' },
+    { name: '15% Flow Reduction', flow: 382.5, pressure: 5.8, temp: 34.2, vib: 2.4, power: 178, eff: 78.1, status: 'anomaly' },
+    { name: 'Analysis Complete', flow: 382.5, pressure: 5.8, temp: 34.2, vib: 2.4, power: 178, eff: 78.1, status: 'warning' },
+    { name: 'Proposal Generated', flow: 382.5, pressure: 5.8, temp: 34.2, vib: 2.4, power: 178, eff: 78.1, status: 'warning' },
+  ];
+
+  // ── INITIALIZATION ───────────────────────────────────────────
+  function init() {
+    renderPipelineStages();
+    renderFileTree();
+    bindEvents();
+    updateModeUI();
+    updateLayoutUI();
+    showView('dashboard');
+    showToast('AI-FlowStation Flow Operations initialized', 'info');
+    console.log('%c🎖️ AI-FLOWSTATION FLOW OPERATIONS', 'font-size: 14px; font-weight: 700; color: #00d4aa;');
+    console.log('%cOperator-controlled. Governed workflows. Human authority.', 'font-size: 12px; color: #fbbf24;');
+  }
+
+  // ── EVENT BINDING ────────────────────────────────────────────
+  function bindEvents() {
+    // Rail toggle
+    els.railToggle.addEventListener('click', toggleRail);
+    els.railOverlay.addEventListener('click', closeRail);
+    els.mobileMenuBtn.addEventListener('click', toggleRail);
+
+    // Navigation
+    els.railNav.querySelectorAll('.nav-item').forEach(btn => {
+      btn.addEventListener('click', () => showView(btn.dataset.view));
+    });
+
+    // Operating mode
+    document.querySelectorAll('.mode-btn[data-mode]').forEach(btn => {
+      btn.addEventListener('click', () => setMode(btn.dataset.mode));
+    });
+
+    // Layout
+    els.layoutBtn.addEventListener('click', cycleLayout);
+
+    // Pipeline mode
+    els.pipelineMode.addEventListener('change', (e) => setPipelineMode(e.target.value));
+
+    // Provider select
+    els.providerSelect.addEventListener('change', (e) => updateProviderStatus(e.target.value));
+
+    // Demo controls
+    els.runDemoBtn.addEventListener('click', runDemo);
+    els.acknowledgeBtn.addEventListener('click', acknowledgeDemo);
+    els.dismissBtn.addEventListener('click', dismissDemo);
+
+    // Terminal
+    els.terminalInput.addEventListener('keydown', handleTerminalInput);
+    els.newSessionBtn.addEventListener('click', () => addTerminalLine('[INFO] New session requested (demo)'));
+    els.clearTermBtn.addEventListener('click', () => { els.terminalOutput.innerHTML = ''; });
+
+    // Task checkboxes
+    els.taskList.addEventListener('change', (e) => {
+      if (e.target.classList.contains('task-checkbox')) {
+        const item = e.target.closest('.task-item');
+        if (e.target.checked) item.style.opacity = '0.6';
+        else item.style.opacity = '1';
+      }
+    });
+
+    // Keyboard shortcuts
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { closeRail(); closeAllModals(); }
+      if (e.ctrlKey && e.key === 'k') { e.preventDefault(); els.terminalInput.focus(); }
+      if (e.ctrlKey && e.key === 'm') { e.preventDefault(); toggleRail(); }
+    });
+
+    // Window resize
+    window.addEventListener('resize', handleResize);
+  }
+
+  // ── VIEW MANAGEMENT ──────────────────────────────────────────
+  function showView(view) {
+    state.currentView = view;
+
+    // Update nav
+    els.railNav.querySelectorAll('.nav-item').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.view === view);
+    });
+
+    // Hide all zones
+    document.querySelectorAll('#zoneMission, #zoneAI, #zoneExecution, #zonePipeline, #zoneDemo, #zoneFiles, #zoneMemory, #zoneProduct').forEach(z => z.style.display = 'none');
+
+    // Update breadcrumb
+    const labels = { dashboard: 'Dashboard', 'flow-ops': 'Flow Operations', demo: 'Synthetic Demo', files: 'File Explorer', terminal: 'Terminal', memory: 'Memory Depot', product: 'Product Overview' };
+    els.breadcrumbCurrent.textContent = labels[view] || view;
+
+    // Show relevant zones based on view
+    switch (view) {
+      case 'dashboard':
+        els.zoneMission.style.display = 'flex';
+        els.zoneAI.style.display = 'flex';
+        els.zoneExecution.style.display = 'flex';
+        els.zonePipeline.style.display = 'flex';
+        break;
+      case 'flow-ops':
+        els.zonePipeline.style.display = 'flex';
+        els.zoneMission.style.display = 'flex';
+        break;
+      case 'demo':
+        els.zoneDemo.style.display = 'flex';
+        els.zonePipeline.style.display = 'flex';
+        break;
+      case 'files':
+        els.zoneFiles.style.display = 'flex';
+        break;
+      case 'terminal':
+        els.zoneExecution.style.display = 'flex';
+        break;
+      case 'memory':
+        els.zoneMemory.style.display = 'flex';
+        break;
+      case 'product':
+        els.zoneProduct.style.display = 'flex';
+        break;
+    }
+
+    // Close mobile rail
+    closeRail();
+  }
+
+  // ── OPERATING MODES ──────────────────────────────────────────
+  function setMode(mode) {
+    state.operatingMode = mode;
+    els.appShell.dataset.mode = mode;
+
+    document.querySelectorAll('.mode-btn[data-mode]').forEach(btn => {
+      const isActive = btn.dataset.mode === mode;
+      btn.classList.toggle('active', isActive);
+      btn.setAttribute('aria-checked', isActive);
+    });
+
+    els.statusMode.textContent = mode.toUpperCase();
+    showToast(`Operating mode: ${mode.toUpperCase()}`, 'info');
+  }
+
+  function updateModeUI() {
+    els.appShell.dataset.mode = state.operatingMode;
+    document.querySelector(`.mode-btn[data-mode="${state.operatingMode}"]`)?.classList.add('active');
+    els.statusMode.textContent = state.operatingMode.toUpperCase();
+  }
+
+  // ── LAYOUTS ──────────────────────────────────────────────────
+  function cycleLayout() {
+    const layouts = ['hybrid', 'command', 'modular'];
+    const idx = layouts.indexOf(state.layout);
+    state.layout = layouts[(idx + 1) % layouts.length];
+    updateLayoutUI();
+  }
+
+  function updateLayoutUI() {
+    els.workspaceGrid.className = 'workspace-grid layout-' + state.layout;
+    els.statusLayout.textContent = state.layout.toUpperCase();
+    els.layoutBtn.title = `Layout: ${state.layout} (click to cycle)`;
+    showToast(`Layout: ${state.layout.toUpperCase()}`, 'info');
+  }
+
+  // ── PIPELINE ─────────────────────────────────────────────────
+  function renderPipelineStages() {
+    els.pipelineStages.innerHTML = PIPELINE_STAGES.map((stage, i) => `
+      <div class="pipeline-stage" id="stage-${stage.id}" data-stage="${stage.id}">
+        <div class="pipeline-stage-number">${i + 1}</div>
+        <div class="pipeline-stage-info">
+          <div class="pipeline-stage-name">${stage.name}</div>
+          <div class="pipeline-stage-meta">
+            <span>${stage.purpose}</span>
+            <span>IDLE</span>
+          </div>
+        </div>
+        <div class="pipeline-stage-action">
+          <button class="stage-btn" data-action="${stage.id}" disabled>${STAGE_ICONS[stage.icon]} ${stage.name}</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function setPipelineMode(mode) {
+    state.pipelineMode = mode;
+    const isDemo = mode === 'demo';
+    els.demoBanner.style.display = isDemo ? 'flex' : 'none';
+    showToast(`Pipeline mode: ${mode.toUpperCase()}`, 'info');
+  }
+
+  function updatePipelineStage(stageId, status, meta = {}) {
+    const el = document.getElementById(`stage-${stageId}`);
+    if (!el) return;
+
+    el.className = 'pipeline-stage ' + status;
+    const metaEl = el.querySelector('.pipeline-stage-meta');
+    if (metaEl) {
+      const parts = [metaEl.querySelector('span')?.textContent || ''];
+      if (meta.duration) parts.push(`${meta.duration}ms`);
+      if (meta.timestamp) parts.push(meta.timestamp);
+      if (meta.evidence) parts.push(`Evidence: ${meta.evidence}`);
+      metaEl.innerHTML = parts.map(p => `<span>${p}</span>`).join('');
+    }
+  }
+
+  // ── SYNTHETIC DEMO ───────────────────────────────────────────
+  function runDemo() {
+    if (state.demoRunning) return;
+    state.demoRunning = true;
+    state.demoPhase = 0;
+    els.runDemoBtn.disabled = true;
+    els.runDemoBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg> Running...';
+
+    runDemoPhase();
+  }
+
+  function runDemoPhase() {
+    if (state.demoPhase >= DEMO_PHASES.length) {
+      completeDemo();
+      return;
+    }
+
+    const phase = DEMO_PHASES[state.demoPhase];
+    updateTelemetry(phase);
+    addTimelineEvent(`Phase ${state.demoPhase + 1}: ${phase.name}`, phase.status);
+
+    // Update pipeline stages for demo
+    if (state.pipelineMode === 'demo') {
+      const stageOrder = ['analyze', 'dispatch', 'execute', 'validate', 'review', 'deliver'];
+      const currentStage = stageOrder[Math.min(state.demoPhase, 5)];
+      stageOrder.forEach((s, i) => {
+        const status = i < state.demoPhase ? 'completed' : (i === state.demoPhase ? 'active' : '');
+        updatePipelineStage(s, status, { duration: i < state.demoPhase ? 1200 + i * 300 : undefined });
+      });
+    }
+
+    state.demoPhase++;
+
+    if (state.demoPhase < DEMO_PHASES.length) {
+      setTimeout(runDemoPhase, 2500);
+    } else {
+      setTimeout(completeDemo, 2500);
+    }
+  }
+
+  function updateTelemetry(data) {
+    const ids = { flow: 'telFlow', pressure: 'telPressure', temp: 'telTemp', vib: 'telVib', power: 'telPower', eff: 'telEff' };
+    Object.entries(ids).forEach(([key, id]) => {
+      const el = document.getElementById(id);
+      if (el && data[key] !== undefined) el.textContent = data[key];
+    });
+
+    // Pump status
+    const statusEl = els.pumpStatus;
+    statusEl.className = 'demo-pump-status ' + data.status;
+    statusEl.innerHTML = `<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="4"></circle></svg> ${data.status.toUpperCase()}`;
+
+    // Show analysis on anomaly
+    if (data.status === 'anomaly') {
+      els.demoAnalysis.style.display = 'block';
+      els.analysisText.innerHTML = `Deterministic 15% flow reduction detected on Pump P-101. Flow dropped from 450 to 382.5 m³/h. Pressure decreased 6.5%, temperature increased 5.2%, vibration increased 33%. Power consumption reduced 3.8%. Efficiency dropped 10.5%. All values exceed threshold tolerances.`;
+    }
+
+    // Show proposal on analysis complete
+    if (data.status === 'warning' && state.demoPhase >= 3) {
+      els.demoProposal.style.display = 'block';
+      els.proposalText.innerHTML = `<strong>TECUANI Investigation Proposal — P-101 Anomaly</strong><br><br>Anomaly classification: FLOW_REDUCTION (15% deterministic). Root cause candidates: (1) Impeller wear — vibration signature matches bearing degradation pattern, (2) Suction line restriction — pressure drop without flow recovery, (3) Seal degradation — temperature rise consistent with seal friction.<br><br>Recommended actions: Schedule bearing inspection within 24h. Increase vibration monitoring to 1Hz. Verify suction line integrity. Evidence refs: tel_001, tel_002, vib_003.`;
+    }
+  }
+
+  function completeDemo() {
+    state.demoRunning = false;
+    els.runDemoBtn.disabled = false;
+    els.runDemoBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg> Run Scenario';
+    showToast('Synthetic demonstration complete', 'success');
+  }
+
+  function acknowledgeDemo() {
+    // Record in memory depot
+    const entry = {
+      type: 'verified',
+      title: 'Synthetic Demo Acknowledged — P-101 Anomaly',
+      content: `Operator acknowledged TECUANI investigation proposal for Pump P-101 15% flow reduction. Proposal recorded in Memory Depot. Evidence: tel_001, tel_002, vib_003. Action: Schedule bearing inspection 24h.`,
+      timestamp: new Date().toISOString(),
+    };
+    showToast('Recorded in Memory Depot', 'success');
+    dismissDemo();
+  }
+
+  function dismissDemo() {
+    els.demoProposal.style.display = 'none';
+    showToast('Proposal dismissed', 'info');
+  }
+
+  // ── TELEMETRY DISPLAY ────────────────────────────────────────
+  function renderFileTree() {
+    const tree = {
+      name: 'AI-FlowStation',
+      type: 'dir',
+      children: [
+        { name: 'src', type: 'dir', children: [
+          { name: 'peu', type: 'dir', children: [
+            { name: 'peu_adapter.cpp', type: 'file' },
+            { name: 'peu_adapter_real.cpp', type: 'file' },
+          ]},
+          { name: 'fc_flow', type: 'dir', children: [
+            { name: 'fc_flow_adapter.cpp', type: 'file' },
+          ]},
+          { name: 'native_ai', type: 'dir', children: [
+            { name: 'model_provider.cpp', type: 'file' },
+            { name: 'compute_resource.cpp', type: 'file' },
+          ]},
+          { name: 'operator', type: 'dir', children: [
+            { name: 'shell.cpp', type: 'file' },
+          ]},
+          { name: 'execution', type: 'dir', children: [
+            { name: 'console.cpp', type: 'file' },
+          ]},
+          { name: 'memory_bank', type: 'dir', children: [
+            { name: 'memory_bank.cpp', type: 'file' },
+          ]},
+        ]},
+        { name: 'include', type: 'dir', children: [
+          { name: 'peu', type: 'dir' },
+          { name: 'fc_flow', type: 'dir' },
+          { name: 'native_ai', type: 'dir' },
+        ]},
+        { name: 'tests', type: 'dir', children: [
+          { name: 'test_peu_governance.cpp', type: 'file' },
+          { name: 'test_crossbolt_adapter.cpp', type: 'file' },
+          { name: 'test_operator_shell.cpp', type: 'file' },
+          { name: 'test_memory_bank.cpp', type: 'file' },
+        ]},
+        { name: 'docs', type: 'dir', children: [
+          { name: 'commanders-choice.html', type: 'file' },
+          { name: 'FOUNDING_ARCHIVE.md', type: 'file' },
+          { name: 'flow-operations.html', type: 'file' },
+        ]},
+        { name: 'CMakeLists.txt', type: 'file' },
+        { name: 'README.md', type: 'file' },
+      ],
+    };
+
+    function renderNode(node, depth = 0) {
+      const isDir = node.type === 'dir';
+      const hasChildren = node.children && node.children.length > 0;
+      const indent = depth * 20;
+      return `
+        <div class="file-node" style="padding-left: ${indent}px;" data-path="${node.name}">
+          ${isDir && hasChildren ? `<button class="file-node-toggle" aria-label="Toggle ${node.name}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:12px;height:12px"><polyline points="9 18 15 12 9 6"></polyline></svg></button>` : '<span style="width:20px"></span>'}
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px;color:${isDir ? 'var(--accent-amber)' : 'var(--text-muted)'}">${isDir ? '<path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>' : '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline>'}</svg>
+          <span>${node.name}</span>
+        </div>
+        ${isDir && hasChildren ? `<div class="file-children hidden">${node.children.map(c => renderNode(c, depth + 1)).join('')}</div>` : ''}
+      `;
+    }
+
+    els.fileTree.innerHTML = renderNode(tree);
+
+    // Bind toggle
+    els.fileTree.querySelectorAll('.file-node-toggle').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const node = btn.closest('.file-node');
+        const children = node.nextElementSibling;
+        if (children) {
+          children.classList.toggle('hidden');
+          btn.querySelector('svg').style.transform = children.classList.contains('hidden') ? 'rotate(0deg)' : 'rotate(90deg)';
+        }
+      });
+    });
+  }
+
+  // ── TERMINAL ─────────────────────────────────────────────────
+  function handleTerminalInput(e) {
+    if (e.key === 'Enter') {
+      const cmd = e.target.value.trim();
+      if (cmd) {
+        addTerminalLine(`<span style="color: var(--accent-cyan);">operator@aiflowstation:~$</span> ${escapeHtml(cmd)}`);
+        processTerminalCommand(cmd);
+        e.target.value = '';
+      }
+    }
+  }
+
+  function processTerminalCommand(cmd) {
+    const lower = cmd.toLowerCase();
+    if (lower === 'help' || lower === '?') {
+      addTerminalLine('Available commands (demo):');
+      addTerminalLine('  help, ?       — Show this help');
+      addTerminalLine('  build         — Simulate build');
+      addTerminalLine('  test          — Simulate test run');
+      addTerminalLine('  status        — Show system status');
+      addTerminalLine('  clear         — Clear terminal');
+      addTerminalLine('  demo          — Run synthetic demo');
+    } else if (lower === 'build') {
+      addTerminalLine('[INFO] Building...');
+      setTimeout(() => addTerminalLine('[SUCCESS] Build completed — 11 libraries, 19 test executables'), 500);
+    } else if (lower === 'test') {
+      addTerminalLine('[INFO] Running test suite...');
+      const suites = ['test_peu_governance', 'test_turf_control', 'test_crossbolt_adapter', 'test_reflex_adapter', 'test_operator_shell', 'test_execution_console', 'test_memory_bank'];
+      let i = 0;
+      const runNext = () => {
+        if (i < suites.length) {
+          addTerminalLine(`[PASS] ${suites[i]} — OK`);
+          i++;
+          setTimeout(runNext, 100);
+        } else {
+          addTerminalLine('[INFO] Overall: 17/19 suites PASS (89%)');
+        }
+      };
+      setTimeout(runNext, 200);
+    } else if (lower === 'status') {
+      addTerminalLine('System Status:');
+      addTerminalLine('  PEU Adapter:     STUB (operation-name matching only)');
+      addTerminalLine('  FC_FLOW (Div 4): CrossBolt + REFLEX + BlackSeal + Censor + Monitus');
+      addTerminalLine('  Native AI:       STUB (all providers simulated)');
+      addTerminalLine('  Operator Shell:  VERIFIED (real PTY, IPC)');
+      addTerminalLine('  Execution Console: VERIFIED (pipeline workflow)');
+      addTerminalLine('  Memory Bank:     VERIFIED (SQLite + XChaCha20-Poly1305)');
+      addTerminalLine('  Triage Monitus:  STUB (witnesses simulated)');
+    } else if (lower === 'clear') {
+      els.terminalOutput.innerHTML = '';
+    } else if (lower === 'demo') {
+      addTerminalLine('[INFO] Starting synthetic demo...');
+      runDemo();
+    } else {
+      addTerminalLine(`[ERROR] Unknown command: ${cmd}. Type 'help' for available commands.`);
+    }
+    addTerminalLine('<span style="color: var(--accent-cyan);">operator@aiflowstation:~$</span>');
+  }
+
+  function addTerminalLine(html) {
+    const div = document.createElement('div');
+    div.innerHTML = html;
+    els.terminalOutput.appendChild(div);
+    els.terminalOutput.scrollTop = els.terminalOutput.scrollHeight;
+  }
+
+  function escapeHtml(text) {
+    const div = document.createElement('div');
+    div.textContent = text;
+    return div.innerHTML;
+  }
+
+  // ── TIMELINE ─────────────────────────────────────────────────
+  function addTimelineEvent(message, type = 'info') {
+    const now = new Date();
+    const time = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    const div = document.createElement('div');
+    div.className = `timeline-event ${type}`;
+    div.innerHTML = `<span class="timeline-time">${time}</span> <span>${escapeHtml(message)}</span>`;
+    els.timelineEvents.insertBefore(div, els.timelineEvents.firstChild);
+    // Keep max 20 events
+    while (els.timelineEvents.children.length > 20) {
+      els.timelineEvents.removeChild(els.timelineEvents.lastChild);
+    }
+  }
+
+  // ── PROVIDER STATUS ──────────────────────────────────────────
+  function updateProviderStatus(value) {
+    const statusMap = {
+      mock: { class: 'stub', label: 'STUB', icon: 'circle' },
+      ollama: { class: 'available', label: 'LOCAL — NOT CONNECTED', icon: 'cpu' },
+      openai: { class: 'available', label: 'NOT CONFIGURED', icon: 'cloud' },
+    };
+    const s = statusMap[value] || statusMap.mock;
+    els.providerStatus.className = 'provider-status ' + s.class;
+    els.providerStatus.innerHTML = `<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="6"></circle></svg> ${s.label}`;
+  }
+
+  // ── RAIL ─────────────────────────────────────────────────────
+  function toggleRail() {
+    state.railOpen = !state.railOpen;
+    els.commandRail.classList.toggle('open', state.railOpen);
+    els.railOverlay.classList.toggle('open', state.railOpen);
+    els.railToggle.setAttribute('aria-expanded', state.railOpen);
+    els.mobileMenuBtn.setAttribute('aria-expanded', state.railOpen);
+  }
+
+  function closeRail() {
+    if (state.railOpen) {
+      state.railOpen = false;
+      els.commandRail.classList.remove('open');
+      els.railOverlay.classList.remove('open');
+      els.railToggle.setAttribute('aria-expanded', 'false');
+      els.mobileMenuBtn.setAttribute('aria-expanded', 'false');
+    }
+  }
+
+  // ── TOASTS ───────────────────────────────────────────────────
+  function showToast(message, type = 'info') {
+    const container = els.toastContainer || document.getElementById('toastContainer');
+    const toast = document.createElement('div');
+    toast.className = `toast ${type}`;
+    const icons = {
+      success: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>',
+      error: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>',
+      warning: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>',
+      info: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>',
+    };
+    toast.innerHTML = `<div class="toast-icon">${icons[type] || icons.info}</div><div class="toast-content"><div class="toast-title">${type.charAt(0).toUpperCase() + type.slice(1)}</div><div class="toast-message">${escapeHtml(message)}</div></div>`;
+    container.appendChild(toast);
+    setTimeout(() => { toast.style.animation = 'slideIn 0.3s ease reverse'; setTimeout(() => toast.remove(), 300); }, 4000);
+  }
+
+  function closeAllModals() {
+    document.querySelectorAll('.modal-overlay.open').forEach(m => m.classList.remove('open'));
+  }
+
+  // ── RESIZE HANDLER ───────────────────────────────────────────
+  function handleResize() {
+    if (window.innerWidth > 1024 && state.railOpen) {
+      closeRail();
+    }
+  }
+
+  // ── START ────────────────────────────────────────────────────
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>

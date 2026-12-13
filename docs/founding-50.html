@@ -1,0 +1,1845 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a0a0a">
+<meta name="description" content="AI-FlowStation Founding 50 — Golden Command Pre-Launch. 50 seats. One foundation. Your territory.">
+<title>Founding 50 — AI-FlowStation Golden Command</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --obsidian: #0a0a0a;
+    --obsidian-elevated: #111111;
+    --obsidian-card: #161616;
+    --border: #2a2a2a;
+    --border-bright: #3a3a3a;
+    --text: #f5f5f5;
+    --text-dim: #a0a0a0;
+    --text-muted: #707070;
+    --gold: #d4a843;
+    --gold-bright: #f0c85a;
+    --gold-glow: #ffd700;
+    --gold-dim: #b8923a;
+    --gold-faint: #d4a84333;
+    --gold-faint-strong: #d4a84355;
+    --accent-cyan: #00d4aa;
+    --accent-cyan-dim: #00d4aa22;
+    --danger: #e85d5d;
+    --success: #4ade80;
+    --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+    --font-display: 'Space Grotesk', system-ui, sans-serif;
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 16px;
+    --transition: 0.2s ease;
+    --glow-gold: 0 0 20px #d4a84344, 0 0 40px #d4a84322;
+    --glow-gold-strong: 0 0 30px #f0c85a66, 0 0 60px #d4a84344;
+  }
+
+  @media (prefers-color-scheme: light) {
+    :root {
+      --obsidian: #fafafa;
+      --obsidian-elevated: #ffffff;
+      --obsidian-card: #f5f5f5;
+      --border: #e0e0e0;
+      --border-bright: #d0d0d0;
+      --text: #1a1a1a;
+      --text-dim: #555555;
+      --text-muted: #888888;
+      --gold: #b8860b;
+      --gold-bright: #daa520;
+      --gold-glow: #b8860b;
+      --gold-dim: #9a7009;
+    }
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--obsidian);
+    color: var(--text);
+    font: 16px/1.6 var(--font-mono);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  ::selection { background: var(--gold-faint-strong); color: var(--text); }
+
+  /* Background atmosphere */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 20% 0%, #1a1508 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 100%, #0d1a0f 0%, transparent 50%),
+      linear-gradient(180deg, var(--obsidian) 0%, #0d0d0d 100%);
+    z-index: -2;
+    pointer-events: none;
+  }
+
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(1px 1px at 20% 30%, var(--gold-faint) 50%, transparent),
+      radial-gradient(1px 1px at 80% 70%, var(--gold-faint) 50%, transparent),
+      radial-gradient(1.5px 1.5px at 40% 50%, var(--gold-faint) 50%, transparent);
+    background-size: 200px 200px, 300px 300px, 250px 250px;
+    animation: drift 60s linear infinite;
+    opacity: 0.15;
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  @keyframes drift {
+    0% { transform: translate(0, 0); }
+    100% { transform: translate(-50px, -50px); }
+  }
+
+  /* Focus styles */
+  :focus-visible {
+    outline: 2px solid var(--gold-bright);
+    outline-offset: 2px;
+  }
+
+  /* Skip link */
+  .skip-link {
+    position: absolute;
+    top: -100%;
+    left: 16px;
+    padding: 12px 16px;
+    background: var(--gold);
+    color: var(--obsidian);
+    font-weight: 700;
+    border-radius: var(--radius-md);
+    z-index: 1000;
+    text-decoration: none;
+  }
+  .skip-link:focus { top: 16px; }
+
+  /* Layout */
+  .wrap { width: min(1200px, calc(100% - 32px)); margin: 0 auto; }
+
+  /* Header */
+  header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: linear-gradient(180deg, rgba(10,10,10,0.95) 0%, rgba(10,10,10,0.7) 100%);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .header-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 0; gap: 16px; flex-wrap: wrap;
+  }
+  .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text); }
+  .logo-mark {
+    width: 40px; height: 40px; border-radius: 10px;
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-bright) 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-display); font-weight: 700; font-size: 16px;
+    color: var(--obsidian); letter-spacing: -0.02em;
+    box-shadow: var(--glow-gold);
+  }
+  .logo-text { display: flex; flex-direction: column; line-height: 1.1; }
+  .logo-text strong { font-family: var(--font-display); font-size: 14px; font-weight: 700; letter-spacing: 0.02em; }
+  .logo-text span { font-size: 10px; color: var(--gold); text-transform: uppercase; letter-spacing: 0.15em; font-weight: 600; }
+  nav { display: flex; gap: 8px; flex-wrap: wrap; }
+  nav a {
+    color: var(--text-dim); text-decoration: none; font-size: 12px; font-weight: 600;
+    padding: 8px 14px; border-radius: var(--radius-sm);
+    border: 1px solid transparent; transition: var(--transition);
+    text-transform: uppercase; letter-spacing: 0.05em;
+  }
+  nav a[data-vault] { color: var(--gold); }
+  nav a[data-vault]:hover, nav a[data-vault]:focus { color: var(--gold-bright); border-color: var(--gold); background: var(--gold-faint); }
+  nav a[data-vault].active { color: var(--gold-bright); border-color: var(--gold); background: var(--gold-faint); }
+  nav a:hover, nav a:focus { color: var(--gold-bright); border-color: var(--gold-faint); background: var(--gold-faint); }
+  nav a.active { color: var(--gold-bright); border-color: var(--gold); background: var(--gold-faint); }
+
+  /* Mobile menu */
+  .menu-toggle { display: none; background: none; border: 1px solid var(--border); color: var(--text); padding: 8px 12px; border-radius: var(--radius-sm); cursor: pointer; }
+  .menu-toggle:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* Sections */
+  section { padding: 100px 0 80px; position: relative; }
+  section:first-of-type { padding-top: 160px; }
+  .section-header { text-align: center; margin-bottom: 60px; }
+  .eyebrow {
+    display: inline-block; font-size: 11px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.2em; color: var(--gold); margin-bottom: 16px;
+    font-family: var(--font-display);
+  }
+  .section-header h2 {
+    font-family: var(--font-display); font-size: clamp(2.2rem, 5vw, 3.5rem);
+    font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; margin: 0 0 16px;
+    background: linear-gradient(135deg, var(--text) 0%, var(--gold-bright) 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+  .section-header p { color: var(--text-dim); font-size: clamp(1rem, 2vw, 1.15rem); max-width: 640px; margin: 0 auto; }
+
+  /* Divider */
+  .divider {
+    height: 1px; background: linear-gradient(90deg, transparent, var(--border), var(--gold-faint), var(--border), transparent);
+    margin: 40px 0; border: none;
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    padding: 14px 28px; border-radius: var(--radius-md); font-family: var(--font-display);
+    font-size: 14px; font-weight: 700; text-decoration: none; letter-spacing: 0.02em;
+    transition: var(--transition); cursor: pointer; border: none; white-space: nowrap;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-bright) 100%);
+    color: var(--obsidian); border: 1px solid var(--gold-dim);
+    box-shadow: var(--glow-gold);
+  }
+  .btn-primary:hover, .btn-primary:focus {
+    background: linear-gradient(135deg, var(--gold-bright) 0%, var(--gold) 100%);
+    box-shadow: var(--glow-gold-strong); transform: translateY(-2px);
+  }
+  .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; transform: none; box-shadow: var(--glow-gold); }
+  .btn-secondary {
+    background: transparent; color: var(--text); border: 1px solid var(--border-bright);
+  }
+  .btn-secondary:hover, .btn-secondary:focus { border-color: var(--gold); color: var(--gold-bright); background: var(--gold-faint); }
+  .btn-ghost { background: transparent; color: var(--text-dim); border: 1px solid transparent; padding: 10px 16px; }
+  .btn-ghost:hover, .btn-ghost:focus { color: var(--gold-bright); background: var(--gold-faint); }
+
+  .btn-group { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin-top: 24px; }
+
+  /* Vault Cards */
+  .vault-card { cursor: pointer; }
+  .vault-card:hover { border-color: var(--gold-faint); box-shadow: 0 8px 32px rgba(0,0,0,0.3), 0 0 0 1px var(--gold-faint); transform: translateY(-2px); }
+  .vault-card:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 2px; }
+  .vault-card[hidden] { display: none !important; }
+
+  /* Vault Modal */
+  .vault-modal-content { max-height: 90vh; overflow-y: auto; }
+  .vault-modal-close:hover { border-color: var(--gold); color: var(--gold-bright); background: var(--gold-faint); }
+  .vault-modal-close:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 2px; }
+
+  /* Vault Chapter Nav */
+  .vault-chapter-btn:hover:not(.active) { border-color: var(--gold); color: var(--gold-bright); background: var(--gold-faint); }
+  .vault-chapter-btn:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 2px; }
+
+  /* Cards */
+  .card {
+    background: linear-gradient(145deg, var(--obsidian-card) 0%, var(--obsidian-elevated) 100%);
+    border: 1px solid var(--border); border-radius: var(--radius-lg);
+    padding: 28px; transition: var(--transition);
+  }
+  .card:hover { border-color: var(--gold-faint); box-shadow: 0 8px 32px rgba(0,0,0,0.3), 0 0 0 1px var(--gold-faint); }
+  .card-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; flex-wrap: wrap; gap: 8px; }
+  .card-title { font-family: var(--font-display); font-size: 14px; font-weight: 600; color: var(--gold); text-transform: uppercase; letter-spacing: 0.1em; }
+  .card-badge {
+    font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;
+    padding: 4px 10px; border-radius: 999px; border: 1px solid;
+  }
+  .badge-available { color: var(--success); border-color: var(--success); background: rgba(74,222,128,0.1); }
+  .badge-planned { color: var(--gold); border-color: var(--gold); background: var(--gold-faint); }
+  .badge-notice { color: var(--text-dim); border-color: var(--border); background: transparent; }
+
+  /* Grid */
+  .grid { display: grid; gap: 20px; }
+  .grid-2 { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+  .grid-3 { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .grid-4 { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+
+  /* ===== HERO ===== */
+  #hero {
+    min-height: 100vh; display: flex; align-items: center; padding-top: 140px;
+    position: relative; overflow: hidden;
+  }
+  #hero::before {
+    content: ""; position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse at 50% -20%, #1a1508 0%, transparent 60%),
+      radial-gradient(circle at 50% 100%, transparent 40%, var(--obsidian) 100%);
+    pointer-events: none; z-index: -1;
+  }
+  .hero-content { text-align: center; max-width: 900px; margin: 0 auto; padding: 40px 0; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--gold-faint); border: 1px solid var(--gold-faint-strong);
+    color: var(--gold-bright); padding: 8px 16px; border-radius: 999px;
+    font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em;
+    margin-bottom: 32px; font-family: var(--font-display);
+  }
+  .hero-badge::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--gold-bright); animation: pulse 2s ease-in-out infinite; }
+  @keyframes pulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(0.8); } }
+
+  .tecuani-emblem {
+    width: min(280px, 40vw); height: min(280px, 40vw); margin: 0 auto 32px;
+    position: relative; filter: drop-shadow(0 0 40px var(--gold-faint-strong));
+  }
+  .tecuani-emblem svg { width: 100%; height: 100%; }
+  .tecuani-core { transform-origin: center; animation: emblemRotate 30s linear infinite; }
+  @keyframes emblemRotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  .tecuani-ring { animation: ringPulse 4s ease-in-out infinite; transform-origin: center; }
+  @keyframes ringPulse { 0%,100% { opacity: 0.4; stroke-width: 1; } 50% { opacity: 0.8; stroke-width: 1.5; } }
+
+  .hero-title {
+    font-family: var(--font-display); font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 700; line-height: 1.05; letter-spacing: -0.03em; margin: 0 0 16px;
+  }
+  .hero-title .gold { color: var(--gold-bright); }
+  .hero-title .glow { background: linear-gradient(135deg, var(--gold) 0%, var(--gold-bright) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+
+  .hero-statement {
+    font-family: var(--font-display); font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+    font-weight: 600; color: var(--text-dim); margin: 0 0 12px; letter-spacing: 0.01em;
+  }
+  .hero-tagline {
+    font-size: clamp(1rem, 2vw, 1.2rem); color: var(--gold); font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.15em; margin-bottom: 32px;
+    font-family: var(--font-display);
+  }
+
+  .hero-actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-bottom: 40px; }
+
+  .hero-stats { display: flex; justify-content: center; gap: 40px; flex-wrap: wrap; margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--border); }
+  .stat { text-align: center; }
+  .stat-value { font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; color: var(--gold-bright); line-height: 1; }
+  .stat-label { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 4px; }
+
+  /* ===== SEAT SELECTION ===== */
+  #seats { background: linear-gradient(180deg, var(--obsidian) 0%, #0d0d0d 100%); }
+  .seats-intro { text-align: center; max-width: 700px; margin: 0 auto 40px; color: var(--text-dim); }
+  .seats-intro strong { color: var(--text); }
+
+  .seat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(80px, 1fr)); gap: 12px; margin-bottom: 32px; }
+  .seat-btn {
+    aspect-ratio: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background: var(--obsidian-card); border: 2px solid var(--border); border-radius: var(--radius-md);
+    padding: 12px 8px; cursor: pointer; transition: var(--transition);
+    font-family: var(--font-mono); color: var(--text);
+  }
+  .seat-btn:hover:not(:disabled) { border-color: var(--gold); box-shadow: var(--glow-gold); }
+  .seat-btn:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 2px; }
+  .seat-btn.selected { border-color: var(--gold-bright); background: var(--gold-faint); box-shadow: var(--glow-gold); }
+  .seat-btn.reserved { opacity: 0.4; cursor: not-allowed; border-color: var(--border); background: var(--obsidian-elevated); }
+  .seat-number { font-size: 14px; font-weight: 700; }
+  .seat-price { font-size: 10px; color: var(--gold); font-weight: 600; margin-top: 2px; }
+  .seat-btn.reserved .seat-number { color: var(--text-muted); }
+  .seat-btn.reserved .seat-price { color: var(--text-muted); }
+
+  .seat-legend { display: flex; justify-content: center; gap: 24px; flex-wrap: wrap; margin-bottom: 24px; font-size: 12px; color: var(--text-dim); }
+  .legend-item { display: flex; align-items: center; gap: 8px; }
+  .legend-swatch { width: 16px; height: 16px; border-radius: 4px; border: 2px solid; }
+  .legend-swatch.available { background: var(--obsidian-card); border-color: var(--border); }
+  .legend-swatch.selected { background: var(--gold-faint); border-color: var(--gold-bright); }
+  .legend-swatch.reserved { background: var(--obsidian-elevated); border-color: var(--border); opacity: 0.4; }
+
+  /* Seat Detail Panel */
+  .seat-detail {
+    background: linear-gradient(145deg, var(--obsidian-card) 0%, var(--obsidian-elevated) 100%);
+    border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 28px;
+    max-width: 520px; margin: 0 auto; display: none;
+  }
+  .seat-detail.visible { display: block; animation: slideUp 0.3s ease; }
+  @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  .seat-detail-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; }
+  .seat-detail-title { font-family: var(--font-display); font-size: 24px; font-weight: 700; color: var(--gold-bright); margin: 0; }
+  .seat-detail-status { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; padding: 6px 12px; border-radius: 999px; border: 1px solid; }
+  .seat-detail-status.available { color: var(--success); border-color: var(--success); background: rgba(74,222,128,0.1); }
+  .seat-detail-status.reserved { color: var(--text-muted); border-color: var(--border); background: transparent; }
+
+  .price-breakdown { display: grid; gap: 12px; margin-bottom: 24px; }
+  .price-row { display: flex; justify-content: space-between; padding: 12px 16px; background: var(--obsidian); border: 1px solid var(--border); border-radius: var(--radius-sm); }
+  .price-row.total { border-color: var(--gold); background: var(--gold-faint); font-weight: 700; font-size: 16px; }
+  .price-row.total .label { color: var(--obsidian); }
+  .price-row.total .value { color: var(--gold-bright); }
+  .price-row .label { color: var(--text-dim); }
+  .price-row .value { color: var(--text); font-family: var(--font-mono); font-weight: 600; }
+  .price-note { font-size: 12px; color: var(--text-muted); text-align: center; margin-top: 8px; }
+
+  .seat-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+  /* ===== COMMANDER'S STATION ===== */
+  #authority { background: linear-gradient(180deg, #0d0d0d 0%, var(--obsidian) 100%); }
+  .authority-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+  .authority-card { position: relative; overflow: hidden; }
+  .authority-card::before {
+    content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-bright), var(--gold));
+    opacity: 0; transition: var(--transition);
+  }
+  .authority-card:hover::before { opacity: 1; }
+  .authority-icon {
+    width: 48px; height: 48px; border-radius: var(--radius-md);
+    background: var(--gold-faint); border: 1px solid var(--gold-faint-strong);
+    display: flex; align-items: center; justify-content: center; margin-bottom: 16px;
+    color: var(--gold-bright); transition: var(--transition);
+  }
+  .authority-card:hover .authority-icon { background: var(--gold); color: var(--obsidian); transform: scale(1.05); }
+  .authority-icon svg { width: 24px; height: 24px; }
+  .authority-card h3 { font-family: var(--font-display); font-size: 18px; font-weight: 600; margin: 0 0 8px; }
+  .authority-card p { color: var(--text-dim); margin: 0 0 16px; font-size: 14px; line-height: 1.6; }
+  .authority-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; padding: 4px 10px; border-radius: 999px; border: 1px solid; }
+  .tag-planned { color: var(--gold); border-color: var(--gold); background: var(--gold-faint); }
+  .tag-existing { color: var(--accent-cyan); border-color: var(--accent-cyan); background: var(--accent-cyan-dim); }
+  .tag-concept { color: var(--text-muted); border-color: var(--border); background: transparent; }
+
+  /* ===== PARTNERSHIP ===== */
+  #partnership { background: linear-gradient(180deg, var(--obsidian) 0%, #0d0d0d 100%); }
+  .partnership-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+  .partnership-card { text-align: center; padding: 32px 24px; }
+  .partnership-icon {
+    width: 64px; height: 64px; border-radius: var(--radius-lg); margin: 0 auto 20px;
+    background: linear-gradient(135deg, var(--gold-faint) 0%, var(--gold-faint-strong) 100%);
+    border: 1px solid var(--gold-faint-strong); display: flex; align-items: center; justify-content: center;
+    color: var(--gold-bright);
+  }
+  .partnership-icon svg { width: 32px; height: 32px; }
+  .partnership-card h3 { font-family: var(--font-display); font-size: 20px; font-weight: 600; margin: 0 0 12px; }
+  .partnership-card p { color: var(--text-dim); margin: 0 0 20px; font-size: 14px; }
+  .partnership-list { text-align: left; display: grid; gap: 8px; }
+  .partnership-list li { color: var(--text); font-size: 13px; padding-left: 20px; position: relative; }
+  .partnership-list li::before {
+    content: "▸"; position: absolute; left: 0; color: var(--gold); font-weight: 700;
+  }
+  .partnership-disclaimer {
+    grid-column: 1 / -1; text-align: center; margin-top: 20px; padding: 20px;
+    background: var(--gold-faint); border: 1px solid var(--gold-faint-strong); border-radius: var(--radius-md);
+    color: var(--text-dim); font-size: 12px; line-height: 1.7;
+  }
+  .partnership-disclaimer strong { color: var(--gold-bright); }
+
+  /* ===== EVOLUTION / FUNDING ===== */
+  #evolution { background: linear-gradient(180deg, #0d0d0d 0%, var(--obsidian) 100%); }
+  .evolution-timeline { position: relative; max-width: 800px; margin: 0 auto; }
+  .evolution-timeline::before {
+    content: ""; position: absolute; left: 20px; top: 0; bottom: 0; width: 2px;
+    background: linear-gradient(180deg, var(--gold), var(--gold-bright), var(--gold));
+    opacity: 0.3;
+  }
+  .evolution-step { position: relative; padding-left: 64px; margin-bottom: 40px; }
+  .evolution-step:last-child { margin-bottom: 0; }
+  .step-marker {
+    position: absolute; left: 11px; top: 4px; width: 20px; height: 20px; border-radius: 50%;
+    background: var(--obsidian-card); border: 2px solid var(--gold); z-index: 1;
+    display: flex; align-items: center; justify-content: center; color: var(--gold-bright); font-weight: 700; font-size: 12px;
+  }
+  .step-content { background: var(--obsidian-card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 24px; }
+  .step-phase { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.15em; color: var(--gold); margin-bottom: 8px; font-family: var(--font-display); }
+  .step-content h3 { font-family: var(--font-display); font-size: 18px; font-weight: 600; margin: 0 0 12px; }
+  .step-content p { color: var(--text-dim); margin: 0 0 16px; font-size: 14px; }
+  .step-details { display: grid; gap: 8px; }
+  .step-detail { display: flex; align-items: flex-start; gap: 10px; font-size: 13px; color: var(--text); }
+  .step-detail::before { content: "✦"; color: var(--gold); font-size: 10px; flex-shrink: 0; margin-top: 2px; }
+
+  .funding-transparency {
+    margin-top: 60px; padding: 32px; background: var(--obsidian-card);
+    border: 1px solid var(--gold-faint); border-radius: var(--radius-lg); text-align: center;
+  }
+  .funding-transparency h3 { font-family: var(--font-display); font-size: 20px; font-weight: 600; margin: 0 0 16px; color: var(--gold-bright); }
+  .funding-transparency p { color: var(--text-dim); margin: 0 0 20px; max-width: 700px; margin-left: auto; margin-right: auto; }
+  .funding-allocation { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-top: 24px; }
+  .allocation-item { text-align: center; padding: 16px; background: var(--obsidian); border: 1px solid var(--border); border-radius: var(--radius-md); }
+  .allocation-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gold); margin-bottom: 4px; font-family: var(--font-display); }
+  .allocation-desc { font-size: 12px; color: var(--text-dim); }
+
+  /* ===== CTA ===== */
+  #cta { background: linear-gradient(180deg, var(--obsidian) 0%, #0d0d0d 100%); text-align: center; }
+  .cta-card {
+    max-width: 640px; margin: 0 auto; padding: 48px 32px;
+    background: linear-gradient(145deg, var(--obsidian-card) 0%, var(--obsidian-elevated) 100%);
+    border: 1px solid var(--gold-faint); border-radius: var(--radius-lg);
+    position: relative; overflow: hidden;
+  }
+  .cta-card::before {
+    content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-bright), var(--gold));
+  }
+  .cta-icon { width: 64px; height: 64px; margin: 0 auto 24px; color: var(--gold-bright); }
+  .cta-card h2 { font-family: var(--font-display); font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 700; margin: 0 0 12px; }
+  .cta-card > p { color: var(--text-dim); margin: 0 0 24px; font-size: 15px; }
+  .cta-notice { font-size: 12px; color: var(--text-muted); margin-bottom: 28px; padding: 16px; background: var(--obsidian); border: 1px solid var(--border); border-radius: var(--radius-sm); }
+  .cta-notice strong { color: var(--text); }
+
+  .interest-form { display: grid; gap: 16px; text-align: left; max-width: 400px; margin: 0 auto; }
+  .form-group { display: grid; gap: 6px; }
+  .form-group label { font-size: 12px; font-weight: 600; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.05em; }
+  .form-group input, .form-group select, .form-group textarea {
+    width: 100%; padding: 14px 16px; background: var(--obsidian); border: 1px solid var(--border);
+    border-radius: var(--radius-sm); color: var(--text); font-family: var(--font-mono); font-size: 14px;
+    transition: var(--transition);
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    border-color: var(--gold); outline: none; box-shadow: 0 0 0 3px var(--gold-faint);
+  }
+  .form-group input::placeholder { color: var(--text-muted); }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .checkbox-group { display: flex; flex-direction: column; gap: 10px; }
+  .checkbox-label { display: flex; align-items: flex-start; gap: 10px; cursor: pointer; font-size: 12px; color: var(--text-dim); line-height: 1.5; }
+  .checkbox-label input { width: 18px; height: 18px; accent-color: var(--gold); flex-shrink: 0; margin-top: 2px; }
+  .checkbox-label a { color: var(--gold); text-decoration: none; }
+  .checkbox-label a:hover { text-decoration: underline; }
+  .form-submit { margin-top: 8px; width: 100%; }
+  .form-status { min-height: 24px; text-align: center; font-size: 13px; }
+  .form-status.success { color: var(--success); }
+  .form-status.error { color: var(--danger); }
+
+  /* ===== FOOTER ===== */
+  footer {
+    padding: 48px 0 32px; border-top: 1px solid var(--border);
+    background: linear-gradient(180deg, #0d0d0d 0%, var(--obsidian) 100%);
+  }
+  .footer-grid { display: grid; grid-template-columns: 2fr repeat(3, 1fr); gap: 40px; margin-bottom: 40px; }
+  @media (max-width: 768px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 480px) { .footer-grid { grid-template-columns: 1fr; } }
+  .footer-brand .logo { margin-bottom: 16px; }
+  .footer-brand p { color: var(--text-dim); font-size: 13px; line-height: 1.7; max-width: 280px; }
+  .footer-brand .tagline { color: var(--gold); font-weight: 600; font-size: 11px; text-transform: uppercase; letter-spacing: 0.15em; margin-top: 16px; font-family: var(--font-display); }
+  .footer-col h4 { font-family: var(--font-display); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gold); margin: 0 0 16px; }
+  .footer-col ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+  .footer-col a { color: var(--text-dim); text-decoration: none; font-size: 13px; transition: var(--transition); }
+  .footer-col a:hover { color: var(--gold-bright); }
+  .footer-bottom { text-align: center; padding-top: 24px; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 12px; }
+  .footer-bottom a { color: var(--text-muted); text-decoration: none; }
+  .footer-bottom a:hover { color: var(--gold); }
+
+  /* ===== REDUCED MOTION ===== */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+    html { scroll-behavior: auto; }
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 768px) {
+    nav { display: none; position: absolute; top: 100%; left: 0; right: 0; background: var(--obsidian-elevated); border-bottom: 1px solid var(--border); padding: 16px; flex-direction: column; gap: 8px; }
+    nav.open { display: flex; }
+    .menu-toggle { display: block; }
+    .header-inner { position: relative; }
+    section { padding: 80px 0 60px; }
+    section:first-of-type { padding-top: 140px; }
+    .hero-stats { gap: 24px; }
+    .seat-grid { grid-template-columns: repeat(auto-fill, minmax(70px, 1fr)); gap: 8px; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 480px) {
+    .wrap { width: min(100% - 24px, 1200px); }
+    .btn { padding: 12px 20px; font-size: 13px; }
+    .card { padding: 20px; }
+    .cta-card { padding: 32px 20px; }
+    .evolution-step { padding-left: 52px; }
+    .step-marker { left: 6px; width: 16px; height: 16px; font-size: 10px; }
+    .evolution-timeline::before { left: 14px; }
+  }
+</style>
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to main content</a>
+
+<header role="banner">
+  <div class="wrap header-inner">
+    <a href="#" class="logo" aria-label="AI-FlowStation Founding 50 Home">
+      <div class="logo-mark">FS</div>
+      <div class="logo-text">
+        <strong>AI-FLOWSTATION</strong>
+        <span>Founding 50 · Golden Command</span>
+      </div>
+    </a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Toggle navigation menu">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+    </button>
+    <nav id="main-nav" role="navigation" aria-label="Main navigation">
+      <a href="#hero" class="active">Home</a>
+      <a href="#seats">Seats</a>
+      <a href="#vault" data-vault>Vault</a>
+      <a href="#authority">Authority</a>
+      <a href="#partnership">Partnership</a>
+      <a href="#evolution">Evolution</a>
+      <a href="#cta">Join</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" role="main">
+  <!-- ===== HERO ===== -->
+  <section id="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-content">
+      <div class="hero-badge" aria-label="Pre-launch status">
+        <span></span> PRE-LAUNCH · FOUNDING 50 GOLDEN COMMAND
+      </div>
+
+      <!-- TECUANI Emblem -->
+      <div class="tecuani-emblem" aria-hidden="true" role="img" aria-label="TECUANI stylized predator emblem — golden geometric jaguar silhouette with concentric rings">
+        <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#d4a843"/>
+              <stop offset="50%" stop-color="#f0c85a"/>
+              <stop offset="100%" stop-color="#d4a843"/>
+            </linearGradient>
+            <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+              <feGaussianBlur stdDeviation="4" result="blur"/>
+              <feMerge>
+                <feMergeNode in="blur"/>
+                <feMergeNode in="SourceGraphic"/>
+              </feMerge>
+            </filter>
+          </defs>
+
+          <!-- Outer ring -->
+          <circle class="tecuani-ring" cx="150" cy="150" r="135" fill="none" stroke="url(#goldGrad)" stroke-width="1" opacity="0.3"/>
+
+          <!-- Middle ring -->
+          <circle class="tecuani-ring" cx="150" cy="150" r="105" fill="none" stroke="url(#goldGrad)" stroke-width="0.5" opacity="0.2" style="animation-delay: -1.33s;"/>
+
+          <!-- Inner ring -->
+          <circle class="tecuani-ring" cx="150" cy="150" r="75" fill="none" stroke="url(#goldGrad)" stroke-width="0.5" opacity="0.15" style="animation-delay: -2.66s;"/>
+
+          <!-- Core emblem group -->
+          <g class="tecuani-core" filter="url(#glow)">
+            <!-- Jaguar silhouette - geometric predator form -->
+            <path fill="url(#goldGrad)" d="
+              M150 45
+              C165 45 178 52 188 65
+              C195 73 198 85 195 95
+              C192 102 185 108 175 110
+              C168 112 160 110 155 105
+              C150 100 145 95 142 88
+              C138 80 138 70 142 62
+              C146 54 152 45 150 45 Z
+            "/>
+
+            <!-- Jaw / lower face -->
+            <path fill="url(#goldGrad)" d="
+              M150 95
+              C140 95 132 102 128 112
+              C124 122 125 135 130 145
+              C135 155 142 162 150 165
+              C158 162 165 155 170 145
+              C175 135 176 122 172 112
+              C168 102 160 95 150 95 Z
+            "/>
+
+            <!-- Eyes - piercing gaze -->
+            <ellipse cx="138" cy="82" rx="6" ry="9" fill="#0a0a0a"/>
+            <ellipse cx="162" cy="82" rx="6" ry="9" fill="#0a0a0a"/>
+            <ellipse cx="136" cy="80" rx="2" ry="3" fill="#f0c85a"/>
+            <ellipse cx="164" cy="80" rx="2" ry="3" fill="#f0c85a"/>
+
+            <!-- Forehead marking -->
+            <path fill="url(#goldGrad)" d="
+              M150 55
+              C145 55 142 58 142 63
+              C142 68 145 71 150 71
+              C155 71 158 68 158 63
+              C158 58 155 55 150 55 Z
+            "/>
+
+            <!-- Side whisker marks -->
+            <g stroke="url(#goldGrad)" stroke-width="1.5" stroke-linecap="round" opacity="0.6">
+              <line x1="115" y1="95" x2="95" y2="105"/>
+              <line x1="115" y1="105" x2="92" y2="118"/>
+              <line x1="115" y1="115" x2="95" y2="130"/>
+              <line x1="185" y1="95" x2="205" y2="105"/>
+              <line x1="185" y1="105" x2="208" y2="118"/>
+              <line x1="185" y1="115" x2="205" y2="130"/>
+            </g>
+
+            <!-- Crown / headdress geometric elements -->
+            <g fill="url(#goldGrad)">
+              <polygon points="150,35 145,45 155,45"/>
+              <polygon points="130,50 125,58 135,55"/>
+              <polygon points="170,50 175,58 165,55"/>
+              <polygon points="115,65 110,72 120,70"/>
+              <polygon points="185,65 190,72 180,70"/>
+            </g>
+          </g>
+
+          <!-- Center point -->
+          <circle cx="150" cy="150" r="3" fill="#f0c85a" opacity="0.8"/>
+        </svg>
+      </div>
+
+      <h1 id="hero-title" class="hero-title">
+        FOUNDING <span class="gold">50</span><br>
+        <span class="glow">GOLDEN COMMAND</span>
+      </h1>
+
+      <p class="hero-statement">Commander's Choice — Golden Edition</p>
+      <p class="hero-tagline">THE KEYS TO THE FUTURE</p>
+      <p class="hero-tagline" style="color: var(--text-dim); font-weight: 400; letter-spacing: 0.1em; margin-bottom: 32px;">EL RUGIR DEL CAÑÓN</p>
+
+      <div class="hero-actions">
+        <a href="#seats" class="btn btn-primary">Select Your Seat</a>
+        <a href="#cta" class="btn btn-secondary">Register Interest</a>
+      </div>
+
+      <div class="hero-stats" role="list" aria-label="Founding 50 key metrics">
+        <div class="stat" role="listitem">
+          <div class="stat-value">50</div>
+          <div class="stat-label">Seats Only</div>
+        </div>
+        <div class="stat" role="listitem">
+          <div class="stat-value">$150</div>
+          <div class="stat-label">Starting Seat</div>
+        </div>
+        <div class="stat" role="listitem">
+          <div class="stat-value">$2,600</div>
+          <div class="stat-label">Final Seat</div>
+        </div>
+        <div class="stat" role="listitem">
+          <div class="stat-value">∞</div>
+          <div class="stat-label">Foundation</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" aria-hidden="true">
+
+  <!-- ===== GOLDEN SEAT SELECTION ===== -->
+  <section id="seats" aria-labelledby="seats-title">
+    <div class="wrap">
+      <div class="section-header">
+        <span class="eyebrow">Golden Seat Selection</span>
+        <h2 id="seats-title">Choose Your Position in the Foundation</h2>
+        <p>Each of the 50 seats carries a unique number and price. Seat 001 begins at $150 USD. Each subsequent seat increases by $50. Seat 050 is $2,600 USD. All prices shown are base prices before applicable taxes.</p>
+      </div>
+
+      <p class="seats-intro">Click a seat to select it. All seats show <strong>AVAILABLE</strong> for demonstration. No seats are reserved or sold in this prototype.</p>
+
+      <!-- Seat Grid -->
+      <div class="seat-grid" role="listbox" aria-label="Available Founding 50 seats" id="seatGrid"></div>
+
+      <!-- Legend -->
+      <div class="seat legend" aria-label="Seat status legend">
+        <div class="legend-item"><span class="legend-swatch available" aria-hidden="true"></span> Available</div>
+        <div class="legend-item"><span class="legend-swatch selected" aria-hidden="true"></span> Selected</div>
+      </div>
+
+      <!-- Seat Detail Panel -->
+      <div class="seat-detail" id="seatDetail" aria-live="polite" aria-hidden="true" role="region" aria-label="Selected seat details">
+        <div class="seat-detail-header">
+          <h3 class="seat-detail-title" id="detailSeatNumber">SEAT <span id="detailNumber">001</span></h3>
+          <span class="seat-detail-status available" id="detailStatus">AVAILABLE</span>
+        </div>
+
+        <div class="price-breakdown" id="priceBreakdown">
+          <div class="price-row total"><span class="label">Base Price (Seat <span id="bpSeat">001</span>)</span><span class="value" id="basePrice">$150 USD</span></div>
+        </div>
+
+        <p class="price-note"><strong>Note:</strong> Applicable taxes will be confirmed separately before checkout based on your jurisdiction. This is a pre-launch prototype — no payment processing or seat reservation is active.</p>
+
+        <div class="seat-actions">
+          <button class="btn btn-secondary" id="clearSelectionBtn">Clear Selection</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" aria-hidden="true">
+
+  <!-- ===== COMMANDER'S STATION AUTHORITY ===== -->
+  <section id="authority" aria-labelledby="authority-title">
+    <div class="wrap">
+      <div class="section-header">
+        <span class="eyebrow">Commander's Station Authority</span>
+        <h2 id="authority-title">Planned Founding 50 Privileges</h2>
+        <p>The following capabilities are <strong>planned features</strong> for Founding 50 Commanders. They are differentiated from functionality that already exists in the AI-FlowStation ecosystem. Implementation timelines are subject to development progress and resource availability.</p>
+      </div>
+
+      <div class="authority-grid">
+        <!-- Customizable Station Themes -->
+        <article class="card authority-card">
+          <div class="authority-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M9 9h6v6H9z"></path><path d="M12 3v3M12 18v3M3 12h3M18 12h3"></path></svg>
+          </div>
+          <h3>Customizable Station Themes</h3>
+          <p>Personal visual identity for your command interface — color schemes, typography, accent configurations, and ambient lighting profiles that persist across sessions.</p>
+          <div class="authority-tags">
+            <span class="tag tag-planned">Planned</span>
+            <span class="tag tag-concept">UI/UX</span>
+            <span class="tag tag-concept">Personalization</span>
+          </div>
+        </article>
+
+        <!-- Personalized Layouts -->
+        <article class="card authority-card">
+          <div class="authority-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="7" height="9" rx="1"></rect><rect x="14" y="3" width="7" height="9" rx="1"></rect><rect x="3" y="15" width="7" height="6" rx="1"></rect><rect x="14" y="15" width="7" height="6" rx="1"></rect></svg>
+          </div>
+          <h3>Personalized Layouts</h3>
+          <p>Drag-and-drop panel arrangement, persistent workspace configurations, multi-monitor profiles, and rapid context switching between mission-specific layouts.</p>
+          <div class="authority-tags">
+            <span class="tag tag-planned">Planned</span>
+            <span class="tag tag-concept">Workspace</span>
+            <span class="tag tag-concept">Productivity</span>
+          </div>
+        </article>
+
+        <!-- Adaptive Workflow Configuration -->
+        <article class="card authority-card">
+          <div class="authority-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"></path><circle cx="12" cy="12" r="3"></circle></svg>
+          </div>
+          <h3>Adaptive Workflow Configuration</h3>
+          <p>AI-assisted pipeline tuning, custom validation gates, automated context injection, and learn-from-history optimization that adapts to your engineering patterns.</p>
+          <div class="authority-tags">
+            <span class="tag tag-planned">Planned</span>
+            <span class="tag tag-concept">AI-Assisted</span>
+            <span class="tag tag-concept">Automation</span>
+          </div>
+        </article>
+
+        <!-- Workspace Identity -->
+        <article class="card authority-card">
+          <div class="authority-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+          </div>
+          <h3>Workspace Identity</h3>
+          <p>Named command stations, custom badges, Founding 50 insignia display, and cryptographic attestation of your seat number embedded in workspace metadata.</p>
+          <div class="authority-tags">
+            <span class="tag tag-planned">Planned</span>
+            <span class="tag tag-concept">Identity</span>
+            <span class="tag tag-concept">Attestation</span>
+          </div>
+        </article>
+
+        <!-- Crew Collaboration -->
+        <article class="card authority-card">
+          <div class="authority-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+          </div>
+          <h3>Crew Collaboration</h3>
+          <p>Invite trusted operators to your station, shared context streams, pair-programming terminals, and coordinated multi-seat operations with unified audit trails.</p>
+          <div class="authority-tags">
+            <span class="tag tag-planned">Planned</span>
+            <span class="tag tag-concept">Multi-user</span>
+            <span class="tag tag-concept">Coordination</span>
+          </div>
+        </article>
+
+        <!-- Experimental Customization Privileges -->
+        <article class="card authority-card">
+          <div class="authority-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+          </div>
+          <h3>Experimental Customization Privileges</h3>
+          <p>Early access to experimental APIs, plugin development sandbox, custom AI specialist configurations, and direct feedback channels to core development.</p>
+          <div class="authority-tags">
+            <span class="tag tag-planned">Planned</span>
+            <span class="tag tag-concept">Experimental</span>
+            <span class="tag tag-concept">Developer</span>
+          </div>
+        </article>
+      </div>
+
+      <div style="margin-top: 40px; padding: 24px; background: var(--gold-faint); border: 1px solid var(--gold-faint-strong); border-radius: var(--radius-lg); text-align: center;">
+        <p style="margin: 0; color: var(--text-dim); font-size: 13px;">
+          <strong style="color: var(--gold-bright);">Status Key:</strong>
+          <span class="tag tag-planned" style="margin-left: 8px; vertical-align: middle;">Planned — Not yet implemented</span>
+          <span class="tag tag-existing" style="margin-left: 8px; vertical-align: middle;">Existing — In current codebase</span>
+          <span class="tag tag-concept" style="margin-left: 8px; vertical-align: middle;">Concept — Design phase only</span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" aria-hidden="true">
+
+  <!-- ===== PARTNERSHIP ===== -->
+  <section id="partnership" aria-labelledby="partnership-title">
+    <div class="wrap">
+      <div class="section-header">
+        <span class="eyebrow">Partnership Framework</span>
+        <h2 id="partnership-title">Who May Participate</h2>
+        <p>The Founding 50 is open to individuals, independent developers, teams, startups, and corporations. The community foundation remains accessible independently of the Golden Command seats. Development partnership privileges and eligible project participation are governed by separately defined agreements.</p>
+      </div>
+
+      <div class="partnership-grid">
+        <article class="card partnership-card">
+          <div class="partnership-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+          </div>
+          <h3>Individuals & Independent Developers</h3>
+          <p>Solo builders, researchers, and engineers who want to shape the sovereign AI workstation from the foundation.</p>
+          <ul class="partnership-list">
+            <li>Direct access to core development</li>
+            <li>Founding 50 insignia & attestation</li>
+            <li>Experimental customization privileges</li>
+            <li>Community governance voice</li>
+          </ul>
+        </article>
+
+        <article class="card partnership-card">
+          <div class="partnership-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+          </div>
+          <h3>Teams & Startups</h3>
+          <p>Small groups building on AI-FlowStation who need stabilized APIs, early feature access, and direct engineering support.</p>
+          <ul class="partnership-list">
+            <li>Team seat allocation (multi-seat) <span class="tag tag-planned" style="font-size: 9px; margin-left: 6px;">Proposed</span></li>
+            <li>Shared command station configs <span class="tag tag-planned" style="font-size: 9px; margin-left: 6px;">Proposed</span></li>
+            <li>Priority API stabilization <span class="tag tag-planned" style="font-size: 9px; margin-left: 6px;">Subject to Agreement</span></li>
+            <li>Direct engineering channel <span class="tag tag-planned" style="font-size: 9px; margin-left: 6px;">Subject to Agreement</span></li>
+          </ul>
+        </article>
+
+        <article class="card partnership-card">
+          <div class="partnership-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg>
+          </div>
+          <h3>Corporations & Organizations</h3>
+          <p>Enterprise participants seeking sovereign AI infrastructure, compliance-ready tooling, and strategic development partnership.</p>
+          <ul class="partnership-list">
+            <li>Enterprise-grade support SLA <span class="tag tag-planned" style="font-size: 9px; margin-left: 6px;">Proposed</span></li>
+            <li>Compliance & audit readiness <span class="tag tag-planned" style="font-size: 9px; margin-left: 6px;">Subject to Agreement</span></li>
+            <li>Custom integration development <span class="tag tag-planned" style="font-size: 9px; margin-left: 6px;">Proposed</span></li>
+            <li>Strategic roadmap influence <span class="tag tag-planned" style="font-size: 9px; margin-left: 6px;">Subject to Agreement</span></li>
+          </ul>
+        </article>
+
+        <article class="card partnership-card">
+          <div class="partnership-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>
+          </div>
+          <h3>Community Foundation Access</h3>
+          <p>The broader AI-FlowStation ecosystem remains open and accessible independently of Founding 50 participation.</p>
+          <ul class="partnership-list">
+            <li>Open-source core components</li>
+            <li>Community forums & Discord</li>
+            <li>Public documentation & tutorials</li>
+            <li>Contributor pathways</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="partnership-disclaimer" role="contentinfo">
+        <strong>Important Disclosures:</strong> Participation in the Founding 50 does not guarantee income, investment return, resale value, or equity in AI-FlowStation or any affiliated entity. Development partnership privileges and eligible project participation are subject to separately defined agreements. The community foundation remains accessible independently. All terms subject to confirmation.
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" aria-hidden="true">
+
+  <!-- ===== LEGACY VAULT ===== -->
+  <section id="vault" aria-labelledby="vault-title">
+    <div class="wrap">
+      <div class="section-header">
+        <span class="eyebrow">Legacy Collection · Volume I</span>
+        <h2 id="vault-title">THE FOUNDING 50 — LEGACY COLLECTION</h2>
+        <p>Each of the 50 seats carries a unique collectible identity: a codename, lineage, and chapter assignment within the Founding Council of Sector 5. These identities are <strong>historical and proposed</strong> — they represent the intended legacy registry and do not imply ownership, reservation, or issuance until formally confirmed.</p>
+      </div>
+
+      <!-- Council Notice -->
+      <div style="margin-bottom: 40px; padding: 24px; background: var(--gold-faint); border: 1px solid var(--gold-faint-strong); border-radius: var(--radius-lg);" role="note" aria-label="Council advisory notice">
+        <div style="display: flex; align-items: flex-start; gap: 12px; flex-wrap: wrap;">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.5" style="flex-shrink: 0; margin-top: 2px;" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+          <div>
+            <strong style="color: var(--gold-bright); font-family: var(--font-display); font-size: 14px;">THE FOUNDING COUNCIL OF SECTOR 5 — ADVISORY NOTICE</strong>
+            <p style="margin: 8px 0 0; color: var(--text-dim); font-size: 13px; line-height: 1.6;">The Council serves in an <strong>advisory and partnership capacity only</strong>. It does not override, supersede, or interfere with PEU (Protected Execution Unit) security authority, Room 2 Judge authorization workflows, or any sovereign governance mechanism. Council designations are honorary and carry no operational command privilege.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chapter Navigation -->
+      <nav class="vault-chapter-nav" aria-label="Legacy Collection chapters" style="display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-bottom: 40px;">
+        <button class="vault-chapter-btn active" data-chapter="all" aria-pressed="true" style="padding: 10px 20px; background: var(--gold-faint); border: 1px solid var(--gold); color: var(--gold-bright); border-radius: var(--radius-md); font-family: var(--font-display); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; cursor: pointer; transition: var(--transition);">All Chapters</button>
+        <button class="vault-chapter-btn" data-chapter="1" aria-pressed="false" style="padding: 10px 20px; background: transparent; border: 1px solid var(--border); color: var(--text-dim); border-radius: var(--radius-md); font-family: var(--font-display); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; cursor: pointer; transition: var(--transition);">Capítulo I: Los Primeros</button>
+        <button class="vault-chapter-btn" data-chapter="2" aria-pressed="false" style="padding: 10px 20px; background: transparent; border: 1px solid var(--border); color: var(--text-dim); border-radius: var(--radius-md); font-family: var(--font-display); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; cursor: pointer; transition: var(--transition);">Capítulo II: Los Guardianes</button>
+        <button class="vault-chapter-btn" data-chapter="3" aria-pressed="false" style="padding: 10px 20px; background: transparent; border: 1px solid var(--border); color: var(--text-dim); border-radius: var(--radius-md); font-family: var(--font-display); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; cursor: pointer; transition: var(--transition);">Capítulo III: Los Arquitectos</button>
+        <button class="vault-chapter-btn" data-chapter="4" aria-pressed="false" style="padding: 10px 20px; background: transparent; border: 1px solid var(--border); color: var(--text-dim); border-radius: var(--radius-md); font-family: var(--font-display); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; cursor: pointer; transition: var(--transition);">Capítulo IV: Los Vigilantes</button>
+        <button class="vault-chapter-btn" data-chapter="5" aria-pressed="false" style="padding: 10px 20px; background: transparent; border: 1px solid var(--border); color: var(--text-dim); border-radius: var(--radius-md); font-family: var(--font-display); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; cursor: pointer; transition: var(--transition);">Capítulo V: Los Legados</button>
+      </nav>
+
+      <!-- Vault Grid -->
+      <div class="vault-grid" id="vaultGrid" role="list" aria-label="Legacy collectible certificates" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 24px;"></div>
+
+      <!-- Certificate Detail Modal -->
+      <div class="vault-modal" id="vaultModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true" style="display: none; position: fixed; inset: 0; z-index: 1000; background: rgba(0,0,0,0.85); backdrop-filter: blur(4px); overflow-y: auto; padding: 40px 20px;">
+        <div class="vault-modal-content" style="max-width: 560px; margin: 0 auto; background: linear-gradient(145deg, var(--obsidian-card) 0%, var(--obsidian-elevated) 100%); border: 1px solid var(--gold-faint); border-radius: var(--radius-lg); overflow: hidden; animation: slideUp 0.3s ease;">
+          <div class="vault-modal-header" style="position: relative; padding: 24px; border-bottom: 1px solid var(--gold-faint); display: flex; align-items: center; justify-content: space-between; gap: 16px;">
+            <div>
+              <span class="vault-modal-volume" style="font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.15em; color: var(--gold); font-family: var(--font-display);">Volume I · Original</span>
+              <h2 id="modalTitle" class="vault-modal-codename" style="margin: 8px 0 0; font-family: var(--font-display); font-size: 28px; font-weight: 700; color: var(--gold-bright); line-height: 1.1;"></h2>
+            </div>
+            <button class="vault-modal-close" aria-label="Close certificate preview" style="width: 40px; height: 40px; border-radius: 50%; background: var(--obsidian); border: 1px solid var(--border); color: var(--text-dim); cursor: pointer; display: flex; align-items: center; justify-content: center; transition: var(--transition);" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
+          </div>
+          <div class="vault-modal-body" style="padding: 24px;">
+            <div class="vault-modal-subtitle" style="font-size: 14px; color: var(--text-dim); margin-bottom: 24px; font-style: italic;"></div>
+            <div class="vault-modal-meta" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 24px;">
+              <div class="vault-meta-item" style="background: var(--obsidian); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 16px;">
+                <div class="vault-meta-label" style="font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gold); font-family: var(--font-display); margin-bottom: 4px;">Seat Number</div>
+                <div class="vault-meta-value" style="font-family: var(--font-display); font-size: 24px; font-weight: 700; color: var(--gold-bright);"></div>
+              </div>
+              <div class="vault-meta-item" style="background: var(--obsidian); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 16px;">
+                <div class="vault-meta-label" style="font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gold); font-family: var(--font-display); margin-bottom: 4px;">Lineage</div>
+                <div class="vault-meta-value" style="font-family: var(--font-mono); font-size: 13px; color: var(--text);"></div>
+              </div>
+              <div class="vault-meta-item" style="background: var(--obsidian); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 16px;">
+                <div class="vault-meta-label" style="font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gold); font-family: var(--font-display); margin-bottom: 4px;">Chapter</div>
+                <div class="vault-meta-value" style="font-family: var(--font-display); font-size: 14px; font-weight: 600; color: var(--text);"></div>
+              </div>
+              <div class="vault-meta-item" style="background: var(--obsidian); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 16px;">
+                <div class="vault-meta-label" style="font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gold); font-family: var(--font-display); margin-bottom: 4px;">Edition</div>
+                <div class="vault-meta-value" style="font-family: var(--font-display); font-size: 14px; font-weight: 600; color: var(--gold-bright);">1 OF 1</div>
+              </div>
+            </div>
+            <div class="vault-modal-price" style="display: flex; justify-content: space-between; align-items: center; padding: 16px; background: var(--gold-faint); border: 1px solid var(--gold-faint-strong); border-radius: var(--radius-md); margin-bottom: 16px;">
+              <div>
+                <div style="font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gold); font-family: var(--font-display);">Base Price</div>
+                <div class="vault-modal-price-value" style="font-family: var(--font-display); font-size: 20px; font-weight: 700; color: var(--gold-bright);"></div>
+              </div>
+              <button class="vault-modal-select btn btn-primary" style="padding: 12px 24px; font-size: 13px;" aria-label="Select this seat in the registry">Select Seat</button>
+            </div>
+            <p class="vault-modal-disclaimer" style="font-size: 11px; color: var(--text-muted); text-align: center; line-height: 1.6;">This collectible identity is <strong>proposed and historical</strong>. No ownership, reservation, issuance date, authentication record, or transfer activity exists. This is not an NFT, blockchain asset, or financial instrument. PEU authority and Room 2 Judge governance remain absolute.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" aria-hidden="true">
+
+  <!-- ===== EVOLUTION / FUNDING ===== -->
+  <section id="evolution" aria-labelledby="evolution-title">
+    <div class="wrap">
+      <div class="section-header">
+        <span class="eyebrow">Evolution & Funding Transparency</span>
+        <h2 id="evolution-title">How Early Participation Funds Development</h2>
+        <p>We believe in transparent communication about how Founding 50 contributions directly enable the roadmap. Every seat purchased allocates resources toward the infrastructure that makes sovereign AI engineering possible.</p>
+      </div>
+
+      <div class="evolution-timeline" role="list" aria-label="Development evolution phases">
+        <article class="evolution-step" role="listitem">
+          <span class="step-marker" aria-hidden="true">1</span>
+          <div class="step-content">
+            <span class="step-phase">Phase 1 — Foundation Forge</span>
+            <h3>Core Infrastructure & Governance</h3>
+            <p>Hardening the sovereign PEU authorization layer, FC_FLOW MESH integration, audit trail immutability, and operator command primacy.</p>
+            <div class="step-details">
+              <div class="step-detail">Sovereign PEU: Protected execution environment</div>
+              <div class="step-detail">FC_FLOW MESH: Concurrent processing backbone</div>
+              <div class="step-detail">Audit Trail: Cryptographic immutability</div>
+              <div class="step-detail">Governance: Explicit approval workflows</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="evolution-step" role="listitem">
+          <span class="step-marker" aria-hidden="true">2</span>
+          <div class="step-content">
+            <span class="step-phase">Phase 2 — Command Station</span>
+            <h3>Operator Workstation & AI Specialists</h3>
+            <p>Building the FlowStation IDE, AI specialist orchestration, multi-room workflows, and the commander-facing interface.</p>
+            <div class="step-details">
+              <div class="step-detail">FlowStation IDE: 4-room sovereign interface</div>
+              <div class="step-detail">AI Specialists: Role-based orchestration</div>
+              <div class="step-detail">Room System: Lock/split/sort/verify</div>
+              <div class="step-detail">Fluid Dialog: Context-aware collaboration</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="evolution-step" role="listitem">
+          <span class="step-marker" aria-hidden="true">3</span>
+          <div class="step-content">
+            <h3>MexiFLOW Industrial Integration</h3>
+            <p>Industrial telemetry, asset registry, event/alarm management, incident response, and AI-assisted operational intelligence.</p>
+            <div class="step-details">
+              <div class="step-detail">Telemetry: Real-time sensor ingestion</div>
+              <div class="step-detail">Assets: Equipment, sensors, controllers</div>
+              <div class="step-detail">Incidents: Structured response workflows</div>
+              <div class="step-detail">AI Desk: Specialist analysis & recommendations</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="evolution-step" role="listitem">
+          <span class="step-marker" aria-hidden="true">4</span>
+          <div class="step-content">
+            <h3>Founding 50 Privileges Delivery</h3>
+            <p>Rolling out Commander's Station Authority features: themes, layouts, workflow config, identity, crew collaboration, experimental access.</p>
+            <div class="step-details">
+              <div class="step-detail">Themes: Personal visual identity</div>
+              <div class="step-detail">Layouts: Persistent workspace profiles</div>
+              <div class="step-detail">Workflows: AI-adaptive pipelines</div>
+              <div class="step-detail">Crew: Multi-seat coordination</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="evolution-step" role="listitem">
+          <span class="step-marker" aria-hidden="true">5</span>
+          <div class="step-content">
+            <h3>Sovereign Compute & Hardware</h3>
+            <p>Local-first AI compute infrastructure, edge deployment kits, hardware validation labs, and air-gapped operation capability.</p>
+            <div class="step-details">
+              <div class="step-detail">Local AI: On-premise model serving</div>
+              <div class="step-detail">Edge Kits: Ruggedized deployment</div>
+              <div class="step-detail">Hardware Lab: Validation & testing</div>
+              <div class="step-detail">Air-Gap: Disconnected operation</div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Funding Transparency -->
+      <div class="funding-transparency" role="contentinfo">
+        <h3>Resource Allocation Transparency</h3>
+        <p>Founding 50 contributions directly fund development resources, hardware procurement, AI compute credits, testing & evaluation infrastructure, and operational runway. No funds are allocated to marketing, executive compensation, or speculative ventures.</p>
+        <div class="funding-allocation">
+          <div class="allocation-item">
+            <div class="allocation-label">AI Compute</div>
+            <div class="allocation-desc">Model inference, training runs, evaluation benchmarks</div>
+          </div>
+          <div class="allocation-item">
+            <div class="allocation-label">Hardware</div>
+            <div class="allocation-desc">GPU clusters, edge devices, validation rigs</div>
+          </div>
+          <div class="allocation-item">
+            <div class="allocation-label">Engineering</div>
+            <div class="allocation-desc">Core development, security hardening, testing</div>
+          </div>
+          <div class="allocation-item">
+            <div class="allocation-label">Infrastructure</div>
+            <div class="allocation-desc">CI/CD, hosting, monitoring, backup systems</div>
+          </div>
+          <div class="allocation-item">
+            <div class="allocation-label">Research</div>
+            <div class="allocation-desc">Sovereign PEU, FC_FLOW MESH, local-first AI</div>
+          </div>
+          <div class="allocation-item">
+            <div class="allocation-label">Operations</div>
+            <div class="allocation-desc">Legal, compliance, community, documentation</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" aria-hidden="true">
+
+  <!-- ===== CTA ===== -->
+  <section id="cta" aria-labelledby="cta-title">
+    <div class="wrap">
+      <div class="cta-card">
+        <div class="cta-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+        </div>
+        <h2 id="cta-title">Reserve Your Place in the Foundation</h2>
+        <p>Join the pre-launch interest list for the Founding 50 Golden Command. Registration does not guarantee a seat, create a payment obligation, or reserve a specific seat number. Availability, pricing, and terms are subject to confirmation.</p>
+
+        <div class="cta-notice" role="alert">
+          <strong>Pre-Launch Notice:</strong> This interface collects interest only. No payment processing, seat reservation, or contractual obligation is created. Final terms, availability, and pricing will be confirmed prior to launch. Your data is handled per our privacy policy.
+        </div>
+
+        <form class="interest-form" id="interestForm" novalidate>
+          <div class="form-group">
+            <label for="fullName">Full Name</label>
+            <input type="text" id="fullName" name="fullName" required autocomplete="name" placeholder="Commander Juan Rivera">
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" required autocomplete="email" placeholder="commander@domain.tld">
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="affiliation">Affiliation Type</label>
+              <select id="affiliation" name="affiliation" required>
+                <option value="">Select...</option>
+                <option value="individual">Individual / Independent Developer</option>
+                <option value="team">Team / Startup (2-10)</option>
+                <option value="organization">Organization / Corporation (10+)</option>
+                <option value="academic">Academic / Research Institution</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="seatInterest">Seat Range Interest</label>
+              <select id="seatInterest" name="seatInterest" required>
+                <option value="">Select...</option>
+                <option value="1-5">Seats 001–005 ($150–$350)</option>
+                <option value="6-15">Seats 006–015 ($400–$850)</option>
+                <option value="16-30">Seats 016–030 ($900–$1,600)</option>
+                <option value="31-50">Seats 031–050 ($1,650–$2,600)</option>
+                <option value="flexible">Flexible / Any Available</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="message">Mission Alignment (Optional)</label>
+            <textarea id="message" name="message" rows="3" placeholder="Why the Founding 50? What does sovereign AI command mean to you?"></textarea>
+          </div>
+
+          <div class="checkbox-group">
+            <label class="checkbox-label">
+              <input type="checkbox" name="terms" id="terms" required>
+              <span>I understand this is a <strong>pre-launch interest registration</strong>, not a purchase or reservation. No payment is collected. Terms and availability subject to confirmation.</span>
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" name="updates" id="updates">
+              <span>Keep me updated on AI-FlowStation development, Founding 50 progress, and launch timeline.</span>
+            </label>
+          </div>
+
+          <button type="submit" class="btn btn-primary form-submit" id="submitBtn">
+            <span class="btn-text">Register Interest</span>
+            <span class="btn-loading" style="display:none;">Registering...</span>
+          </button>
+
+          <div class="form-status" id="formStatus" aria-live="polite"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer role="contentinfo">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="logo" aria-label="AI-FlowStation Founding 50 Home">
+          <div class="logo-mark">FS</div>
+          <div class="logo-text">
+            <strong>AI-FLOWSTATION</strong>
+            <span>Founding 50 · Golden Command</span>
+          </div>
+        </a>
+        <p>Building the sovereign AI engineering workstation. Operator-controlled. Local-first. Governance-before-execution.</p>
+        <p class="tagline">AI assists. The operator commands.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Founding 50</h4>
+        <ul>
+          <li><a href="#seats">Seat Selection</a></li>
+          <li><a href="#vault">Legacy Vault</a></li>
+          <li><a href="#authority">Commander Privileges</a></li>
+          <li><a href="#partnership">Partnership Framework</a></li>
+          <li><a href="#evolution">Evolution & Funding</a></li>
+          <li><a href="#cta">Register Interest</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Ecosystem</h4>
+        <ul>
+          <li><a href="index.html">AI-FlowStation × MexiFLOW</a></li>
+          <li><a href="https://github.com/jaimerivera1486-byte/AI-FlowStation" target="_blank" rel="noopener">GitHub Repository</a></li>
+          <li><a href="#">Sovereign PEU</a></li>
+          <li><a href="#">FC_FLOW MESH</a></li>
+          <li><a href="#">FlowStation IDE</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Use</a></li>
+          <li><a href="#">Disclaimer</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>AI-FlowStation Founding 50 — Golden Command Pre-Launch &copy; 2026. Built around operator authority, transparent engineering, and responsible development.</p>
+      <p>Project status and partnership discussions are subject to verification and mutual agreement. No sponsorship, certification, or deployment endorsement is implied.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function() {
+  'use strict';
+
+  // ===== CONFIGURATION =====
+  const TOTAL_SEATS = 50;
+  const BASE_PRICE = 150; // USD for seat 1
+  const PRICE_INCREMENT = 50; // USD per seat
+
+  // All seats are AVAILABLE for demonstration. No seats are reserved or sold in this prototype.
+
+  // ===== VAULT DATA: THE FOUNDING 50 LEGACY COLLECTION — VOLUME I =====
+  // Each entry: seat, codename, subtitle, lineage, chapter (1-5)
+  const VAULT_REGISTRY = [
+    // Capítulo I: Los Primeros (The First) — Seats 001-010
+    { seat: 1, codename: "EL PRIMERO", subtitle: "The First", lineage: "Línea Fundacional Alpha", chapter: 1, chapterName: "Capítulo I: Los Primeros" },
+    { seat: 2, codename: "LA SEMILLA", subtitle: "The Seed", lineage: "Línea Fundacional Alpha", chapter: 1, chapterName: "Capítulo I: Los Primeros" },
+    { seat: 3, codename: "EL ALBA", subtitle: "The Dawn", lineage: "Línea Fundacional Alpha", chapter: 1, chapterName: "Capítulo I: Los Primeros" },
+    { seat: 4, codename: "LA RAÍZ", subtitle: "The Root", lineage: "Línea Fundacional Alpha", chapter: 1, chapterName: "Capítulo I: Los Primeros" },
+    { seat: 5, codename: "EL FARO", subtitle: "The Beacon", lineage: "Línea Fundacional Alpha", chapter: 1, chapterName: "Capítulo I: Los Primeros" },
+    { seat: 6, codename: "LA CHISPA", subtitle: "The Spark", lineage: "Línea Fundacional Alpha", chapter: 1, chapterName: "Capítulo I: Los Primeros" },
+    { seat: 7, codename: "EL CAMINO", subtitle: "The Path", lineage: "Línea Fundacional Alpha", chapter: 1, chapterName: "Capítulo I: Los Primeros" },
+    { seat: 8, codename: "LA PIEDRA", subtitle: "The Cornerstone", lineage: "Línea Fundacional Alpha", chapter: 1, chapterName: "Capítulo I: Los Primeros" },
+    { seat: 9, codename: "EL JURAMENTO", subtitle: "The Oath", lineage: "Línea Fundacional Alpha", chapter: 1, chapterName: "Capítulo I: Los Primeros" },
+    { seat: 10, codename: "LA LLAMA", subtitle: "The Flame", lineage: "Línea Fundacional Alpha", chapter: 1, chapterName: "Capítulo I: Los Primeros" },
+
+    // Capítulo II: Los Guardianes (The Guardians) — Seats 011-020
+    { seat: 11, codename: "EL CENTINELA", subtitle: "The Sentinel", lineage: "Línea Protectora Beta", chapter: 2, chapterName: "Capítulo II: Los Guardianes" },
+    { seat: 12, codename: "LA MURALLA", subtitle: "The Bulwark", lineage: "Línea Protectora Beta", chapter: 2, chapterName: "Capítulo II: Los Guardianes" },
+    { seat: 13, codename: "EL ESCUDO", subtitle: "The Shield", lineage: "Línea Protectora Beta", chapter: 2, chapterName: "Capítulo II: Los Guardianes" },
+    { seat: 14, codename: "LA ATALAYA", subtitle: "The Watchtower", lineage: "Línea Protectora Beta", chapter: 2, chapterName: "Capítulo II: Los Guardianes" },
+    { seat: 15, codename: "EL GUARDIÁN", subtitle: "The Guardian", lineage: "Línea Protectora Beta", chapter: 2, chapterName: "Capítulo II: Los Guardianes" },
+    { seat: 16, codename: "LA FORTALEZA", subtitle: "The Fortress", lineage: "Línea Protectora Beta", chapter: 2, chapterName: "Capítulo II: Los Guardianes" },
+    { seat: 17, codename: "EL VIGÍA", subtitle: "The Watchman", lineage: "Línea Protectora Beta", chapter: 2, chapterName: "Capítulo II: Los Guardianes" },
+    { seat: 18, codename: "LA BARRERA", subtitle: "The Barrier", lineage: "Línea Protectora Beta", chapter: 2, chapterName: "Capítulo II: Los Guardianes" },
+    { seat: 19, codename: "EL CUSTODIO", subtitle: "The Custodian", lineage: "Línea Protectora Beta", chapter: 2, chapterName: "Capítulo II: Los Guardianes" },
+    { seat: 20, codename: "LA SOMBRA", subtitle: "The Shadow", lineage: "Línea Protectora Beta", chapter: 2, chapterName: "Capítulo II: Los Guardianes" },
+
+    // Capítulo III: Los Arquitectos (The Architects) — Seats 021-030
+    { seat: 21, codename: "EL MAESTRO", subtitle: "The Master Builder", lineage: "Línea Constructora Gamma", chapter: 3, chapterName: "Capítulo III: Los Arquitectos" },
+    { seat: 22, codename: "LA PLANTA", subtitle: "The Blueprint", lineage: "Línea Constructora Gamma", chapter: 3, chapterName: "Capítulo III: Los Arquitectos" },
+    { seat: 23, codename: "EL INGENIO", subtitle: "The Engine", lineage: "Línea Constructora Gamma", chapter: 3, chapterName: "Capítulo III: Los Arquitectos" },
+    { seat: 24, codename: "LA FORJA", subtitle: "The Forge", lineage: "Línea Constructora Gamma", chapter: 3, chapterName: "Capítulo III: Los Arquitectos" },
+    { seat: 25, codename: "EL ARQUITECTO", subtitle: "The Architect", lineage: "Línea Constructora Gamma", chapter: 3, chapterName: "Capítulo III: Los Arquitectos" },
+    { seat: 26, codename: "LA ESTRUCTURA", subtitle: "The Structure", lineage: "Línea Constructora Gamma", chapter: 3, chapterName: "Capítulo III: Los Arquitectos" },
+    { seat: 27, codename: "EL DISEÑO", subtitle: "The Design", lineage: "Línea Constructora Gamma", chapter: 3, chapterName: "Capítulo III: Los Arquitectos" },
+    { seat: 28, codename: "LA CIMIENTO", subtitle: "The Foundation", lineage: "Línea Constructora Gamma", chapter: 3, chapterName: "Capítulo III: Los Arquitectos" },
+    { seat: 29, codename: "EL PILLAR", subtitle: "The Pillar", lineage: "Línea Constructora Gamma", chapter: 3, chapterName: "Capítulo III: Los Arquitectos" },
+    { seat: 30, codename: "LA CÚPULA", subtitle: "The Dome", lineage: "Línea Constructora Gamma", chapter: 3, chapterName: "Capítulo III: Los Arquitectos" },
+
+    // Capítulo IV: Los Vigilantes (The Watchers) — Seats 031-040
+    { seat: 31, codename: "EL OBSERVADOR", subtitle: "The Observer", lineage: "Línea Vigilante Delta", chapter: 4, chapterName: "Capítulo IV: Los Vigilantes" },
+    { seat: 32, codename: "LA MIRA", subtitle: "The Scope", lineage: "Línea Vigilante Delta", chapter: 4, chapterName: "Capítulo IV: Los Vigilantes" },
+    { seat: 33, codename: "EL RASTREADOR", subtitle: "The Tracker", lineage: "Línea Vigilante Delta", chapter: 4, chapterName: "Capítulo IV: Los Vigilantes" },
+    { seat: 34, codename: "LA SEÑAL", subtitle: "The Signal", lineage: "Línea Vigilante Delta", chapter: 4, chapterName: "Capítulo IV: Los Vigilantes" },
+    { seat: 35, codename: "EL ESCÁNER", subtitle: "The Scanner", lineage: "Línea Vigilante Delta", chapter: 4, chapterName: "Capítulo IV: Los Vigilantes" },
+    { seat: 36, codename: "LA RED", subtitle: "The Network", lineage: "Línea Vigilante Delta", chapter: 4, chapterName: "Capítulo IV: Los Vigilantes" },
+    { seat: 37, codename: "EL ANALISTA", subtitle: "The Analyst", lineage: "Línea Vigilante Delta", chapter: 4, chapterName: "Capítulo IV: Los Vigilantes" },
+    { seat: 38, codename: "LA MEMORIA", subtitle: "The Memory", lineage: "Línea Vigilante Delta", chapter: 4, chapterName: "Capítulo IV: Los Vigilantes" },
+    { seat: 39, codename: "EL TESTIGO", subtitle: "The Witness", lineage: "Línea Vigilante Delta", chapter: 4, chapterName: "Capítulo IV: Los Vigilantes" },
+    { seat: 40, codename: "LA VERDAD", subtitle: "The Truth", lineage: "Línea Vigilante Delta", chapter: 4, chapterName: "Capítulo IV: Los Vigilantes" },
+
+    // Capítulo V: Los Legados (The Legacies) — Seats 041-050
+    { seat: 41, codename: "EL HEREDERO", subtitle: "The Heir", lineage: "Línea Eterna Omega", chapter: 5, chapterName: "Capítulo V: Los Legados" },
+    { seat: 42, codename: "LA CORONA", subtitle: "The Crown", lineage: "Línea Eterna Omega", chapter: 5, chapterName: "Capítulo V: Los Legados" },
+    { seat: 43, codename: "EL TRONO", subtitle: "The Throne", lineage: "Línea Eterna Omega", chapter: 5, chapterName: "Capítulo V: Los Legados" },
+    { seat: 44, codename: "LA DINASTÍA", subtitle: "The Dynasty", lineage: "Línea Eterna Omega", chapter: 5, chapterName: "Capítulo V: Los Legados" },
+    { seat: 45, codename: "EL LEGADO", subtitle: "The Legacy", lineage: "Línea Eterna Omega", chapter: 5, chapterName: "Capítulo V: Los Legados" },
+    { seat: 46, codename: "LA ETERNIDAD", subtitle: "Eternity", lineage: "Línea Eterna Omega", chapter: 5, chapterName: "Capítulo V: Los Legados" },
+    { seat: 47, codename: "EL INFINITO", subtitle: "The Infinite", lineage: "Línea Eterna Omega", chapter: 5, chapterName: "Capítulo V: Los Legados" },
+    { seat: 48, codename: "LA LEYENDA", subtitle: "The Legend", lineage: "Línea Eterna Omega", chapter: 5, chapterName: "Capítulo V: Los Legados" },
+    { seat: 49, codename: "EL MITO", subtitle: "The Myth", lineage: "Línea Eterna Omega", chapter: 5, chapterName: "Capítulo V: Los Legados" },
+    { seat: 50, codename: "EL TEMPO", subtitle: "Time Itself", lineage: "Línea Eterna Omega", chapter: 5, chapterName: "Capítulo V: Los Legados" }
+  ];
+
+  // ===== STATE =====
+  let selectedSeat = null;
+  let seatButtons = [];
+
+  // ===== UTILITIES =====
+  function formatPrice(cents) {
+    return '$' + (cents / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' USD';
+  }
+
+  function calculateSeatPrice(seatNumber) {
+    // Seat 1 = $150, Seat 2 = $200, ..., Seat 50 = $2600
+    return BASE_PRICE + (seatNumber - 1) * PRICE_INCREMENT;
+  }
+
+  function formatSeatNumber(n) {
+    return String(n).padStart(3, '0');
+  }
+
+  // ===== SEAT GRID GENERATION =====
+  function generateSeatGrid() {
+    const grid = document.getElementById('seatGrid');
+    if (!grid) return;
+
+    grid.innerHTML = '';
+
+    for (let i = 1; i <= TOTAL_SEATS; i++) {
+      const price = calculateSeatPrice(i);
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'seat-btn';
+      btn.dataset.seat = i;
+      btn.setAttribute('role', 'option');
+      btn.setAttribute('aria-selected', 'false');
+      btn.setAttribute('aria-label', `Seat ${formatSeatNumber(i)}, ${formatPrice(price * 100)}, available (demo)`);
+
+      btn.innerHTML = `
+        <span class="seat-number">${formatSeatNumber(i)}</span>
+        <span class="seat-price">${formatPrice(price * 100)}</span>
+      `;
+
+      btn.addEventListener('click', () => selectSeat(i, btn));
+      btn.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          selectSeat(i, btn);
+        }
+        // Arrow key navigation
+        if (e.key === 'ArrowRight' && i < TOTAL_SEATS) {
+          e.preventDefault();
+          focusSeat(i + 1);
+        }
+        if (e.key === 'ArrowLeft' && i > 1) {
+          e.preventDefault();
+          focusSeat(i - 1);
+        }
+        if (e.key === 'ArrowDown' && i + 10 <= TOTAL_SEATS) {
+          e.preventDefault();
+          focusSeat(i + 10);
+        }
+        if (e.key === 'ArrowUp' && i - 10 >= 1) {
+          e.preventDefault();
+          focusSeat(i - 10);
+        }
+      });
+
+      grid.appendChild(btn);
+      seatButtons[i] = btn;
+    }
+  }
+
+  function focusSeat(n) {
+    const btn = seatButtons[n];
+    if (btn && !btn.disabled) btn.focus();
+  }
+
+  function selectSeat(seatNumber, btn) {
+    // Clear previous selection
+    if (selectedSeat !== null) {
+      const prevBtn = seatButtons[selectedSeat];
+      if (prevBtn) {
+        prevBtn.classList.remove('selected');
+        prevBtn.setAttribute('aria-selected', 'false');
+      }
+    }
+
+    // Set new selection
+    selectedSeat = seatNumber;
+    btn.classList.add('selected');
+    btn.setAttribute('aria-selected', 'true');
+
+    updateSeatDetail(seatNumber);
+    showSeatDetail();
+  }
+
+  function clearSelection() {
+    if (selectedSeat !== null) {
+      const btn = seatButtons[selectedSeat];
+      if (btn) {
+        btn.classList.remove('selected');
+        btn.setAttribute('aria-selected', 'false');
+      }
+      selectedSeat = null;
+    }
+    hideSeatDetail();
+  }
+
+  function updateSeatDetail(seatNumber) {
+    const price = calculateSeatPrice(seatNumber);
+
+    document.getElementById('detailNumber').textContent = formatSeatNumber(seatNumber);
+    document.getElementById('bpSeat').textContent = formatSeatNumber(seatNumber);
+    document.getElementById('basePrice').textContent = formatPrice(price * 100);
+
+    const statusEl = document.getElementById('detailStatus');
+    statusEl.textContent = 'AVAILABLE';
+    statusEl.className = 'seat-detail-status available';
+  }
+
+  function showSeatDetail() {
+    const detail = document.getElementById('seatDetail');
+    if (detail) {
+      detail.classList.add('visible');
+      detail.setAttribute('aria-hidden', 'false');
+    }
+  }
+
+  function hideSeatDetail() {
+    const detail = document.getElementById('seatDetail');
+    if (detail) {
+      detail.classList.remove('visible');
+      detail.setAttribute('aria-hidden', 'true');
+    }
+  }
+
+  // ===== VAULT FUNCTIONS =====
+  function generateVaultGrid() {
+    const grid = document.getElementById('vaultGrid');
+    if (!grid) return;
+
+    grid.innerHTML = '';
+
+    VAULT_REGISTRY.forEach(entry => {
+      const price = calculateSeatPrice(entry.seat);
+      const card = document.createElement('article');
+      card.className = 'vault-card';
+      card.dataset.seat = entry.seat;
+      card.dataset.chapter = entry.chapter;
+      card.setAttribute('role', 'listitem');
+      card.setAttribute('tabindex', '0');
+      card.style.cssText = `
+        background: linear-gradient(145deg, var(--obsidian-card) 0%, var(--obsidian-elevated) 100%);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        padding: 24px;
+        transition: var(--transition);
+        position: relative;
+        overflow: hidden;
+      `;
+
+      const chapterColors = [
+        '', // index 0 unused
+        'linear-gradient(135deg, #d4a843 0%, #f0c85a 100%)', // Chapter 1 - Gold
+        'linear-gradient(135deg, #b8860b 0%, #daa520 100%)', // Chapter 2 - Darker gold
+        'linear-gradient(135deg, #c9b037 0%, #e6c84a 100%)', // Chapter 3 - Yellow-gold
+        'linear-gradient(135deg, #a67c00 0%, #d4a843 100%)', // Chapter 4 - Bronze-gold
+        'linear-gradient(135deg, #8b6914 0%, #b8860b 100%)'  // Chapter 5 - Deep gold
+      ];
+
+      card.innerHTML = `
+        <div class="vault-card-top" style="display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 16px; gap: 12px;">
+          <div>
+            <span class="vault-card-volume" style="font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gold); font-family: var(--font-display);">Volume I</span>
+            <div class="vault-card-codename" style="font-family: var(--font-display); font-size: 20px; font-weight: 700; color: var(--text); margin-top: 4px; line-height: 1.2;">${entry.codename}</div>
+            <div class="vault-card-subtitle" style="font-size: 12px; color: var(--text-dim); margin-top: 2px; font-style: italic;">${entry.subtitle}</div>
+          </div>
+          <div class="vault-card-seat" style="font-family: var(--font-display); font-size: 28px; font-weight: 700; color: var(--gold-bright); line-height: 1; opacity: 0.9;">${formatSeatNumber(entry.seat)}</div>
+        </div>
+        <div class="vault-card-lineage" style="font-size: 12px; color: var(--text-dim); margin-bottom: 16px; padding-bottom: 16px; border-bottom: 1px solid var(--border);">
+          <span style="font-weight: 600; color: var(--text);">Lineage:</span> ${entry.lineage}
+        </div>
+        <div class="vault-card-chapter" style="display: inline-block; padding: 6px 12px; background: ${chapterColors[entry.chapter]}; color: var(--obsidian); border-radius: var(--radius-sm); font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; font-family: var(--font-display);">
+          ${entry.chapterName}
+        </div>
+        <div class="vault-card-footer" style="position: absolute; bottom: 16px; right: 16px; text-align: right;">
+          <div style="font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gold); font-family: var(--font-display);">Edition</div>
+          <div style="font-family: var(--font-display); font-size: 14px; font-weight: 700; color: var(--gold-bright);">1 OF 1</div>
+        </div>
+      `;
+
+      // Click handler
+      card.addEventListener('click', () => openVaultModal(entry));
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openVaultModal(entry);
+        }
+      });
+
+      grid.appendChild(card);
+    });
+  }
+
+  function filterVault(chapter) {
+    const cards = document.querySelectorAll('.vault-card');
+    const buttons = document.querySelectorAll('.vault-chapter-btn');
+
+    cards.forEach(card => {
+      const cardChapter = parseInt(card.dataset.chapter, 10);
+      if (chapter === 'all' || cardChapter === chapter) {
+        card.style.display = 'block';
+        card.style.animation = 'slideUp 0.3s ease';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+
+    buttons.forEach(btn => {
+      const btnChapter = btn.dataset.chapter;
+      const isActive = (chapter === 'all' && btnChapter === 'all') || (chapter !== 'all' && parseInt(btnChapter, 10) === chapter);
+      btn.classList.toggle('active', isActive);
+      btn.setAttribute('aria-pressed', isActive);
+      if (isActive) {
+        btn.style.background = 'var(--gold-faint)';
+        btn.style.borderColor = 'var(--gold)';
+        btn.style.color = 'var(--gold-bright)';
+      } else {
+        btn.style.background = 'transparent';
+        btn.style.borderColor = 'var(--border)';
+        btn.style.color = 'var(--text-dim)';
+      }
+    });
+  }
+
+  function openVaultModal(entry) {
+    const modal = document.getElementById('vaultModal');
+    const price = calculateSeatPrice(entry.seat);
+
+    document.querySelector('.vault-modal-codename').textContent = entry.codename;
+    document.querySelector('.vault-modal-subtitle').textContent = entry.subtitle;
+    document.querySelector('.vault-meta-value').textContent = formatSeatNumber(entry.seat);
+    document.querySelectorAll('.vault-meta-value')[1].textContent = entry.lineage;
+    document.querySelectorAll('.vault-meta-value')[2].textContent = entry.chapterName;
+    document.querySelector('.vault-modal-price-value').textContent = formatPrice(price * 100);
+
+    const selectBtn = modal.querySelector('.vault-modal-select');
+    selectBtn.onclick = () => {
+      closeVaultModal();
+      // Scroll to seats section and select the seat
+      const seatsSection = document.getElementById('seats');
+      if (seatsSection) {
+        seatsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        setTimeout(() => {
+          const seatBtn = seatButtons[entry.seat];
+          if (seatBtn && !seatBtn.disabled) {
+            selectSeat(entry.seat, seatBtn);
+            seatBtn.focus();
+          }
+        }, 400);
+      }
+    };
+
+    modal.style.display = 'block';
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+
+    // Focus trap
+    const focusableElements = modal.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
+    const firstElement = focusableElements[0];
+    const lastElement = focusableElements[focusableElements.length - 1];
+    firstElement.focus();
+
+    modal._focusTrap = (e) => {
+      if (e.key === 'Tab') {
+        if (e.shiftKey && document.activeElement === firstElement) {
+          e.preventDefault();
+          lastElement.focus();
+        } else if (!e.shiftKey && document.activeElement === lastElement) {
+          e.preventDefault();
+          firstElement.focus();
+        }
+      }
+      if (e.key === 'Escape') {
+        closeVaultModal();
+      }
+    };
+    document.addEventListener('keydown', modal._focusTrap);
+  }
+
+  function closeVaultModal() {
+    const modal = document.getElementById('vaultModal');
+    modal.style.display = 'none';
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    if (modal._focusTrap) {
+      document.removeEventListener('keydown', modal._focusTrap);
+      modal._focusTrap = null;
+    }
+  }
+
+  function initVault() {
+    generateVaultGrid();
+
+    // Chapter filter buttons
+    document.querySelectorAll('.vault-chapter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterVault(btn.dataset.chapter);
+      });
+      btn.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          filterVault(btn.dataset.chapter);
+        }
+      });
+    });
+
+    // Modal close button
+    const closeBtn = document.querySelector('.vault-modal-close');
+    if (closeBtn) {
+      closeBtn.addEventListener('click', closeVaultModal);
+    }
+
+    // Close on backdrop click
+    const modal = document.getElementById('vaultModal');
+    if (modal) {
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeVaultModal();
+      });
+    }
+  }
+
+  // ===== MOBILE NAV =====
+  function initMobileNav() {
+    const toggle = document.querySelector('.menu-toggle');
+    const nav = document.getElementById('main-nav');
+    if (!toggle || !nav) return;
+
+    toggle.addEventListener('click', () => {
+      const expanded = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', !expanded);
+      nav.classList.toggle('open');
+    });
+
+    // Close on link click
+    nav.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        nav.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // Close on escape
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && nav.classList.contains('open')) {
+        nav.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.focus();
+      }
+    });
+  }
+
+  // ===== SMOOTH SCROLL OFFSET FOR FIXED HEADER =====
+  function initSmoothScroll() {
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const targetId = this.getAttribute('href');
+        if (targetId === '#') return;
+        const target = document.querySelector(targetId);
+        if (target) {
+          e.preventDefault();
+          const headerHeight = document.querySelector('header').offsetHeight;
+          const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - headerHeight;
+          window.scrollTo({ top: targetPosition, behavior: 'smooth' });
+          target.focus({ preventScroll: true });
+        }
+      });
+    });
+  }
+
+  // ===== ACTIVE NAV HIGHLIGHT ON SCROLL =====
+  function initScrollSpy() {
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('nav a[href^="#"]');
+    const headerHeight = () => document.querySelector('header').offsetHeight;
+
+    function onScroll() {
+      let current = '';
+      sections.forEach(section => {
+        const top = section.offsetTop - headerHeight() - 100;
+        const bottom = top + section.offsetHeight;
+        if (window.pageYOffset >= top && window.pageYOffset < bottom) {
+          current = section.getAttribute('id');
+        }
+      });
+
+      navLinks.forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === '#' + current);
+      });
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll(); // Initial
+  }
+
+  // ===== FORM HANDLING =====
+  function initForm() {
+    const form = document.getElementById('interestForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const statusEl = document.getElementById('formStatus');
+
+    if (!form) return;
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      // Validate
+      const terms = form.querySelector('#terms');
+      if (!terms.checked) {
+        showStatus('You must acknowledge the pre-launch notice.', 'error');
+        terms.focus();
+        return;
+      }
+
+      const formData = new FormData(form);
+      const data = Object.fromEntries(formData.entries());
+
+      // Show loading
+      submitBtn.disabled = true;
+      submitBtn.querySelector('.btn-text').style.display = 'none';
+      submitBtn.querySelector('.btn-loading').style.display = 'inline';
+
+      // Simulate submission (no real backend)
+      await new Promise(r => setTimeout(r, 1200));
+
+      // Store locally for demo persistence
+      try {
+        const existing = JSON.parse(localStorage.getItem('founding50_interest') || '[]');
+        existing.push({ ...data, timestamp: new Date().toISOString() });
+        localStorage.setItem('founding50_interest', JSON.stringify(existing));
+      } catch (_) {}
+
+      // Success
+      submitBtn.querySelector('.btn-loading').style.display = 'none';
+      submitBtn.querySelector('.btn-text').style.display = 'inline';
+      submitBtn.disabled = false;
+      form.reset();
+      showStatus('Interest registered. You will receive confirmation at the email provided. This is a prototype — no backend integration is active.', 'success');
+
+      // Scroll to status
+      statusEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+  }
+
+  function showStatus(message, type) {
+    const statusEl = document.getElementById('formStatus');
+    if (!statusEl) return;
+    statusEl.textContent = message;
+    statusEl.className = 'form-status ' + type;
+  }
+
+  // ===== REDUCED MOTION RESPECT =====
+  function checkReducedMotion() {
+    const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (mediaQuery.matches) {
+      document.documentElement.style.setProperty('--transition', '0.01ms');
+    }
+  }
+
+  // ===== INITIALIZATION =====
+  function init() {
+    generateSeatGrid();
+    initVault();
+    initMobileNav();
+    initSmoothScroll();
+    initScrollSpy();
+    initForm();
+    checkReducedMotion();
+
+    // Clear selection button
+    const clearBtn = document.getElementById('clearSelectionBtn');
+    if (clearBtn) clearBtn.addEventListener('click', clearSelection);
+
+    // Reserve button (demo only)
+    const reserveBtn = document.getElementById('reserveBtn');
+    if (reserveBtn) {
+      reserveBtn.addEventListener('click', () => {
+        if (selectedSeat) {
+          alert(`Demo: Seat ${formatSeatNumber(selectedSeat)} reservation would be processed here.\n\nThis is a prototype — no actual reservation or payment occurs.`);
+        }
+      });
+    }
+
+    // Console easter egg
+    console.log('%c🎖️ AI-FLOWSTATION FOUNDING 50 — GOLDEN COMMAND', 'font-size: 14px; font-weight: 700; color: #d4a843;');
+    console.log('%c50 SEATS. ONE FOUNDATION. YOUR TERRITORY.', 'font-size: 12px; color: #f0c85a;');
+    console.log('This is a pre-launch prototype. No backend functionality is implemented.');
+  }
+
+  // Run on DOM ready
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>
