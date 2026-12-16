@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a0a0c">
+<meta name="description" content="FLOW-MISSION — Demon Mode. GitHub Enterprise presentation for Flow-Mission enterprise and MexiFLOW Industrial. Sovereign PEU origin, enterprise milestone, engineering vision, GitHub enterprise evidence.">
+<title>FLOW-MISSION — Demon Mode | AI-FlowStation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Cormorant+Garamond:wght@600&display=swap" rel="stylesheet">
+<style>
+  /* ══════════════════════════════════════════════════════════════════════════════════════
+     FLOW-MISSION — DEMON MODE PRESENTATION
+     Industrial sovereign identity: obsidian-black, metallic gold, electric cyan,
+     controlled magenta accents. Single-page four-section sequence.
+     ═════════════════════════════════════════════════════════════════════════════════════ */
+  :root{
+    --obsidian:#0a0a0c;
+    --surface:#111116;
+    --panel:#18181f;
+    --panel-hover:#21212b;
+    --line:#33303a;
+    --line-dim:#26242e;
+    --ivory:#f3efe6;
+    --muted:#b7b1a8;
+    --gold:#c9a34a;
+    --gold-dim:#c9a34a22;
+    --cyan:#28c7c0;
+    --cyan-dim:#28c7c022;
+    --magenta:#ff2d9b;
+    --magenta-dim:#ff2d9b22;
+    --red:#e06363;
+    --ink-on-accent:#0a0a0c;
+
+    --font-display:'Space Grotesk',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+    --font-mono:'JetBrains Mono','Fira Code',ui-monospace,monospace;
+    --font-serif:'Cormorant Garamond',Georgia,serif;
+
+    --unit:4px;
+  }
+
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--obsidian);
+    color:var(--ivory);
+    font-family:var(--font-display);
+    font-weight:400;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+
+  a{color:var(--cyan);text-decoration:none;transition:color 120ms}
+  a:hover{color:var(--gold)}
+  h1,h2,h3,h4{margin:0 0 16px;line-height:1.1;font-weight:600;letter-spacing:-0.02em}
+  p{margin:0 0 14px}
+
+  /* Header / skip link */
+  .skip{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+  header{
+    position:sticky;top:0;z-index:50;
+    background:linear-gradient(to bottom,var(--obsidian),rgba(10,10,12,0.7));
+    border-bottom:1px solid var(--line);
+    backdrop-filter:blur(6px);
+  }
+  .header-inner{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;max-width:1200px;margin:0 auto}
+  .brand{font-family:var(--font-display);font-weight:700;letter-spacing:0.08em;font-size:1.05rem;text-transform:uppercase;color:var(--ivory)}
+  .brand em{font-style:normal;color:var(--gold)}
+  .brand-mark{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border:1px solid var(--gold);border-radius:4px;font-size:12px;font-weight:700;color:var(--gold);margin-right:8px;letter-spacing:0}
+  .brand mark{color:var(--cyan)}
+  nav{display:flex;gap:22px;align-items:center}
+  nav a{font-size:0.88rem;font-weight:500;color:var(--muted);padding:6px 0;border-bottom:2px solid transparent;transition:border-color 120ms,color 120ms}
+  nav a:hover{color:var(--ivory);border-bottom-color:var(--cyan)}
+  nav a.active{color:var(--cyan);border-bottom-color:var(--cyan)}
+  nav a.current{color:var(--ivory);border-bottom-color:var(--gold)}
+
+  /* Layout */
+  main{position:relative;max-width:1200px;margin:0 auto;padding:0 20px}
+  section.section{position:relative;padding:96px 0;border-bottom:1px solid var(--line-dim)}
+  section.section:last-child{border-bottom:none}
+  .wrap{max-width:960px;margin:0 auto}
+
+  /* Eyebrow / status chip */
+  .eyebrow{font-family:var(--font-mono);font-size:0.72rem;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;color:var(--cyan);margin:0 0 10px;display:inline-block;padding:4px 10px;border:1px solid var(--cyan-dim);background:var(--cyan-dim);border-radius:4px}
+  .chip{font-family:var(--font-mono);font-size:0.68rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold);border:1px solid var(--gold-dim);background:var(--gold-dim);padding:3px 10px;border-radius:4px}
+
+  /* Page header */
+  .page-header{margin-bottom:10px}
+  .page-header h1{font-size:clamp(2.4rem,6vw,5.2rem);line-height:1.02;letter-spacing:-0.04em;margin-bottom:8px}
+  .page-subtitle{font-family:var(--font-serif);font-weight:600;font-size:clamp(1.1rem,2.2vw,1.6rem);color:var(--gold);margin:0 0 22px}
+
+  /* Statement block (preserved original framing) */
+  .statement-block{margin:26px 0 34px}
+  .statement{font-size:1.25rem;line-height:1.45;color:var(--ivory);font-weight:600;border-left:3px solid var(--gold);padding-left:18px;max-width:720px}
+  .statement .en{display:block;color:var(--muted);font-size:0.9rem;font-weight:400;margin-top:6px;line-height:1.5}
+
+  /* Body grid */
+  .grid-two{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:24px}
+  @media(max-width:768px){.grid-two{grid-template-columns:1fr}}
+
+  .panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:22px}
+  .panel h3{font-size:1.15rem;color:var(--ivory);margin-bottom:10px}
+  .panel h4{font-size:0.95rem;color:var(--gold);margin:14px 0 6px}
+  .panel p, .panel li{color:var(--muted);font-size:0.98rem}
+  .panel ul{margin:0 0 12px;padding-left:18px}
+  .panel li{margin-bottom:6px}
+
+  /* Numbered command deck objective */
+  .objective-list{counter-reset:objective;margin:24px 0}
+  .objective-item{counter-increment:objective;display:flex;gap:14px;margin-bottom:16px;padding-bottom:16px;border-bottom:1px solid var(--line-dim)}
+  .objective-item:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+  .objective-num{font-family:var(--font-serif);font-weight:600;font-size:1.6rem;color:var(--gold);min-width:36px}
+  .objective-body h4{color:var(--ivory);margin:0 0 4px;font-size:1rem}
+  .objective-body p{margin:0;color:var(--muted);font-size:0.93rem}
+
+  /* Core principle */
+  .principle{margin-top:30px;padding:24px;background:var(--panel);border:1px solid var(--line);border-radius:10px;text-align:center}
+  .principle .quote{font-family:var(--font-serif);font-weight:600;font-size:clamp(1.3rem,2.5vw,1.9rem);color:var(--ivory);margin-bottom:8px}
+  .principle .cite{font-family:var(--font-mono);font-size:0.78rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--cyan)}
+
+  /* Evidence plate */
+  .evidence-plate{margin-top:30px;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:24px}
+  .evidence-plate .plate-head{font-family:var(--font-mono);font-size:0.7rem;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:var(--cyan);margin-bottom:10px;display:inline-block}
+  .evidence-plate h3{color:var(--ivory);margin-bottom:8px;font-size:1.2rem}
+  .evidence-plate p{color:var(--muted);margin-bottom:8px;font-size:0.95rem}
+  .evidence-plate .source{font-family:var(--font-mono);font-size:0.8rem;color:var(--muted);margin-top:12px;word-break:break-all}
+
+  .btn{display:inline-block;padding:12px 20px;border:1px solid var(--gold);border-radius:8px;text-decoration:none;font-weight:700;color:var(--gold);font-size:0.92rem;transition:all 150ms}
+  .btn:hover{background:var(--gold);color:var(--ink-on-accent)}
+  .btn.cyan{border-color:var(--cyan);color:var(--cyan)}
+  .btn.cyan:hover{background:var(--cyan);color:var(--ink-on-accent)}
+  .btn.gold{border-color:var(--gold);color:var(--gold)}
+  .btn.gold:hover{background:var(--gold);color:var(--ink-on-accent)}
+
+  /* Section divider */
+  .divider{height:1px;background:linear-gradient(to right,transparent,var(--line),transparent);margin:40px 0}
+
+  /* Screenshot figure */
+  figure.screenshot{margin:0;padding:0}
+  .screenshot-wrap{position:relative;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#000;aspect-ratio:4/3;width:100%;max-height:560px}
+  .screenshot-wrap img{display:block;width:100%;height:100%;object-fit:contain;background:#000}
+  figcaption{font-family:var(--font-mono);font-size:0.78rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);margin-top:10px;max-width:720px}
+  figcaption .note{color:var(--gold);font-weight:600}
+
+  /* Glow accent (restrained) */
+  .glow{position:absolute;border-radius:50%;filter:blur(40px);opacity:0.35;pointer-events:none;z-index:0}
+  .glow.cyan{background:var(--cyan);width:360px;height:360px;top:-120px;left:-120px}
+  .glow.gold{background:var(--gold);width:300px;height:300px;top:10%;right:-90px;opacity:0.25}
+  .glow.magenta{background:var(--magenta);width:220px;height:220px;bottom:-80px;right:-60px;opacity:0.2}
+
+  /* Footer */
+  footer{padding:56px 0 72px;border-top:1px solid var(--line);color:var(--muted);font-size:0.88rem}
+  footer .wrap{max-width:960px}
+  footer .footer-grid{display:flex;flex-wrap:wrap;gap:26px;margin-bottom:24px}
+  footer .footer-col{flex:1 1 220px}
+  footer .footer-col strong{display:block;color:var(--ivory);font-size:0.9rem;margin-bottom:8px}
+  footer .footer-col a{color:var(--cyan)}
+  footer .footer-col p,footer .footer-col li{color:var(--muted);font-size:0.86rem;line-height:1.6;margin-bottom:6px}
+  footer .rule{border-top:1px solid var(--line);padding-top:20px;color:var(--muted);font-size:0.8rem}
+
+  /* Responsive */
+  @media(max-width:768px){
+    .section{padding:64px 0}
+    header{padding:12px 16px}
+    .header-inner{padding:0}
+    .page-header h1{font-size:clamp(2rem,9vw,3.6rem)}
+    .page-subtitle{font-size:1.15rem}
+    .statement{font-size:1.1rem}
+    .principle .quote{font-size:1.4rem}
+    .screenshot-wrap{max-height:420px}
+  }
+  @media(max-width:480px){
+    .brand{font-size:0.92rem}
+    nav{gap:14px;font-size:0.8rem}
+    .section{padding:48px 0}
+    .panel{padding:18px}
+  }
+
+  /* Print */
+  @media print{
+    body{background:#fff;color:#000;font-size:10pt}
+    header,nav,.btn,.skip,.glow{display:none !important}
+    section.section{border:none;page-break-after:always;padding:0}
+    section.section:last-child{page-break-after:auto}
+    .page{width:210mm;min-height:297mm;margin:0 auto;background:#fff;padding:18mm 16mm;box-sizing:border-box;position:relative;page-break-after:always}
+    .page:last-child{page-break-after:auto}
+    .page-header{margin-bottom:12mm}
+    .page-header h1{font-size:26pt;margin-bottom:4pt}
+    .page-subtitle{font-size:14pt;color:#8a7332;margin-bottom:8pt}
+    .statement{color:#000;font-size:11.5pt;border-left-color:#8a7332}
+    .statement .en{color:#444}
+    .panel{background:#fff;border-color:#999;padding:16pt}
+    .panel h3{color:#000}
+    .panel p,.panel li{color:#222;font-size:9.5pt}
+    .objective-item{border-bottom-color:#999}
+    .objective-num{color:#8a7332}
+    .objective-body h4{color:#000}
+    .objective-body p{color:#222}
+    .principle{background:#fff;border-color:#999}
+    .principle .quote{color:#000}
+    .principle .cite{color:#28c7c0}
+    .evidence-plate{border-color:#999;background:#fff}
+    .evidence-plate .plate-head{color:#28c7c0}
+    .evidence-plate h3{color:#000}
+    .evidence-plate p{color:#222}
+    .screenshot-wrap{border-color:#999;background:#fff}
+    figcaption{color:#444;font-size:7pt}
+    figcaption .note{color:#8a7332}
+    footer{display:none}
+  }
+</style>
+</head>
+<body>
+
+<a href="#main" class="skip">Skip to main content</a>
+
+<header>
+  <div class="header-inner">
+    <div class="brand"><span class="brand-mark">FM</span>FLOW<mark>-MISSION</mark></div>
+    <nav aria-label="Presentation navigation">
+      <a href="#page1" class="current">Page 1 — Sovereign PEU</a>
+      <a href="#page2">Page 2 — Demon Mode</a>
+      <a href="#page3">Page 3 — Engineering Vision</a>
+      <a href="#page4">Page 4 — Enterprise Evidence</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- PAGE 1 — SOVEREIGN PEU -->
+  <section class="section" id="page1">
+    <div class="wrap">
+      <div class="glow gold"></div>
+      <div class="page-header">
+        <span class="eyebrow">SECTION 1 OF 4 &bull; SOVEREIGN AUTHORITY</span>
+        <h1>SOVEREIGN PEU</h1>
+        <p class="page-subtitle">Privacy Enforcement Unit</p>
+      </div>
+
+      <div class="statement-block">
+        <p class="statement">El origen de una arquitectura soberana nacida en M&eacute;xico.<br>
+        <span class="en">The origin of a sovereign architecture born in Mexico.</span></p>
+        <p class="statement">Una inspiraci&oacute;n nacional, sembrada en c&oacute;digo.<br>
+        <span class="en">A national inspiration, sown in code.</span></p>
+      </div>
+
+      <div class="panel">
+        <h3>Origin &amp; Responsibility</h3>
+        <p>The architecture was created around responsibility, discipline, protection, justice, and respect for human authority.</p>
+        <h4>Stated inspirations</h4>
+        <ul>
+          <li>Organizational command structures of the United States Marine Corps &mdash; for managing containment and response under defined rules.</li>
+          <li>Article 16 of the Political Constitution of the United Mexican States &mdash; the foundation of its privacy and protection principles.</li>
+        </ul>
+      </div>
+
+      <div class="statement-block" style="margin-top:30px">
+        <p class="statement">La tecnolog&iacute;a debe tener l&iacute;mites. La autoridad debe ser responsable. La protecci&oacute;n debe estar primero.<br>
+        <span class="en">Technology must have limits. Authority must be responsible. Protection must come first.</span></p>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="evidence-plate">
+        <span class="plate-head">[REPOSITORY-PRESENT]</span>
+        <h3>Sovereign PEU &mdash; Division 1</h3>
+        <p>Foundational privacy and security architecture. Authoritative LawGic Judge (Room 2): 3FA validation, warrant/Green Light issuance, threat scoring, Room Fall detection, justice log.</p>
+        <p class="source">Source path: src/peu/ &bull; Repository: jaimerivera1486-byte/AI-FlowStation &bull; Branch: main</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 2 — FLOW-MISSION: DEMON MODE ACTIVATED -->
+  <section class="section" id="page2">
+    <div class="wrap">
+      <div class="glow cyan"></div>
+      <div class="page-header">
+        <span class="eyebrow">SECTION 2 OF 4 &bull; ENTERPRISE MILESTONE</span>
+        <h1>Flow-Mission: Demon Mode Activated</h1>
+        <p class="page-subtitle">GitHub Enterprise created &bull; Founder command</p>
+      </div>
+
+      <div class="panel">
+        <h3>Verified enterprise milestone</h3>
+        <ul>
+          <li>Flow-Mission enterprise created.</li>
+          <li>MexiFLOW-Industrial added as its first member organization.</li>
+          <li>Previous organization owners transferred as enterprise owners.</li>
+          <li>Billing details transferred to the enterprise.</li>
+        </ul>
+        <p style="margin-top:12px"><strong>Official command address:</strong> <a href="https://github.com/enterprises/flow-mission" style="color:var(--gold)">github.com/enterprises/flow-mission</a></p>
+      </div>
+
+      <div class="panel" style="margin-top:22px">
+        <h3>Command-deck objective</h3>
+        <div class="objective-list">
+          <div class="objective-item">
+            <span class="objective-num">1</span>
+            <div class="objective-body"><h4>Real terminal</h4><p>Linux, Git, Python, C++, CMake and OpenCode.</p></div>
+          </div>
+          <div class="objective-item">
+            <span class="objective-num">2</span>
+            <div class="objective-body"><h4>Flow-Mission control</h4><p>Mission status, execution logs, branch status and test gates.</p></div>
+          </div>
+          <div class="objective-item">
+            <span class="objective-num">3</span>
+            <div class="objective-body"><h4>Performance engine</h4><p>Fast startup, low memory overhead, caching and parallel builds where supported.</p></div>
+          </div>
+          <div class="objective-item">
+            <span class="objective-num">4</span>
+            <div class="objective-body"><h4>Repository intelligence</h4><p>Inspect divisions, preserve architecture, detect duplication and dependencies.</p></div>
+          </div>
+          <div class="objective-item">
+            <span class="objective-num">5</span>
+            <div class="objective-body"><h4>Visual command deck</h4><p>Professional industrial interface with live operational information.</p></div>
+          </div>
+          <div class="objective-item">
+            <span class="objective-num">6</span>
+            <div class="objective-body"><h4>Founder authority</h4><p>No commits, pushes, destructive operations or architectural decisions without approval.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="principle">
+        <p class="quote">AI accelerates. FlowStation orchestrates. The founder commands.</p>
+        <p class="cite">Flow-Mission &bull; Founder Edition &bull; 14 December 2026</p>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="evidence-plate">
+        <span class="plate-head">[ENTERPRISE-PRESENT]</span>
+        <h3>Flow-Mission enterprise</h3>
+        <p>GitHub Enterprise profile for Flow-Mission, with MexiFLOW-Industrial as its first member organization.</p>
+        <p class="source">https://github.com/enterprises/flow-mission &bull; Repository: jaimerivera1486-byte/AI-FlowStation</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 3 — ENGINEERING VISION -->
+  <section class="section" id="page3">
+    <div class="wrap">
+      <div class="glow magenta"></div>
+      <div class="page-header">
+        <span class="eyebrow">SECTION 3 OF 4 &bull; ENGINEERING VISION</span>
+        <h1>Engineering Vision</h1>
+        <p class="page-subtitle">Re-engineer the engine</p>
+      </div>
+
+      <div class="statement">
+        You don&rsquo;t want a prettier terminal. You don&rsquo;t want four colored panels pretending to be an operating system. You want to re-engineer the engine.
+      </div>
+
+      <figure class="screenshot">
+        <div class="screenshot-wrap">
+          <img src="assets/engineering-vision.png" alt="Engineering vision screenshot supplied by the founder">
+        </div>
+        <figcaption><span class="note">Documentary evidence</span> Engineering vision screenshot supplied by the founder. Preserved without alteration.</figcaption>
+      </figure>
+
+      <div class="panel" style="margin-top:26px">
+        <h3>Engineering subjects</h3>
+        <div class="grid-two">
+          <div>
+            <ul>
+              <li>Architecture teardown</li>
+              <li>Memory engineering</li>
+              <li>Execution throughput</li>
+              <li>Scheduler behavior</li>
+            </ul>
+          </div>
+          <div>
+            <ul>
+              <li>Cache efficiency</li>
+              <li>Concurrency</li>
+              <li>Latency</li>
+              <li>Fault isolation</li>
+              <li>Reproducible benchmarks</li>
+            </ul>
+          </div>
+        </div>
+        <p style="margin-top:14px;color:var(--muted);font-size:0.88rem">Screenshot preserved as documentary evidence. Do not substitute generic dashboard marketing language.</p>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="evidence-plate">
+        <span class="plate-head">[SCREENSHOT-PRESENT]</span>
+        <h3>Engineering vision screenshot</h3>
+        <p>Original engineering screenshot supplied by the founder. Stored unaltered in repository assets.</p>
+        <p class="source">Asset: docs/flow-mission/assets/engineering-vision.png &bull; Source: FLOW-MISSION_DEMON_MODE_ACTIVATED.pdf</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 4 — GITHUB ENTERPRISE EVIDENCE -->
+  <section class="section" id="page4">
+    <div class="wrap">
+      <div class="glow gold"></div>
+      <div class="page-header">
+        <span class="eyebrow">SECTION 4 OF 4 &bull; DOCUMENTARY EVIDENCE</span>
+        <h1>GitHub Enterprise Evidence</h1>
+        <p class="page-subtitle">Enterprise creation confirmation</p>
+      </div>
+
+      <figure class="screenshot">
+        <div class="screenshot-wrap">
+          <img src="assets/enterprise-confirmation.png" alt="GitHub enterprise creation email screenshot supplied by the founder">
+        </div>
+        <figcaption><span class="note">Documentary evidence</span> GitHub enterprise confirmation screenshot supplied by the founder. Preserved without alteration.</figcaption>
+      </figure>
+
+      <div class="panel" style="margin-top:26px">
+        <h3>Enterprise profile</h3>
+        <p>Make the enterprise profile accessible:</p>
+        <p class="source" style="font-size:1.1rem;color:var(--gold);margin-top:8px">https://github.com/enterprises/flow-mission</p>
+        <p style="margin-top:12px;color:var(--muted);font-size:0.88rem">Preserved as documentary evidence. Do not recreate, alter, fabricate, or paraphrase the screenshot.</p>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="evidence-plate">
+        <span class="plate-head">[EVIDENCE-PRESENT]</span>
+        <h3>GitHub enterprise confirmation screenshot</h3>
+        <p>Original GitHub enterprise creation email screenshot supplied by the founder.</p>
+        <p class="source">Asset: docs/flow-mission/assets/enterprise-confirmation.png &bull; Source: Flow Mission Enterprise.pdf</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <strong>FLOW-MISSION</strong>
+        <p>GitHub Enterprise for MexiFLOW Industrial. Founder command. Demon mode activated.</p>
+      </div>
+      <div class="footer-col">
+        <strong>Sovereign PEU</strong>
+        <p>Privacy Enforcement Unit &mdash; Division 1. Authority, protection, justice.</p>
+      </div>
+      <div class="footer-col">
+        <strong>AI-FlowStation</strong>
+        <p>Operator-controlled, local-first AI engineering platform.</p>
+      </div>
+    </div>
+    <div class="rule">
+      FLOW-MISSION &mdash; Demon Mode &middot; AI-FlowStation &middot; Presented on GitHub Pages &middot; 14 December 2026<br>
+      Existing AI-FlowStation homepage intact. Presentation is additive, not a replacement.<br>
+      <span style="color:var(--muted);font-size:0.8rem">Read-only discovery. No commits, pushes, or architectural changes without founder approval.</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

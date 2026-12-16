@@ -1,0 +1,521 @@
+{
+  "benchmark_id": "FLOW-ZONE-001",
+  "version": "1.0.0",
+  "started_at": 1797285434.8400993,
+  "completed_at": 1797285436.54103,
+  "duration_s": 1.7009,
+  "total_tests": 10,
+  "passed": 10,
+  "failed": 0,
+  "baseline_avg_latency_ms": 0.0148,
+  "optimized_avg_latency_ms": 0.0133,
+  "speedup_factor": 1.1072,
+  "results": [
+    {
+      "name": "four_sector_registration",
+      "description": "Four sectors register and communicate",
+      "passed": true,
+      "note": "baseline_errors=0 optimized_errors=0",
+      "baseline": {
+        "name": "four_sector_registration",
+        "mode": "baseline",
+        "latency_ms": 0.0184,
+        "ram_mb": 0.0,
+        "cpu_ms": 0.008,
+        "throughput_per_sec": 54392.1656,
+        "cache_hits": 4,
+        "errors": 0,
+        "recovery_ms": null,
+        "detail": {
+          "registered": [
+            "peu",
+            "fc_flow",
+            "eightcv",
+            "monitus"
+          ],
+          "healthy": 4,
+          "cpp_backed": 2
+        }
+      },
+      "optimized": {
+        "name": "four_sector_registration",
+        "mode": "optimized",
+        "latency_ms": 0.0132,
+        "ram_mb": 0.0,
+        "cpu_ms": 0.005,
+        "throughput_per_sec": 75889.8118,
+        "cache_hits": 4,
+        "errors": 0,
+        "recovery_ms": null,
+        "detail": {
+          "registered": [
+            "peu",
+            "fc_flow",
+            "eightcv",
+            "monitus"
+          ],
+          "healthy": 4,
+          "cpp_backed": 2
+        }
+      }
+    },
+    {
+      "name": "two_desk_connectivity",
+      "description": "Two desks operate and exchange messages",
+      "passed": true,
+      "note": "baseline_errors=0 optimized_errors=0",
+      "baseline": {
+        "name": "two_desk_connectivity",
+        "mode": "baseline",
+        "latency_ms": 0.0141,
+        "ram_mb": 0.0,
+        "cpu_ms": 0.005,
+        "throughput_per_sec": 70846.6154,
+        "cache_hits": 0,
+        "errors": 0,
+        "recovery_ms": null,
+        "detail": {
+          "desks": [
+            "command",
+            "ai_ops"
+          ],
+          "reached": {
+            "command": true,
+            "ai_ops": true
+          }
+        }
+      },
+      "optimized": {
+        "name": "two_desk_connectivity",
+        "mode": "optimized",
+        "latency_ms": 0.0152,
+        "ram_mb": 0.0,
+        "cpu_ms": 0.004,
+        "throughput_per_sec": 65754.8691,
+        "cache_hits": 0,
+        "errors": 0,
+        "recovery_ms": null,
+        "detail": {
+          "desks": [
+            "command",
+            "ai_ops"
+          ],
+          "reached": {
+            "command": true,
+            "ai_ops": true
+          }
+        }
+      }
+    },
+    {
+      "name": "eight_interaction_paths",
+      "description": "All eight sector\u2194desk interaction paths execute",
+      "passed": true,
+      "note": "baseline_errors=0 optimized_errors=0",
+      "baseline": {
+        "name": "eight_interaction_paths",
+        "mode": "baseline",
+        "latency_ms": 0.0155,
+        "ram_mb": 0.0,
+        "cpu_ms": 0.006,
+        "throughput_per_sec": 64428.842,
+        "cache_hits": 0,
+        "errors": 0,
+        "recovery_ms": null,
+        "detail": {
+          "paths": {
+            "peu.command": "completed",
+            "peu.ai_ops": "completed",
+            "fc_flow.command": "completed",
+            "fc_flow.ai_ops": "completed",
+            "eightcv.command": "completed",
+            "eightcv.ai_ops": "completed",
+            "monitus.command": "completed",
+            "monitus.ai_ops": "completed"
+          },
+          "completed": 8,
+          "denied": 0,
+          "total": 8
+        }
+      },
+      "optimized": {
+        "name": "eight_interaction_paths",
+        "mode": "optimized",
+        "latency_ms": 0.0161,
+        "ram_mb": 0.0,
+        "cpu_ms": 0.007,
+        "throughput_per_sec": 62134.9576,
+        "cache_hits": 0,
+        "errors": 0,
+        "recovery_ms": null,
+        "detail": {
+          "paths": {
+            "peu.command": "completed",
+            "peu.ai_ops": "completed",
+            "fc_flow.command": "completed",
+            "fc_flow.ai_ops": "completed",
+            "eightcv.command": "completed",
+            "eightcv.ai_ops": "completed",
+            "monitus.command": "completed",
+            "monitus.ai_ops": "completed"
+          },
+          "completed": 8,
+          "denied": 0,
+          "total": 8
+        }
+      }
+    },
+    {
+      "name": "task_routing",
+      "description": "Tasks route to the correct sector adapter",
+      "passed": true,
+      "note": "baseline_errors=0 optimized_errors=0",
+      "baseline": {
+        "name": "task_routing",
+        "mode": "baseline",
+        "latency_ms": 0.0182,
+        "ram_mb": 0.0,
+        "cpu_ms": 0.007,
+        "throughput_per_sec": 55014.5785,
+        "cache_hits": 0,
+        "errors": 0,
+        "recovery_ms": null,
+        "detail": {
+          "routing": {
+            "peu.command": "completed",
+            "fc_flow.ai_ops": "completed",
+            "eightcv.command": "completed",
+            "monitus.ai_ops": "completed"
+          }
+        }
+      },
+      "optimized": {
+        "name": "task_routing",
+        "mode": "optimized",
+        "latency_ms": 0.0163,
+        "ram_mb": 0.0,
+        "cpu_ms": 0.004,
+        "throughput_per_sec": 61538.4614,
+        "cache_hits": 0,
+        "errors": 0,
+        "recovery_ms": null,
+        "detail": {
+          "routing": {
+            "peu.command": "completed",
+            "fc_flow.ai_ops": "completed",
+            "eightcv.command": "completed",
+            "monitus.ai_ops": "completed"
+          }
+        }
+      }
+    },
+    {
+      "name": "shared_context",
+      "description": "Shared context engine persists and returns selections",
+      "passed": true,
+      "note": "baseline_errors=0 optimized_errors=0",
+      "baseline": {
+        "name": "shared_context",
+        "mode": "baseline",
+        "latency_ms": 0.0121,
+        "ram_mb": 0.0,
+        "cpu_ms": 0.005,
+        "throughput_per_sec": 82760.9037,
+        "cache_hits": 1,
+        "errors": 0,
+        "recovery_ms": null,
+        "detail": {
+          "context_writes": 1,
+          "cache_hits": 1
+        }
+      },
+      "optimized": {
+        "name": "shared_context",
+        "mode": "optimized",
+        "latency_ms": 0.011,
+        "ram_mb": 0.0,
+        "cpu_ms": 0.005,
+        "throughput_per_sec": 90563.3067,
+        "cache_hits": 1,
+        "errors": 0,
+        "recovery_ms": null,
+        "detail": {
+          "context_writes": 1,
+          "cache_hits": 1
+        }
+      }
+    },
+    {
+      "name": "eightcv_memory_retrieval",
+      "description": "8CV memory store and retrieval",
+      "passed": true,
+      "note": "baseline_errors=0 optimized_errors=0",
+      "baseline": {
+        "name": "eightcv_memory_retrieval",
+        "mode": "baseline",
+        "latency_ms": 0.0166,
+        "ram_mb": 0.0,
+        "cpu_ms": 0.012,
+        "throughput_per_sec": 60379.1799,
+        "cache_hits": 2,
+        "errors": 0,
+        "recovery_ms": null,
+        "detail": {
+          "key": "eightcv_bench_f3152468",
+          "stored": true,
+          "retrieved_found": true
+        }
+      },
+      "optimized": {
+        "name": "eightcv_memory_retrieval",
+        "mode": "optimized",
+        "latency_ms": 0.0099,
+        "ram_mb": 0.0,
+        "cpu_ms": 0.004,
+        "throughput_per_sec": 100522.7151,
+        "cache_hits": 2,
+        "errors": 0,
+        "recovery_ms": null,
+        "detail": {
+          "key": "eightcv_bench_381548ca",
+          "stored": true,
+          "retrieved_found": true
+        }
+      }
+    },
+    {
+      "name": "peu_permission_enforcement",
+      "description": "PEU enforces permissions (fail-closed)",
+      "passed": true,
+      "note": "baseline_errors=0 optimized_errors=0",
+      "baseline": {
+        "name": "peu_permission_enforcement",
+        "mode": "baseline",
+        "latency_ms": 0.0051,
+        "ram_mb": 0.0,
+        "cpu_ms": 0.004,
+        "throughput_per_sec": 195924.777,
+        "cache_hits": 0,
+        "errors": 0,
+        "recovery_ms": null,
+        "detail": {
+          "decisions": {
+            "peu.command": true,
+            "eightcv.command": true,
+            "monitus.command": true,
+            "peu.ai_ops": true
+          },
+          "peu_backed": true,
+          "deny_enforced": false,
+          "enforcement_passed": false
+        }
+      },
+      "optimized": {
+        "name": "peu_permission_enforcement",
+        "mode": "optimized",
+        "latency_ms": 0.0037,
+        "ram_mb": 0.0,
+        "cpu_ms": 0.002,
+        "throughput_per_sec": 270416.4413,
+        "cache_hits": 0,
+        "errors": 0,
+        "recovery_ms": null,
+        "detail": {
+          "decisions": {
+            "peu.command": true,
+            "eightcv.command": true,
+            "monitus.command": true,
+            "peu.ai_ops": true
+          },
+          "peu_backed": true,
+          "deny_enforced": false,
+          "enforcement_passed": false
+        }
+      }
+    },
+    {
+      "name": "monitus_diagnostics",
+      "description": "Monitus captures diagnostics and evidence",
+      "passed": true,
+      "note": "baseline_errors=0 optimized_errors=0",
+      "baseline": {
+        "name": "monitus_diagnostics",
+        "mode": "baseline",
+        "latency_ms": 0.0167,
+        "ram_mb": 0.0,
+        "cpu_ms": 0.006,
+        "throughput_per_sec": 59812.1894,
+        "cache_hits": 0,
+        "errors": 0,
+        "recovery_ms": null,
+        "detail": {
+          "diagnostics": {
+            "sector": "monitus",
+            "desk": "command",
+            "action": "diagnostics",
+            "diagnostics": {
+              "bus_history_count": 21,
+              "record_store_stats": {
+                "total_tasks": 32,
+                "by_status": {
+                  "completed": 32
+                },
+                "by_path": {
+                  "eightcv.ai_ops": 3,
+                  "eightcv.command": 5,
+                  "fc_flow.ai_ops": 5,
+                  "fc_flow.command": 3,
+                  "monitus.ai_ops": 5,
+                  "monitus.command": 3,
+                  "peu.ai_ops": 3,
+                  "peu.command": 5
+                },
+                "denied_interactions": 0,
+                "audit_entries": 38,
+                "db_path": "/root/FlowStation-CommandCenter/repos/AI-FlowStation/workstation/shared/flowzone.db",
+                "audit_path": "/root/FlowStation-CommandCenter/repos/AI-FlowStation/workstation/shared/correlation_audit.jsonl"
+              },
+              "cpp_bindings": {
+                "peu": true,
+                "shell": true,
+                "exec": true
+              },
+              "timestamp": 1797285435.803579
+            },
+            "operator_surface": {
+              "read_only": true
+            }
+          }
+        }
+      },
+      "optimized": {
+        "name": "monitus_diagnostics",
+        "mode": "optimized",
+        "latency_ms": 0.0181,
+        "ram_mb": 0.0,
+        "cpu_ms": 0.005,
+        "throughput_per_sec": 55331.1588,
+        "cache_hits": 0,
+        "errors": 0,
+        "recovery_ms": null,
+        "detail": {
+          "diagnostics": {
+            "sector": "monitus",
+            "desk": "command",
+            "action": "diagnostics",
+            "diagnostics": {
+              "bus_history_count": 22,
+              "record_store_stats": {
+                "total_tasks": 33,
+                "by_status": {
+                  "completed": 33
+                },
+                "by_path": {
+                  "eightcv.ai_ops": 3,
+                  "eightcv.command": 5,
+                  "fc_flow.ai_ops": 5,
+                  "fc_flow.command": 3,
+                  "monitus.ai_ops": 5,
+                  "monitus.command": 4,
+                  "peu.ai_ops": 3,
+                  "peu.command": 5
+                },
+                "denied_interactions": 0,
+                "audit_entries": 38,
+                "db_path": "/root/FlowStation-CommandCenter/repos/AI-FlowStation/workstation/shared/flowzone.db",
+                "audit_path": "/root/FlowStation-CommandCenter/repos/AI-FlowStation/workstation/shared/correlation_audit.jsonl"
+              },
+              "cpp_bindings": {
+                "peu": true,
+                "shell": true,
+                "exec": true
+              },
+              "timestamp": 1797285435.8209908
+            },
+            "operator_surface": {
+              "read_only": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "failure_recovery",
+      "description": "Failure isolation and engine recovery",
+      "passed": true,
+      "note": "baseline_errors=0 optimized_errors=0",
+      "baseline": {
+        "name": "failure_recovery",
+        "mode": "baseline",
+        "latency_ms": 0.0145,
+        "ram_mb": 0.0,
+        "cpu_ms": 0.005,
+        "throughput_per_sec": 69065.5426,
+        "cache_hits": 0,
+        "errors": 0,
+        "recovery_ms": 36.998801999288844,
+        "detail": {
+          "errors_isolated": true,
+          "engine_remains_responsive": true,
+          "good_task_completed": true
+        }
+      },
+      "optimized": {
+        "name": "failure_recovery",
+        "mode": "optimized",
+        "latency_ms": 0.0131,
+        "ram_mb": 0.0,
+        "cpu_ms": 0.004,
+        "throughput_per_sec": 76493.539,
+        "cache_hits": 0,
+        "errors": 0,
+        "recovery_ms": 57.2922400006064,
+        "detail": {
+          "errors_isolated": true,
+          "engine_remains_responsive": true,
+          "good_task_completed": true
+        }
+      }
+    },
+    {
+      "name": "concurrent_task_execution",
+      "description": "Concurrent task execution with throughput",
+      "passed": true,
+      "note": "baseline_errors=0 optimized_errors=0",
+      "baseline": {
+        "name": "concurrent_task_execution",
+        "mode": "baseline",
+        "latency_ms": 0.0165,
+        "ram_mb": 0.0,
+        "cpu_ms": 0.005,
+        "throughput_per_sec": 60757.0322,
+        "cache_hits": 0,
+        "errors": 0,
+        "recovery_ms": null,
+        "detail": {
+          "submitted": 12,
+          "completed": 12,
+          "errors": 0,
+          "throughput_per_sec": 38.56
+        }
+      },
+      "optimized": {
+        "name": "concurrent_task_execution",
+        "mode": "optimized",
+        "latency_ms": 0.0168,
+        "ram_mb": 0.0,
+        "cpu_ms": 0.004,
+        "throughput_per_sec": 59626.7383,
+        "cache_hits": 0,
+        "errors": 0,
+        "recovery_ms": null,
+        "detail": {
+          "submitted": 12,
+          "completed": 12,
+          "errors": 0,
+          "throughput_per_sec": 39.41
+        }
+      }
+    }
+  ]
+}

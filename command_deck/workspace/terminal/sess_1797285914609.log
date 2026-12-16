@@ -1,0 +1,16 @@
+
+===== FM-002 terminal sess_1797285914609 (native) 2026-12-14T22:05:14+00:00 =====
+[?2004hroot@localhost:~/FlowStation-CommandCenter/repos/AI-FlowStation# 
+echo FM002_REAL_TERMINAL_OK; pwd; stty size
+[?2004l
+FM002_REAL_TERMINAL_OK
+/root/FlowStation-CommandCenter/repos/AI-FlowStation
+0 0
+[?2004h
+root@localhost:~/FlowStation-CommandCenter/repos/AI-FlowStation# 
+[Kroot@localhost:~/FlowStation-CommandCenter/repos/AI-FlowStation# 
+stty size; echo RESIZE_OK
+[?2004l
+34 110
+RESIZE_OK
+[?2004hroot@localhost:~/FlowStation-CommandCenter/repos/AI-FlowStation# 

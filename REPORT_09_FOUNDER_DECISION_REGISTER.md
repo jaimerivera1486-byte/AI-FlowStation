@@ -1,0 +1,400 @@
+# REPORT 09 — FOUNDER DECISION REGISTER
+
+**Mission:** PEU-FLEX-ARCH-ARCHAEOLOGY-001  
+**Date:** 2026-12-13  
+**Authority:** Founder — Sole Final Decision-Maker  
+
+---
+
+## 1. DECISION REGISTER OVERVIEW
+
+This register captures all architectural decisions requiring explicit Founder approval. Each decision is documented with context, options, recommendation, and impact.
+
+**Status Legend:**
+- ⏳ **PENDING** — Awaiting Founder decision
+- ✅ **APPROVED** — Founder approved
+- ❌ **REJECTED** — Founder rejected
+- 🔄 **DEFERRED** — Postponed pending other decisions
+
+---
+
+## 2. DECISIONS REQUIRED
+
+### DECISION-001: FCFlowCore Authority Fate
+**Status:** ⏳ **PENDING**
+
+**Context:** FCFlowCore (`src/peu/src/core/fc_flow_core.cpp`) runs autonomous token cycles with `room2_fuse()` and `room3_decide()` methods that perform judgment-like functions. LawGic owns the FCFlowCore instance but doesn't control its internal decisions.
+
+**Options:**
+| Option | Description | Impact |
+|--------|-------------|--------|
+| **A: REMOVE** | Remove FCFlowCore entirely; LawGic handles all token logic | Simplifies architecture; removes competing authority; loses figure-8 topology |
+| **B: REPURPOSE** | Restrict FCFlowCore to pure token routing (mint/deliver); remove `room2_fuse()`, `room3_decide()` | Preserves token topology; removes competing judgment |
+| **C: KEEP WITH DEFINED BOUNDARY** | Keep FCFlowCore but explicitly document: "FCFlowCore routes tokens only; LawGic makes all judgments" | Preserves topology; requires strict code audit |
+| **D: REPURPOSE AS SECRETARY HELPER** | FCFlowCore becomes Secretary's routing engine for distribution | Aligns with Secretary architecture; new role |
+
+**Evidence:**
+- `FCFlowCore::room2_fuse(const FlexToken&, const FlexToken&)` — fuses two tokens (judgment-like)
+- `FCFlowCore::room3_decide(const FlexToken&, uint32_t energy)` — decides on fused token (judgment-like)
+- `FCFlowCore::run_cycle()` runs autonomous mint/fuse/decide cycles
+- LawGic owns FCFlowCore instance but doesn't control its decisions
+
+**Recommendation:** **Option B (REPURPOSE)** — Restrict to token routing only. Removes competing judgment while preserving figure-8 token topology.
+
+**Founder Decision:** ⏳ **PENDING**
+
+---
+
+### DECISION-002: ERM Scoring Authority
+**Status:** ⏳ **PENDING**
+
+**Context:** Evidence scoring (judgment function) currently split between LawGic (threat scoring) and Python ERM (`erm_server.py` independent scoring).
+
+**Options:**
+| Option | Description | Impact |
+|--------|-------------|--------|
+| **A: LAWGIC ONLY** | LawGic sole evidence scorer; Python ERM becomes pure relay | ✅ Restores LawGic sole Judge; removes duplicate authority |
+| **B: PYTHON ASSISTED** | LawGic requests Python ERM scoring; LawGic makes final decision | Partial delegation; Python still scores |
+| **C: SPLIT** | LawGic scores threats; Python ERM scores evidence patterns | Dual authority; complex |
+
+**Evidence:**
+- `LawGic::update_threat_score()`, `add_court_points()` — threat scoring
+- `ERMBridge::score_with_erm()` → Python ERM → `ErmServer::_score_evidence()` — independent scoring
+- `ErmServer::_score_evidence()` uses hardcoded `EVIDENCE_WEIGHTS` and decides `passed = score >= 0.75`
+
+**Recommendation:** **Option A (LAWGIC ONLY)** — LawGic sole Judge principle; Python ERM becomes pure relay.
+
+**Founder Decision:** ⏳ **PENDING**
+
+---
+
+### DECISION-003: Python Judge → Secretary Rebuild
+**Status:** ⏳ **PENDING**
+
+**Context:** Python `judge_server.py` implements independent judgment authority (validates tokens, decides `factors_complete`, issues rulings). Must be rebuilt as Secretary/Recorder/Distribution Hub.
+
+**Scope of Rebuild:**
+| Current (Judge) | Target (Secretary) |
+|-----------------|-------------------|
+| Validates tokens independently | Receives LawGic's pre-validated decisions |
+| Decides `coin_verified`, `flex_verified`, `factors_complete` | Records LawGic's decisions |
+| Issues `ruling_id`, `signature` | Records LawGic's `ruling_id`, `signature` |
+| Returns GRANTED/DENIED | Distributes LawGic's GL/Warrant |
+| Signs rulings with `SECRET_KEY` | Records LawGic's Ed25519 signatures |
+| No delivery tracking | Tracks `DELIVERY_ACK`, retries |
+
+**Required Changes to `judge_server.py`:**
+1. Remove `_validate_token()` — no independent validation
+2. Remove `_sign_ruling()` — no independent signing
+3. Remove `factors_complete` decision logic
+4. Add `GREEN_LIGHT_NOTIFICATION` / `WARRANT_NOTIFICATION` handlers
+5. Add `ROOM_REGISTER`, `ROOM_HEARTBEAT`, `DELIVERY_ACK` handlers
+6. Add append-only HMAC log for all records
+7. Add distribution logic with `DELIVERY_ACK` tracking
+7. Add room registration endpoint
+
+**Effort Estimate:** 2-3 days development + 1 day testing
+
+**Recommendation:** **APPROVE REBUILD** — Mandatory for architectural integrity.
+
+**Founder Decision:** ⏳ **PENDING**
+
+---
+
+### DECISION-004: FCFlowCore Authority Fate
+**Status:** ⏳ **PENDING**
+
+**Context:** FCFlowCore runs autonomous token cycles with `room2_fuse()` and `room3_decide()` — judgment-like functions. LawGic owns instance but doesn't control decisions.
+
+**Options:**
+| Option | Description |
+|--------|-------------|
+| **A: REMOVE** | Remove FCFlowCore entirely; LawGic handles all token logic |
+| **B: REPURPOSE** | Restrict to token routing only; remove `room2_fuse()`, `room3_decide()` |
+| **C: KEEP WITH DEFINED BOUNDARY** | Keep but document: "FCFlowCore routes tokens only; LawGic makes all judgments" |
+| **D: REPURPOSE AS SECRETARY HELPER** | FCFlowCore becomes Secretary's routing engine |
+
+**Recommendation:** **Option B (REPURPOSE)** — Restrict to token routing only; remove judgment methods.
+
+**Founder Decision:** ⏳ **PENDING**
+
+---
+
+### DECISION-005: FLEX Division Strategy
+**Status:** ⏳ **PENDING**
+
+**Context:** Two fundamentally incompatible FLEX implementations exist:
+- **PEU FLEX:** HMAC-SHA256 keyed, 94 bytes, 30s TTL, two-factor validation
+- **FC_FLOW FLEX (Pin B):** SHA-256 unkeyed, 48 bytes, 500ms TTL, single Pin B
+
+**Options:**
+| Option | Description |
+|--------|-------------|
+| **A: CONTEXTUAL SEPARATION (Recommended)** | Keep separate; PEU FLEX in PEU, FC_FLOW FLEX in FC_FLOW; compile-time boundaries |
+| **B: VERSIONED UNIFICATION** | Create PEU FLEX v2 supporting both protocols; version negotiation |
+| **C: ADAPTER LAYER** | Runtime protocol translator at PEU/FC_FLOW boundary |
+
+**Recommendation:** **Option A (Contextual Separation)** — Zero code changes, zero risk, clear ownership.
+
+**Founder Decision:** ⏳ **PENDING**
+
+---
+
+### DECISION-006: FLEX Versioning Strategy (If Unification Chosen)
+**Status:** 🔄 **DEFERRED** (Depends on DECISION-005)
+
+**Context:** If PEU must support both protocols, versioning required.
+
+**Options:**
+| Option | Description |
+|--------|-------------|
+| **A: Explicit Version Field** | Add `uint8_t version` to `FlexToken`; TokenEngine v2 supports v1+v2 |
+| **B: Separate Types** | `FlexToken_v1`, `FlexToken_v2` distinct types |
+| **C: Protocol Adapter** | Runtime protocol translator at boundary |
+
+**Recommendation:** **DEFERRED** — Only if DECISION-005 chooses unification.
+
+**Founder Decision:** 🔄 **DEFERRED**
+
+---
+
+### DECISION-007: ERM Scoring Authority
+**Status:** ⏳ **PENDING**
+
+**Context:** Evidence scoring currently split: LawGic (threat scoring) + Python ERM (independent evidence scoring with hardcoded weights).
+
+**Options:**
+| Option | Description |
+|--------|-------------|
+| **A: LAWGIC ONLY (Recommended)** | LawGic sole evidence scorer; Python ERM becomes pure relay |
+| **B: PYTHON ASSISTED** | LawGic requests Python scoring; LawGic makes final decision |
+| **C: SPLIT** | LawGic scores threats; Python ERM scores evidence patterns |
+
+**Recommendation:** **Option A (LAWGIC ONLY)** — Restores LawGic sole Judge principle.
+
+**Founder Decision:** ⏳ **PENDING**
+
+---
+
+### DECISION-008: Python Judge → Secretary Rebuild Approval
+**Status:** ⏳ **PENDING**
+
+**Context:** Python `judge_server.py` must be rebuilt as Secretary (Recorder/Distributor/Communications Relay).
+
+**Approval Required For:**
+- [ ] Remove all judgment logic (`_validate_token`, `_sign_ruling`, `factors_complete` decision)
+- [ ] Add Secretary functions (record, distribute, ACK tracking, room registration)
+- [ ] Rebuild `erm_server.py` as Evidence Relay (forward to LawGic, relay decisions)
+- [ ] Update `run_servers.py` to start Secretary + ERM Relay
+- [ ] Update `test_python_servers.py` for Secretary tests
+
+**Effort:** 2-3 days development + 1 day testing
+
+**Founder Decision:** ⏳ **PENDING**
+
+---
+
+### DECISION-008: FCFlowCore Authority Fate
+**Status:** ⏳ **PENDING**
+
+**Context:** FCFlowCore runs autonomous token cycles with `room2_fuse()` and `room3_decide()` — judgment-like functions. LawGic owns instance but doesn't control decisions.
+
+**Options:**
+| Option | Description |
+|--------|-------------|
+| **A: REMOVE** | Remove FCFlowCore entirely; LawGic handles all token logic |
+| **B: REPURPOSE** | Restrict to token routing only; remove `room2_fuse()`, `room3_decide()` |
+| **C: KEEP WITH DEFINED BOUNDARY** | Keep but document: "FCFlowCore routes tokens only; LawGic makes all judgments" |
+| **D: REPURPOSE AS SECRETARY HELPER** | FCFlowCore becomes Secretary's routing engine |
+
+**Recommendation:** **Option B (REPURPOSE)** — Restrict to token routing only; remove judgment methods.
+
+**Founder Decision:** ⏳ **PENDING**
+
+---
+
+### DECISION-009: ERM Scoring Authority
+**Status:** ⏳ **PENDING**
+
+**Context:** Evidence scoring currently split between LawGic (threat scoring) and Python ERM (independent scoring with hardcoded weights).
+
+**Options:**
+| Option | Description |
+|--------|-------------|
+| **A: LAWGIC ONLY** | LawGic sole evidence scorer; Python ERM becomes evidence relay |
+| **B: PYTHON ASSISTED** | LawGic requests Python scoring; LawGic makes final decision |
+| **C: SPLIT** | LawGic scores threats; Python ERM scores evidence patterns |
+
+**Recommendation:** **Option A (LAWGIC ONLY)** — Restores LawGic sole Judge principle.
+
+**Founder Decision:** ⏳ **PENDING**
+
+---
+
+### DECISION-010: Secretary Persistence Model
+**Status:** ⏳ **PENDING**
+
+**Context:** Secretary must record all decisions, track deliveries, maintain room registry.
+
+**Options:**
+| Option | Description |
+|--------|-------------|
+| **A: IN-MEMORY** | Simple, fast; lost on restart |
+| **B: FILE (Append-only HMAC)** | Tamper-evident, survives restart; moderate complexity |
+| **C: DATABASE** | Queryable, scalable; overkill for current scale |
+
+**Recommendation:** **Option B (FILE)** — Tamper-evident, survives restart, appropriate complexity.
+
+**Founder Decision:** ⏳ **PENDING**
+
+---
+
+### DECISION-011: Room Registration Protocol
+**Status:** ⏳ **PENDING**
+
+**Context:** Rooms must register with Secretary for distribution tracking.
+
+**Options:**
+| Option | Description |
+|--------|-------------|
+| **A: EXPLICIT** | Room sends `ROOM_REGISTER` with capabilities; Secretary acknowledges |
+| **B: IMPLICIT** | Secretary discovers rooms via heartbeat; no explicit registration |
+
+**Recommendation:** **Option A (EXPLICIT)** — Security: only authorized rooms in mesh.
+
+**Founder Decision:** ⏳ **PENDING**
+
+---
+
+### DECISION-012: ScrambleBoot Key Hierarchy
+**Status:** ⏳ **PENDING**
+
+**Context:** Master secret → multiple derived keys with domain separation.
+
+**Current Derivation (sovereign_daemon.cpp):**
+- KEK: `derive_kek(master, "sovereign-relay-kek", epoch=0)` → UnixRelay
+- Judge HMAC: `derive_kek(master, "sovereign-judge-hmac", epoch=0)` → JudgeBridge
+- TOTP Secret: `derive_kek(master, "sovereign-totp-secret", epoch=0)` → Room 0
+
+**Decisions Needed:**
+| Question | Options |
+|----------|---------|
+| Room 0 key rotation sync | PUSH (ScrambleBoot→Room0) / PULL (Room0→ScrambleBoot) / EVENT-DRIVEN |
+| Room 0 key vault update on rotation | Auto-update / Manual / Versioned |
+| Key hierarchy depth | Flat (all from master) / Hierarchical (master → intermediate → leaf) |
+
+**Recommendation:** EVENT-DRIVEN push from ScrambleBoot → Room0 with versioned key vault.
+
+**Founder Decision:** ⏳ **PENDING**
+
+---
+
+### DECISION-013: Secretary Scope
+**Status:** ⏳ **PENDING**
+
+**Context:** Secretary responsibilities beyond basic relay.
+
+**Options:**
+| Scope | Functions |
+|-------|-----------|
+| **MINIMAL** | Relay GL/Warrant/Alarm only |
+| **STANDARD (Recommended)** | Relay + Record (HMAC log) + Distribute + ACK Tracking |
+| **FULL** | Standard + Replay protection + Replay detection + Health monitoring + Replay |
+
+**Recommendation:** **STANDARD** — Recording + Distribution + ACK tracking.
+
+**Founder Decision:** ⏳ **PENDING**
+
+---
+
+### DECISION-014: Room Registration Protocol
+**Status:** ⏳ **PENDING**
+
+**Context:** How rooms register with Secretary.
+
+**Options:**
+| Protocol | Pros | Cons |
+|----------|------|------|
+| **EXPLICIT** | Room sends `ROOM_REGISTER` with capabilities; Secretary acknowledges | Secure, authorized mesh | Extra round-trip |
+| **IMPLICIT** | Secretary discovers via heartbeat | Simpler | Less secure |
+
+**Recommendation:** **EXPLICIT** — Security first.
+
+**Founder Decision:** ⏳ **PENDING**
+
+---
+
+### DECISION-015: ScrambleBoot ↔ Room 0 Key Sync
+**Status:** ⏳ **PENDING**
+
+**Context:** ScrambleBoot rotates keys every 3 hours; Room 0 key vault not updated.
+
+**Options:**
+| Sync Method | Description |
+|-------------|-------------|
+| **PUSH** | ScrambleBoot → Room0: `room0.issue_key(new_key)` after rotation |
+| **PULL** | Room0 → ScrambleBoot: `room0.request_key_rotation()` on timer |
+| **EVENT-DRIVEN** | ScrambleBoot emits `KEY_ROTATED` event; Room0 subscribes |
+
+**Recommendation:** **EVENT-DRIVEN** — Decoupled, scalable, observable.
+
+**Founder Decision:** ⏳ **PENDING**
+
+---
+
+## 3. DECISION SUMMARY TABLE
+
+| ID | Decision | Status | Recommendation | Urgency |
+|----|----------|--------|----------------|---------|
+| DEC-001 | FCFlowCore Fate | ⏳ PENDING | Option B (REPURPOSE) | HIGH |
+| DEC-002 | ERM Scoring Authority | ⏳ PENDING | Option A (LAWGIC ONLY) | HIGH |
+| DEC-003 | Python Judge → Secretary | ⏳ PENDING | APPROVE REBUILD | CRITICAL |
+| DEC-004 | FCFlowCore Authority | ⏳ PENDING | Option B (REPURPOSE) | HIGH |
+| DEC-005 | FLEX Division Strategy | ⏳ PENDING | Option A (Separation) | HIGH |
+| DEC-006 | FLEX Versioning | 🔄 DEFERRED | — | MEDIUM |
+| DEC-006 | ERM Scoring Authority | ⏳ PENDING | Option A (LAWGIC ONLY) | HIGH |
+| DEC-007 | Python Judge → Secretary Approval | ⏳ PENDING | APPROVE | CRITICAL |
+| DEC-008 | FCFlowCore Authority Fate | ⏳ PENDING | Option B (REPURPOSE) | HIGH |
+| DEC-009 | ERM Scoring Authority | ⏳ PENDING | Option A (LAWGIC ONLY) | HIGH |
+| DEC-010 | Secretary Persistence | ⏳ PENDING | Option B (FILE) | MEDIUM |
+| DEC-011 | Room Registration | ⏳ PENDING | Option A (EXPLICIT) | MEDIUM |
+| DEC-012 | ScrambleBoot Key Sync | ⏳ PENDING | EVENT-DRIVEN | MEDIUM |
+| DEC-013 | Secretary Scope | ⏳ PENDING | STANDARD | MEDIUM |
+| DEC-014 | Room Registration | ⏳ PENDING | Option A (EXPLICIT) | MEDIUM |
+| DEC-015 | ScrambleBoot ↔ Room0 Sync | ⏳ PENDING | EVENT-DRIVEN | MEDIUM |
+
+---
+
+## 4. DECISION DEPENDENCY CHAIN
+
+```
+DEC-003 (Python Judge → Secretary)  ──► Enables DEC-010, DEC-013, DEC-014
+       │
+       ▼
+DEC-002 (ERM Scoring) ──► DEC-004 (FCFlowCore) ──► Architecture Clean
+       │
+       ▼
+DEC-001 (FCFlowCore) ──► DEC-005 (FLEX Division) ──► Architecture Boundary
+       │
+       ▼
+DEC-012 (Key Sync) ──► DEC-015 (Sync Method) ──► Key Management
+```
+
+**Critical Path:** DEC-003 → DEC-010 → DEC-013 → DEC-014 (Secretary implementation chain)
+
+---
+
+## 5. SIGN-OFF REQUIREMENTS
+
+Each decision requires:
+1. **Founder explicit approval** (✅/❌/🔄)
+2. **Rationale recorded** in this register
+2. **Implementation owner assigned** (if approved)
+4. **Timeline agreed** (if approved)
+
+---
+
+**Register Generated:** 2026-12-13  
+**Mission:** PEU-FLEX-ARCH-ARCHAEOLOGY-001  
+**Authority:** Founder — Sole Final Decision-Maker  
+**Total Decisions:** 15 (1 Critical, 8 High, 5 Medium, 1 Deferred)
